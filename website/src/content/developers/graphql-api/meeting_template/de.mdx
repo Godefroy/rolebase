@@ -1,0 +1,122 @@
+---
+title: 'meeting_template'
+description: "Eine wiederverwendbare Vorlage legt die Schritte und den Ablauf einer Art von Meeting fest, damit das Format von einem Meeting zum nächsten gleich bleibt. Hier findest du Felder und Queries."
+category: 'meetings'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung der Vorlage |
+| `orgId` | `uuid` | Verweis auf die Organisation |
+| `circleId` | `uuid` | Optionale Standardrolle, die beim Anwenden der Vorlage ausgewählt wird; null, wenn keine |
+| `title` | `String` | Titel der Vorlage |
+| `stepsConfig` | `[meeting_step_config]` | Array von Schrittkonfigurationen, das die Struktur des Meetings festlegt |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung der Vorlage |
+| `archivedAt` | `Timestamp` | Zeitpunkt der Archivierung der Vorlage; null, wenn aktiv |
+
+## Beziehungen
+
+**Objektbeziehungen:**
+
+- `org`: Die Organisation, zu der diese Vorlage gehört
+- `circle`: Die Standardrolle der Vorlage, falls vorhanden
+
+## Schrittkonfiguration
+
+Das Array `stepsConfig` legt die Struktur des Meetings fest. Jeder Eintrag enthält:
+
+- **id:** Eindeutige Kennung des Schritts
+- **type:** Schritttyp (Tour, Threads, Checklist, Indicators, Tasks)
+- **title:** Angezeigter Titel des Schritts
+
+## Query-Beispiele
+
+### Meeting-Vorlagen auflisten
+
+```graphql
+query meetingTemplates($orgId: uuid!) {
+  meeting_template(
+    where: { orgId: { _eq: $orgId } }
+    order_by: { title: asc }
+  ) {
+    id
+    orgId
+    circleId
+    title
+    stepsConfig
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Eine Meeting-Vorlage erstellen
+
+```graphql
+mutation createMeetingTemplate {
+  insert_meeting_template_one(
+    object: {
+      orgId: "org-id"
+      circleId: "circle-id"
+      title: "Weekly Team Sync"
+      stepsConfig: [
+        { id: "step-1", type: Tour, title: "Notes" }
+        { id: "step-2", type: Threads, title: "Discussions" }
+        { id: "step-3", type: Checklist, title: "Checklist" }
+        { id: "step-4", type: Indicators, title: "Indicators" }
+        { id: "step-5", type: Tasks, title: "Tasks" }
+      ]
+    }
+  ) {
+    id
+    title
+    stepsConfig
+  }
+}
+```
+
+### Eine Meeting-Vorlage aktualisieren
+
+```graphql
+mutation updateMeetingTemplate($id: uuid!) {
+  update_meeting_template_by_pk(
+    pk_columns: { id: $id }
+    _set: {
+      title: "Updated Team Sync"
+      stepsConfig: [{ id: "step-1", type: Tour, title: "Notes" }]
+    }
+  ) {
+    id
+    title
+    stepsConfig
+  }
+}
+```
+
+### Eine Meeting-Vorlage archivieren
+
+Vorlagen werden archiviert (Soft Delete), indem `archivedAt` gesetzt wird, statt physisch gelöscht zu werden.
+
+```graphql
+mutation archiveMeetingTemplate($id: uuid!) {
+  update_meeting_template_by_pk(
+    pk_columns: { id: $id }
+    _set: { archivedAt: "2024-01-01T00:00:00Z" }
+  ) {
+    id
+  }
+}
+```
+
+## Berechtigungen
+
+Mitglieder der Organisation können Vorlagen innerhalb ihrer Organisation ansehen, erstellen, aktualisieren und archivieren. Vorlagen sind organisationsweite Ressourcen, auf die alle Mitglieder zugreifen können. Die optionale `circleId` einer Vorlage muss auf einen Kreis derselben Organisation verweisen.
+
+<Callout type="info" title="Hinweise">
+  Vorlagen lassen sich sowohl für einmalige als auch für wiederkehrende Meetings
+  verwenden. Die Reihenfolge der Schritte in `stepsConfig` bestimmt den Ablauf
+  des Meetings. Änderungen an einer Vorlage wirken sich nicht auf bestehende
+  Meetings aus, die bereits daraus erstellt wurden.
+</Callout>

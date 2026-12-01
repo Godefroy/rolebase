@@ -1,0 +1,99 @@
+---
+title: 'circle_member'
+description: "Kreismitglied: stellt eine Mitgliedschaftsbeziehung zwischen einem Mitglied und einem Kreis dar und verfolgt den Status der Zuordnung und ihren Verlauf."
+category: 'circles-roles'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung der Mitgliedschaft im Kreis |
+| `circleId` | `uuid` | Verweis auf den Kreis |
+| `memberId` | `uuid` | Verweis auf das Mitglied |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung der Mitgliedschaft |
+| `archivedAt` | `Timestamp` | Zeitpunkt der Archivierung der Mitgliedschaft; null, wenn aktiv |
+
+## Beziehungen
+
+**Objektbeziehungen:**
+
+- `circle`: Der Kreis, zu dem diese Mitgliedschaft gehört
+- `member`: Das mit dieser Mitgliedschaft im Kreis verknüpfte Mitglied
+
+## Query-Beispiele
+
+### Mitglieder eines bestimmten Kreises abrufen
+
+```graphql
+query GetCircleMembers($circleId: uuid!) {
+  circle_member(
+    where: { circleId: { _eq: $circleId }, archivedAt: { _is_null: true } }
+  ) {
+    id
+    circle {
+      id
+      role {
+        name
+      }
+    }
+    member {
+      id
+      name
+      description
+    }
+    createdAt
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Ein Mitglied zu einem Kreis hinzufügen
+
+```graphql
+mutation AddCircleMember {
+  insert_circle_member_one(
+    object: { circleId: "circle-id", memberId: "member-id" }
+  ) {
+    id
+    circle {
+      id
+      role {
+        name
+      }
+    }
+    member {
+      name
+    }
+  }
+}
+```
+
+### Eine Mitgliedschaft im Kreis archivieren
+
+```graphql
+mutation UpdateCircleMember {
+  update_circle_member_by_pk(
+    pk_columns: { id: "circle-member-id" }
+    _set: { archivedAt: "2024-01-01T00:00:00Z" }
+  ) {
+    id
+    archivedAt
+  }
+}
+```
+
+## Berechtigungen
+
+- **Inhaber und Admins der Organisation:** Können Mitglieder zu jedem Kreis hinzufügen und daraus entfernen
+- **Leader eines Kreises (Rolle Member, Admin oder Owner):** Können die Mitglieder ihrer Kreise verwalten
+- **Mitglieder der Organisation:** Können die Mitgliedschaften in den Kreisen ihrer Organisation ansehen
+- Ein Mitglied kann keinem Kreis hinzugefügt werden, in dem es bereits eine aktive Mitgliedschaft hat
+
+<Callout type="info" title="Hinweise">
+  Der Zeitstempel `archivedAt` bewahrt den Verlauf der Mitgliedschaften und
+  kennzeichnet gleichzeitig inaktive Mitgliedschaften. Die Mitgliedschaft in
+  einem Kreis bestimmt den Zugriff auf seine Ressourcen wie Meetings, Aufgaben
+  und Entscheidungen. Mitglieder können gleichzeitig mehreren Kreisen angehören.
+</Callout>

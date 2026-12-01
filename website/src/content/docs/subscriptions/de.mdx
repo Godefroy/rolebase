@@ -1,0 +1,109 @@
+---
+title: 'Abonnements'
+description: 'Tarife, Abrechnung und Verwaltung deines Rolebase-Abonnements.'
+order: 12
+---
+
+## Überblick
+
+Rolebase bietet gestaffelte Tarife, die zu Organisationen unterschiedlicher Größe passen. Abonnements werden pro Organisation verwaltet und über **Stripe** abgerechnet.
+
+## Tarife
+
+| Tarif        | Preis            | Funktionen                                                                                                                              |
+| ------------ | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **Kostenlos** | $0               | Grundfunktionen. Begrenzte Zahl an Mitgliedern. Ideal für kleine Teams, die gerade anfangen.                                            |
+| **Startup**  | Pro Platz/Monat  | Alle Kernfunktionen. Geeignet für wachsende Teams, die vollen Zugriff auf Meetings, Aufgaben, Diskussionen und Integrationen brauchen. |
+| **Business** | Pro Platz/Monat  | Alles aus Startup, dazu erweiterte Funktionen, bevorzugter Support und höhere Limits.                                                   |
+
+<Callout type="info" title="Abrechnung pro Platz">
+  Kostenpflichtige Tarife werden pro aktivem Mitglied (Platz) und Monat
+  abgerechnet. Archivierte Mitglieder zählen nicht zu deiner Gesamtzahl an
+  Plätzen.
+</Callout>
+
+## Was in jedem Tarif enthalten ist
+
+### Kostenloser Tarif
+
+- Erstellen einer Organisation
+- Rollen
+- Einfache Meetings
+- Aufgaben und Diskussionen
+- Begrenzte Zahl an Mitgliedern
+
+### Tarif Startup
+
+- Alles aus dem kostenlosen Tarif
+- Unbegrenzt viele Mitglieder
+- Meeting-Vorlagen und wiederkehrende Meetings
+- Kalenderintegrationen (Office 365, Google Calendar)
+- iCal-Export
+
+### Tarif Business
+
+- Alles aus Startup
+- Erweiterte Governance-Funktionen
+- Bevorzugter Support
+- Höhere Speicher- und API-Limits
+
+<Callout type="tip" title="Erst ausprobieren, dann abonnieren">
+  Der kostenlose Tarif ist für kleine Teams voll funktionsfähig. Du kannst alle
+  Kernfunktionen erkunden, bevor du dich für ein Upgrade entscheidest.
+</Callout>
+
+## Dein Abonnement verwalten
+
+Nur der **Inhaber** der Organisation kann das Abonnement verwalten.
+
+### Abonnieren
+
+1. Öffne **Einstellungen**.
+2. Klicke unter **Organisation** auf **Abonnement**.
+3. Wähle einen Tarif.
+4. Gib deine Zahlungsdaten im Stripe-Bezahlvorgang ein.
+5. Dein Abonnement wird sofort aktiviert.
+
+### Tarif wechseln
+
+Du kannst jederzeit auf einen höheren oder niedrigeren Tarif wechseln:
+
+- Ein **Upgrade** wird sofort wirksam. Dir wird ein anteiliger Betrag für den Rest des Abrechnungszeitraums berechnet.
+- Ein **Downgrade** wird zum Ende des aktuellen Abrechnungszeitraums wirksam.
+
+### Kündigen
+
+So kündigst du dein Abonnement:
+
+1. Öffne **Einstellungen**, dann **Abonnement** unter **Organisation**.
+2. Klicke auf **Abonnement kündigen**.
+3. Dein Tarif bleibt bis zum Ende des aktuellen Abrechnungszeitraums aktiv und wechselt dann zurück zum kostenlosen Tarif.
+4. Mitglieder über der Grenze des kostenlosen Tarifs verlieren ihren Zugriff. Die ältesten Inhaber behalten ihren zuerst, dann Admins, Mitglieder und Mitglieder mit Nur-Lesen-Zugriff, jeweils die ältesten zuerst. Mitglieder, die ihren Zugriff verlieren, behalten ihren Platz in der Organisation und können erneut eingeladen werden, sobald die Organisation genug Plätze hat.
+
+Bei einem Downgrade oder einer Kündigung gehen keine Daten verloren. Deine Organisation, deine Rollen und dein Verlauf bleiben erhalten.
+
+## Abrechnung und Rechnungen
+
+Rolebase nutzt **Stripe** für die Zahlungsabwicklung. Unter **Einstellungen**, dann **Abrechnung** unter **Organisation**, kannst du:
+
+- Betrag und Datum deiner nächsten Rechnung ansehen.
+- Deine Rechnungs-E-Mail, Rechnungsadresse und Zahlungsmethode aktualisieren.
+- **Rechnungen** für vergangene Zahlungen herunterladen.
+- Den Abrechnungsverlauf ansehen.
+- Eine offene Rechnung mit der Schaltfläche **Bezahlen** begleichen, die die sichere Stripe-Zahlungsseite öffnet.
+
+<Callout type="warning" title="Offene Rechnung">
+  Solange eine Rechnung auf Zahlung wartet, sind Tarifwechsel ausgesetzt. Ein
+  Banner auf den Seiten **Abonnement** und **Abrechnung** zeigt den fälligen
+  Betrag und führt direkt zur Zahlung.
+</Callout>
+
+<Callout type="info" title="Sichere Zahlungen">
+  Die gesamte Zahlungsabwicklung übernimmt Stripe. Rolebase speichert niemals
+  deine Kreditkartendaten.
+</Callout>
+
+## Nächste Schritte
+
+- [Lade Mitglieder ein](/de/docs/members), denn aktive Mitglieder zählen zu deiner Gesamtzahl an Plätzen.
+- [Entdecke alle Funktionen](/de/docs), um das Beste aus deinem Tarif herauszuholen.

@@ -1,0 +1,60 @@
+---
+title: 'Export'
+description: 'Exportiere die Daten deiner Organisation im XLSX- oder JSON-Format.'
+order: 14
+---
+
+## Überblick
+
+Mit Rolebase können die Inhaber einer Organisation ihre Daten in mehreren Formaten exportieren. Das ist nützlich für Backups, für Analysen in externen Tools oder für die Migration auf eine andere Plattform.
+
+## Das Export-Tool öffnen
+
+1. Öffne deine Organisation in Rolebase.
+2. Gehe zu **Einstellungen**.
+3. Klicke in der Seitenleiste unter **Organisation** auf **Export**.
+
+<Callout type="info" title="Nur für Inhaber">
+  Nur die Inhaber der Organisation können Daten exportieren. Wenn du die Option
+  Export nicht siehst, wende dich an die Inhaber deiner Organisation.
+</Callout>
+
+## Ein Format wählen
+
+Zwei Exportformate stehen zur Verfügung:
+
+| Format | Beschreibung                                                                                          |
+| ------ | ----------------------------------------------------------------------------------------------------- |
+| XLSX   | Excel-Tabelle mit einem Tabellenblatt pro Entität. Ideal zum Ansehen und Bearbeiten in einer Tabellenkalkulation. |
+| JSON   | Strukturiertes Datenformat. Ideal für Entwickler und API-basierte Workflows.                          |
+
+## Exportierte Daten
+
+Jeder Export enthält die **Mitglieder** und das **Organigramm** (Rollen, Kreise, Rollenzuweisungen und Verknüpfungen zwischen Kreisen). Du kannst außerdem weitere Entitäten einschließen:
+
+| Entität       | Beschreibung                                                                                                         | Enthalten |
+| ------------- | -------------------------------------------------------------------------------------------------------------------- | --------- |
+| Mitglieder    | Alle Mitglieder mit Name, E-Mail und Rolle                                                                           | Immer     |
+| Organigramm   | Rollen, Kreise, Rollenzuweisungen und Verknüpfungen zwischen Kreisen                                                 | Immer     |
+| Entscheidungen | In Kreisen festgehaltene Governance-Entscheidungen                                                                  | Optional  |
+| Aufgaben      | Aufgaben mit Status, zugewiesener Person und Fälligkeitsdatum                                                        | Optional  |
+| Diskussionen  | Diskussionen mit ihren Nachrichten, zusätzlichen Mitgliedern, Antworten auf Umfragen und Reaktionen                  | Optional  |
+| Meetings      | Meeting-Protokolle mit Agenda-Schritten, Anwesenheit der Teilnehmenden, Zusammenfassungen, Meeting-Vorlagen und Einstellungen wiederkehrender Meetings | Optional  |
+
+## Exportieren
+
+1. Wähle dein bevorzugtes Format (XLSX oder JSON).
+2. Markiere die optionalen Entitäten, die du einschließen möchtest.
+3. Klicke auf **Exportieren**.
+4. Die Datei wird automatisch auf deinen Computer heruntergeladen.
+
+## Export des Organigramms
+
+Zusätzlich zum Datenexport kannst du ein Bild deines Organigramms als PNG-Datei mit transparentem Hintergrund exportieren, bereit zum Einbinden in deine Dokumente und Präsentationen. Öffne die Organigramm-Ansicht und klicke auf **Exportieren (PNG)**.
+
+Auf der Exportseite wählst du die Rolle, die erfasst werden soll, die Bildbreite und die Ansicht, mit den Optionen **Eingeklappt** und **Mitglieder anzeigen**, die in [Das Organigramm](/de/docs/org-chart) beschrieben sind. Die Vorschau zeigt genau, was die Datei enthalten wird, und die Adresse der Seite speichert diese Einstellungen, damit du sie teilen oder später wieder aufrufen kannst.
+
+## Nächste Schritte
+
+- Erfahre mehr über den [Import von Daten](/de/docs/import) aus anderen Tools.
+- Nutze die [GraphQL API](/de/developers) für den programmatischen Zugriff auf Daten.

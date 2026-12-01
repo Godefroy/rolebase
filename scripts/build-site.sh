@@ -23,9 +23,9 @@ grep -v '^/\*[[:space:]]' packages/webapp/dist/_redirects >> dist/_redirects || 
 printf '\n' >> dist/_headers
 cat packages/webapp/dist/_headers >> dist/_headers
 
-# Paths of the website's files under /en and /fr, read by the Worker to answer
+# Paths of the website's files under /en, /fr and /de, read by the Worker to answer
 # the website's 404 for a missing page (`page.html` is served at `/page`).
-(cd dist && find en fr -type f | sed -e 's#^#/#' -e 's#\.html$##' | sort -u) \
+(cd dist && find en fr de -type f | sed -e 's#^#/#' -e 's#\.html$##' | sort -u) \
   | node -e 'process.stdout.write(JSON.stringify(require("fs").readFileSync(0, "utf8").trim().split("\n")))' \
   > worker/website-paths.generated.json
 

@@ -1,0 +1,119 @@
+---
+title: 'Mitglieder'
+description: 'tRPC-Prozeduren des Routers member: ein Mitglied einladen, eine Einladung annehmen, Zugriff auf eine Organisation anfragen, eine Zugriffsrolle ändern, archivieren und wiederherstellen.'
+order: 2
+---
+
+Prozeduren des Routers `member`. Eine Mitgliedszeile zu erstellen und ihren Namen, ihr Bild oder ihre Arbeitsdaten zu bearbeiten, läuft per einfachem GraphQL über die Entität [`member`](/de/developers/graphql-api/member); diese Prozeduren übernehmen den Einladungsablauf, die Zugriffsrolle und die Anzahl der Plätze im Abonnement, die alle serverseitige Logik erfordern.
+
+Eine Zugriffsrolle ist `Readonly`, `Member`, `Admin` oder `Owner`; unter [Berechtigungen](/de/developers/permissions) siehst du, was jede davon erlaubt.
+
+## Mutation `member.inviteMember`
+
+Sendet eine Einladungs-E-Mail an ein bestehendes Mitglied, für einen Admin oder Owner. Mit der Rolle `Owner` einzuladen oder eine `Owner`-Einladung erneut zu senden, erfordert Owner. Ein erneuter Aufruf für ein bereits eingeladenes Mitglied sendet die E-Mail mit einem neuen Token erneut.
+
+| Input      | Typ      | Beschreibung                                                                 |
+| ---------- | -------- | ---------------------------------------------------------------------------- |
+| `memberId` | `uuid`   | Einzuladendes Mitglied, noch nicht mit einem Benutzer verknüpft. Erforderlich. |
+| `email`    | `String` | Adresse, an die die Einladung gesendet wird. Erforderlich.                   |
+| `role`     | `String` | Bei Annahme gewährte Zugriffsrolle. Erforderlich.                            |
+
+Die Mitgliedszeile speichert die Einladungs-E-Mail und das Einladungsdatum, aus denen der Einladungstoken abgeleitet wird. Ein bereits mit einem Benutzer verknüpftes Mitglied antwortet mit `CONFLICT`, und der Aufruf wird abgelehnt, wenn das Abonnement keinen freien Platz für ein weiteres Mitglied mehr hat. Die Prozedur gibt nichts zurück.
+
+```typescript
+await trpc.member.inviteMember.mutate({
+  memberId: 'DEINE_MEMBER_ID',
+  email: 'jemand@example.com',
+  role: 'Member',
+})
+```
+
+## Query `member.getMemberInvitationInfo`
+
+Liest, was ein Einladungslink anzeigen muss, bevor sich die empfangende Person anmeldet, daher erfordert diese Prozedur keine Authentifizierung.
+
+| Input      | Typ      | Beschreibung                                              |
+| ---------- | -------- | --------------------------------------------------------- |
+| `memberId` | `uuid`   | Eingeladenes Mitglied. Erforderlich.                      |
+| `token`    | `String` | Token, den der Einladungslink enthält. Erforderlich.      |
+
+Sie gibt `{ orgName, email }` zurück. Ein Mitglied ohne ausstehende Einladung antwortet mit `NOT_FOUND`, und ein nicht passender Token antwortet mit `UNAUTHORIZED`.
+
+## Query `member.getPendingInvitations`
+
+Listet die Einladungen auf, die auf die angemeldete Person warten, abgeglichen mit ihrer E-Mail-Adresse. Sie nimmt keinen Input entgegen und dient dazu, einer Person ohne Organisation den Beitritt zu einer Organisation anzubieten.
+
+Sie gibt ein Array von `{ memberId, token, orgId, orgName }` zurück, bereit zur Übergabe an `member.acceptMemberInvitation`. Eine nicht bestätigte E-Mail-Adresse gibt ein leeres Array zurück, da die Registrierung allein nichts darüber beweist, wem die Adresse gehört.
+
+## Query `member.getColleagueOrgs`
+
+Listet die aktiven Organisationen auf, in denen Konten mit derselben geschäftlichen E-Mail-Domain wie die angemeldete Person Mitglied sind, sie selbst aber nicht. Sie nimmt keinen Input entgegen und ermöglicht es dem Onboarding, eine Zugriffsanfrage für die Organisation des Teams anzubieten, statt eine neue zu erstellen.
+
+Sie gibt ein Array von höchstens 3 `{ orgId, orgName, requestStatus }` zurück, die Organisationen mit den meisten Mitgliedern zuerst. `requestStatus` ist der Status der letzten Zugriffsanfrage der Person an die Organisation (`Pending`, `Accepted` oder `Refused`) oder `null`. Eine nicht bestätigte E-Mail-Adresse oder eine geteilte Domain gibt ein leeres Array zurück: kostenloser Mailanbieter, Alias oder Wegwerf-Postfach (Gmail, Firefox Relay, Yopmail und die anderen Domains der Liste disposable-email-domains...), studentische Subdomain, französische Bildungsakademie (`ac-*.fr`) oder `.edu`-Domain.
+
+## Mutation `member.requestOrgAccess`
+
+Fragt den Beitritt zu einer der von `member.getColleagueOrgs` zurückgegebenen Organisationen an. Ihre Admins und Owners werden per E-Mail benachrichtigt.
+
+| Input   | Typ    | Beschreibung                                 |
+| ------- | ------ | -------------------------------------------- |
+| `orgId` | `uuid` | Organisation, der beigetreten werden soll. Erforderlich. |
+
+Eine Organisation, die keine Organisation von Kollegen der Person ist, antwortet mit `FORBIDDEN`, und eine bereits ausstehende Anfrage antwortet mit `CONFLICT`. Die Prozedur gibt nichts zurück.
+
+## Query `member.getOrgAccessRequests`
+
+Listet die ausstehenden Zugriffsanfragen einer Organisation auf, für ihre Admins und Owners.
+
+| Input   | Typ    | Beschreibung                     |
+| ------- | ------ | -------------------------------- |
+| `orgId` | `uuid` | Ziel-Organisation. Erforderlich. |
+
+Sie gibt ein Array von `{ id, createdAt, name, email, avatarUrl }` zurück, die ältesten zuerst.
+
+## Mutation `member.decideOrgAccessRequest`
+
+Nimmt eine Zugriffsanfrage an oder lehnt sie ab, für einen Admin oder Owner der Organisation. Die anfragende Person wird in beiden Fällen per E-Mail informiert.
+
+| Input       | Typ       | Beschreibung                                                 |
+| ----------- | --------- | ------------------------------------------------------------ |
+| `requestId` | `uuid`    | Zugriffsanfrage. Erforderlich.                               |
+| `accept`    | `Boolean` | `true` zum Annehmen, `false` zum Ablehnen. Erforderlich.     |
+
+Das Annehmen fügt die anfragende Person sofort als Mitglied hinzu, mit der Zugriffsrolle `Member`, und aktualisiert die Anzahl der Plätze im Stripe-Abonnement, wenn die Organisation ein aktives Abonnement hat. Ein Abonnement ohne freien Platz blockiert den Aufruf. Eine bereits entschiedene Anfrage antwortet mit `NOT_FOUND`, oder mit `CONFLICT`, wenn ein anderer Admin sie gleichzeitig entschieden hat. Die Prozedur gibt nichts zurück.
+
+## Mutation `member.acceptMemberInvitation`
+
+Verknüpft das eingeladene Mitglied mit der angemeldeten Person und wendet die vorgesehene Zugriffsrolle an.
+
+| Input      | Typ      | Beschreibung                                              |
+| ---------- | -------- | --------------------------------------------------------- |
+| `memberId` | `uuid`   | Eingeladenes Mitglied. Erforderlich.                      |
+| `token`    | `String` | Token, den der Einladungslink enthält. Erforderlich.      |
+
+Die Einladung wird verbraucht, und die Anzahl der Plätze im Stripe-Abonnement wird aktualisiert, wenn die Organisation ein aktives Abonnement hat. Wenn dies die erste Organisation der Person ist, wird `invitation` als ihre Onboarding-Quelle gespeichert. Eine Person, die bereits zur Organisation gehört, antwortet mit `CONFLICT`, und ein Abonnement ohne freien Platz blockiert den Aufruf. Die Prozedur gibt nichts zurück.
+
+## Mutation `member.updateMemberRole`
+
+Ändert oder entzieht die Zugriffsrolle eines Mitglieds. Ein Admin kann auf jedes Mitglied einwirken, während das Ändern der Rolle eines Owners oder das Vergeben der Rolle `Owner` Owner erfordert, und der letzte aktive Owner kann nicht herabgestuft werden. Mitglieder können ihre eigene Rolle nicht ändern, was mit `FORBIDDEN` antwortet.
+
+| Input      | Typ      | Beschreibung                                                                                                                  |
+| ---------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `memberId` | `uuid`   | Ziel-Mitglied. Erforderlich.                                                                                                  |
+| `role`     | `String` | Neue Zugriffsrolle oder ein leerer Wert, um den Zugriff zu entziehen und das Mitglied im Organigramm zu behalten. Erforderlich. |
+
+Ein Mitglied, das nie eingeladen wurde, antwortet mit `NOT_FOUND`. Die Prozedur gibt nichts zurück.
+
+## Mutation `member.archiveMember`
+
+Archiviert ein Mitglied, löst es von seinem Benutzerkonto und entfernt seine Zugriffsrolle und Einladung. Ein Admin kann jedes Mitglied archivieren, das Archivieren eines Owners erfordert Owner, und der letzte aktive Owner ist geschützt. Mitglieder können sich nicht selbst archivieren, was mit `FORBIDDEN` antwortet: Sie nutzen `member.leaveOrg`.
+
+Die Prozedur nimmt `{ memberId }` entgegen, aktualisiert die Anzahl der Plätze im Abonnement, wenn das Mitglied mit einem Benutzer verknüpft war, und gibt nichts zurück.
+
+## Mutation `member.leaveOrg`
+
+Die aktuelle Person verlässt eine Organisation: Ihr Mitglied wird wie bei `member.archiveMember` archiviert, ohne dass eine Admin-Rolle nötig ist. Die Prozedur nimmt `{ orgId }` entgegen, aktualisiert die Anzahl der Plätze im Abonnement und gibt nichts zurück. Der letzte aktive Owner kann die Organisation nicht verlassen, was mit `BAD_REQUEST` antwortet.
+
+## Mutation `member.restoreMember`
+
+Stellt ein archiviertes Mitglied wieder her, für einen Admin oder Owner. Die Prozedur nimmt `{ memberId }` entgegen und gibt nichts zurück. Das Mitglied kehrt ohne Zugriffsrolle zurück, lade es also erneut ein, um ihm Zugriff zu geben.

@@ -1,0 +1,157 @@
+---
+title: 'Meetings'
+description: 'Erstelle, moderiere und verwalte strukturierte Meetings in deinen Rollen.'
+order: 6
+---
+
+## Überblick
+
+Meetings in Rolebase sind strukturierte Sitzungen in Schritten, gedacht für selbstorganisierte Teams. Sie folgen einem festgelegten Ablauf, der Diskussionen fokussiert und produktiv hält, inspiriert von den Governance- und taktischen Meetings der Holakratie.
+
+Jedes Meeting gehört zu einer Rolle und folgt einer Abfolge von Schritten, die du anpassen kannst.
+
+## Ablauf eines Meetings
+
+### 1. Erstellen
+
+Erstelle ein Meeting im Meeting-Bereich einer Rolle. Du kannst bei null anfangen oder eine **Meeting-Vorlage** verwenden. Lege Titel, Datum und Uhrzeit sowie die Teilnehmenden fest.
+
+### 2. Starten
+
+Wenn es so weit ist, startet der Moderator das Meeting. Damit wechselt das Meeting vom geplanten Zustand in eine aktive Sitzung.
+
+### 3. Schritte durchlaufen
+
+Das Meeting durchläuft eine Reihe von Schritten. Der Moderator geht von Schritt zu Schritt, während die Teilnehmenden sich einbringen.
+
+### 4. Beenden
+
+Wenn alle Schritte abgeschlossen sind, beendet der Moderator das Meeting. Eine Zusammenfassung des Meetings wird erstellt und gespeichert.
+
+## Meeting-Schritte
+
+Jedes Meeting besteht aus geordneten Schritten. Diese Schrittarten stehen zur Verfügung:
+
+### Freie Notiz
+
+Eine Eröffnungsrunde, in der jede teilnehmende Person einen kurzen Check-in teilt. Sie eignet sich als Eisbrecher, für ein persönliches Update oder um Absichten für das Meeting festzulegen.
+
+### Diskussionen
+
+Sieh dir die aktiven [Diskussionen](/de/docs/threads) der Rolle an und besprich sie. Die Teilnehmenden können Punkte ansprechen, Status aktualisieren und Entscheidungen zu laufenden Diskussionen treffen.
+
+### Checkliste
+
+Geht die wiederkehrenden Punkte der Checkliste der Rolle durch. Jedes Mitglied bestätigt, ob es seine Punkte seit dem letzten Meeting erledigt hat. Das schafft Verbindlichkeit und Transparenz.
+
+### Indikatoren
+
+Sieh dir die wichtigsten Kennzahlen und Indikatoren der Rolle an. Die Mitglieder berichten über Zahlen und Trends und geben dem Team so Einblick in den operativen Zustand.
+
+### Aufgaben
+
+Sieh dir die [Aufgaben](/de/docs/tasks) an, die Mitgliedern der Rolle zugewiesen sind. Aktualisiere Status, besprich Blockaden und erstelle bei Bedarf neue Aufgaben.
+
+<Callout type="tip" title="Reihenfolge der Schritte">
+  Die Standardreihenfolge (Freie Notiz, Checkliste, Indikatoren, Aufgaben,
+  Diskussionen) folgt dem Format des holakratischen taktischen Meetings, aber du
+  kannst Schritte umsortieren, hinzufügen oder entfernen, damit sie zu den
+  Bedürfnissen deines Teams passen.
+</Callout>
+
+## Meeting-Vorlagen
+
+Vorlagen legen eine wiederverwendbare Abfolge von Schritten für Meetings fest. Statt die Schritte jedes Mal neu einzurichten, erstellst du eine Vorlage und wendest sie beim Planen neuer Meetings an.
+
+Gängige Vorlagen:
+
+- **Taktisches Meeting** umfasst Freie Notiz, Checkliste, Indikatoren, Aufgaben, Diskussionen.
+- **Governance-Meeting** umfasst Freie Notiz, Diskussionen (mit Fokus auf Governance-Vorschlägen).
+- **Kurzer Sync** umfasst Freie Notiz, Aufgaben.
+
+Vorlagen werden in der ganzen Organisation geteilt. Eine Vorlage kann außerdem eine Standardrolle haben: Wenn du sie für ein neues oder ein wiederkehrendes Meeting auswählst, wird diese Rolle automatisch ausgewählt.
+
+## Wiederkehrende Meetings
+
+Meetings lassen sich mit **Wiederholungsregeln** (rrule-Format) so einrichten, dass sie nach einem Zeitplan wiederkehren. Zum Beispiel:
+
+- Jeden Montag um 10:00 Uhr
+- Erster Mittwoch jedes Monats
+- Alle zwei Wochen am Freitag
+
+Sobald ein wiederkehrendes Meeting eingerichtet ist, werden künftige Termine automatisch nach dem Zeitplan erstellt.
+
+## Kalendersynchronisierung
+
+Du kannst deinen Kalender (Google Calendar, Office 365) mit Rolebase verbinden, damit Meetings automatisch in deinem persönlichen Kalender erscheinen. Wird ein Meeting erstellt, geändert oder gelöscht, wird die Änderung in deinem verbundenen Kalender übernommen.
+
+Wie du die Kalendersynchronisierung einrichtest, erfährst du unter [Apps & Integrationen](/de/docs/apps-integrations).
+
+## iCal-Export
+
+Du kannst deine Meetings als iCal-Feed exportieren und sie so in jeder Kalender-App ansehen:
+
+1. Gehe auf die Seite **Meetings** deiner Rolle.
+2. Öffne das Einstellungsmenü (oben rechts).
+3. Wähle **Exportieren (iCal)**.
+4. Kopiere die iCal-URL, die im Fenster angezeigt wird.
+5. Füge sie in deiner Kalender-App als Abonnement ein (Google Calendar, Outlook und Apple Calendar unterstützen das alle).
+
+Der Feed enthält die Meetings, an denen du teilnimmst, und die wiederkehrenden Meetings, an denen du beteiligt bist, und aktualisiert sich automatisch. Die URL ist persönlich: Behalte sie für dich. Sie funktioniert nicht mehr, wenn du die Organisation verlässt. Die Synchronisierung läuft nur in eine Richtung und kann einige Minuten dauern. Für eine schnelle Synchronisierung in beide Richtungen verbinde einen Kalender direkt über [Apps & Integrationen](/de/docs/apps-integrations).
+
+## Teilnehmende
+
+### Umfang
+
+Du kannst festlegen, wer zum Meeting eingeladen ist:
+
+- **Alle Mitglieder der Rolle** bedeutet, dass jedes Mitglied der Rolle teilnimmt.
+- **Bestimmte Mitglieder** lässt dich die Teilnehmenden aus der Rolle einzeln auswählen.
+
+### Anwesenheit erfassen
+
+Während und nach dem Meeting erfasst du die Anwesenheit mit drei Status:
+
+| Status          | Bedeutung                                         |
+| --------------- | ------------------------------------------------- |
+| **Anwesend**    | Das Mitglied hat am Meeting teilgenommen          |
+| **Abwesend**    | Das Mitglied hat nicht teilgenommen               |
+| **Vielleicht**  | Das Mitglied hat seine Teilnahme nicht bestätigt  |
+
+Die Anwesenheit wird zur späteren Nachverfolgung mit dem Meeting gespeichert.
+
+## Videokonferenzen
+
+Rolebase lässt sich mit Videokonferenz-Tools verbinden. Beim Starten eines Meetings kannst du direkt einen Videoanruf starten. Der Videolink wird mit allen Teilnehmenden geteilt.
+
+## Private Meetings
+
+Meetings können als **privat** markiert werden. Private Meetings sind nur für ihre Teilnehmenden sichtbar und für die anderen Mitglieder der Rolle ausgeblendet. Das ist nützlich für sensible Gespräche wie Leistungsbeurteilungen oder Personalfragen.
+
+## Meeting-Zusammenfassung
+
+Wenn ein Meeting endet, erstellt Rolebase eine Zusammenfassung mit:
+
+- Datum, Uhrzeit und Dauer
+- Teilnehmenden und ihrem Status
+- Notizen und Ergebnissen aus jedem Schritt
+- Aufgaben, die während des Meetings erstellt oder aktualisiert wurden
+- Entscheidungen, die in Diskussionen getroffen wurden
+
+Die Zusammenfassung dient als offizielles Protokoll des Meetings und ist im Meeting-Verlauf der Rolle abrufbar.
+
+<Callout type="tip" title="KI-Zusammenfassung">
+  Meeting-Zusammenfassungen können automatisch erstellt werden und geben
+  Mitgliedern, die abwesend waren, einen kompakten Überblick über Diskussionen
+  und Entscheidungen.
+</Callout>
+
+## Änderungen am Organigramm während eines Meetings
+
+Wenn sich Rollen oder ihre Mitglieder während eines laufenden Meetings ändern, listet die Meeting-Seite diese Änderungen unter **Aktionen während des Meetings** auf. Sie erscheinen auch im [Verlauf](/de/docs/history), wo sie sich weiterhin rückgängig machen lassen.
+
+## Nächste Schritte
+
+- [Verwalte Aufgaben](/de/docs/tasks), die aus Meetings entstehen.
+- [Nutze Diskussionen](/de/docs/threads) für Folgegespräche.
+- [Halte Entscheidungen fest](/de/docs/decisions), die in Governance-Meetings getroffen werden.

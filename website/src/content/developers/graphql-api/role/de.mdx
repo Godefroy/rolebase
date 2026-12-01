@@ -1,0 +1,123 @@
+---
+title: 'role'
+description: "Jeder Kreis im Organigramm stützt sich auf eine Rolle, die seinen Zweck, seine Domäne und seine Verantwortlichkeiten festlegt. Felder, Queries und Mutations."
+category: 'circles-roles'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung der Rolle |
+| `orgId` | `uuid` | Verweis auf die Organisation |
+| `name` | `String` | Name der Rolle |
+| `purpose` | `String` | Zweck oder Mission der Rolle |
+| `domain` | `String` | Bereiche der Autorität und Kontrolle |
+| `accountabilities` | `String` | Liste der Verantwortlichkeiten |
+| `checklist` | `String` | Checkliste wiederkehrender Aufgaben |
+| `indicators` | `String` | Zu verfolgende Leistungsindikatoren |
+| `notes` | `String` | Zusätzliche Notizen |
+| `archivedAt` | `Timestamp` | Zeitpunkt der Archivierung der Rolle; null, wenn aktiv |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung der Rolle |
+| `base` | `Boolean` | Ob es sich um eine Basisrolle handelt (Standard: false) |
+| `singleMember` | `Boolean` | Ob die Rolle nur ein Mitglied haben kann (Standard: false) |
+| `parentLink` | `Boolean` | Ob die Rolle mit übergeordneten Kreisen verknüpft werden kann (Standard: false) |
+| `colorHue` | `Smallint` | Farbton für die visuelle Darstellung (optional) |
+
+## Beziehungen
+
+**Objektbeziehungen:**
+
+- `org`: Die Organisation, zu der diese Rolle gehört
+
+**Array-Beziehungen:**
+
+- `circles`: Kreise, die diese Rolle verwenden
+
+## Query-Beispiele
+
+### Rollen einer Organisation auflisten
+
+```graphql
+query GetRoles($orgId: uuid!) {
+  role(where: { orgId: { _eq: $orgId } }) {
+    id
+    name
+  }
+}
+```
+
+### Eine bestimmte Rolle mit allen Details abrufen
+
+```graphql
+query GetRole($id: uuid!) {
+  role_by_pk(id: $id) {
+    id
+    name
+    purpose
+    domain
+    accountabilities
+    checklist
+    indicators
+    notes
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Eine Rolle erstellen
+
+```graphql
+mutation CreateRole {
+  insert_role_one(
+    object: {
+      orgId: "your-org-id"
+      name: "Software Engineer"
+      purpose: "Develop and maintain software applications"
+      domain: "Application codebase and development tools"
+      accountabilities: "Write clean code, Review PRs, Debug issues"
+      checklist: "Daily code review, Weekly status updates"
+      indicators: "Code quality metrics, Bug resolution time"
+      notes: "Focus on maintainable and scalable code"
+      singleMember: false
+    }
+  ) {
+    id
+    name
+    purpose
+  }
+}
+```
+
+### Eine Rolle aktualisieren
+
+```graphql
+mutation UpdateRole {
+  update_role_by_pk(
+    pk_columns: { id: "role-id" }
+    _set: {
+      name: "Senior Software Engineer"
+      accountabilities: "Lead development, Mentor team members, Architect solutions"
+    }
+  ) {
+    id
+    name
+    accountabilities
+  }
+}
+```
+
+## Berechtigungen
+
+- **Ansehen**: Alle Mitglieder der Organisation können Rollen einsehen
+- **Erstellen**: Inhaber können jede Rolle erstellen. Admins und Mitglieder können Rollen erstellen, die keine Basisrollen sind
+- **Aktualisieren**: Inhaber können jede Rolle aktualisieren. Bei Rollen, die keine Basisrollen sind, hängt der Zugriff vom [`governanceMode`](/de/docs/governance-modes) der Organisation ab: Im Modus `Free` können Admins und Mitglieder sie aktualisieren, im Modus `Agile` die Leader des Kreises, im Modus `Strict` laufen strukturelle Änderungen über Vorschläge
+- **Löschen**: Nur über die Hasura-Admin-API möglich
+
+<Callout type="info" title="Hinweise">
+  Basisrollen (`base: true`) sind grundlegend für die Organisation und können
+  nur von Inhabern geändert werden. Das Flag `singleMember` beschränkt die
+  Zuweisung auf eine Person. Die Kombination aus Zweck, Domäne und
+  Verantwortlichkeiten legt den vollständigen Umfang der Rolle fest.
+</Callout>

@@ -1,0 +1,140 @@
+---
+title: 'task'
+description: "Erstelle Aufgaben in einem Kreis, weise sie Mitgliedern zu und verfolge sie mit Status und Fälligkeitsdaten. Status, Felder, Queries und Mutations."
+category: 'tasks'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung der Aufgabe (automatisch generiert) |
+| `orgId` | `uuid` | Verweis auf die Organisation, zu der diese Aufgabe gehört |
+| `circleId` | `uuid` | Verweis auf den Kreis, mit dem diese Aufgabe verknüpft ist |
+| `memberId` | `uuid` | Verweis auf das zugewiesene Mitglied (optional) |
+| `title` | `String` | Titel der Aufgabe |
+| `description` | `String` | Ausführliche Beschreibung der Aufgabe |
+| `status` | `Task_Status_Enum` | Aktueller Status: Open, InProgress, InReview, Blocked oder Done |
+| `dueDate` | `Timestamp` | Fälligkeitsdatum der Aufgabe (optional) |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung der Aufgabe (Standard: aktueller Zeitstempel) |
+| `archivedAt` | `Timestamp` | Zeitpunkt der Archivierung der Aufgabe; null, wenn aktiv |
+| `private` | `Boolean` | Ob die Aufgabe privat ist (Standard: false) |
+
+## Status der Aufgabe
+
+Das Feld `status` akzeptiert die folgenden Enum-Werte:
+
+- **Open**: Die Aufgabe ist offen und aktiv
+- **InProgress**: An der Aufgabe wird gerade gearbeitet
+- **InReview**: Die Aufgabe wird geprüft
+- **Blocked**: Die Aufgabe ist durch eine andere Aufgabe oder ein Problem blockiert
+- **Done**: Die Aufgabe ist erledigt
+
+## Beziehungen
+
+### Objektbeziehungen
+
+- `org`: Die Organisation, zu der diese Aufgabe gehört
+- `circle`: Der Kreis, mit dem diese Aufgabe verknüpft ist
+- `member`: Das dieser Aufgabe zugewiesene Mitglied (falls vorhanden)
+
+## Query-Beispiele
+
+### Aufgaben einer Organisation auflisten
+
+```graphql
+query GetTasks($orgId: uuid!) {
+  task(where: { orgId: { _eq: $orgId } }) {
+    id
+    title
+    description
+    status
+    dueDate
+    circle {
+      role {
+        name
+      }
+    }
+    member {
+      name
+    }
+  }
+}
+```
+
+### Eine bestimmte Aufgabe abrufen
+
+```graphql
+query GetTask($id: uuid!) {
+  task_by_pk(id: $id) {
+    id
+    title
+    description
+    status
+    dueDate
+    circle {
+      role {
+        name
+      }
+    }
+    member {
+      name
+    }
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Eine Aufgabe erstellen
+
+```graphql
+mutation CreateTask {
+  insert_task_one(
+    object: {
+      orgId: "your-org-id"
+      circleId: "circle-id"
+      title: "Implement new feature"
+      description: "Add user authentication to the app"
+      status: Open
+      dueDate: "2024-01-15T00:00:00Z"
+      memberId: "assigned-member-id"
+    }
+  ) {
+    id
+    title
+    status
+  }
+}
+```
+
+### Eine Aufgabe aktualisieren
+
+```graphql
+mutation UpdateTask {
+  update_task_by_pk(
+    pk_columns: { id: "task-id" }
+    _set: { status: InProgress, description: "Updated task description" }
+  ) {
+    id
+    status
+    description
+  }
+}
+```
+
+## Berechtigungen
+
+Der Zugriff auf Aufgaben hängt von mehreren Faktoren ab:
+
+- **Mitgliedschaft im Kreis**: Teilnehmende eines Kreises können auf die Aufgaben ihres Kreises zugreifen
+- **Datenschutzeinstellungen**: Private Aufgaben sind nur für zugewiesene Mitglieder und die Teilnehmenden des Kreises sichtbar
+- **Rolle in der Organisation**: Mitglieder der Organisation können auf nicht private Aufgaben zugreifen
+- **Zuweisung**: Zugewiesene Mitglieder haben immer Zugriff auf ihre Aufgaben
+- Der Kreis und das zugewiesene Mitglied der Aufgabe müssen zur Organisation der Aufgabe gehören
+
+<Callout type="info">
+  Aufgaben lassen sich mit der Entität
+  [task_view](/de/developers/graphql-api/task_view) in eigenen Ansichten
+  organisieren.
+</Callout>

@@ -1,0 +1,145 @@
+---
+title: 'thread_activity'
+description: "Nachrichten, Umfragen und Verweise auf andere Entitäten bilden den Inhalt einer Diskussion. Aktivitätstypen, Felder und GraphQL-Beispiele."
+category: 'threads'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung der Aktivität (automatisch generiert) |
+| `threadId` | `uuid` | Verweis auf die übergeordnete Diskussion |
+| `userId` | `uuid` | Verweis auf den Benutzer, der die Aktivität erstellt hat |
+| `memberId` | `uuid` | Verweis auf das Mitglied, das die Aktivität erstellt hat |
+| `type` | `Thread_Activity_Type_Enum` | Art der Aktivität: Message, Poll, Proposal, ProposalEvent, Thread, Meeting, Task, Decision oder MeetingNote |
+| `data` | `JSON` | Inhalt der Aktivität (das Format hängt vom Typ ab) |
+| `createdAt` | `timestamptz` | Zeitpunkt der Erstellung der Aktivität (Standard: aktueller Zeitstempel) |
+| `archivedAt` | `timestamptz` | Zeitpunkt der Archivierung der Aktivität; null, wenn aktiv |
+| `refThreadId` | `uuid` | Optionaler Verweis auf eine andere Diskussion |
+| `refMeetingId` | `uuid` | Optionaler Verweis auf ein Meeting |
+| `refTaskId` | `uuid` | Optionaler Verweis auf eine Aufgabe |
+| `refDecisionId` | `uuid` | Optionaler Verweis auf eine Entscheidung |
+
+## Aktivitätstypen
+
+Das Feld `type` akzeptiert die folgenden Enum-Werte:
+
+- **Message**: Textnachricht oder umfangreicher Inhalt
+- **Poll**: Umfrage, um Meinungen einzuholen
+- **Proposal**: Governance-Vorschlag mit vorbereiteten Änderungen am Organigramm
+- **ProposalEvent**: Ereignis eines Vorschlags (Beschluss, Abbruch, Erinnerung an die Abstimmung)
+- **Thread**: Verweis auf eine andere Diskussion
+- **Meeting**: Verweis auf ein Meeting
+- **Task**: Verweis auf eine Aufgabe
+- **Decision**: Verweis auf eine Entscheidung
+- **MeetingNote**: Während eines Meetings erstellte Notiz
+
+## Beziehungen
+
+### Objektbeziehungen
+
+- `thread`: Die Diskussion, zu der diese Aktivität gehört
+- `user`: Der Benutzer, der die Aktivität erstellt hat
+- `refThread`: Referenzierte Diskussion (optional)
+- `refMeeting`: Referenziertes Meeting (optional)
+- `refTask`: Referenzierte Aufgabe (optional)
+- `refDecision`: Referenzierte Entscheidung (optional)
+
+### Array-Beziehungen
+
+- `reactions`: Reaktionen auf diese Aktivität (siehe [thread_activity_reaction](/de/developers/graphql-api/thread_activity_reaction))
+
+## Query-Beispiele
+
+### Aktivitäten einer Diskussion auflisten
+
+```graphql
+query GetThreadActivities($threadId: uuid!) {
+  thread_activity(
+    where: { threadId: { _eq: $threadId } }
+    order_by: { createdAt: asc }
+  ) {
+    id
+    threadId
+    userId
+    createdAt
+    type
+    data
+    reactions {
+      id
+      shortcode
+      userId
+    }
+    refThread {
+      id
+      title
+    }
+    refMeeting {
+      id
+      title
+    }
+    refTask {
+      id
+      title
+    }
+    refDecision {
+      id
+      title
+    }
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Eine Aktivität in einer Diskussion erstellen
+
+```graphql
+mutation CreateThreadActivity {
+  insert_thread_activity_one(
+    object: {
+      threadId: "123e4567-e89b-12d3-a456-426614174000"
+      userId: "123e4567-e89b-12d3-a456-426614174001"
+      type: Message
+      data: { message: "Hello team!" }
+    }
+  ) {
+    id
+    type
+    data
+    createdAt
+  }
+}
+```
+
+### Eine Aktivität in einer Diskussion aktualisieren
+
+```graphql
+mutation UpdateThreadActivity {
+  update_thread_activity_by_pk(
+    pk_columns: { id: "123e4567-e89b-12d3-a456-426614174002" }
+    _set: { data: { message: "Updated message" } }
+  ) {
+    id
+    data
+    createdAt
+  }
+}
+```
+
+## Berechtigungen
+
+Der Zugriff auf Aktivitäten in Diskussionen wird über Hasura-Berechtigungen und Row-Level-Security gesteuert:
+
+- **Ansehen**: Benutzer können die Aktivitäten in Diskussionen einsehen, auf die sie Zugriff haben
+- **Erstellen**: Benutzer können neue Aktivitäten in Diskussionen erstellen, auf die sie Zugriff haben
+- **Aktualisieren**: Benutzer können ihre eigenen Aktivitäten aktualisieren. Aktivitäten vom Typ MeetingNote können auch von Benutzern mit Zugriff auf die Diskussion aktualisiert werden
+- **Löschen**: Benutzer können ihre eigenen Aktivitäten löschen. Admins und Inhaber der Organisation können jede Aktivität löschen
+
+<Callout type="info">
+  Die Struktur des Felds `data` hängt vom Aktivitätstyp ab. Aktivitäten sind
+  innerhalb einer Diskussion chronologisch geordnet und unterstützen
+  Reaktionen mit Aggregation. Über die Verweisfelder können Aktivitäten für
+  den Kontext auf andere Entitäten verweisen.
+</Callout>

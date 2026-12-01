@@ -1,0 +1,59 @@
+---
+title: 'Rollen'
+description: 'tRPC-Prozeduren der Router circle und proposal: eine Rolle mit ihrem gesamten Teilbaum archivieren, sie wiederherstellen, einen Vorschlag abschließen.'
+order: 3
+---
+
+Eine im Organigramm platzierte Rolle ist eine Zeile [`circle`](/de/developers/graphql-api/circle), daher muss das Archivieren einer Rolle ihren gesamten Teilbaum in einer einzigen Operation mitnehmen. Die Router `circle` und `proposal` stellen die Aktionen bereit, die diese serverseitige Logik erfordern. Alles andere rund um Rollen läuft per einfachem GraphQL über [`circle`](/de/developers/graphql-api/circle), [`role`](/de/developers/graphql-api/role) und [`circle_member`](/de/developers/graphql-api/circle_member).
+
+## Mutation `circle.archiveCircle`
+
+Archiviert eine Rolle zusammen mit allen verschachtelten Nachfahren, für ein Member, einen Admin oder Owner mit der Berechtigung, die Rolle zu bearbeiten.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `circleId` | `uuid` | Die zu archivierende Rolle. Erforderlich. |
+| `meetingId` | `uuid` | Laufendes Meeting des handelnden Mitglieds, damit der Archivierungs-Log damit verknüpft wird. Optional. |
+
+Der Kreis, seine Nachfahren, ihre Rollen, die keine Basisrollen sind, Mitgliedschaften, Verknüpfungen (als Gastgeber oder eingeladen), Meetings, Konfigurationen wiederkehrender Meetings, Diskussionen, Aufgaben und Entscheidungen erhalten alle denselben Wert `archivedAt`. Nur aktuell aktive Zeilen werden markiert, sodass zuvor archivierte Entitäten ihren eigenen Zeitstempel behalten. Der Wurzelkreis kann nicht archiviert werden.
+
+Die Prozedur gibt den verwendeten Zeitstempel und die betroffenen IDs zurück, auf die sich `restoreCircle` später stützt.
+
+```typescript
+const { archivedAt, circlesIds, rolesIds } = await trpc.circle.archiveCircle.mutate({
+  circleId: 'DEINE_CIRCLE_ID',
+})
+```
+
+## Mutation `circle.restoreCircle`
+
+Stellt eine archivierte Rolle und die mit ihr archivierten Nachfahren wieder her, für ein Member, einen Admin oder Owner mit der Berechtigung, die Rolle zu bearbeiten.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `circleId` | `uuid` | Die wiederherzustellende archivierte Rolle. Erforderlich. |
+| `meetingId` | `uuid` | Laufendes Meeting des handelnden Mitglieds, damit der Stornierungs-Log damit verknüpft wird. Optional. |
+
+Innerhalb des Teilbaums werden nur Zeilen mit demselben `archivedAt` wie der Kreis reaktiviert, sodass in einer anderen Operation archivierte Entitäten archiviert bleiben. Der Archivierungs-Log des Kreises wird gleichzeitig storniert. Die Ziel-Rolle muss archiviert sein, und der Wurzelkreis kann nicht wiederhergestellt werden.
+
+```typescript
+const { archivedAt, circlesIds } = await trpc.circle.restoreCircle.mutate({
+  circleId: 'DEINE_CIRCLE_ID',
+})
+```
+
+## Mutation `proposal.resolve`
+
+Schließt einen laufenden Vorschlag ab und wendet sein Ergebnis an. Erlaubt für die Person, die den Vorschlag verfasst hat, einen Leader des Kreises oder einen Admin der Organisation.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `activityId` | `uuid` | Die [`thread_activity`](/de/developers/graphql-api/thread_activity) vom Typ `Proposal`. Erforderlich. |
+
+Der Abschluss läuft serverseitig mit Admin-Rechten, da einer abstimmenden Person die Berechtigungen fehlen können, die das Ergebnis erfordert. Bevor etwas angewendet wird, wird jede Änderung des Vorschlags geprüft: Sie muss Entitäten der Organisation des Vorschlags betreffen und darf nur die Felder enthalten, die ein Vorschlag ändern kann. Ein angenommener Vorschlag wird stattdessen abgelehnt, wenn eine Änderung diese Prüfung nicht besteht oder wenn die verfassende Person kein aktives Mitglied der Organisation mehr ist. Ein bereits abgeschlossener Vorschlag bleibt unverändert, sodass der Aufruf gefahrlos wiederholt werden kann. Die Prozedur gibt nichts zurück.
+
+```typescript
+await trpc.proposal.resolve.mutate({ activityId: 'DEINE_ACTIVITY_ID' })
+```
+
+Stimmen werden per GraphQL über `thread_proposal_vote` abgegeben, und der automatische Abschluss, sobald das Ergebnis sicher ist, läuft als [interne Prozedur](/de/developers/trpc-api/internal).

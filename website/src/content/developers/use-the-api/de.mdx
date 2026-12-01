@@ -1,0 +1,81 @@
+---
+title: 'Die API nutzen'
+description: 'Baue eigene Integrationen und Automatisierungen mit der GraphQL-API von Rolebase.'
+order: 2
+---
+
+## Überblick
+
+Rolebase stellt eine **GraphQL-API** auf Basis von Hasura bereit. Mit dieser API kannst du eigene Integrationen, Skripte oder Dashboards bauen, die mit den Daten deiner Organisation arbeiten.
+
+## API-Zugriff
+
+- Der API-Endpoint ist unter der GraphQL-URL deines Nhost-Projekts erreichbar.
+- Die Authentifizierung erfolgt über API-Schlüssel.
+- In der [GraphQL-API](/de/developers/graphql-api) findest du die verfügbaren Queries, Mutations und Entitätsschemas.
+
+## Authentifizierung
+
+API-Anfragen werden mit einem **API-Schlüssel** authentifiziert, den du in der App auf der Seite [Einstellungen > API-Schlüssel](/settings/api-keys) erstellst. Ein Schlüssel trägt die Berechtigungen der Person, die ihn erstellt hat, in allen Organisationen, denen sie angehört.
+
+Sende ihn im Header `x-api-key`:
+
+```
+x-api-key: <dein-api-schlüssel>
+```
+
+Um einen Schlüssel zu testen, bevor du Code schreibst, setze diesen Header im [GraphQL Playground](/de/developers/graphql-api/playground) und führe eine Query im Browser aus.
+
+Derselbe Schlüssel authentifiziert die [GraphQL-API](/de/developers/graphql-api), die [tRPC-API](/de/developers/trpc-api) und den [MCP-Server](/de/developers/mcp) für KI-Assistenten.
+
+## Anwendungsbeispiele
+
+- Aufgaben mit einem externen Projektmanagement-Tool synchronisieren (Jira, Asana, Trello).
+- Einen Slack-Bot bauen, der Meeting-Zusammenfassungen in einem Channel veröffentlicht.
+- Ein eigenes Dashboard erstellen, das Daten über mehrere Organisationen hinweg zusammenführt.
+- Rollenzuweisungen anhand externer HR-Daten automatisieren.
+- Die Historie von Meetings und Entscheidungen in ein Reporting-Tool exportieren.
+
+## Beispiel: Die Rollen einer Organisation abrufen
+
+```graphql
+query GetRoles($orgId: uuid!) {
+  role(where: { orgId: { _eq: $orgId } }) {
+    id
+    name
+    purpose
+    domain
+    accountabilities
+    parentRoleId
+  }
+}
+```
+
+## Beispiel: Eine Aufgabe erstellen
+
+```graphql
+mutation CreateTask($input: task_insert_input!) {
+  insert_task_one(object: $input) {
+    id
+    title
+    status
+  }
+}
+```
+
+<Callout type="tip" title="Migration über die API">
+  Für große Organisationen, die von einem anderen Tool umsteigen, ist ein Skript,
+  das deine bestehenden Daten liest und die Entitäten über die GraphQL-API anlegt,
+  der flexibelste Ansatz.
+</Callout>
+
+## User Apps
+
+Rolebase unterstützt **User Apps** (per OAuth verbundene Anwendungen wie Kalenderintegrationen). Wenn du eine Integration baust, die im Namen einer Person handeln muss, kannst du das User-App-Framework nutzen.
+
+Details zu den Entitäten `user_app` und `api_key` findest du in der [GraphQL-API](/de/developers/graphql-api).
+
+## Nächste Schritte
+
+- Durchsuche die [GraphQL-API](/de/developers/graphql-api) für die vollständige Schema-Dokumentation.
+- [Richte die Entwicklungsumgebung ein](/de/developers/install-self-host), um die Codebasis zu erkunden.

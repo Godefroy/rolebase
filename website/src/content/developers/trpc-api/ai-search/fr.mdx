@@ -13,7 +13,7 @@ Génère un brouillon de rôle à partir de son nom, pour un utilisateur authent
 | Input | Type | Description |
 | --- | --- | --- |
 | `name` | `String` | Nom du rôle à partir duquel le brouillon est rédigé, 100 caractères au maximum. Requis. |
-| `lang` | `String` | Langue de rédaction, sous forme de code de langue comme `fr` ou `fr-FR`. Les langues prises en charge sont `en` et `fr` ; tout autre code rédige le brouillon en anglais. Requis. |
+| `lang` | `String` | Langue de rédaction, sous forme de code de langue comme `fr` ou `fr-FR`. Les langues prises en charge sont `en`, `fr` et `de` ; tout autre code rédige le brouillon en anglais. Requis. |
 
 La procédure renvoie un enregistrement `role_ai` avec `name`, `purpose`, `domain`, `accountabilities`, `checklist`, `indicators` et `notes`, prêt à être recopié dans un [`role`](/fr/developers/graphql-api/role). Les brouillons sont mis en cache par nom et par langue : le même couple répond depuis le stockage au lieu de rappeler le modèle. Chaque utilisateur peut déclencher 20 appels au modèle par heure (les brouillons servis depuis le cache ne comptent pas) ; au-delà, la procédure répond `TOO_MANY_REQUESTS`.
 

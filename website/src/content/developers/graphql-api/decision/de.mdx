@@ -1,0 +1,149 @@
+---
+title: 'decision'
+description: "Halte die formellen Entscheidungen eines Kreises fest, verweise in Diskussionen darauf und durchsuche sie in der ganzen Organisation. Hier findest du Felder, Queries und Mutations."
+category: 'other'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung der Entscheidung (automatisch generiert) |
+| `orgId` | `uuid` | Verweis auf die Organisation |
+| `circleId` | `uuid` | Verweis auf den Kreis, in dem die Entscheidung getroffen wurde |
+| `memberId` | `uuid` | Verweis auf das Mitglied, das die Entscheidung getroffen hat |
+| `title` | `String` | Titel der Entscheidung |
+| `description` | `String` | Ausführliche Beschreibung der Entscheidung (unterstützt Rich Text) |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung der Entscheidung (standardmäßig der aktuelle Zeitstempel) |
+| `archivedAt` | `Timestamp` | Zeitpunkt der Archivierung der Entscheidung; null, wenn aktiv |
+| `private` | `Boolean` | Gibt an, ob die Entscheidung privat ist (standardmäßig false) |
+
+## Beziehungen
+
+### Objektbeziehungen
+
+- `org`: Die Organisation, zu der diese Entscheidung gehört
+- `circle`: Der Kreis, in dem die Entscheidung getroffen wurde
+- `member`: Das Mitglied, das die Entscheidung getroffen hat
+
+### Referenziert von
+
+- `thread_activity`: Entscheidungen können in Aktivitäten von Diskussionen referenziert werden
+- Suchindex: Entscheidungen werden für die organisationsweite Suche indexiert
+
+## Query-Beispiele
+
+### Entscheidungen auflisten
+
+```graphql
+query GetDecisions($orgId: uuid!) {
+  decision(where: { archivedAt: { _is_null: true }, orgId: { _eq: $orgId } }) {
+    id
+    title
+    description
+    createdAt
+    circle {
+      role {
+        name
+      }
+    }
+    member {
+      name
+    }
+  }
+}
+```
+
+### Eine bestimmte Entscheidung abrufen
+
+```graphql
+query GetDecision($decisionId: uuid!) {
+  decision_by_pk(id: $decisionId) {
+    id
+    title
+    description
+    createdAt
+    circle {
+      role {
+        name
+      }
+    }
+    member {
+      name
+    }
+    private
+    archivedAt
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Eine Entscheidung erstellen
+
+```graphql
+mutation CreateDecision {
+  insert_decision_one(
+    object: {
+      orgId: "your-org-id"
+      circleId: "circle-id"
+      memberId: "member-id"
+      title: "New Working Hours Policy"
+      description: "The organization will adopt flexible working hours..."
+      private: false
+    }
+  ) {
+    id
+    title
+    createdAt
+  }
+}
+```
+
+### Eine Entscheidung aktualisieren
+
+```graphql
+mutation UpdateDecision {
+  update_decision_by_pk(
+    pk_columns: { id: "decision-id" }
+    _set: {
+      description: "Updated policy details..."
+      title: "Updated Working Hours Policy"
+    }
+  ) {
+    id
+    title
+    description
+  }
+}
+```
+
+### Eine Entscheidung archivieren
+
+```graphql
+mutation ArchiveDecision {
+  update_decision_by_pk(
+    pk_columns: { id: "decision-id" }
+    _set: { archivedAt: "2024-01-01T00:00:00Z" }
+  ) {
+    id
+  }
+}
+```
+
+## Berechtigungen
+
+Der Zugriff auf Entscheidungen hängt von mehreren Faktoren ab:
+
+- **Mitgliedschaft im Kreis:** Teilnehmende eines Kreises können in ihren Kreisen auf Entscheidungen zugreifen und welche erstellen
+- **Datenschutzeinstellungen:** Private Entscheidungen sind nur für die Teilnehmenden des Kreises sichtbar
+- **Rolle in der Organisation:** Mitglieder der Organisation können auf nicht private Entscheidungen zugreifen
+- **Änderungsrechte:** Teilnehmende des Kreises können Entscheidungen ändern. Mitglieder der Organisation können nicht private Entscheidungen ändern
+- Kreis und Mitglied der Entscheidung müssen zur Organisation der Entscheidung gehören
+- **Archivierte Entscheidungen** bleiben zugänglich, werden aber in den Standardansichten ausgeblendet
+
+<Callout type="info">
+  Entscheidungen bilden ein formelles Verzeichnis wichtiger Entscheidungen der
+  Organisation. Sie können in Diskussionen als Kontext und zur Beratung
+  referenziert werden und sind in der gesamten Organisation durchsuchbar.
+</Callout>

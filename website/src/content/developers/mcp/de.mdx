@@ -1,0 +1,99 @@
+---
+title: 'MCP-Server'
+description: 'Verbinde Claude Code, Codex, Cursor oder VS Code über den MCP-Server mit Rolebase, und so funktioniert er.'
+order: 2.2
+---
+
+## Überblick
+
+Rolebase stellt einen [Model Context Protocol](https://modelcontextprotocol.io)-Server (MCP) bereit, damit KI-Assistenten Organisationen mit den Berechtigungen der Person lesen und ändern können, der der API-Schlüssel gehört. Für ChatGPT, Claude und Mistral Vibe siehe die Seite [MCP-Konnektor](/de/docs/mcp) der Dokumentation.
+
+## Endpoint
+
+| Umgebung              | URL                           |
+| --------------------- | ----------------------------- |
+| Produktion            | `https://api.rolebase.io/mcp` |
+| Lokale Entwicklung    | `http://localhost:8888/mcp`   |
+
+Der Server nutzt den Streamable-HTTP-Transport und hält keine Session zwischen Anfragen. Er authentifiziert sich mit einem [API-Schlüssel](/de/developers/use-the-api#authentifizierung), der im Header `x-api-key` gesendet wird, als `Authorization: Bearer <dein-api-schlüssel>` oder, nur für Clients, die keinen Header akzeptieren, wie ChatGPT, in der URL (`/mcp/<dein-api-schlüssel>`). Ohne Schlüssel antwortet der Server trotzdem auf `initialize` und `tools/list`, damit Clients wie Claude ihn prüfen können, bevor der Schlüssel eingegeben wird, und jeder Tool-Aufruf liefert einen Fehler, der nach dem Schlüssel fragt. Ein ungültiger Schlüssel erhält eine `400`-Antwort, sodass Clients den Fehler anzeigen, statt einen OAuth-Ablauf zu starten.
+
+<Callout type="warning" title="Schlüssel in der URL">
+  Nutze die URL-Form nur, wenn der Client keine andere Möglichkeit bietet: Der
+  Client kann die URL anzeigen oder speichern, und wer sie sieht, erhält den
+  Schlüssel. Die Server-Logs verbergen ihn.
+</Callout>
+
+## Entwicklertools
+
+Erstelle einen API-Schlüssel unter **Mein Konto > API-Schlüssel** und füge den Server dann deinem Tool hinzu. Die Seite **Mein Konto > MCP-Client** liefert die folgenden Konfigurationen mit deinem bereits eingetragenen Schlüssel.
+
+### Claude Code
+
+```bash
+claude mcp add --transport http rolebase https://api.rolebase.io/mcp \
+  --header "x-api-key: <dein-api-schlüssel>"
+```
+
+### Codex
+
+Füge den Server in `~/.codex/config.toml` hinzu. Die Codex CLI, die IDE-Erweiterung und die Desktop-App teilen sich diese Datei. Der Schlüssel wird aus der Umgebungsvariable `ROLEBASE_API_KEY` gelesen:
+
+```toml
+[mcp_servers.rolebase]
+url = "https://api.rolebase.io/mcp"
+env_http_headers = { "x-api-key" = "ROLEBASE_API_KEY" }
+```
+
+### Cursor
+
+Füge den Server in `~/.cursor/mcp.json` für alle deine Projekte hinzu oder in `.cursor/mcp.json` innerhalb eines Projekts:
+
+```json
+{
+  "mcpServers": {
+    "rolebase": {
+      "url": "https://api.rolebase.io/mcp",
+      "headers": { "x-api-key": "<dein-api-schlüssel>" }
+    }
+  }
+}
+```
+
+### VS Code
+
+Führe in der Befehlspalette **MCP: Open User Configuration** aus, um die `mcp.json` deines Benutzerprofils zu bearbeiten, die in jedem Workspace verfügbar ist. Für ein einzelnes Projekt erstellst du stattdessen `.vscode/mcp.json`. Mit dieser Konfiguration fragt VS Code beim ersten Start des Servers nach dem Schlüssel und speichert ihn sicher, sodass die Datei kein Secret enthält:
+
+```json
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "rolebase-api-key",
+      "description": "Rolebase-API-Schlüssel",
+      "password": true
+    }
+  ],
+  "servers": {
+    "rolebase": {
+      "type": "http",
+      "url": "https://api.rolebase.io/mcp",
+      "headers": { "x-api-key": "${input:rolebase-api-key}" }
+    }
+  }
+}
+```
+
+## Tools
+
+| Tool              | Funktion                                                                                        |
+| ----------------- | ----------------------------------------------------------------------------------------------- |
+| `graphql`         | Führt eine Query oder eine Mutation auf der [GraphQL-API](/de/developers/graphql-api) aus.       |
+| `graphql_schema`  | Listet die Root-Felder des GraphQL-Schemas auf oder gibt einen Typ mit seinen Feldern aus.      |
+| `trpc_procedures` | Listet die [tRPC-Prozeduren](/de/developers/trpc-api) auf, die der Assistent aufrufen kann, mit ihrem Input. |
+| `trpc`            | Ruft eine tRPC-Prozedur auf, etwa um ein Mitglied einzuladen oder eine Rolle samt ihren Unterrollen zu archivieren. |
+
+Diese Tools stellen das GraphQL-Schema und den tRPC-Router unverändert bereit, sodass der Assistent immer mit der aktuellen API arbeitet. [Interne Prozeduren](/de/developers/trpc-api/internal) bleiben außer Reichweite. Beim Verbindungsaufbau sendet der Server dem Assistenten außerdem den Leitfaden, den er mit dem [Rolebase-Skill](/de/developers/skill) teilt.
+
+## Alternative: der Rolebase-Skill
+
+Für Agents, die im Terminal arbeiten, ist der [Rolebase-Skill](/de/developers/skill) eine Alternative zum MCP-Server: Er ruft die HTTP-API mit einem API-Schlüssel aus der Umgebung auf und folgt demselben Leitfaden. Um einen Chat-Assistenten wie Claude, ChatGPT oder Mistral Vibe zu verbinden, siehe den Leitfaden [Rolebase mit einem KI-Assistenten nutzen](/de/guides/use-an-ai-assistant).

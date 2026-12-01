@@ -1,0 +1,129 @@
+---
+title: 'Organisationen'
+description: 'tRPC-Prozeduren des Routers org: eine Organisation erstellen, ihren Slug und ihren Governance-Modus ändern, sie exportieren, importieren, teilen und archivieren.'
+order: 1
+---
+
+Prozeduren des Routers `org`, die die Aktionen auf Ebene der Organisation abdecken, die über das Bearbeiten von Zeilen hinausgehen: eine Organisation mit ihrem Wurzelkreis erstellen, Daten importieren und exportieren, und archivieren. Die Organisation selbst zu lesen und zu ändern, läuft per einfachem GraphQL über die Entität [`org`](/de/developers/graphql-api/org).
+
+## Mutation `org.createOrg`
+
+Erstellt eine Organisation für die angemeldete Person, die ihr Owner-[`member`](/de/developers/graphql-api/member) wird, zusammen mit einer Wurzel-[`role`](/de/developers/graphql-api/role) und dem [`circle`](/de/developers/graphql-api/circle), der sie an die Spitze des Organigramms setzt. Basisrollen und Meeting-Vorlagen werden später angelegt, während des Onboardings in der App.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `name` | `String` | Name der Organisation. Erforderlich. |
+| `slug` | `String` | URL-Slug, eindeutig über alle Organisationen hinweg. Erforderlich. |
+| `withEmailDomainIcon` | `Boolean` | Das Icon der Website hinter der geschäftlichen E-Mail-Domain der Person als Icon der Organisation verwenden. Optional. Wird bei einem kostenlosen Mailanbieter oder einer Website ohne bekanntes Icon ignoriert. |
+
+Die Prozedur gibt die ID der neuen Organisation zurück. Ein bereits vergebener oder auf der Sperrliste stehender Slug antwortet mit `CONFLICT`.
+
+```typescript
+const orgId = await trpc.org.createOrg.mutate({ name: 'Acme', slug: 'acme' })
+```
+
+## Mutation `org.updateOrgSlug`
+
+Ändert den URL-Slug einer Organisation, für einen Admin oder Owner.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `orgId` | `uuid` | Ziel-Organisation. Erforderlich. |
+| `slug` | `String` | Neuer Slug. Erforderlich. |
+
+Wie bei `createOrg` antwortet ein bereits vergebener oder reservierter Slug mit `CONFLICT`. Die Prozedur gibt nichts zurück.
+
+## Query `org.isOrgSlugAvailable`
+
+Gibt an, ob ein Slug für eine neue Organisation verwendet werden kann, damit ein Formular einen vergebenen Slug markieren kann, bevor `createOrg` aufgerufen wird.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `slug` | `String` | Zu prüfender Slug. Erforderlich. |
+
+Die Prozedur gibt `false` zurück, wenn der Slug reserviert ist oder bereits von einer Organisation verwendet wird, archivierte eingeschlossen, und sonst `true`.
+
+```typescript
+const available = await trpc.org.isOrgSlugAvailable.query({ slug: 'acme' })
+```
+
+## Mutation `org.setGovernanceMode`
+
+Legt fest, wer das Organigramm ändern darf. Dem Owner vorbehalten, weshalb es eine Prozedur statt eines GraphQL-Updates ist: Hasura kann eine einzelne Spalte nicht auf Owners beschränken, während Admins die anderen Einstellungen der Organisation bearbeiten.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `orgId` | `uuid` | Ziel-Organisation. Erforderlich. |
+| `governanceMode` | `governance_mode` | `Free`, `Agile` oder `Strict`. Erforderlich. |
+
+Unter [Berechtigungen](/de/developers/permissions) siehst du, was jeder Modus erlaubt.
+
+```typescript
+await trpc.org.setGovernanceMode.mutate({ orgId, governanceMode: 'Strict' })
+```
+
+## Mutation `org.exportOrg`
+
+Exportiert die Daten der Organisation als JSON- oder Excel-Datei, für den Owner.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `orgId` | `uuid` | Ziel-Organisation. Erforderlich. |
+| `format` | `String` | `json` oder `xlsx`. Erforderlich. |
+| `entities` | `[String]` | Optionale Entitäten, die einbezogen werden, unter `decisions`, `tasks`, `threads` und `meetings`. Erforderlich, darf leer sein. |
+
+Rollen, Kreise und Mitglieder sind immer enthalten; die Liste `entities` fügt die optionalen hinzu, mit ihren zugehörigen Zeilen (Aktivitäten von Diskussionen, Schritte und Teilnehmende von Meetings und so weiter). Die Prozedur gibt `{ filename, contentType, data }` zurück, wobei `data` bei `json` das JSON-Dokument und bei `xlsx` eine Arbeitsmappe in Base64 ist.
+
+```typescript
+const { filename, data } = await trpc.org.exportOrg.mutate({
+  orgId,
+  format: 'xlsx',
+  entities: ['tasks', 'meetings'],
+})
+```
+
+## Mutation `org.exportOrgChart`
+
+Rendert das Organigramm als PNG-Bild, für jedes Mitglied einschließlich Readonly.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `orgId` | `uuid` | Ziel-Organisation. Erforderlich. |
+| `circleId` | `uuid` | Nur diese Rolle und ihre Nachfahren rendern. Optional, standardmäßig das gesamte Organigramm. |
+| `view` | `String` | Zu rendernde Ansicht: `Circles`, `Tree` oder `Members`. Erforderlich. |
+| `folded` | `Boolean` | Die Ansicht um die ausgewählte Rolle herum einklappen. Optional, standardmäßig aus, wird bei `Members` ignoriert. |
+| `width` | `Int` | Bildbreite in Pixeln, zwischen 100 und 3000. Erforderlich. |
+| `height` | `Int` | Bildhöhe in Pixeln, zwischen 100 und 3000. Optional, standardmäßig quadratisch. |
+| `colorMode` | `String` | `light` oder `dark`. Optional, standardmäßig `light`. |
+| `showMembers` | `Boolean` | Die Mitglieder in den Rollen auflisten. Optional, standardmäßig an. |
+
+Die Prozedur gibt `{ data, contentType, filename }` mit dem Bild in Base64 zurück.
+
+## Mutation `org.importOrg`
+
+Erstellt eine Organisation aus einer hochgeladenen Datei.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `provider` | `String` | Quellformat. `Holaspirit` ist das derzeit unterstützte. Erforderlich. |
+| `fileId` | `uuid` | ID der zuvor in den Speicher hochgeladenen Datei. Erforderlich. |
+
+Die Prozedur gibt die ID der erstellten Organisation zurück. Eine nicht erreichbare Datei oder ein unbekannter Provider antwortet mit `BAD_REQUEST`.
+
+## Query `org.getPublicData`
+
+Liest das Organigramm einer Organisation, die es öffentlich teilt. Diese Prozedur erfordert keine Authentifizierung.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `orgId` | `uuid` | Ziel-Organisation. Erforderlich. |
+
+Sie gibt `{ circles, roles, members }` zurück, wobei `members` leer ist, sofern die Organisation nicht auch die Informationen der Mitglieder teilt. Eine Organisation, die ihr Organigramm nicht teilt, antwortet mit `FORBIDDEN`.
+
+## Query `org.getDeletionPreview`
+
+Listet auf, was das Löschen einer Organisation löschen würde, für den Owner. Die Prozedur nimmt `{ orgId }` entgegen und gibt `{ org, counts, files, subscription }` zurück: die Anzahl der Mitglieder, Rollen, Meetings, Diskussionen, Nachrichten, Aufgaben, Entscheidungen und Verlaufseinträge, die Anzahl der Dateien und das aktive Abonnement, das gekündigt würde.
+
+## Mutation `org.archiveOrg`
+
+Archiviert eine Organisation, für den Owner. Das Stripe-Abonnement wird, falls vorhanden, zuerst gelöscht. Die Organisation verschwindet sofort für ihre Mitglieder: Die auf sie bezogenen Prozeduren antworten von da an mit `FORBIDDEN`. Sie wird 30 Tage später mit ihrem gesamten Inhalt endgültig gelöscht. Die Prozedur nimmt `{ orgId }` entgegen und gibt dieselbe ID zurück.

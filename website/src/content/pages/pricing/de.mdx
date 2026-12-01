@@ -1,0 +1,81 @@
+---
+title: 'Rolebase-Preise'
+titleBrand: false
+description: 'Starte kostenlos mit einem kleinen Team und wechsle dann beim Wachsen zu einem festen Preis pro Nutzer. Alle Funktionen sind in jedem Tarif enthalten, ohne versteckte Stufe.'
+---
+
+<JsonLdSoftwareApplication />
+
+<h1 class="text-4xl md:text-5xl font-bold text-center mt-0">
+  Einfache Preise für gut organisierte Teams
+</h1>
+
+{/* When a plan changes here, mirror it in `product.plans` of content/translations/de.yaml, which feeds the SoftwareApplication JSON-LD. */}
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+  <PricingCard title="Small" plan="small">
+    <Fragment slot="price"><span class="text-3xl font-bold">Kostenlos</span> für immer</Fragment>
+    <Fragment slot="description">Ideal zum Testen und für die Zusammenarbeit im kleinen Team</Fragment>
+    <CheckItem label="Alle Funktionen inklusive" />
+    <CheckItem label="Unbegrenzt viele inaktive Mitglieder für dein Organigramm" />
+    <CheckItem label="5 aktive Mitglieder" />
+    <Button slot="cta" href="/signup" class="block w-full text-center" label="Organisation erstellen" />
+  </PricingCard>
+
+  <PricingCard title="Startup" plan="startup" featured>
+    <Fragment slot="price">
+      <span class="text-3xl font-bold">5 €</span> / Monat / Nutzer
+    </Fragment>
+    <Fragment slot="description">Hol dein ganzes Team an Bord</Fragment>
+    <CheckItem label="Alle Funktionen inklusive" />
+    <CheckItem label="Unbegrenzt viele aktive Mitglieder" />
+    <CheckItem label="1 Std./Monat Coaching" />
+    <CheckItem label="Priority Support" />
+    <Button
+      slot="cta"
+      href="/signup"
+      variant="orange"
+      class="block w-full text-center"
+      label="Kostenlos testen"
+    />
+  </PricingCard>
+
+  <PricingCard title="Enterprise" plan="enterprise">
+    <Fragment slot="price"><span class="text-3xl font-bold">Individueller Preis</span></Fragment>
+    <Fragment slot="description">Fordere eine Demo und ein auf deinen Bedarf zugeschnittenes Angebot an</Fragment>
+    <CheckItem label="Alle Funktionen inklusive" />
+    <CheckItem label="Unbegrenzt viele Gastmitglieder" />
+    <CheckItem label="Priority Support" />
+    <CheckItem label="Individuelle Beratung" />
+    <CheckItem label="Individuelle Integrationen" />
+    <Button slot="cta" href="/de/contact" variant="outline" class="block w-full text-center" label="Demo buchen" />
+  </PricingCard>
+</div>
+
+<p class="text-center text-text-secondary mt-8">
+  _Ein aktives Mitglied ist eine Person mit Nutzerkonto, die in die Organisation eingeladen wurde. Eine Person, die ohne Nutzerkonto im Organigramm dargestellt ist, ist ein inaktives Mitglied._
+</p>
+
+<PageSection class="bg-purple-100 rounded-2xl p-8 md:p-12 text-center">
+  ## Bist du eine gemeinnützige Organisation?
+
+  Je nach deinem Status gibt es deutliche Rabatte oder einen komplett kostenlosen Zugang. Kontaktiere uns, um mehr zu erfahren.
+
+  <Button href="/de/contact" variant="primary" label="Kontaktiere uns" />
+</PageSection>
+
+<PageSection fullWidth class="mt-16">
+  <ClientLogos />
+</PageSection>
+
+<PageSection>
+  <CtaBanner
+    title="Deine Organisation hat es verdient"
+    primaryLabel="Demo buchen"
+    primaryHref="/de/contact"
+    secondaryLabel="Selbst ausprobieren"
+    secondaryHref="/signup"
+  >
+    Kostenlos, bis du bereit bist, dein ganzes Team an Bord zu holen! Probier es
+    in wenigen Minuten selbst aus oder buche eine Demo, um mit uns zu sprechen.
+  </CtaBanner>
+</PageSection>

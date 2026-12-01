@@ -21,7 +21,7 @@ interface Props {
 const { post, lang } = Astro.props
 const t = await getTranslations(lang)
 const { Content, headings } = await render(post)
-const dateLang = lang === 'fr' ? 'fr-FR' : 'en-US'
+const dateLang = lang
 
 const similarSlugs = post.data.similarPosts ?? []
 let similarPosts: CollectionEntry<'blog'>[] = []

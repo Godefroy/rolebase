@@ -1,0 +1,94 @@
+---
+title: 'api_key'
+description: "Gib einer externen Anwendung mit einem Schlüssel programmatischen Zugriff auf die GraphQL-API von Rolebase. Hier findest du Felder, Queries, Mutations und Berechtigungen."
+category: 'other'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung des API-Schlüssels (automatisch generiert) |
+| `userId` | `uuid` | Verweis auf den Benutzer, dem dieser Schlüssel gehört |
+| `name` | `String` | Beschreibender Name des API-Schlüssels |
+| `value` | `String` | Der eigentliche Wert des API-Schlüssels (automatisch generiert, nur einmal bei der Erstellung angezeigt) |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung des API-Schlüssels (standardmäßig der aktuelle Zeitstempel) |
+| `lastUsedAt` | `Timestamp` | Zeitpunkt, zu dem der API-Schlüssel zuletzt zur Authentifizierung verwendet wurde; null, wenn nie verwendet |
+| `archivedAt` | `Timestamp` | Zeitpunkt der Archivierung des API-Schlüssels; null, wenn aktiv |
+
+## Beziehungen
+
+### Objektbeziehungen
+
+- `user`: Der Benutzer, dem dieser API-Schlüssel gehört
+
+## Query-Beispiele
+
+### API-Schlüssel auflisten
+
+```graphql
+query apiKeys($userId: uuid!) {
+  api_key(where: { userId: { _eq: $userId } }) {
+    id
+    name
+    value
+    createdAt
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Einen API-Schlüssel erstellen
+
+```graphql
+mutation createApiKey($userId: uuid!, $name: String!) {
+  insert_api_key_one(object: { userId: $userId, name: $name }) {
+    id
+    name
+    value
+    createdAt
+  }
+}
+```
+
+### Einen API-Schlüssel umbenennen
+
+```graphql
+mutation renameApiKey($id: uuid!, $name: String!) {
+  update_api_key_by_pk(pk_columns: { id: $id }, _set: { name: $name }) {
+    id
+    name
+    value
+    createdAt
+  }
+}
+```
+
+### Einen API-Schlüssel archivieren
+
+API-Schlüssel werden archiviert (Soft Delete), indem `archivedAt` gesetzt wird, statt physisch gelöscht zu werden.
+
+```graphql
+mutation archiveApiKey($id: uuid!) {
+  update_api_key_by_pk(
+    pk_columns: { id: $id }
+    _set: { archivedAt: "2024-01-01T00:00:00Z" }
+  ) {
+    id
+  }
+}
+```
+
+## Berechtigungen
+
+Die Verwaltung von API-Schlüsseln ist auf den besitzenden Benutzer beschränkt:
+
+- Benutzer können nur ihre eigenen API-Schlüssel erstellen, ansehen, umbenennen und archivieren
+
+<Callout type="info">
+  Der `value` des Schlüssels wird nur einmal bei der Erstellung angezeigt:
+  Bewahre ihn sicher auf. Zu den bewährten Praktiken gehören das regelmäßige
+  Rotieren der Schlüssel, die Überwachung der Nutzung, das Löschen ungenutzter
+  Schlüssel und sie niemals öffentlich zu teilen.
+</Callout>

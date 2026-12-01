@@ -1,0 +1,75 @@
+---
+title: 'Import'
+description: 'Migriere deine Organisationsstruktur aus Holaspirit und anderen Tools.'
+order: 13
+---
+
+## Überblick
+
+Rolebase unterstützt den Import von Organisationsdaten aus anderen Governance-Tools. So migrierst du einfach, ohne deine Struktur von Grund auf neu aufbauen zu müssen. Die wichtigste unterstützte Quelle ist **Holaspirit**, und das Import-Framework ist darauf ausgelegt, künftig weitere Anbieter zu unterstützen.
+
+## Import aus Holaspirit
+
+Holaspirit ist eine Plattform für Holakratie und Governance, die heute unter der Marke Talkspirit erscheint. Rolebase kann deine Holaspirit-Daten importieren, darunter Rollen, Mitglieder und ihre Beziehungen.
+
+### Import Schritt für Schritt
+
+1. **Aus Holaspirit exportieren.** Exportiere deine Organisationsdaten in Holaspirit als Datei. Die genaue Vorgehensweise findest du in der Dokumentation von Holaspirit.
+
+2. **Das Import-Tool öffnen.** Öffne in Rolebase die Einstellungen deiner Organisation und gehe zum Bereich **Import**.
+
+3. **Anbieter wählen.** Wähle **Holaspirit** als Importquelle.
+
+4. **Datei hochladen.** Wähle die exportierte Datei auf deinem Computer aus und lade sie hoch.
+
+5. **Verarbeitung.** Rolebase liest die Datei und ordnet die Holaspirit-Entitäten ihren Entsprechungen in Rolebase zu:
+
+   - Kreise und Rollen aus Holaspirit werden beide zu Rollen in Rolebase (mit Zweck, Domäne und Verantwortlichkeiten). Ein Kreis aus Holaspirit wird als Rolle importiert, die Unterrollen enthält.
+   - Mitglieder werden mit ihren Namen und Rollenzuweisungen angelegt.
+
+6. **Prüfen.** Kontrolliere in der Importvorschau, ob Rollen und Mitglieder korrekt aussehen.
+
+7. **Bestätigen.** Bestätige den Import. Die Organisationsstruktur wird in Rolebase angelegt.
+
+<Callout type="warning" title="Bestehende Daten">
+  Ein Import in eine Organisation, die bereits Rollen hat, kann Duplikate erzeugen.
+  Wir empfehlen, in eine neue Organisation zu importieren.
+</Callout>
+
+## Was importiert wird
+
+| Holaspirit-Entität      | Entsprechung in Rolebase                                                |
+| ----------------------- | ----------------------------------------------------------------------- |
+| Organisationsstruktur   | Rolle der obersten Ebene und Hierarchie                                 |
+| Kreise                  | Rollen mit Unterrollen (mit Zweck, Domäne, Verantwortlichkeiten)        |
+| Rollen                  | Rollen (mit Zweck, Domäne, Verantwortlichkeiten)                        |
+| Mitglieder              | Mitgliedseinträge (ohne Benutzerkonten)                                 |
+| Rollenzuweisungen       | Mitglieder, die ihren Rollen zugewiesen sind                            |
+
+<Callout type="info" title="Benutzerkonten">
+  Importierte Mitglieder werden als Einträge ohne verknüpftes Benutzerkonto
+  angelegt. Du musst sie [per E-Mail einladen](/de/docs/members), damit sie sich
+  anmelden und auf die Organisation zugreifen können.
+</Callout>
+
+## Fehlerbehandlung
+
+Wenn beim Import Probleme auftreten:
+
+- **Ungültiges Dateiformat** bedeutet, dass die Datei nicht im erwarteten Format vorliegt. Prüfe, ob du korrekt aus dem Quell-Tool exportiert hast.
+- **Fehlende Pflichtfelder** bedeutet, dass manche Entitäten nicht zugeordnet werden konnten. Die Fehlerdetails geben dir Genaueres an.
+- **Teilweiser Import** tritt auf, wenn einige Elemente fehlschlagen. Die erfolgreich importierten Elemente bleiben erhalten. Prüfe und ergänze fehlende Teile manuell.
+
+## Import aus anderen Tools
+
+Holaspirit ist zwar die wichtigste unterstützte Importquelle, doch das Import-Framework ist erweiterbar. Wenn du ein anderes Governance-Tool nutzt, hast du folgende Möglichkeiten:
+
+- **Manuelle Einrichtung**: Baue deine Struktur über die Oberfläche von Rolebase nach. Für kleine Organisationen geht das oft schneller.
+- **Import per API**: Entwickler können mit der GraphQL API Rollen und Mitglieder aus jeder beliebigen Datenquelle programmatisch anlegen. Siehe die Anleitung [Die API nutzen](/de/developers/use-the-api).
+
+## Nächste Schritte
+
+- [Prüfe deine importierten Rollen](/de/docs/circles-and-roles) und passe sie bei Bedarf an.
+- [Lade Mitglieder ein](/de/docs/members), damit sie auf ihre Rollen zugreifen können.
+- [Richte Meetings ein](/de/docs/meetings), um mit der Arbeit in Rolebase zu beginnen.
+- [Exportiere deine Daten](/de/docs/export) jederzeit im XLSX- oder JSON-Format.

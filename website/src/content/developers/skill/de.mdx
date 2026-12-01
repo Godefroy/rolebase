@@ -1,0 +1,61 @@
+---
+title: 'Rolebase-Skill'
+description: 'Lass Claude Code, Codex, Cursor oder VS Code dein Rolebase-Konto mit dem Rolebase-Skill über die API verwalten.'
+order: 2.3
+---
+
+<Button label="Rolebase-Skill herunterladen" href="/downloads/rolebase-skill.zip" variant="primary" size="sm" />
+
+## Überblick
+
+Der Rolebase-Skill bringt einem Coding-Agent bei, dein gesamtes Rolebase-Konto über die HTTP-API ([GraphQL](/de/developers/graphql-api) und [tRPC](/de/developers/trpc-api)) zu verwalten, mit `curl` und einem API-Schlüssel aus der Umgebung. Er funktioniert in jedem Agent, der ein Terminal hat und den offenen Standard Agent Skills unterstützt: Claude Code, Codex, Cursor, VS Code mit GitHub Copilot und weitere.
+
+## Skill oder MCP-Server
+
+Der Skill ist eine Alternative zum [MCP-Server](/de/developers/mcp). Beide geben dem Agent denselben Leitfaden: Arbeitsregeln (Zustimmung vor jedem Schreibvorgang, die richtige Organisation, das Vokabular der App), das Datenmodell und fertige Queries.
+
+- Nutze den **MCP-Server** für Assistenten ohne Terminal, wie Claude, ChatGPT oder Mistral Vibe, oder wenn du einen von deinem Tool verwalteten Konnektor bevorzugst.
+- Nutze den **Skill**, wenn der Agent im Terminal arbeitet: Außer einer Umgebungsvariable ist nichts zu konfigurieren, und der Agent kann seine Aufrufe skripten.
+
+Um einen Chat-Assistenten Schritt für Schritt zu verbinden, siehe den Leitfaden [Rolebase mit einem KI-Assistenten nutzen](/de/guides/use-an-ai-assistant).
+
+## Den API-Schlüssel setzen
+
+Erstelle in Rolebase einen Schlüssel unter **Mein Konto > API-Schlüssel** und setze ihn dann in der Umgebung, aus der der Agent startet, zum Beispiel in deinem Shell-Profil:
+
+```bash
+export ROLEBASE_API_KEY=<dein-api-schlüssel>
+# Optional, für eine selbst gehostete oder lokale Instanz
+export ROLEBASE_API_URL=http://localhost:8888
+```
+
+Der Skill fragt nie im Gespräch nach dem Schlüssel und gibt ihn nie aus.
+
+## Den Skill installieren
+
+### Claude Code
+
+Installiere das Rolebase-Plugin, das den Skill enthält:
+
+```
+/plugin marketplace add Godefroy/rolebase
+/plugin install rolebase@rolebase
+```
+
+### Codex, Cursor und VS Code
+
+Diese Tools laden Skills alle aus `~/.agents/skills/`. Entpacke die heruntergeladene Datei dort oder hol dir den Skill direkt aus einem Terminal:
+
+```bash
+mkdir -p ~/.agents/skills/rolebase && cd ~/.agents/skills/rolebase
+curl -fsSLO https://raw.githubusercontent.com/Godefroy/rolebase/main/plugins/rolebase/skills/rolebase/SKILL.md
+curl -fsSLO https://raw.githubusercontent.com/Godefroy/rolebase/main/plugins/rolebase/skills/rolebase/reference.md
+```
+
+Um ihn mit einem Projektteam zu teilen, lege denselben Ordner stattdessen in `.agents/skills/rolebase/` im Stammverzeichnis des Repositorys ab.
+
+## Updates
+
+Der Skill liegt in [`plugins/rolebase/skills/rolebase`](https://github.com/Godefroy/rolebase/tree/main/plugins/rolebase/skills/rolebase) und entwickelt sich mit dem Produkt weiter. Um ihn zu aktualisieren, führe `/plugin marketplace update rolebase` in Claude Code aus oder lade den Skill erneut herunter.
+
+Wenn die API dem Skill widerspricht, prüft der Agent die Online-Dokumentation, arbeitet mit dem aktuellen Verhalten weiter und sagt dir, was veraltet war.

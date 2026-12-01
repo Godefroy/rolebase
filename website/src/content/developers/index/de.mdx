@@ -1,0 +1,53 @@
+---
+title: 'Mit Rolebase entwickeln'
+titleBrand: false
+description: 'Entwickle auf Basis von Rolebase mit der GraphQL-API und Self-Hosting.'
+order: 0
+---
+
+## Überblick
+
+Rolebase ist vollständig **Open Source** und basiert auf einem leistungsfähigen Stack, der Erweiterung, Integration und Self-Hosting einfach macht.
+
+Ob du eigene Integrationen bauen, Workflows automatisieren oder zur Codebasis beitragen möchtest: In diesem Bereich findest du alles, was du für den Einstieg brauchst.
+
+## Architektur
+
+Rolebase ist als Monorepo mit npm-Workspaces aufgebaut und besteht aus folgenden Paketen:
+
+| Paket              | Beschreibung                          |
+| ------------------ | ------------------------------------- |
+| `packages/webapp`  | React-Frontend (Vite, Chakra UI)      |
+| `packages/backend` | tRPC-Backend, Serverless Functions und Echtzeit-Kollaboration (Yjs) |
+| `packages/shared`  | Gemeinsame Typen und Hilfsfunktionen        |
+| `packages/graph`   | Rendering-Engine für das Organigramm (React, d3) |
+| `packages/editor`  | Headless-Rich-Text-Editor (Tiptap)          |
+| `packages/emails`  | Vorlagen für Transaktions-E-Mails (React Email) |
+| `website`          | Marketing- und Dokumentationsseite (Astro)  |
+
+Das Backend läuft auf [Nhost](https://nhost.io), das Authentifizierung, eine über [Hasura](https://hasura.io) (GraphQL) bereitgestellte PostgreSQL-Datenbank und Dateispeicher liefert.
+
+## Was du tun kannst
+
+- **Eigene Integrationen bauen** mit der GraphQL-API, um Daten mit externen Tools zu synchronisieren.
+- **Einen KI-Assistenten verbinden** (Claude, Cursor...) mit deinen Organisationen über den MCP-Server.
+- **Rolebase selbst hosten** für die volle Kontrolle über deine Daten und deine Infrastruktur.
+- **Beitragen** zur Open-Source-Codebasis auf GitHub.
+
+## Nächste Schritte
+
+| Seite                                                   | Beschreibung                                                    |
+| ------------------------------------------------------- | --------------------------------------------------------------- |
+| [Installation & Self-Hosting](/de/developers/install-self-host) | Entwicklungsumgebung einrichten und eine eigene Instanz hosten |
+| [Die API nutzen](/de/developers/use-the-api)            | Integrationen mit der GraphQL-API bauen                         |
+| [GraphQL-API](/de/developers/graphql-api)               | Das vollständige GraphQL-Schema und die Dokumentation der Entitäten durchsuchen |
+| [GraphQL Playground](/de/developers/graphql-api/playground) | Queries im Browser gegen die Live-API ausführen          |
+| [tRPC-API](/de/developers/trpc-api)                     | Backend-Prozeduren aufrufen, die die GraphQL-API ergänzen       |
+| [MCP-Server](/de/developers/mcp)                        | KI-Assistenten mit deinen Organisationen verbinden              |
+| [Rolebase-Skill](/de/developers/skill)                  | Coding-Agents dein Konto über die API verwalten lassen          |
+
+<Callout type="tip" title="Open Source">
+  Der Quellcode ist verfügbar unter
+  [github.com/Godefroy/rolebase](https://github.com/Godefroy/rolebase).
+  Beiträge sind willkommen.
+</Callout>

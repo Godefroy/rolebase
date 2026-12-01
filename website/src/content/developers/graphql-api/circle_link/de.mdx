@@ -1,0 +1,104 @@
+---
+title: 'circle_link'
+description: "Lade einen Kreis außerhalb der Eltern-Kind-Hierarchie in einen anderen ein, damit seine Leader am aufnehmenden Kreis teilnehmen. Hier findest du Felder und GraphQL-Beispiele."
+category: 'circles-roles'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung der Kreisverknüpfung |
+| `parentId` | `uuid` | Verweis auf den aufnehmenden Kreis |
+| `circleId` | `uuid` | Verweis auf den eingeladenen Kreis |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung der Kreisverknüpfung |
+| `archivedAt` | `Timestamp` | Zeitpunkt der Archivierung der Kreisverknüpfung; null, wenn aktiv |
+
+## Beziehungen
+
+**Objektbeziehungen:**
+
+- `hostCircle`: Der Kreis, der den verknüpften Kreis aufnimmt (über `parentId` referenziert)
+- `invitedCircle`: Der Kreis, der zur Teilnahme eingeladen ist (über `circleId` referenziert)
+
+## Query-Beispiele
+
+### Verknüpfungen eines bestimmten Kreises abrufen
+
+```graphql
+query GetCircleLinks($parentId: uuid!) {
+  circle_link(where: { parentId: { _eq: $parentId } }) {
+    id
+    hostCircle {
+      id
+      role {
+        name
+      }
+    }
+    invitedCircle {
+      id
+      role {
+        name
+      }
+    }
+    createdAt
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Eine Kreisverknüpfung erstellen
+
+```graphql
+mutation CreateCircleLink {
+  insert_circle_link_one(
+    object: { parentId: "host-circle-id", circleId: "invited-circle-id" }
+  ) {
+    id
+    hostCircle {
+      role {
+        name
+      }
+    }
+    invitedCircle {
+      role {
+        name
+      }
+    }
+  }
+}
+```
+
+### Eine Kreisverknüpfung entfernen
+
+Verknüpfungen werden archiviert (Soft Delete), indem `archivedAt` gesetzt wird, statt physisch gelöscht zu werden.
+
+```graphql
+mutation ArchiveCircleLink {
+  update_circle_link(
+    where: {
+      parentId: { _eq: "host-circle-id" }
+      circleId: { _eq: "invited-circle-id" }
+      archivedAt: { _is_null: true }
+    }
+    _set: { archivedAt: "2024-01-01T00:00:00Z" }
+  ) {
+    affected_rows
+  }
+}
+```
+
+## Berechtigungen
+
+- **Inhaber der Organisation:** Voller Zugriff
+- **Admins/Mitglieder der Organisation:** Können Verknüpfungen erstellen, wenn die Governance nicht geschützt ist
+- **Leader des aufnehmenden Kreises (Rolle Member, Admin oder Owner):** Können Verknüpfungen erstellen und verwalten
+- **Mitglieder der Organisation:** Können die Verknüpfungen ihrer Organisation ansehen
+
+<Callout type="info" title="Hinweise">
+  Die Kombination aus `parentId` und `circleId` muss eindeutig sein.
+  Kreisverknüpfungen wirken sich auf die Vererbung der Teilnehmenden und die
+  Berechtigungsstrukturen aus. Leader verknüpfter Kreise erhalten bestimmte
+  Berechtigungen im aufnehmenden Kreis, bis die Verknüpfung archiviert wird.
+</Callout>

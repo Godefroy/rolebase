@@ -2,7 +2,9 @@
 import { getCollection } from 'astro:content'
 import WebsiteLayout from './WebsiteLayout.astro'
 import BlogCard from '../components/BlogCard.astro'
-import { type Lang, getTranslations } from '../utils/i18n'
+import Callout from '../components/Callout.astro'
+import Button from '../components/Button.astro'
+import { type Lang, getTranslations, hasBlog, blogLang, langPath } from '../utils/i18n'
 
 interface Props {
   lang: Lang
@@ -16,11 +18,18 @@ const posts = (
 ).sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0))
 ---
 
-<WebsiteLayout title={t.blog.title} description={t.blog.subtitle}>
+<WebsiteLayout title={t.blog.title} description={t.blog.subtitle} noindex={!hasBlog(lang)}>
   <div class="mb-10">
     <h1 class="text-4xl font-bold mb-3">{t.blog.title}</h1>
     <p class="text-lg text-text-secondary">{t.blog.subtitle}</p>
   </div>
+
+  {!hasBlog(lang) && (
+    <Callout type="info">
+      <p class="mb-3">{t.blog.otherLangs}</p>
+      <Button href={langPath(blogLang(lang), '/blog')} variant="primary" size="sm" label={t.blog.otherLangsLink} />
+    </Callout>
+  )}
 
   <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
     {posts.map((post) => (

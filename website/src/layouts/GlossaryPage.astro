@@ -16,7 +16,7 @@ interface Props {
 const { item, lang } = Astro.props
 const t = await getTranslations(lang)
 const { Content, headings } = await render(item)
-const dateLang = lang === 'fr' ? 'fr-FR' : 'en-US'
+const dateLang = lang
 ---
 
 <BlogLayout title={item.data.title ?? `${item.data.name} - ${t.glossary.definition}`} description={item.data.summary}>

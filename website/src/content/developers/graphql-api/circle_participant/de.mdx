@@ -1,0 +1,43 @@
+---
+title: 'circle_participant'
+description: "Diese berechnete View listet alle Teilnehmenden eines Kreises auf: seine direkten Mitglieder sowie die Leader seiner untergeordneten und seiner verknüpften Kreise."
+category: 'circles-roles'
+---
+
+<Callout type="warning" title="Nicht über die öffentliche API zugänglich">
+  Diese Entität ist nicht direkt über die öffentliche API zugänglich. Sie ist
+  eine berechnete View, die intern für Berechtigungsprüfungen und die Ermittlung
+  der Teilnehmenden verwendet wird.
+</Callout>
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `circleId` | `uuid` | Verweis auf den Kreis |
+| `memberId` | `uuid` | Verweis auf das Mitglied |
+
+## Beziehungen
+
+**Objektbeziehungen:**
+
+- `circle`: Der Kreis, zu dem diese teilnehmende Person gehört
+- `member`: Das Mitglied, das teilnimmt
+
+## Quellen der Teilnehmenden
+
+Die Teilnehmenden eines Kreises stammen aus drei Quellen:
+
+1. **Direkte Mitglieder des Kreises:** aus `circle_member` (nur aktive Mitgliedschaften)
+2. **Leader untergeordneter Kreise:** aus `circle_leader` über die Eltern-Kind-Beziehungen
+3. **Leader verknüpfter Kreise:** aus `circle_leader` über Kreisverknüpfungen
+
+## Implementierungsdetails
+
+Die View ist eine UNION aus drei Abfragen und wird aus Performancegründen in `circle_participant_cache` zwischengespeichert. Der Cache wird bei Änderungen der Kreisstruktur automatisch über Datenbank-Trigger aktualisiert.
+
+<Callout type="info" title="Hinweise">
+  Der Teilnahmestatus wirkt sich auf den Zugriff auf Meetings, Aufgaben und
+  Entscheidungen innerhalb des Kreises aus. Der Cache dient im gesamten System
+  für effiziente Berechtigungsprüfungen.
+</Callout>

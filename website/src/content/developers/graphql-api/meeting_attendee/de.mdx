@@ -1,0 +1,105 @@
+---
+title: 'meeting_attendee'
+description: "Meeting-Teilnehmende: erfasst die Teilnahme eines Mitglieds an einem Meeting, einschließlich Anwesenheitsstatus und Benachrichtigungsstatus."
+category: 'meetings'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung des Teilnahmeeintrags |
+| `meetingId` | `uuid` | Verweis auf das Meeting |
+| `memberId` | `uuid` | Verweis auf das Mitglied |
+| `present` | `Boolean` | Gibt an, ob das Mitglied im Meeting anwesend ist (optional) |
+| `startNotified` | `Boolean` | Gibt an, ob eine Benachrichtigung zum Beginn gesendet wurde (Standard: false) |
+
+## Beziehungen
+
+**Objektbeziehungen:**
+
+- `meeting`: Das Meeting, zu dem dieser Anwesenheitseintrag gehört
+- `member`: Das Mitglied, das am Meeting teilnimmt
+
+## Einschränkungen
+
+- Eindeutigkeits-Constraint auf der Kombination (`meetingId`, `memberId`)
+- Die Fremdschlüssel `meetingId` und `memberId` werden beim Löschen kaskadiert
+
+## Query-Beispiele
+
+### Teilnehmende eines Meetings auflisten
+
+```graphql
+query GetMeetingAttendees($meetingId: uuid!) {
+  meeting_attendee(where: { meetingId: { _eq: $meetingId } }) {
+    id
+    memberId
+    present
+    startNotified
+    member {
+      name
+      picture
+    }
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Eine teilnehmende Person zu einem Meeting hinzufügen
+
+```graphql
+mutation CreateMeetingAttendee {
+  insert_meeting_attendee_one(
+    object: {
+      meetingId: "meeting-id"
+      memberId: "member-id"
+      present: false
+      startNotified: false
+    }
+  ) {
+    id
+    present
+    startNotified
+  }
+}
+```
+
+### Den Anwesenheitsstatus aktualisieren
+
+```graphql
+mutation UpdateMeetingAttendee($id: uuid!) {
+  update_meeting_attendee_by_pk(
+    pk_columns: { id: $id }
+    _set: { present: true }
+  ) {
+    id
+    present
+  }
+}
+```
+
+### Eine teilnehmende Person entfernen
+
+```graphql
+mutation DeleteMeetingAttendee($id: uuid!) {
+  delete_meeting_attendee_by_pk(id: $id) {
+    id
+  }
+}
+```
+
+## Berechtigungen
+
+- **Teilnehmende des Kreises:** Können in den Meetings ihres Kreises Teilnehmende hinzufügen und entfernen und den Anwesenheitsstatus aktualisieren
+- **Teilnehmende des Meetings:** Können die anderen Teilnehmenden sehen und ihren eigenen Status aktualisieren (außer bei Nur-Lesen-Zugriff)
+- **Mitglieder der Organisation:** Können die Teilnehmenden nicht privater Meetings sehen
+- Eine teilnehmende Person muss Mitglied der Organisation des Meetings sein
+
+<Callout type="info" title="Hinweise">
+  Jedes Mitglied kann pro Meeting nur einmal vorkommen (durch den
+  Eindeutigkeits-Constraint erzwungen). Das Feld `present` ist optional und kann
+  während des Meetings aktualisiert werden. Das Löschen eines Meetings oder
+  Mitglieds entfernt automatisch die zugehörigen Anwesenheitseinträge.
+</Callout>

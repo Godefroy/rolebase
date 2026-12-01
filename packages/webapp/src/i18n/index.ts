@@ -1,6 +1,7 @@
 import i18n from 'i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
 import { initReactI18next } from 'react-i18next'
+import de from './locales/de.json'
 import en from './locales/en.json'
 import fr from './locales/fr.json'
 
@@ -16,6 +17,11 @@ const resources = {
     name: 'English',
     emoji: '🇬🇧',
     translation: en,
+  },
+  de: {
+    name: 'Deutsch',
+    emoji: '🇩🇪',
+    translation: de,
   },
 }
 
@@ -34,6 +40,12 @@ i18n
   .init({
     defaultNS,
     resources,
+    // Region codes (de-CH, en-US...) use their base language, and missing
+    // keys or unsupported languages fall back to English
+    fallbackLng: 'en',
+    supportedLngs: Object.keys(resources),
+    nonExplicitSupportedLngs: true,
+    load: 'languageOnly',
     interpolation: {
       escapeValue: false,
     },

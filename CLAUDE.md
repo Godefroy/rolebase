@@ -58,11 +58,12 @@ Always scaffold files like this in a packages/webapp/src/features/{feature} fold
 - Keep props minimal. Many props means the decomposition is wrong: lift shared state/actions into a feature React context (`*Provider` + `use*` hook) that sub-components consume with few/zero props. Co-locate each modal with the component that triggers it; never build one component that renders all modals.
 - Import GraphQL fragments, queries, subscriptions and mutations hooks from "@gql" (alias of ../../../graphql.generated).
 - Import tRPC from "src/trpc"
-- Always update translations in json files when adding or removing a translation.
+- Always update translations in json files (all locales) when adding or removing a translation.
+- German text (webapp, emails, website): follow the `german-translation` skill.
 
 ## Website
 
-The website is built with Astro + MDX + Tailwind CSS with i18n support (English and French).
+The website is built with Astro + MDX + Tailwind CSS with i18n support (English, French and German; the blog is in English and French only, `blogLangs` in `website.config.ts`).
 
 ### Structure
 
@@ -80,12 +81,13 @@ The website is built with Astro + MDX + Tailwind CSS with i18n support (English 
 
 ### Content collections and i18n
 
-All content uses Astro content collections with folder-based i18n. Each piece of content lives in a folder with `en.mdx` and `fr.mdx` side by side. Assets (images) are co-located in the same folder.
+All content uses Astro content collections with folder-based i18n. Each piece of content lives in a folder with one file per locale (`en.mdx`, `fr.mdx`, `de.mdx`) side by side. Assets (images) are co-located in the same folder.
 
 ```
 src/content/{collection}/{slug}/
   en.mdx
   fr.mdx
+  de.mdx
   image.jpg        ← co-located assets
 ```
 
@@ -125,7 +127,7 @@ Routing pages (`src/pages/[lang]/{section}/[slug].astro`) use a `[lang]` param a
 
 ### Adding or modifying content
 
-- **New page**: Create a folder `src/content/{collection}/{slug}/` with `en.mdx` and `fr.mdx`. Add frontmatter (title, description). Update sidebar links in `src/utils/i18n.ts` if applicable.
+- **New page**: Create a folder `src/content/{collection}/{slug}/` with one file per locale (blog: `blogLangs` only). Add frontmatter (title, description). Update sidebar links in `src/utils/i18n.ts` if applicable.
 - **New image**: Place the image file directly in the content folder next to the MDX files. Reference it with a relative path (`./image.jpg`) in frontmatter or body. Use `image()` schema helper in `content.config.ts` for frontmatter image fields.
 - **Renamed or removed page**: Delete the folder, add a redirect in `src/redirects.ts`. Update sidebar links.
 
@@ -192,5 +194,5 @@ Collab is served by the backend on `/collab/<docId>`. The backend loads and save
 ## Deployment
 
 - rolebase.io is a Cloudflare Worker (`wrangler.jsonc`) deployed by `.github/workflows/deploy-site.yml`. `scripts/build-site.sh` builds the webapp and the website and merges them in `dist/`: website pages are files, any other navigation serves the webapp (`not_found_handling: single-page-application`), since its routes start with an organization slug.
-- `worker/index.ts` only runs for `/` (language redirect), `/en/*` and `/fr/*` (a missing website page answers the website's 404 instead of the webapp) and `/share` (oEmbed).
+- `worker/index.ts` only runs for `/` (language redirect), `/en/*`, `/fr/*` and `/de/*` (a missing website page answers the website's 404 instead of the webapp) and `/share` (oEmbed).
 - en.rolebase.io only redirects (`website/en.rolebase.io/public/_redirects`), deployed by `.github/workflows/deploy-en-redirects.yml`.

@@ -1,0 +1,117 @@
+---
+title: 'users'
+description: "Hasura Auth verwaltet die Benutzerkonten von Rolebase mit Profil, Authentifizierungsdaten und Verknüpfungen zu Organisationen. Felder, Queries und Mutations."
+category: 'other'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung des Benutzers (automatisch generiert) |
+| `displayName` | `String` | Anzeigename des Benutzers |
+| `email` | `String` | E-Mail-Adresse des Benutzers (eindeutig, optional) |
+| `emailVerified` | `Boolean` | Ob die E-Mail-Adresse verifiziert wurde (Standard: false) |
+| `phoneNumber` | `String` | Telefonnummer des Benutzers (eindeutig, optional) |
+| `phoneNumberVerified` | `Boolean` | Ob die Telefonnummer verifiziert wurde (Standard: false) |
+| `avatarUrl` | `String` | URL des Avatarbilds des Benutzers |
+| `locale` | `String` | Bevorzugte Sprache des Benutzers |
+| `metadata` | `JSON` | Zusätzliche Metadaten des Benutzers (z. B. Zeitzone, Präferenzen) |
+| `newEmail` | `String` | Neue E-Mail-Adresse, deren Verifizierung aussteht (optional) |
+| `isAnonymous` | `Boolean` | Ob es sich um einen anonymen Benutzer handelt (Standard: false) |
+| `disabled` | `Boolean` | Ob das Benutzerkonto deaktiviert ist (Standard: false) |
+| `lastSeen` | `Timestamp` | Zeitpunkt der letzten Aktivität des Benutzers (optional) |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung des Kontos (Standard: aktueller Zeitstempel) |
+| `updatedAt` | `Timestamp` | Zeitpunkt der letzten Aktualisierung des Kontos (Standard: aktueller Zeitstempel) |
+
+### Authentifizierungsfelder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `passwordHash` | `String` | Gehashtes Passwort für die Authentifizierung per Passwort (nie über die API bereitgestellt) |
+| `activeMfaType` | `String` | Aktive Methode der Multi-Faktor-Authentifizierung (optional) |
+| `totpSecret` | `String` | Secret für das zeitbasierte Einmalpasswort (optional) |
+| `otpHash` | `String` | Hash des Einmalpassworts (nie über die API bereitgestellt) |
+| `otpHashExpiresAt` | `Timestamp` | Ablaufzeitpunkt des OTP-Hashs |
+| `otpMethodLastUsed` | `String` | Zuletzt verwendete OTP-Methode (optional) |
+| `ticket` | `String` | Authentifizierungsticket (optional) |
+| `ticketExpiresAt` | `Timestamp` | Ablaufzeitpunkt des Authentifizierungstickets |
+| `currentChallenge` | `String` | Aktuelle Authentifizierungs-Challenge (optional) |
+
+## Beziehungen
+
+### Array-Beziehungen
+
+- `apps`: Verbundene Anwendungen des Benutzers (siehe [user_app](/de/developers/graphql-api/user_app))
+- `members`: Mitgliedschaften in Organisationen
+- `roles`: Dem Benutzer zugewiesene Rollen
+- `refreshTokens`: Refresh-Tokens für die Authentifizierung
+- `securityKeys`: WebAuthn-Sicherheitsschlüssel
+- `userProviders`: Verbundene Authentifizierungsanbieter (OAuth usw.)
+
+## Query-Beispiele
+
+### Benutzerprofil abrufen
+
+```graphql
+query GetUserProfile($userId: uuid!) {
+  user(id: $userId) {
+    id
+    displayName
+    email
+    emailVerified
+    avatarUrl
+    locale
+    metadata
+    newEmail
+    lastSeen
+    members {
+      id
+      org {
+        name
+      }
+    }
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Benutzerprofil aktualisieren
+
+```graphql
+mutation UpdateUserProfile {
+  updateUser(
+    pk_columns: { id: "user-id" }
+    _set: {
+      displayName: "New Name"
+      locale: "en"
+      metadata: { timezone: "Europe/Paris" }
+    }
+  ) {
+    id
+    displayName
+    locale
+    metadata
+    updatedAt
+  }
+}
+```
+
+## Berechtigungen
+
+Der Zugriff auf Benutzerdaten ist streng geregelt:
+
+- Benutzer können nur ihre eigenen Profildaten einsehen und ändern
+- Sensible Felder (`passwordHash`, `otpHash` usw.) werden nie über die API bereitgestellt
+- Die Verwaltung der Rollen erfolgt über eigene Endpunkte
+- Änderungen der E-Mail-Adresse und der Telefonnummer erfordern eine Verifizierung
+- Konten können nur von Administratoren deaktiviert werden
+
+<Callout type="info">
+  Die Entität user wird von Hasura Auth verwaltet und sollte nicht direkt
+  geändert werden. Die Multi-Faktor-Authentifizierung (MFA) lässt sich mit
+  verschiedenen Methoden aktivieren, und WebAuthn-Sicherheitsschlüssel
+  ermöglichen eine passwortlose Authentifizierung. Verbundene OAuth-Anbieter
+  werden über die Beziehung `userProviders` verwaltet.
+</Callout>

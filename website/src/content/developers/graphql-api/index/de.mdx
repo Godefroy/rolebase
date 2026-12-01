@@ -1,0 +1,109 @@
+---
+title: 'GraphQL-API'
+description: 'Greife programmatisch über die GraphQL-API auf deine Rolebase-Organisationen zu und verwalte sie.'
+order: 2.5
+---
+
+## API-Schlüssel
+
+Erstelle API-Schlüssel in der App unter [Einstellungen > API-Schlüssel](/settings/api-keys). Diese Schlüssel authentifizieren alle Anfragen an die API und ebenso an die [tRPC-API](/de/developers/trpc-api).
+
+## GraphQL-Endpunkt
+
+**Produktion:** `https://api.rolebase.io/graphql`
+
+**Lokale Entwicklung:** `http://localhost:8888/graphql`
+
+Die API basiert auf [Hasura](https://hasura.io/docs/2.0/index/), daher kannst du für erweiterte Abfragemöglichkeiten die Hasura-Dokumentation heranziehen.
+
+Teste Queries live im [GraphQL Playground](/de/developers/graphql-api/playground). Für Backend-Prozeduren, die über CRUD hinausgehen, siehe die [tRPC-API](/de/developers/trpc-api).
+
+### Query-Limits
+
+Jede Anfrage enthält eine einzige Operation: Batches (ein JSON-Array von Operationen) werden abgelehnt. Eine Query wird mit dem Status 400 abgelehnt, wenn sie eines dieser Limits überschreitet:
+
+- 50.000 Zeichen und 10.000 Token.
+- Eine Tiefe von 10 verschachtelten Feldern (`org { circles { id } }` hat eine Tiefe von 3).
+- 1.000 Felder, einschließlich Aliasse und der Felder jeder Fragment-Verwendung.
+- Dasselbe Feld 3-mal auf einem Pfad, zum Beispiel `children { parent { children { parent { children { id } } } } }`.
+
+Introspektionsfelder (`__schema`, `__type`) werden nicht mitgezählt. Dieselben Limits gelten für das Tool `graphql` des [MCP-Servers](/de/developers/mcp).
+
+## Schnellstart
+
+### Mit curl
+
+```bash
+curl -X POST https://api.rolebase.io/graphql \
+  -H "x-api-key: YOUR_API_KEY_HERE" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "{ org { id, name } }"}'
+```
+
+### Mit Apollo Client
+
+```typescript
+import {
+  ApolloClient,
+  InMemoryCache,
+  createHttpLink,
+  gql,
+} from '@apollo/client'
+
+// Client mit Authentifizierungs-Headern erstellen
+const client = new ApolloClient({
+  link: createHttpLink({
+    uri: 'https://api.rolebase.io/graphql',
+    headers: {
+      'x-api-key': 'YOUR_API_KEY_HERE',
+    },
+  }),
+  cache: new InMemoryCache(),
+})
+
+// Beispiel-Query
+const { data } = await client.query({
+  query: gql`
+    query GetOrganization {
+      org {
+        id
+        name
+      }
+    }
+  `,
+})
+```
+
+<Callout type="tip" title="Authentifizierung">
+  Füge den Header `x-api-key` in jede Anfrage ein. Dein API-Schlüssel bestimmt,
+  auf welche Organisationsdaten du zugreifen kannst und welche Operationen
+  erlaubt sind.
+</Callout>
+
+## Entitäten
+
+Jede Entität unterstützt je nach Berechtigungen deines API-Schlüssels die üblichen GraphQL-Operationen (Query, Mutation).
+
+### Organisation und Mitglieder
+
+- [`org`](/de/developers/graphql-api/org): Organisationen
+- [`member`](/de/developers/graphql-api/member): Mitglieder der Organisation
+- [`org_file`](/de/developers/graphql-api/org_file): Dateien der Organisation
+- [`org_subscription`](/de/developers/graphql-api/org_subscription): Abonnements der Organisation
+
+### Kreise und Rollen
+
+- [`circle`](/de/developers/graphql-api/circle): Kreise der Organisation
+- [`circle_leader`](/de/developers/graphql-api/circle_leader): Leitungszuweisungen der Kreise
+- [`circle_link`](/de/developers/graphql-api/circle_link): Verknüpfungen zwischen Kreisen
+- [`circle_member`](/de/developers/graphql-api/circle_member): Mitgliedschaften in Kreisen
+- [`circle_participant`](/de/developers/graphql-api/circle_participant): Teilnehmende der Kreise (View)
+- [`role`](/de/developers/graphql-api/role): Rollen innerhalb von Kreisen
+
+### Meetings
+
+- [`meeting`](/de/developers/graphql-api/meeting): Meetings
+- [`meeting_attendee`](/de/developers/graphql-api/meeting_attendee): Teilnehmende an Meetings
+- [`meeting_recurring`](/de/developers/graphql-api/meeting_recurring): Konfigurationen wiederkehrender Meetings
+- [`meeting_step`](/de/developers/graphql-api/meeting_step): Meeting-Schritte und Agendapunkte
+- [`meeting_template`](/de/developers/graphql-api/meeting_template): Meeting-Vorlagen

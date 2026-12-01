@@ -1,0 +1,112 @@
+---
+title: 'task_view'
+description: "Fasse Aufgaben in einer benannten Ansicht zusammen, etwa einem Backlog oder einem Sprint, die Mitglieder der Organisation teilen. Felder, Queries und Rechte."
+category: 'tasks'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung der Aufgabenansicht (automatisch generiert) |
+| `orgId` | `uuid` | Verweis auf die Organisation |
+| `key` | `String` | Eindeutiger Schlüssel der Ansicht innerhalb der Organisation (z. B. 'backlog', 'sprint') |
+| `tasksIds` | `uuid[]` | Array der IDs der Aufgaben in dieser Ansicht |
+
+## Beziehungen
+
+### Objektbeziehungen
+
+- `org`: Die Organisation, zu der diese Aufgabenansicht gehört
+
+## Query-Beispiele
+
+### Aufgabenansichten auflisten
+
+```graphql
+query GetTaskViews($orgId: uuid!) {
+  task_view(where: { orgId: { _eq: $orgId } }) {
+    id
+    key
+    tasksIds
+    org {
+      name
+    }
+  }
+}
+```
+
+### Aufgaben mit einer bestimmten Ansicht abrufen
+
+```graphql
+query GetTasksWithView(
+  $orgId: uuid!
+  $filters: [task_bool_exp!]!
+  $taskViewKey: String!
+) {
+  org_by_pk(id: $orgId) {
+    tasks(where: { _and: $filters }) {
+      id
+      title
+      status
+      dueDate
+    }
+    task_views(where: { key: { _eq: $taskViewKey } }) {
+      id
+      key
+      tasksIds
+    }
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Eine Aufgabenansicht erstellen
+
+```graphql
+mutation CreateTaskView {
+  insert_task_view_one(
+    object: {
+      orgId: "your-org-id"
+      key: "my-custom-view"
+      tasksIds: ["task-id-1", "task-id-2"]
+    }
+  ) {
+    id
+    key
+    tasksIds
+  }
+}
+```
+
+### Eine Aufgabenansicht aktualisieren
+
+```graphql
+mutation UpdateTaskView {
+  update_task_view(
+    where: { orgId: { _eq: "your-org-id" }, key: { _eq: "my-custom-view" } }
+    _set: { tasksIds: ["task-id-1", "task-id-2", "task-id-3"] }
+  ) {
+    returning {
+      id
+      key
+      tasksIds
+    }
+  }
+}
+```
+
+## Berechtigungen
+
+Der Zugriff auf Aufgabenansichten richtet sich nach der Mitgliedschaft in der Organisation:
+
+- Mitglieder der Organisation können ihre Aufgabenansichten einsehen
+- Mitglieder der Organisation mit der Rolle **Member**, **Admin** oder **Owner** können Aufgabenansichten erstellen
+- Nur das Feld `tasksIds` kann aktualisiert werden
+
+<Callout type="info">
+  Die Kombination aus `orgId` und `key` muss eindeutig sein. Die Aufgaben-IDs
+  in der Ansicht müssen bestehenden Aufgaben der Organisation entsprechen.
+  Ansichten können unter den Mitgliedern der Organisation geteilt werden.
+</Callout>

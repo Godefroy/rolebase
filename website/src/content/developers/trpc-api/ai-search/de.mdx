@@ -1,0 +1,43 @@
+---
+title: 'KI und Suche'
+description: 'tRPC-Prozeduren der Router ai und search: einen Rollenentwurf generieren, ein Meeting zusammenfassen, einen eingeschränkten Suchschlüssel erhalten.'
+order: 5
+---
+
+Zwei kleine Router stützen Funktionen, die die App nicht clientseitig berechnen kann: `ai` ruft das Sprachmodell auf, und `search` gibt einen auf eine Organisation beschränkten Schlüssel aus.
+
+## Query `ai.generateRole`
+
+Generiert einen Rollenentwurf aus ihrem Namen, für eine authentifizierte Person.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `name` | `String` | Name der Rolle, aus dem der Entwurf geschrieben wird, höchstens 100 Zeichen. Erforderlich. |
+| `lang` | `String` | Sprache des Entwurfs, als Sprachcode wie `fr` oder `fr-FR`. Unterstützte Sprachen sind `en`, `fr` und `de`; jeder andere Code schreibt den Entwurf auf Englisch. Erforderlich. |
+
+Die Prozedur gibt einen `role_ai`-Datensatz mit `name`, `purpose`, `domain`, `accountabilities`, `checklist`, `indicators` und `notes` zurück, bereit zum Übernehmen in eine [`role`](/de/developers/graphql-api/role). Entwürfe werden pro Name und Sprache zwischengespeichert, sodass dasselbe Paar aus dem Speicher antwortet, statt das Modell erneut aufzurufen. Jede Person kann 20 Modellaufrufe pro Stunde auslösen (aus dem Cache beantwortete Entwürfe zählen nicht); darüber hinaus antwortet die Prozedur mit `TOO_MANY_REQUESTS`.
+
+```typescript
+const draft = await trpc.ai.generateRole.query({ name: 'Product Owner', lang: 'en' })
+```
+
+## Query `ai.generateMeetingSummary`
+
+Fasst ein Meeting aus seinen Schritten, Notizen und Diskussionen zusammen, für ein Member der Organisation.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `meetingId` | `uuid` | Zusammenzufassendes Meeting. Erforderlich. |
+| `lang` | `String` | Sprache der Zusammenfassung, als Sprachcode. Erforderlich. |
+
+Sie gibt die Zusammenfassung als Markdown zurück. Ein unbekanntes Meeting antwortet mit `NOT_FOUND`, und ein Meeting, das die aufrufende Person nicht lesen kann (ein privates Meeting, an dem sie weder teilnimmt noch eingeladen ist), antwortet mit `FORBIDDEN`. Diskussionen eines Diskussionen-Schritts werden nur einbezogen, wenn sie zur Organisation des Meetings gehören und die aufrufende Person sie lesen kann.
+
+## Query `search.getAlgoliaConfig`
+
+Gibt die Suchzugangsdaten einer Organisation zurück, für jedes Mitglied einschließlich Readonly.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `orgId` | `uuid` | Ziel-Organisation. Erforderlich. |
+
+Sie gibt `{ appId, apiKey, indexName, validUntil }` zurück, wobei `apiKey` ein gesicherter Algolia-Schlüssel ist, der auf diese Organisation gefiltert ist und daher keine andere lesen kann. Der Schlüssel läuft nach einer Stunde ab, zum Unix-Zeitstempel `validUntil` (in Sekunden): Rufe die Prozedur erneut auf, um einen neuen zu erhalten. Private Meetings, Diskussionen, Aufgaben und Entscheidungen werden nicht indexiert und erscheinen daher nie in den Suchergebnissen. Die vollständige Neuindexierung ist eine [interne Prozedur](/de/developers/trpc-api/internal).

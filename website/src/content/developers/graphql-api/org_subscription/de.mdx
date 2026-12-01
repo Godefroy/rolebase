@@ -1,0 +1,71 @@
+---
+title: 'org_subscription'
+description: "Abonnement der Organisation, erfasst den Tarif, den Zahlungsstatus und die Details der Stripe-Integration einer Organisation."
+category: 'org-members'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung des Abonnements |
+| `orgId` | `uuid` | Verweis auf die Organisation |
+| `type` | `Subscription_Plan_Type_Enum` | Art des Tarifs (Startup oder Business) |
+| `status` | `Subscription_Payment_Status_Enum` | Aktueller Zahlungsstatus des Abonnements |
+| `stripeCustomerId` | `String` | Stripe-Kunden-ID für die Abrechnung |
+| `stripeSubscriptionId` | `String` | Stripe-Abonnement-ID für wiederkehrende Zahlungen (optional) |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung des Abonnements |
+| `archivedAt` | `Timestamp` | Zeitpunkt der Archivierung des Abonnements; null, wenn aktiv |
+
+## Tarifarten
+
+- **Startup**: Basistarif für Startups und kleine Teams
+- **Business**: Erweiterter Tarif für größere Organisationen
+
+## Zahlungsstatus
+
+- `active`: Das Abonnement ist aktiv und bezahlt
+- `canceled`: Das Abonnement wurde gekündigt
+- `incomplete`: Der erste Zahlungsversuch ist fehlgeschlagen
+- `incomplete_expired`: Der erste Zahlungsversuch ist fehlgeschlagen und abgelaufen
+- `past_due`: Die Zahlung ist überfällig
+- `paused`: Das Abonnement ist vorübergehend pausiert
+- `trialing`: Im Testzeitraum
+- `unpaid`: Die Zahlung ist fehlgeschlagen und das Abonnement ist unbezahlt
+
+## Beziehungen
+
+**Objektbeziehungen:**
+
+- `org`: Die Organisation, zu der dieses Abonnement gehört
+
+## Query-Beispiele
+
+### Abonnement einer Organisation abrufen
+
+```graphql
+query GetOrgSubscription($orgId: uuid!) {
+  org_subscription(where: { orgId: { _eq: $orgId } }) {
+    id
+    type
+    status
+    org {
+      name
+    }
+    stripeCustomerId
+    stripeSubscriptionId
+  }
+}
+```
+
+## Berechtigungen
+
+- Alle Mitglieder der Organisation können die Details des Abonnements einsehen
+- Die Verwaltung der Abonnements erfolgt über die Rolebase-Plattform
+- Direkte Änderungen sind Systemprozessen vorbehalten
+
+<Callout type="warning" title="Schreibgeschützt">
+  Jede Organisation kann nur ein Abonnement haben. Die Felder `orgId`,
+  `stripeCustomerId` und `stripeSubscriptionId` sind eindeutig. Der Status des
+  Abonnements wird automatisch über Stripe-Webhooks aktualisiert.
+</Callout>

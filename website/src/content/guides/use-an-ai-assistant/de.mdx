@@ -1,0 +1,81 @@
+---
+title: 'Rolebase mit einem KI-Assistenten nutzen'
+description: 'Verbinde Claude, ChatGPT oder Mistral Vibe mit Rolebase, stelle dann Fragen und entwickle deine Organisation in natürlicher Sprache weiter.'
+order: 5
+---
+
+Ein mit Rolebase verbundener KI-Assistent kennt deine Organisation: deine Rollen, Mitglieder, Meetings, Diskussionen, Aufgaben und Entscheidungen. Er liest, was du selbst in [Organigramm, Meetings und Entscheidungen von Rolebase](/de/features) siehst. Du sprichst mit ihm in natürlicher Sprache, und er liest oder aktualisiert Rolebase für dich. Dieser Leitfaden begleitet dich von der Verbindung bis zu deinen ersten Anwendungen.
+
+## Bevor du beginnst
+
+Stelle sicher, dass du Folgendes hast:
+
+- Ein Rolebase-Konto mit mindestens einer [Organisation](/de/docs/organizations).
+- Ein Konto bei einem dieser Assistenten: Claude (Web, Desktop oder Mobil), ChatGPT (kostenpflichtiger Tarif) oder Mistral Vibe.
+
+## Schritt 1: Deinen Assistenten verbinden
+
+1. Erstelle in Rolebase unter **Mein Konto > API-Schlüssel** einen API-Schlüssel und benenne ihn nach deinem Assistenten.
+2. Füge Rolebase in deinem Assistenten als Konnektor hinzu und folge dabei den Schritten auf der Seite [MCP-Konnektor](/de/docs/mcp) für [Claude](/de/docs/mcp#claude), [ChatGPT](/de/docs/mcp#chatgpt) oder [Mistral Vibe](/de/docs/mcp#mistral-vibe).
+3. Prüfe in einer neuen Unterhaltung, ob der Rolebase-Konnektor aktiviert ist.
+
+<Callout type="tip" title="Du arbeitest im Terminal?">
+  Coding-Agents wie Claude Code, Codex, Cursor oder VS Code können statt des
+  Konnektoren den [Rolebase-Skill](/de/developers/skill) nutzen. Er ruft die
+  Rolebase-API direkt mit deinem API-Schlüssel auf, und alles in diesem
+  Leitfaden funktioniert genauso.
+</Callout>
+
+## Schritt 2: Deine Organisation erkunden
+
+Beginne mit einfachen Fragen, um zu prüfen, ob alles funktioniert, und um zu sehen, was der Assistent versteht:
+
+- „Welche Rolebase-Organisationen habe ich?“
+- „Beschreibe das Organigramm der Organisation Acme.“
+- „Wer hat die Rolle Moderator in Produkt inne?“
+- „Welche Rollen haben kein zugewiesenes Mitglied?“
+- „Welche Rollen habe ich, und was sind ihre Verantwortlichkeiten?“
+
+Wenn du Mitglied mehrerer Organisationen bist, fragt der Assistent, mit welcher er arbeiten soll. Du kannst sie auch gleich in deiner ersten Frage nennen.
+
+## Schritt 3: Die Arbeit vorbereiten und nachverfolgen
+
+Der Assistent verknüpft die Daten aus Rolebase, um dir Zeit zu sparen:
+
+- „Bereite die Agenda unseres nächsten Team-Meetings anhand der offenen Diskussionen vor.“
+- „Fasse die Entscheidungen dieses Monats zusammen.“
+- „Liste die überfälligen Aufgaben auf, nach Mitglied.“
+- „Was wurde im letzten Produkt-Meeting besprochen?“
+
+## Schritt 4: Deine Organisation weiterentwickeln
+
+Du kannst auch Änderungen anfragen:
+
+- „Erstelle eine Aufgabe für Marie: den Quartalsbericht bis Freitag verschicken.“
+- „Füge unter Marketing eine Rolle Kommunikation hinzu, mit diesem Zweck: unsere Arbeit bekannt machen.“
+- „Weise Paul der Rolle Support zu.“
+
+Vor jeder Änderung beschreibt der Assistent, was er vorhat, und wartet auf dein Okay. Dein Assistent bittet dich außerdem, jede Nutzung von Rolebase zu genehmigen, es sei denn, du erlaubst sie dauerhaft.
+
+<Callout type="info" title="Deine Berechtigungen gelten">
+  Der Assistent handelt mit deinen eigenen Rechten: Er sieht und ändert genau das,
+  was du in Rolebase sehen und ändern kannst. In einer Organisation mit dem
+  strikten [Governance-Modus](/de/docs/governance-modes) laufen Strukturänderungen
+  über Vorschläge, für den Assistenten genauso wie für dich.
+</Callout>
+
+## Bewährte Vorgehensweisen
+
+- **Sei konkret.** Nenne die betroffene Organisation, Rolle oder Person, dann kommt der Assistent direkt auf den Punkt.
+- **Prüfe in Rolebase.** Öffne nach einer wichtigen Änderung das Organigramm oder die betroffene Seite, um das Ergebnis zu sehen.
+- **Ein Schlüssel pro Assistent.** Wenn du mehrere Assistenten nutzt, erstelle für jeden einen eigenen Schlüssel, damit du einen widerrufen kannst, ohne die anderen zu beeinträchtigen.
+
+## Datenschutz
+
+Die Daten, die der Assistent liest, werden an seinen Anbieter gesendet (Anthropic für Claude, OpenAI für ChatGPT, Mistral AI für Mistral Vibe) und gemäß den Bedingungen dieses Anbieters verarbeitet. Mistral AI ist ein französisches Unternehmen. Du kannst den Zugriff jederzeit beenden, indem du den API-Schlüssel unter **Mein Konto > API-Schlüssel** löschst.
+
+## Wie geht es weiter?
+
+- [Richte den MCP-Konnektor](/de/docs/mcp) in einem anderen Assistenten ein.
+- Für Entwickler: Verbinde Claude Code, Codex, Cursor oder VS Code über den [MCP-Server](/de/developers/mcp) oder den [Rolebase-Skill](/de/developers/skill).
+- [Halte dein erstes Meeting ab](/de/guides/run-your-first-meeting) mit der Agenda, die dein Assistent vorbereitet hat.

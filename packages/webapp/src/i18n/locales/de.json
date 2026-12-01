@@ -1,0 +1,2211 @@
+{
+  "ActionsMenu": {
+    "label": "Aktionen"
+  },
+  "ActivityDeleteModal": {
+    "heading": "Nachricht löschen",
+    "info1": "Bist du sicher, dass du diese Nachricht löschen möchtest?",
+    "info2": "Kein Widerruf möglich!"
+  },
+  "ActivityPollModal": {
+    "headingEdit": "Umfrage-Einstellungen",
+    "headingCreate": "Umfrage hinzufügen",
+    "help": "Nutze eine Umfrage, um subjektive Meinungen zu sammeln. Für eine gemeinsame Entscheidung nutze stattdessen eine \"Entscheidung\" oder \"Wahl\".",
+    "resetNeeded": "Diese Umfrage wurde bereits beantwortet. Du kannst sie nur ändern, wenn du die Antworten löschst",
+    "resetBtn": "Antworten löschen",
+    "question": "Frage",
+    "questionPlaceholder": "Wer, was, wo, wann?",
+    "choices": "Antwortmöglichkeiten",
+    "choicePlacholder": "Antwort Nr. {{n}}",
+    "addChoice": "Antwortmöglichkeit hinzufügen",
+    "options": "Optionen",
+    "multiple": "Mehrere Antworten",
+    "minAnswers": "Mindestanzahl auszuwählender Antworten",
+    "maxAnswers": "Höchstanzahl auszuwählender Antworten",
+    "points": "Zu verteilende Punkte",
+    "canAddChoices": "Teilnehmende dürfen Antwortmöglichkeiten hinzufügen",
+    "anonymous": "Anonyme Antworten",
+    "randomize": "Antworten in zufälliger Reihenfolge anzeigen",
+    "hideUntilEnd": "Ergebnisse bis zum Abschluss ausblenden",
+    "endWhenAllVoted": "Schließen, wenn alle Teilnehmenden abgestimmt haben",
+    "endDate": "Abschlussdatum"
+  },
+  "APICard": {
+    "description": "Greife über unsere GraphQL-API auf alles in Rolebase zu und bearbeite es. Erstelle API-Schlüssel, um deine Anfragen zu authentifizieren.",
+    "empty": "Du hast noch keine API-Schlüssel.",
+    "colName": "Name",
+    "colKey": "Schlüssel",
+    "keyNamePlaceholder": "Name des API-Schlüssels...",
+    "createKey": "API-Schlüssel erstellen",
+    "createSuccess": "API-Schlüssel erstellt",
+    "viewDocs": "API-Dokumentation ansehen"
+  },
+  "APIKeyRow": {
+    "deleteConfirm": "Bist du sicher, dass du den API-Schlüssel {{name}} löschen möchtest?",
+    "deleteSuccess": "API-Schlüssel gelöscht",
+    "renameSuccess": "API-Schlüssel umbenannt",
+    "copyToast": "API-Schlüssel in die Zwischenablage kopiert"
+  },
+  "McpPage": {
+    "description": "Verbinde einen KI-Assistenten wie Claude, ChatGPT oder Mistral Vibe oder ein Entwicklungstool wie Claude Code oder Cursor über den MCP-Server mit Rolebase. Der Assistent kann dann deine Organisationen mit deinen Berechtigungen lesen und aktualisieren.",
+    "viewDocs": "Dokumentation des MCP-Konnektors ansehen",
+    "devDocs": "MCP-Server-Dokumentation für Entwickler",
+    "apiKey": "API-Schlüssel",
+    "keyHelp": "Die folgenden Snippets verwenden diesen Schlüssel. Er gibt in deinem Namen Zugriff auf Rolebase: Erstelle für jeden Assistenten einen eigenen Schlüssel, damit du ihn einzeln löschen kannst.",
+    "noKey": "Der Assistent authentifiziert sich mit einem API-Schlüssel. Du hast noch keinen.",
+    "createKey": "API-Schlüssel erstellen",
+    "newKeyName": "MCP",
+    "keyPlaceholder": "<dein-api-schluessel>",
+    "serverUrl": "Server-URL",
+    "urlWithKey": "Server-URL mit deinem API-Schlüssel",
+    "keyInUrlWarning": "Diese URL enthält deinen API-Schlüssel: Wer sie hat, kann in deinem Namen in Rolebase handeln. Teile sie mit niemandem.",
+    "command": "Befehl zum Ausführen in einem Terminal",
+    "codexConfig": "Zu ~/.codex/config.toml hinzufügen",
+    "codexEnv": "Umgebungsvariable setzen",
+    "cursorConfig": "Zu ~/.cursor/mcp.json hinzufügen (oder .cursor/mcp.json in einem Projekt)",
+    "vscodeConfig": "Zu mcp.json hinzufügen (Befehlspalette > MCP: Open User Configuration)",
+    "copied": "In die Zwischenablage kopiert",
+    "clients": {
+      "claude": {
+        "steps": [
+          "Öffne in Claude <a>Plugins</a>, klicke auf <b>Hinzufügen</b> und füge dann einen benutzerdefinierten Konnektor hinzu.",
+          "Nenne ihn \"Rolebase\" und füge die Server-URL ein.",
+          "Wähle unter <b>Authentifizierung</b> die Option <b>Keine Anmeldung</b>.",
+          "Wähle unter <b>Anfrage-Header</b> <code>x-api-key</code> und füge deinen API-Schlüssel als Wert ein.",
+          "Klicke auf <b>Hinzufügen</b>."
+        ],
+        "note": "Bei Claude Team und Enterprise gilt der von einem Inhaber hinzugefügte Konnektor für alle Mitglieder, die dann mit dem Konto dieses Inhabers in Rolebase handeln würden."
+      },
+      "chatgpt": {
+        "steps": [
+          "Öffne in ChatGPT im Web die <b>Einstellungen</b> und dann <b>Apps</b> (bei manchen Konten <b>Konnektoren</b> genannt).",
+          "Aktiviere in den erweiterten Einstellungen den <b>Entwicklermodus</b>, falls ChatGPT danach fragt.",
+          "Erstelle eine App: Nenne sie \"Rolebase\", füge die URL unten ein und wähle <b>Keine Authentifizierung</b>.",
+          "Aktiviere in einer Unterhaltung die Rolebase-App über das Menü <b>+</b>."
+        ],
+        "note": "ChatGPT akzeptiert nur Konnektoren ohne Authentifizierung oder mit OAuth-Anmeldung, daher steht der API-Schlüssel in der URL. Eigene Apps sind in den kostenpflichtigen ChatGPT-Tarifen verfügbar."
+      },
+      "mistral": {
+        "steps": [
+          "Öffne die Seite <b>Konnektoren</b> und füge über den Tab <b>Benutzerdefinierter MCP-Konnektor</b> einen Konnektor hinzu.",
+          "Nenne ihn <code>rolebase</code>, füge die Server-URL ein und klicke dann auf <b>Verbinden</b>.",
+          "Wenn Mistral Vibe nach der Authentifizierung fragt, wähle die Option Bearer-Token und füge deinen API-Schlüssel ein."
+        ]
+      },
+      "codex": {
+        "steps": [
+          "Füge den Server zu <code>~/.codex/config.toml</code> hinzu. Die Datei wird von der Codex CLI, der IDE-Erweiterung und der Desktop-App gemeinsam genutzt.",
+          "Setze die Umgebungsvariable <code>ROLEBASE_API_KEY</code>, zum Beispiel in deinem Shell-Profil."
+        ]
+      },
+      "vscode": {
+        "steps": [
+          "Führe in der Befehlspalette <b>MCP: Open User Configuration</b> aus oder erstelle <code>.vscode/mcp.json</code> in einem Projekt.",
+          "Füge diese Konfiguration hinzu. Die Datei enthält kein Geheimnis.",
+          "Beim ersten Start des Servers fragt VS Code nach dem Schlüssel: Füge deinen API-Schlüssel ein."
+        ]
+      }
+    }
+  },
+  "AppCalendarOrgSelect": {
+    "placeholder": "Meetings synchronisieren",
+    "remove": "Synchronisierung beenden",
+    "confirmSyncHeading": "Meetings synchronisieren",
+    "confirmSyncInfo": "Bist du sicher, dass du Meetings mit deinem Kalender synchronisieren möchtest?",
+    "confirmSyncButton": "Synchronisieren",
+    "confirmStopHeading": "Meeting-Synchronisierung beenden",
+    "confirmStopInfo": "Bist du sicher, dass du die Synchronisierung von Meetings mit deinem Kalender beenden möchtest?",
+    "confirmStopButton": "Synchronisierung beenden"
+  },
+  "AppCard": {
+    "install": "Verbinden",
+    "uninstall": "Trennen",
+    "readonly": "Nur Lesen",
+    "apps": {
+      "Office365": {
+        "title": "Outlook-Kalender",
+        "description": "Synchronisiere deinen Rolebase-Kalender mit Outlook / Office 365 / Teams Calendar.",
+        "descriptionInstalled": "Wähle aus, welche Kalender für die Verfügbarkeitsprüfung genutzt werden und mit welchem Kalender deine Meetings synchronisiert werden."
+      },
+      "GoogleCalendar": {
+        "title": "Google Calendar",
+        "description": "Synchronisiere deinen Rolebase-Kalender mit Google Calendar. Diese App entspricht der <a href=\"https://developers.google.com/terms/api-services-user-data-policy\">Google API Services User Data Policy</a>, einschließlich der Limited-Use-Anforderungen.",
+        "descriptionInstalled": "Wähle aus, welche Kalender für die Verfügbarkeitsprüfung genutzt werden und mit welchem Kalender deine Meetings synchronisiert werden."
+      }
+    }
+  },
+  "AppsPage": {
+    "heading": "Integrationen",
+    "apiInfo": "Suchst du die GraphQL-API und deine API-Schlüssel?",
+    "apiLink": "Zur API-Seite"
+  },
+  "AuthProvider": {
+    "emailVerified": "Deine E-Mail-Adresse ist bestätigt, danke!",
+    "emailChanged": "Deine neue E-Mail-Adresse ist bestätigt"
+  },
+  "BaseRoleCreateModal": {
+    "heading": "Basisrolle erstellen"
+  },
+  "BaseRolesPanel": {
+    "heading": "Basisrollen der Organisation",
+    "info": "Basisrollen sind vordefinierte Rollen, die an mehreren Stellen im Organigramm verwendet werden können.",
+    "empty": "Keine Basisrollen",
+    "create": "Basisrolle erstellen"
+  },
+  "ChangeEmailModal": {
+    "heading": "E-Mail-Adresse ändern",
+    "email": "Neue E-Mail-Adresse",
+    "description": "An diese Adresse wird ein Bestätigungslink gesendet. Sie ersetzt die aktuelle, sobald du darauf klickst.",
+    "toastSuccess": "Bestätigungslink an {{email}} gesendet"
+  },
+  "CircleAndMemberFilters": {
+    "circle": "Rolle",
+    "member": "Mitglied"
+  },
+  "CircleContent": {
+    "notFound": "Rolle nicht gefunden",
+    "tabRole": "Rolle",
+    "tabNews": "Neuigkeiten",
+    "tabThreads": "Diskussionen",
+    "tabMeetings": "Meetings",
+    "tabTasks": "Aufgaben",
+    "tabDecisions": "Entscheidungen"
+  },
+  "CircleCopyModal": {
+    "heading": "Rolle duplizieren",
+    "label": "Die Rolle {{name}} duplizieren nach:",
+    "noTarget": "Es gibt keine Rolle, in die du diese Rolle duplizieren kannst.",
+    "submit": "Duplizieren",
+    "toast": "Rolle {{name}} nach {{parent}} dupliziert",
+    "dragHint": "Im Organigramm kannst du eine Rolle auch duplizieren, indem du sie bei gedrückten Tasten <kbd>{{key}}</kbd> und <kbd>⇧</kbd> in eine andere Rolle ziehst."
+  },
+  "CircleDecisions": {
+    "create": "Entscheidung erstellen",
+    "empty": "Noch keine Entscheidung"
+  },
+  "CircleDeleteModal": {
+    "heading": "Rolle archivieren",
+    "info": "Bist du sicher, dass du die Rolle <b>{{name}}</b> archivieren möchtest? Ihre Unterrollen, Mitglieder, eingeladenen Rollen, Meetings, Diskussionen, Aufgaben und Entscheidungen werden mit ihr archiviert.",
+    "restoreNote": "Nichts geht verloren: Du kannst die Rolle und alles damit Archivierte jederzeit aus dem Verlauf wiederherstellen.",
+    "toast": "Rolle \"{{name}}\" archiviert",
+    "confirmButton": "{{name}} archivieren",
+    "recurringMeetings": "{{count}} wiederkehrende Meetings",
+    "recurringMeetings_one": "1 wiederkehrendes Meeting",
+    "entities": "Diese Rolle und ihre Unterrollen enthalten Elemente, die mit ihr archiviert werden:",
+    "threads": "{{count}} Diskussionen",
+    "threads_one": "1 Diskussion",
+    "meetings": "{{count}} Meetings",
+    "meetings_one": "1 Meeting",
+    "tasks": "{{count}} Aufgaben",
+    "tasks_one": "1 Aufgabe",
+    "decisions": "{{count}} Entscheidungen",
+    "decisions_one": "1 Entscheidung"
+  },
+  "MakeBaseRoleModal": {
+    "heading": "In eine Basisrolle umwandeln",
+    "info": "Die Rolle <b>{{name}}</b> wird zu einer Basisrolle: einer gemeinsamen Definition, die du überall im Organigramm wiederverwenden kannst.",
+    "consequence1": "Die Rolle erscheint in der Liste der Basisrollen und kann zu anderen Rollen hinzugefügt werden.",
+    "consequence2": "Änderungen an ihr aktualisieren jede Stelle, an der sie verwendet wird.",
+    "consequence3": "Nur Inhaber der Organisation können eine Basisrolle bearbeiten.",
+    "confirmButton": "In Basisrolle umwandeln",
+    "toast": "\"{{name}}\" ist jetzt eine Basisrolle"
+  },
+  "SeparateBaseRoleModal": {
+    "heading": "Von der Basisrolle trennen",
+    "info": "<b>{{name}}</b> ist eine Basisrolle, die im gesamten Organigramm geteilt wird. Durch das Trennen erhält diese Rolle eine eigene, unabhängige Kopie.",
+    "consequence1": "Diese Rolle behält ihren aktuellen Inhalt, teilt ihn aber nicht mehr mit der Basisrolle.",
+    "consequence2": "Künftige Änderungen an der Basisrolle wirken sich nicht mehr auf diese Rolle aus.",
+    "consequence3": "Andere Rollen, die die Basisrolle verwenden, sind nicht betroffen.",
+    "irreversible": "Das Trennen ist dauerhaft: Du kannst diese Rolle anschließend nicht wieder mit der Basisrolle verbinden.",
+    "confirmButton": "Trennen",
+    "toast": "\"{{name}}\" von der Basisrolle getrennt"
+  },
+  "CircleExportPage": {
+    "heading": "Bild exportieren",
+    "download": "Als PNG herunterladen"
+  },
+  "ExportPage": {
+    "heading": "Export",
+    "description": "Exportiere die Daten deiner Organisation. Wähle ein Format und die Entitäten, die du einschließen möchtest.",
+    "format": "Format",
+    "entities": "Zu exportierende Entitäten",
+    "button": "Exportieren",
+    "toastSuccess": "Export heruntergeladen!",
+    "toastError": "Beim Export ist ein Fehler aufgetreten.",
+    "entity": {
+      "members": "Mitglieder",
+      "orgChart": "Organigramm (Rollen, Kreise, Zuweisungen)",
+      "decisions": "Entscheidungen",
+      "tasks": "Aufgaben",
+      "threads": "Diskussionen",
+      "meetings": "Meetings"
+    }
+  },
+  "CircleFormController": {
+    "label": "Rolle"
+  },
+  "CircleMeetings": {
+    "create": "Meeting erstellen",
+    "recurring": "Wiederkehrende Meetings"
+  },
+  "CircleLinkDeleteModal": {
+    "heading": "Rolleneinladung entfernen",
+    "info": "Bist du sicher, dass du die Einladung der Rolle <b>{{invitedRole}}</b> aus der Rolle <b>{{role}}</b> entfernen möchtest?"
+  },
+  "CircleMemberDeleteModal": {
+    "heading": "Rolle eines Mitglieds entfernen",
+    "info": "Bist du sicher, dass du die Rolle <b>{{role}}</b> vom Mitglied <b>{{member}}</b> entfernen möchtest?"
+  },
+  "CircleMoveModal": {
+    "heading": "Rolle verschieben",
+    "label": "Die Rolle {{name}} verschieben nach:",
+    "noTarget": "Es gibt keine Rolle, in die du diese Rolle verschieben kannst.",
+    "submit": "Verschieben",
+    "toast": "Rolle {{name}} nach {{parent}} verschoben",
+    "dragHint": "Im Organigramm kannst du eine Rolle auch verschieben, indem du sie bei gedrückter <kbd>{{key}}</kbd>-Taste in eine andere Rolle ziehst."
+  },
+  "CircleNews": {
+    "empty": "Die neuesten Aktivitäten erscheinen hier: neue Diskussionen, abgeschlossene Meetings, getroffene Entscheidungen usw."
+  },
+  "CirclePrivacy": {
+    "tooltip": "Sicherheit",
+    "role": "Wer kann die Rolle {{role}} ändern:",
+    "role_members": "Wer kann die Rolle {{role}} und ihre Mitglieder ändern:",
+    "roleAndSubRoles": "Wer kann die Rolle {{role}} und ihre Unterrollen ändern:",
+    "subRoles": "Wer kann Unterrollen ändern:",
+    "subRoles_members": "Wer kann Unterrollen und Mitglieder ändern:",
+    "roleOwner": "Inhaber",
+    "strictExplanation": "Diese Rolle ist durch strikte Governance geschützt. Änderungen laufen über einen Vorschlag.",
+    "createProposal": "Vorschlag erstellen",
+    "whoCanAssignMembers": "Wer kann Mitglieder zuweisen:"
+  },
+  "CircleRole": {
+    "archived": "Diese Rolle ist archiviert.",
+    "restore": "Wiederherstellen",
+    "purpose": "Zweck",
+    "purposePlaceholder": "Zweck, den sie verfolgt...",
+    "domain": "Domäne",
+    "domainPlaceholder": "Was nur sie tun kann...",
+    "accountabilities": "Verantwortlichkeiten",
+    "accountabilitiesPlaceholder": "Was sie tun soll...",
+    "checklist": "Checkliste",
+    "checklistPlaceholder": "Liste wiederkehrender Aktionen...",
+    "indicators": "Indikatoren",
+    "indicatorsPlaceholder": "Liste der Indikatoren...",
+    "notes": "Notizen",
+    "notesPlaceholder": "Notizen, Links...",
+    "representCircle": "Vertritt Rolle <link />",
+    "representInCircle": "in Rolle <link />",
+    "generate": "Automatisch ausfüllen"
+  },
+  "CircleRoleMembers": {
+    "labelSingleMember": "Besetzt von",
+    "labelMultiMembers": "Mitglieder"
+  },
+  "CircleRoleSubCircles": {
+    "roles": "Rollen",
+    "addRole": "Rolle erstellen",
+    "addRepresentative": "Vertreter hinzufügen",
+    "inviteRole": "Rolle einladen",
+    "linkTooltip": "Eingeladene Rolle",
+    "removeLink": "Eingeladene Rolle entfernen"
+  },
+  "CircleRoleLinkParents": {
+    "title": "Nimmt teil an"
+  },
+  "CircleRoleNoRights": {
+    "heading": "Vorbehaltene Änderungen",
+    "baseText": "Die Rolle {{role}} ist eine Basisrolle: Ihre Konfiguration wird von jeder Rolle geteilt, die sie verwendet, daher können nur die Inhaber der Organisation sie bearbeiten.",
+    "baseSeparate": "Um diese Rolle hier anzupassen, trenne sie über das Aktionsmenü von der Basisrolle.",
+    "actionsText": "Um {{actions}}, frage die Mitglieder, die das Recht haben, oder reiche einen Vorschlag bei den Teilnehmenden der Rolle ein.",
+    "actionRole": "die Rolle zu bearbeiten",
+    "actionSubRoles": "Unterrollen zu verwalten",
+    "actionMembers": "Mitglieder zuzuweisen",
+    "seeWhoCanEdit": "Klicke auf das Schloss oben rechts, um zu sehen, wer direkt bearbeiten kann.",
+    "createProposal": "Vorschlag erstellen"
+  },
+  "CirclesPage": {
+    "title": "Organigramm von {{org}}",
+    "empty": "Dein Organigramm ist momentan leer.",
+    "clickCircle": "Klicke auf den Kreis, um eine Rolle oder ein Mitglied hinzuzufügen."
+  },
+  "CirclePickerModal": {
+    "selectBtn": "Auswählen"
+  },
+  "CirclesSharePanel": {
+    "heading": "Organigramm teilen",
+    "enable": "Teilen aktivieren",
+    "enableHelp": "Durch das Teilen wird eine öffentliche Seite deines Organigramms veröffentlicht, die jede Person mit dem Link ohne Rolebase-Konto lesen kann und die sich in deine Website einbetten lässt.",
+    "headingPublished": "Veröffentlichungseinstellungen",
+    "shareMembers": "Mitglieder veröffentlichen",
+    "shareMembersHelp": "Nur Namen und Fotos. Gilt für alle deine Links.",
+    "headingLink": "Link-Einstellungen",
+    "headingLinkHelp": "Diese Einstellungen sind Teil der Adresse unten. Du kannst mehrere Links mit unterschiedlichen Einstellungen erstellen.",
+    "zoom": "Zoom und Mausbewegung aktivieren",
+    "transparent": "Transparenter Hintergrund",
+    "link": "Link zum Teilen",
+    "embed": "iframe-Code zum Einbetten"
+  },
+  "CircleTasks": {
+    "create": "Aufgabe erstellen"
+  },
+  "CircleThreads": {
+    "create": "Diskussion erstellen",
+    "empty": "Noch keine Diskussion"
+  },
+  "CirclesGraphOptions": {
+    "settings": "Einstellungen",
+    "baseRoles": "Basisrollen",
+    "vacantRoles": "Unbesetzte Rollen",
+    "logs": "Verlauf",
+    "share": "Teilen"
+  },
+  "GraphActions": {
+    "noPermission": "Du hast keine Berechtigung dafür",
+    "singleMemberFull": "Diese Rolle kann nur ein Mitglied haben"
+  },
+  "CircleWithLeaderItem": {
+    "linkTooltip": "Die Rolle {{role}} vertreten"
+  },
+  "ColorController": {
+    "paletteTooltip": "Häufig verwendete Farben"
+  },
+  "CurrentUserModal": {
+    "heading": "Meine Zugangsdaten",
+    "name": "Vor- und Nachname",
+    "phone": "Telefonnummer",
+    "email": "E-Mail",
+    "emailPlaceholder": "E-Mail-Adresse...",
+    "password": "Passwort ändern",
+    "passwordPlaceholder": "Neues Passwort...",
+    "toastSuccess": "Informationen aktualisiert"
+  },
+  "UserNamePage": {
+    "heading": "Willkommen! Wie heißt du?",
+    "name": "Vor- und Nachname",
+    "submit": "Weiter"
+  },
+  "DashboardMyInfosItem": {
+    "footer": "Mehr anzeigen"
+  },
+  "DashboardHomeNote": {
+    "title": "Startnotiz",
+    "placeholder": "Füge eine Notiz für die Mitglieder deiner Organisation hinzu…"
+  },
+  "DashboardMyRoles": {
+    "title": "Meine Rollen"
+  },
+  "DashboardMyMeetings": {
+    "title": "Meine nächsten Meetings",
+    "add": "Neues Meeting"
+  },
+  "DashboardMyThreads": {
+    "title": "Meine Diskussionen",
+    "add": "Neue Diskussion",
+    "empty": "Keine Diskussion."
+  },
+  "DashboardMyTasks": {
+    "title": "Meine Aufgaben",
+    "add": "Neue Aufgabe"
+  },
+  "DashboardNews": {
+    "heading": "Neuigkeiten",
+    "empty": "Die neuesten Aktivitäten von {{org}} erscheinen hier: neue Diskussionen, abgeschlossene Meetings, getroffene Entscheidungen usw.",
+    "circle": "Rolle",
+    "type": "Typ"
+  },
+  "DashboardNewsDecision": {
+    "action": "<author /> hat eine Entscheidung erfasst"
+  },
+  "DashboardNewsMeeting": {
+    "action": "Ein Meeting hat stattgefunden"
+  },
+  "DashboardNewsThread": {
+    "action": "<author /> hat eine Diskussion gestartet"
+  },
+  "DashboardOrgChart": {
+    "empty": "Dein Organigramm ist derzeit leer.",
+    "edit": "Organigramm bearbeiten"
+  },
+  "DashboardPage": {
+    "title": "Start",
+    "heading": "Hallo {{firstName}}"
+  },
+  "DecisionContent": {
+    "heading": "Entscheidung",
+    "changes": "Organigramm-Änderungen",
+    "private": "Private Entscheidung: Nur Teilnehmende von {{role}} können die Entscheidung sehen."
+  },
+  "DecisionItem": {
+    "open": "Entscheidung öffnen"
+  },
+  "DecisionDeleteModal": {
+    "heading": "Entscheidung löschen",
+    "info": "Bist du sicher, dass du die Entscheidung <b>{{name}}</b> löschen möchtest?"
+  },
+  "DecisionEditModal": {
+    "headingEdit": "Entscheidung bearbeiten",
+    "headingCreate": "Neue Entscheidung",
+    "title": "Entscheidung",
+    "titlePlaceholder": "Was hast du entschieden?",
+    "description": "Beschreibung",
+    "descriptionPlaceholder": "Warum hast du diese Entscheidung getroffen?",
+    "private": "Private Entscheidung",
+    "privateHelp": "Nur Teilnehmende von {{role}} können die Entscheidung sehen.",
+    "privateNotAllowed": "Du musst an {{role}} teilnehmen, um die Entscheidung privat zu machen."
+  },
+  "DurationSelect": {
+    "min": "Min / Woche",
+    "hours": "Stunden / Woche"
+  },
+  "GraphViewsSelect": {
+    "Circles": "Kreise",
+    "Circles_desc": "Zeigt jede Rolle verschachtelt in ihrer übergeordneten Rolle, mit den Mitgliedern, die sie besetzen. Die Größe jedes Kreises hängt von der Anzahl der Rollen und Mitglieder ab, die er enthält.",
+    "Tree": "Hierarchischer Baum",
+    "Tree_desc": "Zeigt die Rollen als Organigramm aus Karten von oben nach unten, mit den Mitgliedern, die sie besetzen.",
+    "Members": "Fotoverzeichnis",
+    "Members_desc": "Zeigt alle Mitglieder der Organisation auf einen Blick, ohne die Rollen.",
+    "folded": "Eingeklappt",
+    "folded_desc": "Zeigt nur die ausgewählte Rolle, ihre übergeordneten Rollen und deren direkte Rollen, statt der gesamten Organisation.",
+    "foldedLabel": "{{view}} (eingeklappt)",
+    "members": "Mitglieder anzeigen",
+    "members_desc": "Zeigt die Mitglieder, die jede Rolle besetzen. Deaktiviere die Option, um nur die Rollen anzuzeigen."
+  },
+  "LangModal": {
+    "heading": "Sprache"
+  },
+  "LogCancelModal": {
+    "heading": "Aktion rückgängig machen",
+    "hadChanges": "Die Daten haben sich seit dieser Aktion geändert. Du verlierst möglicherweise neuere Änderungen, wenn du diese Aktion rückgängig machst.",
+    "acceptCheckbox": "Ich verstehe, dass ich Änderungen verlieren kann",
+    "showChanges": "Änderungen anzeigen",
+    "cancel": "Diese Aktion rückgängig machen",
+    "toastSuccess": "Aktion rückgängig gemacht"
+  },
+  "LogCancelText": {
+    "canceled": "hat die Aktion rückgängig gemacht:"
+  },
+  "LogItem": {
+    "open": "Anzeigen / Rückgängig machen"
+  },
+  "LogText": {
+    "circleRoot": "die Wurzel",
+    "CircleCreate": "<author /> hat die Rolle <circle /> in <parentCircle /> erstellt",
+    "CircleMove": "<author /> hat die Rolle <circle /> nach <parentCircle /> verschoben",
+    "CircleCopy": "<author /> hat die Rolle <circle /> nach <parentCircle /> kopiert",
+    "CircleArchive": "<author /> hat die Rolle <circle /> archiviert",
+    "CircleMemberAdd": "<author /> hat <member /> zur Rolle <circle /> hinzugefügt",
+    "CircleMemberRemove": "<author /> hat <member /> aus der Rolle <circle /> entfernt",
+    "CircleLinkAdd": "<author /> hat die Rolle <invitedCircle /> in die Rolle <circle /> eingeladen",
+    "CircleLinkRemove": "<author /> hat die Einladung der Rolle <invitedCircle /> aus der Rolle <circle /> entfernt",
+    "RoleCreate": "<author /> hat die Rolle <role /> erstellt",
+    "RoleUpdate": "<author /> hat die Rolle <role /> geändert",
+    "RoleArchive": "<author /> hat die Rolle <role /> archiviert",
+    "MemberCreate": "<author /> hat das Mitglied <member /> erstellt",
+    "MemberUpdate": "<author /> hat das Mitglied <member /> geändert",
+    "MemberArchive": "<author /> hat das Mitglied <member /> archiviert",
+    "TaskCreate": "<author /> hat die Aufgabe <task /> erstellt",
+    "TaskUpdate": "<author /> hat die Aufgabe <task /> geändert",
+    "TaskStatusUpdate": "<author /> hat die Aufgabe <task /> als <status /> markiert",
+    "ThreadStatusUpdate": "<author /> hat die Diskussion <task /> von <prevStatus /> zu <status /> geändert",
+    "TaskArchive": "<author /> hat die Aufgabe <task /> archiviert",
+    "DecisionCreate": "<author /> hat die Entscheidung <decision /> erstellt",
+    "DecisionUpdate": "<author /> hat die Entscheidung <decision /> geändert",
+    "DecisionArchive": "<author /> hat die Entscheidung <decision /> archiviert"
+  },
+  "LoginForm": {
+    "heading": "Anmelden",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "resetPassword": "Passwort vergessen?",
+    "submit": "Anmelden",
+    "signup": "Konto erstellen"
+  },
+  "OtpForm": {
+    "heading": "Wo autonome Teams zusammenkommen, um Großartiges zu leisten",
+    "subheading": "Melde dich an oder erstelle dein kostenloses Konto",
+    "email": "E-Mail",
+    "emailPlaceholder": "Gib deine E-Mail-Adresse ein...",
+    "submit": "Weiter",
+    "terms": "Indem du fortfährst, bestätigst du, dass du {{termsAndPrivacy}} verstanden und akzeptiert hast",
+    "codeHeading": "Wir haben einen 6-stelligen Code an {{email}} gesendet",
+    "codeDescription": "Gib deinen Code ein",
+    "notReceived": "Nichts erhalten? Prüfe deinen Spam-Ordner oder fordere einen neuen Code an.",
+    "resend": "Code erneut senden",
+    "resendIn_one": "Code in {{count}} Sekunde erneut senden",
+    "resendIn_other": "Code in {{count}} Sekunden erneut senden",
+    "resent": "Neuer Code an {{email}} gesendet. Er ersetzt den vorherigen.",
+    "changeEmail": "Adresse ändern",
+    "invalidDomain": "Diese Domain empfängt keine E-Mails. Prüfe die Adresse.",
+    "disposableDomain": "Temporäre E-Mail-Adressen werden nicht akzeptiert. Verwende deine geschäftliche oder private Adresse.",
+    "bounced": "Wir konnten den Code nicht an {{email}} zustellen. Prüfe die Adresse oder verwende eine andere.",
+    "invalidCode": "Falscher oder abgelaufener Code. Prüfe die letzte E-Mail, die du erhalten hast, oder fordere einen neuen Code an."
+  },
+  "AuthPage": {
+    "loginWithPassword": "Mit Passwort anmelden",
+    "loginWithOtp": "Mit Code anmelden",
+    "createAccount": "Konto erstellen",
+    "haveAccount": "Hast du bereits ein Konto?",
+    "invitationInfo": "Du wurdest eingeladen, {{orgName}} beizutreten. Melde dich an oder registriere dich mit deiner E-Mail-Adresse, um die Einladung anzunehmen."
+  },
+  "LogsList": {
+    "empty": "Keine Aktion"
+  },
+  "LogsContent": {
+    "heading": "Verlauf"
+  },
+  "MeetingActionsMenu": {
+    "edit": "Einstellungen",
+    "forceEdit": "Bericht bearbeiten",
+    "cancelStart": "Start abbrechen",
+    "restart": "Neu starten"
+  },
+  "MeetingAlertEnded": {
+    "stop": "Speichern und Bearbeitung verlassen"
+  },
+  "MeetingAlertNotStarted": {
+    "start": "Starten",
+    "toastStarted": "Meeting gestartet!",
+    "future": "Das Meeting kann am <date>{{date}}</date> gestartet werden",
+    "past": "Das Meeting hätte am <date>{{date}}</date> starten sollen"
+  },
+  "MeetingAttendees": {
+    "maybe": "Vielleicht",
+    "absent": "Abwesend",
+    "present": "Anwesend",
+    "add": "Mitglied einladen",
+    "confirmRemove": "Bist du sicher, dass du diese teilnehmende Person aus dem Meeting entfernen möchtest?"
+  },
+  "MeetingContainer": {
+    "title": "Meeting {{title}} - {{circle}}"
+  },
+  "MeetingContent": {
+    "videoConf": "Videokonferenz beitreten",
+    "notInvited": "Du bist nicht zu diesem Meeting eingeladen. Bitte eine teilnehmende Person, dich einzuladen, wenn du teilnehmen möchtest.",
+    "archived": "Dieses Meeting wurde gelöscht. Du kannst es über das Menü oben rechts wiederherstellen.",
+    "logs": "Aktionen während des Meetings"
+  },
+  "MeetingContentEmpty": {
+    "new": "Neuen Bericht vorbereiten",
+    "copy": "Vorheriges Meeting kopieren",
+    "or": "oder"
+  },
+  "MeetingHeader": {
+    "heading": "Meeting {{title}}",
+    "started": "Gestartet",
+    "ended": "Beendet",
+    "private": "Privates Meeting: Nur Teilnehmende von {{role}} und zusätzliche Gäste können das Meeting sehen."
+  },
+  "MeetingEditModal": {
+    "headingEdit": "Meeting-Einstellungen",
+    "headingCreate": "Neues Meeting",
+    "duplicateInfo": "Der Bericht des duplizierten Meetings wird in diesem neuen Meeting übernommen.",
+    "title": "Titel",
+    "titlePrefix": "Meeting",
+    "titlePlaceholder": "Titel...",
+    "start": "Beginn",
+    "duration": "Dauer",
+    "durationSuffix": "Minuten",
+    "recurrence": "Wiederholung",
+    "participants": "Teilnehmende",
+    "steps": "Schritte",
+    "private": "Privates Meeting",
+    "privateHelp": "Nur Teilnehmende von {{role}} und zusätzliche Gäste können das Meeting sehen.",
+    "privateNotAllowed": "Du musst zu den Teilnehmenden von {{role}} gehören oder zum Meeting eingeladen sein, um es privat zu machen.",
+    "invitedReadonly": "Nur Lesen",
+    "invitedReadonlyHelp": "Nur Teilnehmende von {{role}} können den Meeting-Bericht bearbeiten.",
+    "toastCreated": "Meeting erstellt!",
+    "toastUpdated": "Meeting aktualisiert!"
+  },
+  "MeetingExportModal": {
+    "heading": "Meeting-Kalender exportieren",
+    "url": "iCal-URL",
+    "help": "Die Synchronisierung ist einseitig und kann einige Minuten dauern. Für eine schnelle bidirektionale Synchronisierung verbinde einen Kalender (siehe <apps>Integrationen</apps>)"
+  },
+  "MeetingItem": {
+    "title": "Meeting {{title}}",
+    "open": "Meeting öffnen"
+  },
+  "MeetingPanelEnded": {
+    "headingWrite": "Meeting-Zusammenfassung schreiben",
+    "headingRead": "Meeting-Zusammenfassung",
+    "info": "Sie wird hier, in den Neuigkeiten und in deinen Integrationen sichtbar sein.",
+    "generate": "Automatisch generieren"
+  },
+  "MeetingPanelStarted": {
+    "next": "Nächster Schritt",
+    "end": "Meeting beenden"
+  },
+  "MeetingRecurringDeleteModal": {
+    "heading": "Wiederkehrendes Meeting löschen",
+    "info": "Bist du sicher, dass du das wiederkehrende Meeting <b>{{name}}</b> aus <b>{{circle}}</b> löschen möchtest?"
+  },
+  "MeetingRecurringEditModal": {
+    "headingEdit": "Wiederkehrendes Meeting",
+    "headingCreate": "Neues wiederkehrendes Meeting",
+    "recurrence": "Wiederholung",
+    "toastCreated": "Wiederkehrendes Meeting erstellt!",
+    "toastUpdated": "Wiederkehrendes Meeting aktualisiert!"
+  },
+  "MeetingRecurringListModal": {
+    "heading": "Wiederkehrende Meetings",
+    "empty": "Zurzeit keine wiederkehrenden Meetings.",
+    "create": "Wiederkehrendes Meeting erstellen"
+  },
+  "MeetingRecurringModal": {
+    "info": "Dieses Meeting ist wiederkehrend. Der von dir ausgewählte Termin existiert noch nicht. Du kannst ihn erstellen oder warten, bis er automatisch erstellt wird.",
+    "createLabel": "Meeting erstellen und bearbeiten vom",
+    "create": "Meeting erstellen",
+    "edit": "Wiederholung bearbeiten"
+  },
+  "MeetingRecurringPage": {
+    "title": "Wiederkehrendes Meeting"
+  },
+  "MeetingsList": {
+    "empty": "Kein Meeting geplant."
+  },
+  "MeetingStepContent": {
+    "notesPlaceholder": "Notizen...",
+    "notAllowed": "Du hast keinen Zugriff auf dieses Meeting."
+  },
+  "MeetingStepContentTasks": {
+    "logs": "Während des Meetings geänderte Aufgaben"
+  },
+  "MeetingStepContentThreadItem": {
+    "notAllowed": "Private Diskussion",
+    "privateWarning": "Diese Diskussion ist nicht privat, obwohl das Meeting privat ist. Alle können die Notizen sehen. Du kannst die Diskussion in ihren Einstellungen privat machen.",
+    "notAllowedParticipantsWarning": "{{count}} Teilnehmende haben keinen Zugriff auf diese private Diskussion: {{participants}}",
+    "notAllowedParticipantsWarning_one": "{{count}} teilnehmende Person hat keinen Zugriff auf diese private Diskussion: {{participants}}"
+  },
+  "MeetingStepContentThreads": {
+    "add": "Diskussion anhängen",
+    "create": "Neue Diskussion",
+    "randomize": "Zufällig anordnen"
+  },
+  "MeetingStepSortableItem": {
+    "placeholder": "Schritt-Titel..."
+  },
+  "MeetingStepsConfigController": {
+    "addStep": "Schritt hinzufügen",
+    "empty": "Du musst mindestens einen Schritt zur Agenda hinzufügen."
+  },
+  "MeetingTemplateDeleteModal": {
+    "heading": "Meeting-Vorlage löschen",
+    "info": "Bist du sicher, dass du die Vorlage <b>{{name}}</b> löschen möchtest?"
+  },
+  "MeetingTemplateIdFormControl": {
+    "template": "Vorlage",
+    "select": "Vorlage auswählen"
+  },
+  "MeetingTemplateMenu": {
+    "menu": "Vorlage verwenden"
+  },
+  "MeetingTemplateMenuList": {
+    "create": "Vorlage erstellen"
+  },
+  "MeetingTemplateEditModal": {
+    "headingEdit": "Meeting-Vorlage",
+    "headingCreate": "Neue Meeting-Vorlage",
+    "title": "Titel",
+    "titlePlaceholder": "Titel...",
+    "circle": "Standardrolle",
+    "circleHelper": "Optional. Wird automatisch ausgewählt, wenn diese Vorlage verwendet wird.",
+    "steps": "Schritte",
+    "toastCreated": "Meeting-Vorlage erstellt!",
+    "toastUpdated": "Meeting-Vorlage aktualisiert!"
+  },
+  "MeetingTemplateListModal": {
+    "heading": "Meeting-Vorlagen",
+    "empty": "Keine Meeting-Vorlage",
+    "create": "Meeting-Vorlage erstellen"
+  },
+  "MeetingsPage": {
+    "heading": "Meetings",
+    "settings": "Einstellungen",
+    "templates": "Meeting-Vorlagen",
+    "recurring": "Wiederkehrende Meetings",
+    "export": "Exportieren (iCal)",
+    "apps": "Kalender-App verbinden",
+    "showWeekend": "Wochenende anzeigen",
+    "hideWeekend": "Wochenende ausblenden",
+    "create": "Neues Meeting"
+  },
+  "MemberActionsMenu": {
+    "removeFromRole": "Aus der Rolle entfernen"
+  },
+  "MemberContent": {
+    "notFound": "Mitglied nicht gefunden",
+    "archived": "Dieses Mitglied ist archiviert.",
+    "restore": "Wiederherstellen",
+    "memberRolesHeading": "Zugewiesene Rollen",
+    "description": "Beschreibung",
+    "descriptionPlaceholder": "Wer ist {{name}}?"
+  },
+  "MemberNameEditable": {
+    "tooltip": "Mitgliedsnamen bearbeiten",
+    "toastSuccess": "Mitgliedsname aktualisiert"
+  },
+  "MemberCreateModal": {
+    "heading": "Mitglied hinzufügen"
+  },
+  "MemberDeleteModal": {
+    "heading": "Mitglied archivieren",
+    "info": "Bist du sicher, dass du das Mitglied <b>{{name}}</b> archivieren möchtest?",
+    "toast": "Mitglied \"{{name}}\" archiviert"
+  },
+  "MemberEditModal": {
+    "heading": "Mitglied {{member}} bearbeiten",
+    "invitation": {
+      "heading": "Berechtigungen",
+      "email": "E-Mail",
+      "emailPlaceholder": "E-Mail-Adresse..."
+    }
+  },
+  "MemberOrgRoleSelect": {
+    "invite": "Einladen",
+    "removeAccess": "Zugriff auf Organisation entfernen",
+    "saved": "Berechtigung erfolgreich aktualisiert",
+    "viewPendingInvitation": "Ausstehende Einladung anzeigen",
+    "roles": {
+      "title": "Berechtigung ändern",
+      "Readonly": {
+        "title": "Nur Lesen",
+        "description": "Das Mitglied kann das Organigramm nur ansehen, aber nicht ändern. Es kann öffentliche Meetings, Diskussionen und Aufgaben ansehen, aber nicht daran teilnehmen."
+      },
+      "Member": {
+        "title": "Mitglied",
+        "description": "Das Mitglied kann Rollen ändern, in denen es Leader ist, oder alles bearbeiten, wenn die Governance nicht geschützt ist (siehe Organisationseinstellungen). Es kann an Meetings, Diskussionen und Aufgaben teilnehmen."
+      },
+      "Admin": {
+        "title": "Admin",
+        "description": "Das Mitglied kann Mitglieder einladen und die Freigabe des Organigramms verwalten."
+      },
+      "Owner": {
+        "title": "Inhaber",
+        "description": "Das Mitglied kann das Abonnement verwalten, Inhaber und Administratoren ernennen, die Basisrollen der Organisation ändern und das gesamte Organigramm bearbeiten, auch wenn die Governance geschützt ist."
+      }
+    }
+  },
+  "MemberRemoveAccessModal": {
+    "title": "Zugriff auf Organisation entfernen",
+    "description": "Bist du sicher, dass du {{name}} den Zugriff auf diese Organisation entziehen möchtest? Diese Person kann dann keine Aktivitäten mehr einsehen oder daran teilnehmen.",
+    "confirm": "Zugriff entfernen",
+    "success": "Zugriff erfolgreich entfernt"
+  },
+  "MemberRoleItem": {
+    "removeTooltip": "{{member}} aus {{role}} entfernen",
+    "focusTooltip": "Organigramm auf die Rolle {{role}} fokussieren"
+  },
+  "MemberInviteModal": {
+    "heading": "{{member}} einladen",
+    "email": "E-Mail",
+    "emailPlaceholder": "member@example.com",
+    "invite": "Einladung senden",
+    "toastInvited": "Du hast {{member}} eingeladen, der Organisation beizutreten!"
+  },
+  "MemberInvitationModal": {
+    "heading": "Ausstehende Einladung für {{member}}",
+    "awaiting": "Einladung an {{email}} am {{date}} gesendet, wartet auf Annahme.",
+    "resend": "Erneut senden",
+    "revoke": "Einladung widerrufen",
+    "toastReInvited": "Du hast {{member}} erneut eingeladen, der Organisation beizutreten.",
+    "toastRevocated": "Einladung widerrufen"
+  },
+  "MemberInvitationPage": {
+    "title": "Einladung, der Organisation {{orgName}} beizutreten",
+    "accept": "Einladung annehmen",
+    "cancel": "Abbrechen",
+    "toastSuccess": "Einladung angenommen"
+  },
+  "PendingInvitationsModal": {
+    "heading_one": "Du wurdest eingeladen, einer Organisation beizutreten",
+    "heading_other": "Du wurdest eingeladen, Organisationen beizutreten",
+    "join": "Beitreten",
+    "createOrg": "Eigene Organisation erstellen"
+  },
+  "MemberPictureCropModal": {
+    "heading": "Foto zuschneiden",
+    "rotate": "Um 90° drehen",
+    "toastSuccess": "Neues Foto gespeichert, du siehst großartig aus!"
+  },
+  "MemberPictureEdit": {
+    "editPicture": "Bild bearbeiten"
+  },
+  "MemberRoles": {
+    "empty": {
+      "noRole": "{{name}} hat momentan keine Rolle.",
+      "canEdit": "Du kannst die Person im Organigramm zu einer Rolle hinzufügen."
+    },
+    "emptyCurrentMember": {
+      "noRole": "Du hast momentan keine Rolle.",
+      "canEdit": "Du kannst dich im Organigramm selbst zu einer Rolle hinzufügen."
+    }
+  },
+  "MembersInviteModal": {
+    "heading": "Mitglieder per E-Mail einladen",
+    "toastSuccess_one": "{{count}} Mitglied wurde eingeladen!",
+    "toastSuccess_other": "{{count}} Mitglieder wurden eingeladen!",
+    "emailPlaceholder": "E-Mail...",
+    "invite": "Einladen ({{count}})"
+  },
+  "MembersMultiSelect": {
+    "choose": "Mitglied auswählen",
+    "add": "Mitglied hinzufügen"
+  },
+  "MembersPage": {
+    "heading": "Mitglieder",
+    "searchPlaceholder": "Suchen...",
+    "invite": "Mitglieder einladen",
+    "stats": {
+      "active": "Aktive Mitglieder",
+      "invited": "Eingeladene Mitglieder",
+      "inactive": "Nicht eingeladene Mitglieder"
+    },
+    "showArchived": "Archivierte Mitglieder anzeigen",
+    "hideArchived": "Archivierte Mitglieder ausblenden",
+    "noArchived": "Keine archivierten Mitglieder",
+    "encouragement": {
+      "message": "Lade Mitglieder in deine Organisation ein, um das volle Potenzial von Rolebase zu nutzen!",
+      "limitWarning": "Du nutzt derzeit den kostenlosen Tarif mit einem Limit von {{limit}} aktiven Mitgliedern.",
+      "upgradePlan": "Auf einen kostenpflichtigen Tarif upgraden"
+    },
+    "tags": {
+      "readonly": "Nur Lesen",
+      "member": "Teilnehmende Person",
+      "admin": "Admin",
+      "owner": "Inhaber",
+      "invited": "Eingeladen",
+      "notInvited": "Nicht eingeladen"
+    }
+  },
+  "ModalBackButton": {
+    "label": "Zurück"
+  },
+  "ModalCloseStaticButton": {
+    "label": "Schließen"
+  },
+  "ModalMaximizeButton": {
+    "label": "Als ganze Seite öffnen"
+  },
+  "NotificationsSettingsModal": {
+    "heading": "Benachrichtigungen",
+    "digest": "E-Mail-Zusammenfassung der Aktivitäten",
+    "disabledInfo": "Wenn du die Zusammenfassung aktivierst, kannst du die Häufigkeit der E-Mails anpassen. Wir empfehlen, sie zu aktivieren, um wichtige Diskussionen in deiner Organisation zu verfolgen.",
+    "toastSuccess": "Benachrichtigungseinstellungen gespeichert!"
+  },
+  "OAuthRedirectPage": {
+    "Office365": {
+      "success": "Dein Outlook / Office 365-Konto ist verbunden! Du kannst diese Seite schließen und den zu synchronisierenden Kalender auswählen."
+    },
+    "GoogleCalendar": {
+      "success": "Dein Google Calendar-Konto ist verbunden! Du kannst diese Seite schließen und den zu synchronisierenden Kalender auswählen."
+    },
+    "error": "Ein Fehler ist aufgetreten, bitte versuche es erneut 🙏",
+    "back": "Integrationen"
+  },
+  "OrgCreateModal": {
+    "join": {
+      "heading": "Einer Organisation beitreten",
+      "text": "Um einer Organisation beizutreten, musst du von einem Administrator der Organisation eingeladen werden. Du musst auf den Button in der E-Mail klicken, die du erhalten hast. Wenn du keine E-Mail erhalten hast, kannst du den Administrator bitten, die Einladung erneut zu senden."
+    },
+    "create": {
+      "heading": "Organisation erstellen",
+      "name": "Name der Organisation",
+      "slug": "Benutzerdefinierte URL"
+    },
+    "import": {
+      "heading": "Organisation importieren",
+      "text": "Wenn du Daten in einer anderen App hast, kannst du sie in eine neue Rolebase-Organisation importieren!",
+      "button": "Importieren"
+    }
+  },
+  "OrgEditModal": {
+    "heading": "Organisation {{org}} bearbeiten",
+    "slug": "URL",
+    "governance": "Governance",
+    "governanceFree": "Frei",
+    "governanceFreeHelp": "Alle Mitglieder können das gesamte Organigramm bearbeiten.",
+    "governanceAgile": "Agil",
+    "governanceAgileHelp": "Rollen können von ihren Leadern bearbeitet werden.",
+    "governanceStrict": "Strikt",
+    "governanceStrictHelp": "Rollen können nur über Vorschläge geändert werden (Holakratie).",
+    "defaultGraphView": "Standardansicht des Organigramms"
+  },
+  "OrgIconMenu": {
+    "label": "Icon ändern",
+    "upload": "Bild hochladen"
+  },
+  "OrgSlugModal": {
+    "heading": "URL der Organisation {{org}}",
+    "slug": "URL",
+    "slugPlaceholder": "{{slug}} (zum Beispiel)",
+    "already-exists": "Diese URL wird bereits verwendet."
+  },
+  "OrgSwitch": {
+    "orgs": "Organisationen",
+    "create": "Organisation erstellen"
+  },
+  "OrgsPage": {
+    "heading": "Meine Organisationen"
+  },
+  "Page404": {
+    "heading": "Seite nicht gefunden",
+    "home": "Zurück zur Startseite"
+  },
+  "ParticipantsCircleExtraMembers": {
+    "invite": "Einladen",
+    "circleParticipants": "Teilnehmende von {{role}}",
+    "inviteButton": "Mich hinzufügen",
+    "inviteWarning": "Du gehörst nicht zu den Teilnehmenden. Möchtest du dich selbst hinzufügen?"
+  },
+  "ParticipantsNumber": {
+    "tooltip": "Teilnehmende"
+  },
+  "ParticipantScopeInput": {
+    "addMember": "Mitglied hinzufügen",
+    "addCircle": "Rolle hinzufügen",
+    "includeChildren": "Unterrollen einbeziehen",
+    "noParticipant": "Keine Teilnehmenden in dieser Rolle"
+  },
+  "RateAppModal": {
+    "question": "Wie bewertest du deine Erfahrung mit Rolebase?",
+    "thanks": "Wow, danke 😃",
+    "gift": "Wir haben ein Geschenk für dich!",
+    "giftDescription": "Veröffentliche einfach deine Bewertung zu Rolebase auf Capterra und erhalte einen Amazon-Gutschein über 20 €. Das würde uns sehr helfen 🙏",
+    "giftButton": "Bewertung schreiben = 🎁 20 €",
+    "declineButton": "Nein, danke",
+    "feedback": "Danke! Hast du Anregungen? Können wir dir helfen?",
+    "helpButton": "Mit einem Menschen sprechen"
+  },
+  "ReactionAddButton": {
+    "tooltip": "Reaktion hinzufügen…"
+  },
+  "RichEditor": {
+    "heading1": "Überschrift 1",
+    "heading2": "Überschrift 2",
+    "heading3": "Überschrift 3",
+    "bulletList": "Aufzählung",
+    "orderedList": "Nummerierte Liste",
+    "taskList": "Checkliste",
+    "table": "Tabelle",
+    "quote": "Zitat",
+    "codeBlock": "Codeblock",
+    "divider": "Trennlinie",
+    "image": "Bild",
+    "file": "Datei",
+    "youtube": "YouTube-Video",
+    "youtubePrompt": "YouTube-Video-URL",
+    "bold": "Fett",
+    "italic": "Kursiv",
+    "underline": "Unterstrichen",
+    "strike": "Durchgestrichen",
+    "code": "Code",
+    "link": "Link",
+    "linkPlaceholder": "Link einfügen…",
+    "unlink": "Link entfernen",
+    "addRowBelow": "Zeile hinzufügen",
+    "addColumnRight": "Spalte hinzufügen",
+    "deleteRow": "Zeile löschen",
+    "deleteColumn": "Spalte löschen",
+    "toggleHeaderRow": "Kopfzeile umschalten",
+    "deleteTable": "Tabelle löschen"
+  },
+  "RoleEditableField": {
+    "baseRoleInfo": "Die Änderung gilt für alle Rollen {{role}} der Organisation, da es sich um eine Basisrolle handelt."
+  },
+  "ResetPasswordPage": {
+    "heading": "Passwort vergessen?",
+    "done1": "Eine E-Mail zum Zurücksetzen des Passworts wurde an dich gesendet!",
+    "done2": "Überprüfe dein Postfach.",
+    "email": "E-Mail",
+    "reset": "Mein Passwort zurücksetzen"
+  },
+  "RoleDeleteModal": {
+    "heading": "Rolle entfernen",
+    "info": "Bist du sicher, dass du die Rolle <b>{{name}}</b> löschen möchtest?"
+  },
+  "RoleEditModal": {
+    "heading": "Rolle {{name}} bearbeiten",
+    "baseInfo": "Diese Rolle ist eine Basisrolle, die an mehreren Stellen verwendet werden kann.",
+    "name": "Rollenname",
+    "singleMember": "Kann nur von einem einzigen Mitglied besetzt werden",
+    "parentLink": "Vertritt die übergeordnete Rolle (Link)",
+    "parentLinkHelp": "Nur Inhaber der Organisation und Mitglieder, die sowohl die übergeordnete Rolle als auch die Rolle darüber vertreten, können diese Rolle ändern.",
+    "color": "Farbe anpassen"
+  },
+  "RoleGeneratorModal": {
+    "heading": "Rolle {{role}}",
+    "info": "Diese Eigenschaften wurden von einer KI verfasst. Du kannst sie jetzt bearbeiten, bevor du sie speicherst.",
+    "loading": "Rollen-Eigenschaften werden generiert...",
+    "waitInfo": "Das kann einige Dutzend Sekunden dauern."
+  },
+  "RRuleEditor": {
+    "repeat": "Alle",
+    "freqs": {
+      "YEARLY_one": "Jahr",
+      "YEARLY_other": "Jahre",
+      "MONTHLY_one": "Monat",
+      "MONTHLY_other": "Monate",
+      "WEEKLY_one": "Woche",
+      "WEEKLY_other": "Wochen",
+      "DAILY_one": "Tag",
+      "DAILY_other": "Tage",
+      "MONTHLY": "Monat"
+    },
+    "startDate": "Startdatum",
+    "end": "Ende",
+    "never": "Nie",
+    "until": "Am",
+    "count": "Nach",
+    "count-suffix": "Mal",
+    "byweekday": "Am",
+    "bymonthday": "Am",
+    "bymonthday-suffix": "des Monats",
+    "bysetpos": {
+      "1": "Erste",
+      "2": "Zweite",
+      "3": "Dritte",
+      "4": "Vierte",
+      "-1": "Letzte"
+    },
+    "bymonth": "Im",
+    "nextDates": "Nächste Termine anzeigen"
+  },
+  "SearchGlobalModal": {
+    "placeholder": "{{org}} durchsuchen...",
+    "in": "In:",
+    "noResults": "Keine Ergebnisse gefunden"
+  },
+  "SearchResultsList": {
+    "canCreate": "Tippe, um zu erstellen oder zu suchen"
+  },
+  "SettingsMenu": {
+    "org": {
+      "heading": "Organisation",
+      "members": "Mitglieder",
+      "settings": "Einstellungen",
+      "subscription": "Abonnement",
+      "superAdmin": "Admin"
+    },
+    "user": {
+      "heading": "Mein Konto",
+      "member": "Meine Mitgliedsdaten",
+      "credentials": "Meine Zugangsdaten",
+      "notifications": "Benachrichtigungen",
+      "apps": "Integrationen",
+      "api": "API-Schlüssel",
+      "signout": "Abmelden"
+    }
+  },
+  "Settings": {
+    "heading": "Einstellungen",
+    "members": "Mitglieder",
+    "orgSettings": "Organisation",
+    "subscription": "Abonnement",
+    "billing": "Abrechnung",
+    "apps": "Integrationen",
+    "api": "API-Schlüssel",
+    "export": "Export",
+    "superAdmin": "Administration",
+    "toastSaved": "Einstellungen gespeichert!",
+    "mcp": "MCP-Client"
+  },
+  "Sidebar": {
+    "orgs": "Organisationen",
+    "settings": "Einstellungen",
+    "menu": "Menü",
+    "news": "Neuigkeiten",
+    "roles": "Organigramm",
+    "threads": "Diskussionen",
+    "meetings": "Meetings",
+    "tasks": "Aufgaben",
+    "search": "Suchen",
+    "help": "Hilfe",
+    "collapse": "Seitenleiste einklappen",
+    "expand": "Seitenleiste ausklappen",
+    "seeAllThreads_one": "Meine Diskussion ansehen",
+    "seeAllThreads_other": "Meine {{count}} Diskussionen ansehen",
+    "seeAllTasks_one": "Meine Aufgabe ansehen",
+    "seeAllTasks_other": "Meine {{count}} Aufgaben ansehen",
+    "nextMeeting": "Als Nächstes: {{title}}, {{time}}"
+  },
+  "HelpMenu": {
+    "documentation": "Dokumentation",
+    "contact": "Kontaktiere uns"
+  },
+  "SignupForm": {
+    "heading": "Erstelle dein Rolebase-Konto",
+    "name": "Vor- und Nachname",
+    "phone": "Telefonnummer",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "terms": "Ich akzeptiere {{termsAndPrivacy}}",
+    "submit": "Mein Konto erstellen",
+    "haveAccount": "Du hast bereits ein Konto?",
+    "login": "Anmelden"
+  },
+  "SubscriptionPage": {
+    "heading": "Abonnement"
+  },
+  "BillingPage": {
+    "heading": "Abrechnung",
+    "billingInfo": "Abrechnungsinformationen"
+  },
+  "SubscriptionTabs": {
+    "subscription": "Abonnement",
+    "cancelSubscriptionModal": {
+      "heading": "Bist du sicher, dass du dein Abonnement kündigen möchtest?",
+      "desc1": "Diese Aktion wird am Ende des Abonnementzeitraums wirksam.",
+      "desc2": "Deine Organisation kann dann nur noch 5 eingeladene Mitglieder haben.",
+      "desc3": "Du verlierst die personalisierte Unterstützung und den Priority-Support unseres Teams."
+    },
+    "openInvoice": {
+      "title": "Eine Rechnung wartet auf Zahlung",
+      "desc": "Zahle deine Rechnung über {{amount}} €, um dein Abonnement zu aktivieren. Solange sie offen ist, kannst du dein Abonnement nicht ändern.",
+      "blocked": "Zahle die offene Rechnung, bevor du dein Abonnement änderst.",
+      "pay": "Rechnung bezahlen"
+    },
+    "invoiceTab": {
+      "heading": "Rechnungsverlauf",
+      "desc": "Hier findest du alle deine bisherigen Rechnungen und kannst sie herunterladen.",
+      "noInvoice": "Du hast keine Rechnung",
+      "amount": "Betrag",
+      "invoiceDate": "Rechnungsdatum",
+      "invoice": "Rechnung",
+      "download": "Herunterladen",
+      "pay": "Bezahlen",
+      "status": "Status",
+      "paymentStatus": {
+        "paid": "Bezahlt",
+        "draft": "Entwurf",
+        "open": "Offen",
+        "uncollectible": "Uneinbringlich",
+        "void": "Storniert"
+      }
+    },
+    "paymentModal": {
+      "subscribeToPlan": "{{plan}}-Tarif",
+      "details": "Abrechnungsdaten",
+      "payment": "Zahlung",
+      "summary": "Zusammenfassung",
+      "next": "Weiter",
+      "confirm": "Bestätigen",
+      "prev": "Zurück",
+      "subscription": "Abonnement:",
+      "pricePerSeat": "Preis pro Nutzer:",
+      "nbSeat": "Anzahl der Nutzer:",
+      "subTotal": "Zwischensumme",
+      "total": "Gesamt",
+      "totalWithVAT": "Gesamt (MwSt. {{percentage}}% / {{amount}}€)",
+      "pricePerMonth": "{{price}} €/Monat",
+      "promotionPlaceholder": "Aktionscode",
+      "dueNow": "Jetzt fällig",
+      "invalidPromotionCode": "Ungültiger Aktionscode",
+      "duration": "Für die ersten {{durationInMonth}} Monate, danach {{price}}€/Monat"
+    },
+    "accountTab": {
+      "billingEmail": "Abrechnungs-E-Mail",
+      "billingDetails": "Rechnungsadresse",
+      "invalidBillingDetails": "Ungültige Abrechnungsdaten",
+      "currentSubscription": "Aktuelles Abonnement",
+      "paymentMethod": "Zahlungsmethode",
+      "updateBillingEmail": "Abrechnungs-E-Mail aktualisieren",
+      "billingEmailUpdated": "Abrechnungs-E-Mail aktualisiert",
+      "billingEmailUpdateError": "Fehler beim Aktualisieren der Abrechnungs-E-Mail",
+      "updateBillingDetails": "Abrechnungsdaten aktualisieren",
+      "billingDetailsUpdated": "Abrechnungsdaten aktualisiert",
+      "billingDetailsUpdateError": "Fehler beim Aktualisieren der Abrechnungsdaten",
+      "updatepaymentMethod": "Zahlungsmethode aktualisieren",
+      "paymentMethodUpdated": "Zahlungsmethode aktualisiert",
+      "paymentMethodUpdateError": "Fehler beim Aktualisieren der Zahlungsmethode"
+    }
+  },
+  "SubscriptionInvoiceCalculationDetails": {
+    "title": "Wie wird meine Rechnung berechnet?",
+    "explaination": "Der Betrag deiner Rechnung wird folgendermaßen berechnet:",
+    "desc1": "Jedes aktive Mitglied (Mitglied mit einem Rolebase-Konto) kostet 5 Euro pro Monat",
+    "desc2": "Wenn im Laufe des Monats ein aktives Mitglied hinzugefügt wird, wird der Betrag anteilig vom aktuellen Datum bis zum Ende des Abrechnungszeitraums berechnet und deiner nächsten Rechnung hinzugefügt",
+    "desc3": "Wenn im Laufe des Monats ein aktives Mitglied gelöscht wird, wird eine Gutschrift für die im Monat verbleibende Zeit auf deine nächste Rechnung angerechnet"
+  },
+  "SubscriptionLimitsAlert": {
+    "notEnoughSeats": "Dein aktueller Tarif ist auf {{limit}} aktive Mitglieder begrenzt und hat nicht genügend freie Plätze.",
+    "upgradePlan": "Auf einen höheren Tarif wechseln"
+  },
+  "SubscriptionPlans": {
+    "currentPlan": "Aktueller Tarif",
+    "activeMember_one": "{{count}}/{{total}} aktives Mitglied",
+    "activeMember_other": "{{count}}/{{total}} aktive Mitglieder",
+    "upgradePlan": "Auf diesen Tarif upgraden",
+    "downgradePlan": "Zu diesem Tarif zurückkehren",
+    "selectPlan": "Diesen Tarif wählen",
+    "contactUs": "Kontaktiere uns",
+    "included": "Enthalten",
+    "upcomingInvoiceAmount": "Nächste Rechnung",
+    "drawdownOn": "Abbuchung am",
+    "paymentMethod": "Zahlungsmethode",
+    "expiresAt": "Läuft ab",
+    "card": "Karte",
+    "subscriptionExpires": "Dein Abonnement endet am",
+    "activateOnSubscriptionEnd": "Wird aktiviert, wenn das aktuelle Abonnement endet",
+    "reactivateSubscription": "Mein Abonnement reaktivieren",
+    "upcomingInvoiceHelp": "Erfahre, wie dieser Betrag jeden Monat berechnet wird",
+    "active": "Aktiv",
+    "unsubscribeDate": "Dein Abonnement endet am {{date}}",
+    "subscriptionResumed": "Dein Abonnement wurde fortgesetzt",
+    "noBillingAccount": "Du hast noch kein Abrechnungskonto",
+    "subscriptionSuccess": "Danke für dein Vertrauen!",
+    "subscriptionCreated": "Dein Abonnement wurde erfolgreich erstellt 😀",
+    "invoiceAvailable": "Deine Rechnung über {{amount}} € kann im Tab Rechnungen heruntergeladen werden",
+    "free": {
+      "title": "Kostenlos",
+      "desc": "Ideal zum Ausprobieren oder für kleine Teams",
+      "feature1": "Preis: 0 €",
+      "feature2": "Alle Funktionen",
+      "feature3": "Begrenzt auf 5 aktive Mitglieder"
+    },
+    "startup": {
+      "title": "Startup",
+      "desc": "Um dein ganzes Team in eure geteilte Governance einzubeziehen.",
+      "feature1": "Preis: 5 €/Monat/Mitglied",
+      "feature2": "Alle Funktionen",
+      "feature3": "Unbegrenzt viele aktive Mitglieder",
+      "feature4": "1 Std./Monat Support"
+    },
+    "business": {
+      "title": "Business",
+      "desc": "Ein individueller Bedarf? Kontaktiere unser Team!",
+      "feature1": "Alle Funktionen",
+      "feature2": "Unbegrenzt viele Mitglieder",
+      "feature3": "Bevorzugte Beratung und Support",
+      "feature4": "Individuelle Integrationen"
+    }
+  },
+  "SuperAdmin": {
+    "heading": "Administration",
+    "sidebar": {
+      "dashboard": "Dashboard",
+      "orgs": "Organisationen",
+      "users": "Benutzer",
+      "maintenance": "Wartung"
+    },
+    "dashboard": {
+      "heading": "Dashboard",
+      "totalOrgs": "Organisationen",
+      "totalUsers": "Benutzer",
+      "dau": "DAU (24 Std.)",
+      "mau": "MAU (30 T.)",
+      "growth": "Wachstum",
+      "period": {
+        "30d": "30 Tage",
+        "90d": "90 Tage",
+        "1y": "1 Jahr",
+        "3y": "3 Jahre"
+      }
+    },
+    "orgs": {
+      "heading": "Organisationen",
+      "searchPlaceholder": "Organisationen suchen...",
+      "total": "Organisationen",
+      "noSubscription": "Kostenlos",
+      "columns": {
+        "name": "Name",
+        "created": "Erstellt",
+        "members": "Mitglieder",
+        "subscription": "Abonnement"
+      },
+      "open": "Organisation öffnen",
+      "roles": "Rollen",
+      "plan": "Tarif",
+      "status": "Status",
+      "since": "Seit",
+      "stripeCustomer": "Kunde",
+      "stripeSubscription": "Abonnement",
+      "freePlan": "Kostenloser Tarif, kein Abonnement.",
+      "noMembers": "Keine Mitglieder.",
+      "invited": "Eingeladen: {{email}}",
+      "archivedTag": "Archiviert",
+      "tabs": {
+        "active": "Aktiv",
+        "archived": "Archiviert"
+      },
+      "archive": {
+        "title": "Organisation archivieren",
+        "description": "Blendet sie für ihre Mitglieder aus und kündigt ihr aktives Abonnement. Sie kann wiederhergestellt werden."
+      },
+      "restore": {
+        "title": "Organisation wiederherstellen",
+        "description": "Macht sie für ihre Mitglieder wieder verfügbar. Das Abonnement wird nicht wiederhergestellt."
+      },
+      "delete": {
+        "title": "Organisation löschen",
+        "description": "Löscht sie und ihren gesamten Inhalt endgültig. Die Konten der Mitglieder bleiben erhalten."
+      },
+      "archiveConfirm": {
+        "heading": "{{name}} archivieren?",
+        "info": "Ihre Mitglieder sehen sie nicht mehr und ihr aktives Abonnement wird in Stripe gekündigt."
+      },
+      "purge": "Endgültig gelöscht am"
+    },
+    "users": {
+      "heading": "Benutzer",
+      "searchPlaceholder": "Benutzer suchen...",
+      "total": "Benutzer",
+      "active": "Aktiviert",
+      "disabled": "Deaktiviert",
+      "columns": {
+        "name": "Name",
+        "created": "Erstellt",
+        "lastSeen": "Zuletzt gesehen",
+        "orgs": "Organisationen",
+        "status": "Status"
+      },
+      "impersonate": "Anmelden als",
+      "locale": "Sprache",
+      "emailNotVerified": "E-Mail nicht bestätigt",
+      "noOrgs": "Keine Organisationen.",
+      "memberArchived": "Ausgetreten",
+      "disable": "Deaktivieren",
+      "enable": "Aktivieren",
+      "disableConfirm": {
+        "heading": "{{name}} deaktivieren?",
+        "info": "Diese Person kann sich nicht mehr anmelden. Ihre Organisationen und Inhalte bleiben erhalten."
+      },
+      "disableAction": {
+        "title": "Konto deaktivieren",
+        "description": "Die Anmeldung wird verweigert. Kann wieder aktiviert werden."
+      },
+      "enableAction": {
+        "title": "Konto aktivieren",
+        "description": "Erlaubt dieser Person, sich wieder anzumelden."
+      },
+      "delete": {
+        "title": "Benutzer löschen",
+        "description": "Löscht diese Person und die Organisationen, an denen sonst niemand beteiligt war."
+      }
+    },
+    "impersonation": {
+      "banner": "Angemeldet als {{name}}",
+      "stop": "Zurück zu meinem Konto"
+    },
+    "maintenance": {
+      "heading": "Wartung",
+      "searchReindex": "Suchmaschine neu indexieren",
+      "recomputeCache": "circle_participant_cache neu berechnen"
+    },
+    "pagination": {
+      "previous": "Zurück",
+      "next": "Weiter"
+    },
+    "notFound": "Nicht gefunden",
+    "panel": {
+      "overview": "Übersicht",
+      "created": "Erstellt",
+      "archived": "Archiviert",
+      "dangerZone": "Gefahrenbereich"
+    }
+  },
+  "SuperAdminPage": {
+    "heading": "Admin-Dashboard",
+    "searchReindex": "Suchmaschine neu indexieren",
+    "recomputeCircleParticipantCache": "circle_participant_cache neu berechnen"
+  },
+  "TaskContent": {
+    "headingEdit": "Aufgabe",
+    "headingCreate": "Neue Aufgabe",
+    "createdAt": "Erstellt am {{date}}",
+    "titlePlaceholder": "Zu erreichendes Ergebnis...",
+    "circle": "Rolle",
+    "memberId": "Zugewiesenes Mitglied",
+    "dueDate": "Frist",
+    "description": "Beschreibung",
+    "notes": "Notizen, Links...",
+    "privateTooltip": "Private Aufgabe: Nur die Teilnehmenden von {{role}} und das zugewiesene Mitglied können die Aufgabe sehen und bearbeiten.",
+    "private": "Private Aufgabe",
+    "privateHelp": "Nur die Teilnehmenden von {{role}} und das zugewiesene Mitglied können die Aufgabe sehen und bearbeiten.",
+    "privateNotAllowed": "Du musst zu den Teilnehmenden von {{role}} gehören oder der Aufgabe zugewiesen sein, um sie privat zu machen."
+  },
+  "TaskDeleteModal": {
+    "heading": "Aufgabe löschen",
+    "info": "Möchtest du die Aufgabe <b>{{name}}</b> wirklich löschen?"
+  },
+  "TaskItem": {
+    "open": "Aufgabe öffnen"
+  },
+  "TasksKanban": {
+    "createTask": "Aufgabe hinzufügen",
+    "showDoneTasks": "Erledigte Aufgaben anzeigen"
+  },
+  "TasksList": {
+    "empty": "Keine Aufgabe"
+  },
+  "TasksSortMenu": {
+    "Manual": "Manuelle Reihenfolge",
+    "DueDate": "Frist",
+    "CreatedAt": "Erstellungsdatum",
+    "Title": "Titel"
+  },
+  "TasksHeader": {
+    "kanban": "Kanban",
+    "list": "Liste"
+  },
+  "TasksPage": {
+    "heading": "Aufgaben",
+    "create": "Neue Aufgabe"
+  },
+  "TextError": {
+    "auth/invalid-email": "Ungültige E-Mail-Adresse.",
+    "auth/user-disabled": "Dein Konto ist deaktiviert.",
+    "auth/user-not-found": "Zu dieser Adresse gibt es kein Konto.",
+    "auth/wrong-password": "Falsches Passwort.",
+    "auth/email-already-in-use": "Diese E-Mail-Adresse wird bereits verwendet.",
+    "auth/weak-password": "Dieses Passwort ist zu schwach. Bitte wähle ein längeres."
+  },
+  "ThemeSwitch": {
+    "tooltip": "Helles/dunkles Design"
+  },
+  "ThreadActivities": {
+    "emptyTitle": "Diskussion erstellt",
+    "emptyDescription": "Du kannst eine erste Nachricht senden 👇"
+  },
+  "ThreadActivityCreate": {
+    "archived": "Diese Diskussion wurde gelöscht. Du kannst sie über das Menü oben rechts wiederherstellen.",
+    "placeholder": "Nachricht...",
+    "poll": "Umfrage",
+    "proposal": "Vorschlag"
+  },
+  "ProposalModal": {
+    "headingCreate": "Neuer Vorschlag",
+    "headingEdit": "Vorschlag bearbeiten",
+    "title": "Titel der Entscheidung",
+    "titlePlaceholder": "Was entschieden wird",
+    "circleRequired": "Bitte wähle eine Rolle",
+    "description": "Beschreibung",
+    "orgChart": "Änderungen am Organigramm",
+    "editOrgChart": "Organigramm bearbeiten",
+    "decisionMode": "Entscheidungsmodus",
+    "decisionMode_consent": "Konsent",
+    "decisionMode_unanimity": "Einstimmigkeit",
+    "decisionMode_simpleMajority": "Einfache Mehrheit",
+    "decisionMode_absoluteMajority": "Absolute Mehrheit",
+    "voters": "Wer abstimmen darf",
+    "voters_thread": "Teilnehmende der Diskussion",
+    "voters_circle": "Teilnehmende der Rolle",
+    "allowAbstain": "Enthaltung erlauben",
+    "showVoters": "Beim Abschluss offenlegen, wer wie abgestimmt hat",
+    "resolution": "Abschluss",
+    "earlyResolution": "Vorzeitig abschließen, wenn das Ergebnis feststeht",
+    "hasResolutionDate": "Frist für den Abschluss festlegen"
+  },
+  "ProposalGraphEditor": {
+    "heading": "Organigramm bearbeiten",
+    "headingView": "Geändertes Organigramm",
+    "subtitle": "Diese Änderungen werden mit dem Vorschlag gespeichert und erst nach seiner Annahme auf das Organigramm angewendet.",
+    "done": "Bestätigen",
+    "selectCircle": "Wähle eine Rolle aus, um sie zu bearbeiten.",
+    "viewCircle": "Wähle eine Rolle aus, um sie anzusehen.",
+    "changes": "Änderungen"
+  },
+  "GraphShortcuts": {
+    "button": "Tastenkürzel",
+    "heading": "Tastenkürzel im Organigramm",
+    "zoom_label": "Zoomen",
+    "zoom_desc": "Scrolle mit dem Mausrad nach oben oder unten (oder ziehe auf dem Trackpad zwei Finger zusammen bzw. auseinander).",
+    "zoomScroll_desc": "Halte Ctrl (⌘ auf dem Mac) gedrückt und scrolle mit dem Mausrad, oder zoome mit zwei Fingern.",
+    "pan_label": "Ansicht verschieben",
+    "pan_desc": "Ziehe den leeren Hintergrund, um dich im Organigramm zu bewegen.",
+    "open_label": "Rolle öffnen",
+    "open_desc": "Klicke auf eine Rolle, um sie im Seitenbereich anzusehen und zu bearbeiten.",
+    "moveRole_label": "Rolle verschieben",
+    "moveRole_desc": "Ziehe die Rolle und lege sie auf einer anderen Rolle ab.",
+    "copyRole_label": "Rolle kopieren",
+    "copyRole_desc": "Halte Shift gedrückt und ziehe die Rolle auf eine andere Rolle.",
+    "moveMember_label": "Mitglied verschieben",
+    "moveMember_desc": "Ziehe das Mitglied und lege es auf einer anderen Rolle ab.",
+    "addMember_label": "Mitglied kopieren",
+    "addMember_desc": "Halte Shift gedrückt und ziehe das Mitglied auf eine andere Rolle."
+  },
+  "ProposalLogList": {
+    "empty": "Noch keine Änderungen.",
+    "error": "Diese Änderung kann nicht angewendet werden. Entferne sie, damit der Vorschlag wieder gültig ist.",
+    "viewDiff": "Änderungen anzeigen"
+  },
+  "ProposalLogDiffModal": {
+    "heading": "Änderungen"
+  },
+  "ProposalLog": {
+    "CircleCreate": "Rolle <circle/> in <parentCircle/> erstellen",
+    "CircleMove": "Rolle <circle/> nach <parentCircle/> verschieben",
+    "CircleCopy": "Rolle <circle/> nach <parentCircle/> kopieren",
+    "CircleArchive": "Rolle <circle/> archivieren",
+    "CircleMemberAdd": "<member/> zur Rolle <circle/> hinzufügen",
+    "CircleMemberRemove": "<member/> aus der Rolle <circle/> entfernen",
+    "CircleLinkAdd": "Rolle <invitedCircle/> in <circle/> einladen",
+    "CircleLinkRemove": "Einladung der Rolle <invitedCircle/> in <circle/> entfernen",
+    "RoleUpdate": "Rolle <role/> bearbeiten"
+  },
+  "ThreadActivityProposal": {
+    "intro": "schlägt vor, diese Entscheidung zu treffen:",
+    "cannotVote_thread": "Nur die Teilnehmenden dieser Diskussion können über diesen Vorschlag abstimmen.",
+    "cannotVote_circle": "Nur die Teilnehmenden dieser Rolle können über diesen Vorschlag abstimmen.",
+    "voteProgress": "{{count}}/{{total}} abgestimmt",
+    "viewOrgChart": "Geändertes Organigramm ansehen",
+    "voteMode_consent": "Konsent-Abstimmung",
+    "voteMode_unanimity": "Einstimmige Abstimmung",
+    "voteMode_simpleMajority": "Abstimmung mit einfacher Mehrheit",
+    "voteMode_absoluteMajority": "Abstimmung mit absoluter Mehrheit",
+    "approve": "Ich stimme zu",
+    "consent": "Ich gebe meinen Konsent",
+    "object": "Ich habe einen Einwand",
+    "oppose": "Ich bin dagegen",
+    "abstain": "Ich enthalte mich",
+    "resolve": "Abschließen",
+    "resolveNow": "Jetzt abschließen",
+    "recreate": "Neu erstellen",
+    "viewDecision": "Gespeicherte Entscheidung ansehen",
+    "manage": "Verwalten",
+    "remind": "An Abstimmung erinnern",
+    "cancel": "Abbrechen",
+    "cancelAndDuplicate": "Abbrechen und neu erstellen",
+    "status_inProgress": "Läuft",
+    "status_approved": "Angenommen",
+    "status_refused": "Abgelehnt",
+    "status_canceled": "Abgebrochen",
+    "applyError": "Die Änderungen am Organigramm konnten nicht angewendet werden (ein Element existiert nicht mehr)."
+  },
+  "ProposalScrollButton": {
+    "label": "Laufender Vorschlag"
+  },
+  "ProposalCancelModal": {
+    "heading": "Vorschlag abbrechen",
+    "info": "Dieser Vorschlag wird abgebrochen. Diese Aktion kann nicht rückgängig gemacht werden.",
+    "confirm": "Vorschlag abbrechen",
+    "headingDuplicate": "Abbrechen und duplizieren",
+    "infoDuplicate": "Dieser Vorschlag wird abgebrochen und eine neue, bearbeitbare Kopie wird geöffnet.",
+    "confirmDuplicate": "Abbrechen und duplizieren",
+    "dismiss": "Vorschlag behalten"
+  },
+  "ProposalResolveModal": {
+    "heading": "Vorschlag abschließen",
+    "mode": "Entscheidungsmodus:",
+    "votes": "{{approve}} stimmen zu und {{object}} erheben Einwand, von {{total}} Abstimmenden.",
+    "outcomeApproved": "Nach den aktuellen Stimmen wird der Vorschlag angenommen.",
+    "outcomeRefused": "Nach den aktuellen Stimmen wird der Vorschlag abgelehnt.",
+    "applyNote": "Die vorbereiteten Änderungen am Organigramm werden angewendet und eine Entscheidung wird festgehalten.",
+    "confirm": "Abschließen"
+  },
+  "ThreadActivityProposalEvent": {
+    "proposal": "Vorschlag",
+    "canceled": "hat den Vorschlag <proposal>{{title}}</proposal> abgebrochen",
+    "voteReminder": "erinnert an die Abstimmung über den Vorschlag <proposal>{{title}}</proposal>",
+    "result_approved": "Der Vorschlag <proposal>{{title}}</proposal> wurde angenommen:",
+    "result_refused": "Der Vorschlag <proposal>{{title}}</proposal> wurde abgelehnt:",
+    "yes": "Ja",
+    "no": "Nein",
+    "abstain": "Enthaltung"
+  },
+  "ProposalVotersModal": {
+    "heading": "Abstimmende",
+    "tab_all": "Alle",
+    "tab_approve": "Ja",
+    "tab_object": "Nein",
+    "tab_abstain": "Enthaltung",
+    "empty": "Keine Abstimmenden"
+  },
+  "ThreadActivityDecision": {
+    "text": "hat eine Entscheidung erstellt:",
+    "notAllowed": "Du hast keinen Zugriff auf diese Entscheidung."
+  },
+  "ThreadActivityMeeting": {
+    "text": "hat ein Meeting erstellt:",
+    "notAllowed": "Du hast keinen Zugriff auf dieses Meeting."
+  },
+  "ThreadActivityMeetingNote": {
+    "title": "Meeting-Notizen"
+  },
+  "ThreadActivityPoll": {
+    "text": "hat eine Umfrage erstellt",
+    "showResults": "Ergebnisse anzeigen",
+    "changeVote": "Meine Stimme ändern"
+  },
+  "ThreadActivityPollResult": {
+    "anonymous": "Anonym"
+  },
+  "ThreadActivityPollVote": {
+    "chooseN_one": "Wähle {{count}} Option.",
+    "chooseN_other": "Wähle {{count}} Optionen.",
+    "chooseMin_one": "Wähle mindestens {{count}} Option.",
+    "chooseMin_other": "Wähle mindestens {{count}} Optionen.",
+    "chooseMax_one": "Maximal {{count}} Option.",
+    "chooseMax_other": "Maximal {{count}} Optionen.",
+    "chooseMinAndMax": "Wähle zwischen {{min}} und {{max}} Optionen.",
+    "chooseMultiple": "Mehrere Antworten möglich.",
+    "anonymous": "Die Antworten sind anonym.",
+    "pointsDistributed": "Du hast alle deine Punkte verteilt.",
+    "pointsRemaining_one": "Du hast noch {{count}} Punkt zu verteilen",
+    "pointsRemaining_other": "Du hast noch {{count}} Punkte zu verteilen",
+    "pointsExceeded_one": "Du hast {{count}} Punkt zu viel verteilt",
+    "pointsExceeded_other": "Du hast {{count}} Punkte zu viel verteilt",
+    "vote": "Abstimmen",
+    "revealLater": "Die Ergebnisse werden später bekannt gegeben.",
+    "revealAllVoted": "Die Ergebnisse werden bekannt gegeben, sobald alle Teilnehmenden abgestimmt haben.",
+    "revealDate": "Die Ergebnisse werden {{date}} bekannt gegeben.",
+    "revealDateOrAllVoted": "Die Ergebnisse werden {{date}} bekannt gegeben oder sobald alle Teilnehmenden abgestimmt haben.",
+    "chooseN": "Wähle {{count}} Optionen aus.",
+    "chooseMin": "Wähle mindestens {{count}} Optionen aus.",
+    "chooseMax": "Höchstens {{count}} Optionen."
+  },
+  "ThreadActivityTask": {
+    "text": "hat eine Aufgabe erstellt:",
+    "notAllowed": "Du hast keinen Zugriff auf diese Aufgabe."
+  },
+  "ThreadActivityThread": {
+    "text": "hat eine Diskussion erstellt:",
+    "notAllowed": "Du hast keinen Zugriff auf diese Diskussion."
+  },
+  "ThreadContent": {
+    "private": "Private Diskussion: Nur die Teilnehmenden von {{role}} und zusätzliche Gäste können die Diskussion sehen.",
+    "pin": "Für alle anheften",
+    "unpin": "Lösen",
+    "pinned": "Angeheftet"
+  },
+  "ThreadEditModal": {
+    "headingEdit": "Einstellungen der Diskussion",
+    "headingCreate": "Neue Diskussion",
+    "title": "Titel",
+    "titlePlaceholder": "Worüber diskutieren wir?...",
+    "status": "Status",
+    "private": "Private Diskussion",
+    "privateHelp": "Nur die Teilnehmenden von {{role}} und zusätzliche Gäste können die Diskussion sehen.",
+    "privateNotAllowed": "Du musst zu den Teilnehmenden von {{role}} gehören oder zur Diskussion eingeladen sein, um sie privat zu machen."
+  },
+  "ThreadItem": {
+    "open": "Diskussion öffnen"
+  },
+  "ThreadsList": {
+    "empty": "Keine Diskussion."
+  },
+  "ThreadsPage": {
+    "heading": "Diskussionen",
+    "create": "Neue Diskussion",
+    "add": "Diskussion hinzufügen"
+  },
+  "VacantRolesPanel": {
+    "heading": "Unbesetzte Rollen",
+    "empty": "Keine unbesetzten Rollen 🎉"
+  },
+  "VerifyEmailModal": {
+    "heading": "Bestätige deine E-Mail-Adresse",
+    "sentTo": "Ein Bestätigungslink wurde an diese Adresse gesendet:",
+    "notVerified": "Deine E-Mail-Adresse konnte nicht bestätigt werden:",
+    "text": "Klicke auf diesen Link, um deine Adresse zu bestätigen (prüfe auch deinen Spam-Ordner) 🙏",
+    "resend": "Neuen Link per E-Mail erhalten",
+    "send": "Bestätigungslink per E-Mail erhalten",
+    "sent": "E-Mail gesendet, sie sollte in wenigen Augenblicken ankommen",
+    "editEmail": "E-Mail-Adresse ändern"
+  },
+  "VideoConfFormControl": {
+    "enable": "Videokonferenz",
+    "jitsi": "Jitsi",
+    "url": "URL (Meet, Zoom, Teams usw.)",
+    "urlError": "Ungültige URL"
+  },
+  "common": {
+    "save": "Speichern",
+    "create": "Erstellen",
+    "add": "Hinzufügen",
+    "send": "Senden",
+    "open": "Öffnen",
+    "skip": "Überspringen",
+    "confirm": "Bestätigen",
+    "createThread": "Diskussion",
+    "createMeeting": "Meeting",
+    "createTask": "Aufgabe",
+    "createDecision": "Entscheidung",
+    "close": "Schließen",
+    "edit": "Bearbeiten",
+    "move": "Verschieben",
+    "apply": "Anwenden",
+    "duplicate": "Duplizieren",
+    "export": "Exportieren (PNG)",
+    "makeBaseRole": "In eine Basisrolle umwandeln",
+    "separateBaseRole": "Von der Basisrolle trennen",
+    "archive": "Archivieren",
+    "unarchive": "Wiederherstellen",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "remove": "Entfernen",
+    "clear": "Leeren",
+    "show": "Anzeigen",
+    "hide": "Ausblenden",
+    "seeMore": "Mehr anzeigen",
+    "seeLess": "Weniger anzeigen",
+    "markUnread": "Als ungelesen markieren",
+    "filters": "Filter",
+    "archives": "Archiv",
+    "archived": "Archiviert",
+    "memberDisabled": "Deaktiviertes Mitglied",
+    "error": "Fehler",
+    "name": "Name",
+    "copy": "Kopieren",
+    "copyLink": "Link kopieren",
+    "toastCopied": "URL kopiert",
+    "none": "Keine",
+    "you": "Du",
+    "errorOccurred": "Ein Fehler ist aufgetreten.",
+    "errorRetry": "Ein Fehler ist aufgetreten. Bitte versuche es später erneut.",
+    "errorContact": "Wenn das Problem weiterhin besteht, kontaktiere uns unter contact@rolebase.io",
+    "emptyParagraphPlaceholder": "Drücke '/' für Befehle…",
+    "termsAndPrivacy": "die <a href=\"/de/terms\">Allgemeinen Geschäftsbedingungen</a> und die <a href=\"/de/privacy\">Datenschutzerklärung</a>",
+    "dates": {
+      "today": "Heute",
+      "tomorrow": "Morgen",
+      "dateHourSeparator": " um "
+    },
+    "searchTypes": {
+      "All": "Alles",
+      "Member": "Mitglieder",
+      "Circle": "Rollen",
+      "Thread": "Diskussionen",
+      "Meeting": "Meetings",
+      "Task": "Aufgaben",
+      "Decision": "Entscheidungen"
+    },
+    "meetingSteps": {
+      "Tour": "Freie Notiz",
+      "Tour_desc": "Für eine freie Diskussion oder eine Runde. Du kannst Notizen machen.",
+      "Threads": "Diskussionen",
+      "Threads_desc": "Um die Diskussionen zur Rolle durchzugehen. Ideal für eine Agenda. Du kannst zu jeder ausgewählten Diskussion Notizen machen.",
+      "Checklist": "Checkliste",
+      "Checklist_desc": "Um die wiederkehrenden Aktionen der Rolle durchzugehen. Die Checkliste der Rolle wird beim Erstellen des Meetings automatisch in die Notiz übernommen.",
+      "Indicators": "Indikatoren",
+      "Indicators_desc": "Um die Indikatoren der Rolle durchzugehen. Die Indikatoren der Rolle werden beim Erstellen des Meetings automatisch in die Notiz übernommen.",
+      "Tasks": "Aufgaben",
+      "Tasks_desc": "Um die Aufgaben der Rolle durchzugehen und die nächsten Schritte vorzubereiten."
+    },
+    "taskStatus": {
+      "Open": "Offen",
+      "InProgress": "In Bearbeitung",
+      "InReview": "In Prüfung",
+      "Blocked": "Blockiert",
+      "Done": "Erledigt",
+      "NotDone": "Nicht erledigt"
+    },
+    "threadStatus": {
+      "Preparation": "In Vorbereitung",
+      "Active": "In Bearbeitung",
+      "Blocked": "Blockiert",
+      "Closed": "Erledigt",
+      "NotClosed": "Nicht erledigt"
+    },
+    "back": "Zurück",
+    "next": "Weiter",
+    "continue": "Weiter"
+  },
+  "useCirclePicker": {
+    "pickCircle": "Im Organigramm auswählen"
+  },
+  "useCreateTask": {
+    "toast": "Aufgabe erstellt!"
+  },
+  "useRefreshTokenFromUrl": {
+    "heading": "Konto wechseln?",
+    "info": "Dieser Link meldet dich als {{newEmail}} an. Du bist derzeit als {{currentEmail}} angemeldet. Fahre nur fort, wenn du einen Link geöffnet hast, den du selbst angefordert hast.",
+    "confirm": "Mit diesem Konto anmelden"
+  },
+  "useSearch": {
+    "create": "\"{{name}}\" erstellen"
+  },
+  "useUpdateTaskStatus": {
+    "toast": "Aufgabe als \"{{status}}\" markiert"
+  },
+  "ImportPage": {
+    "title": "Eine Organisation importieren.",
+    "provider": {
+      "heading": "Eine Organisation importieren aus...",
+      "text": "Woher stammen deine Daten?",
+      "other": "Andere App",
+      "otherName": "Name der App oder des Formats",
+      "otherSubmit": "Weiter"
+    },
+    "upload": {
+      "button": "Datei zum Importieren auswählen",
+      "heading": "Import aus {{provider}}",
+      "terms": "Ich bestätige, dass die Daten mir gehören und dass ich berechtigt bin, sie zu importieren.",
+      "text-Holaspirit": "Exportiere deine Organisation aus Holaspirit (<a href=\"https://help.holaspirit.com/en/article/export-your-organizations-data-as-an-admin-uarmx4/\">Wie? \n</a>),<br />und wähle dann die erhaltene Datei auf deiner Festplatte aus."
+    },
+    "loading": {
+      "text": "Deine Organisation wird erstellt.",
+      "heading": "Import läuft"
+    },
+    "success": {
+      "heading": "Deine Organisation ist bereit 🎉",
+      "text": "Entdecke sie und erwecke sie zum Leben! Du kannst jetzt Mitglieder zur Teilnahme einladen.",
+      "button": "Meine Organisation öffnen"
+    },
+    "error": {
+      "heading": "Ein Fehler ist aufgetreten",
+      "text": "Eine Nachricht wurde an den Support gesendet."
+    },
+    "unknown": {
+      "heading": "Datei nicht unterstützt, aber wir können dir helfen",
+      "text": "Das Format deiner Datei wird von unserem Importsystem derzeit nicht unterstützt. \nEine Anfrage wurde an den Support gesendet, damit wir dir innerhalb von 12 Stunden helfen."
+    }
+  },
+  "OrgSetupModal": {
+    "model": {
+      "heading": "Wer trifft in deinen Teams die Entscheidungen?",
+      "subheading": "Wir erstellen die Basisrollen und Meeting-Vorlagen, die zu eurer Arbeitsweise passen.",
+      "editable": "Diese Auswahl ist nur ein Ausgangspunkt: Du kannst die Basisrollen und Meeting-Vorlagen jederzeit ändern, wenn sich deine Organisation weiterentwickelt.",
+      "baseRoles": "Basisrollen: {{roles}}",
+      "meetingTemplates": "Meeting-Vorlagen: {{templates}}",
+      "v4": "Folgt ihr der Holakratie-Verfassung v4?",
+      "options": {
+        "Classic": "Eine Führungskraft entscheidet für ihr Team",
+        "Sociocracy": "Das Team entscheidet gemeinsam, mit gewählten Rollen",
+        "HolacracyV5": "Wir praktizieren bereits Holakratie",
+        "HolacracyV4": "Wir praktizieren Holakratie, Verfassung v4"
+      }
+    },
+    "members": {
+      "heading": "Wer gehört zu {{orgName}}?",
+      "help": "Füge die Personen deiner Organisation hinzu, mindestens eine außer dir. Danach gibst du ihnen Rollen im Organigramm.",
+      "notInvitation": "Das ist keine Einladung: Niemand erhält eine E-Mail. Diese Personen erscheinen als Mitglieder im Organigramm. Du kannst sie danach einladen, wenn du möchtest.",
+      "you": "{{name}} (du)",
+      "nameLabel": "Name der Person",
+      "namePlaceholder": "Vorname Nachname",
+      "add": "Person hinzufügen"
+    },
+    "invite": {
+      "heading": "Lade dein Team ein",
+      "help": "Jede eingeladene Person erhält eine E-Mail, um der Organisation beizutreten, ihre Rollen zu finden und Meetings mit dir vorzubereiten. Du kannst das auch später erledigen.",
+      "emailLabel": "E-Mail von {{name}}",
+      "newEmailLabel": "E-Mail der einzuladenden Person",
+      "add": "Person hinzufügen",
+      "pricing": "Die ersten 5 Konten sind kostenlos. Danach 5 € pro Monat und Konto. Mitglieder ohne Konto sind unbegrenzt.",
+      "limitReached_one": "Dein Tarif umfasst {{count}} Einladung zusätzlich zu deinem eigenen Konto. Die anderen Mitglieder kannst du einladen, indem du nach der Einrichtung zu einem höheren Tarif wechselst.",
+      "limitReached_other": "Dein Tarif umfasst {{count}} Einladungen zusätzlich zu deinem eigenen Konto. Die anderen Mitglieder kannst du einladen, indem du nach der Einrichtung zu einem höheren Tarif wechselst.",
+      "later": "Später",
+      "send_one": "Einladung senden",
+      "send_other": "Die {{count}} Einladungen senden",
+      "sendNone": "Einladungen senden",
+      "partialError_one": "{{count}} Einladung konnte nicht gesendet werden. Versuche es erneut über Erste Schritte.",
+      "partialError_other": "{{count}} Einladungen konnten nicht gesendet werden. Versuche es erneut über Erste Schritte."
+    }
+  },
+  "OrgChartTour": {
+    "skip": "Anleitung überspringen",
+    "finish": "Fertig",
+    "steps": {
+      "openOrg": {
+        "title": "Hier ist dein Organigramm",
+        "text": "Klicke darauf, um es zu öffnen: Hier fügst du seine Rollen hinzu."
+      },
+      "addRole": {
+        "title": "Erstelle eine erste Rolle",
+        "text": "Eine Rolle kann von einer Person oder von einem Team übernommen werden.",
+        "actions": "Klicke auf „{{button}}“\nGib ihren Namen ein (Kommunikation, Vertrieb, Leitung…)\nDrücke Enter"
+      },
+      "openRole": {
+        "title": "Öffne deine Rolle",
+        "text": "„{{role}}“ ist erstellt. Klicke darauf, um sie zu öffnen."
+      },
+      "assignMember": {
+        "title": "Wer übernimmt diese Rolle?",
+        "text": "Wähle die Person, die „{{role}}“ übernimmt, zum Beispiel {{name}}."
+      },
+      "placeEveryone": {
+        "title": "Deine erste Rolle steht",
+        "text_one": "{{count}} Mitglied hat noch keine Rolle: {{names}}.",
+        "text_other": "{{count}} Mitglieder haben noch keine Rolle: {{names}}.",
+        "actions_one": "Gib ihm auf die gleiche Weise eine Rolle\nOder füge es einer bestehenden Rolle hinzu",
+        "actions_other": "Gib ihnen auf die gleiche Weise eine Rolle\nOder füge sie einer bestehenden Rolle hinzu",
+        "allPlaced": {
+          "title": "Dein ganzes Team hat eine Rolle",
+          "text": "Dein Organigramm steht. Du kannst es jederzeit ergänzen."
+        }
+      }
+    },
+    "more": {
+      "leader": {
+        "title": "Die Rolle „{{leader}}“",
+        "text": "Ein Team kann eine Rolle „{{leader}}“ haben, die das von dir gewählte Modell vorsieht. Die Person, die sie innehat, leitet das Team und vertritt es in der übergeordneten Rolle.",
+        "actions": "Klicke auf „{{button}}“\nWähle „{{leader}}“",
+        "actionsOpenTeam": "Öffne ein Team\nKlicke auf „{{button}}“\nWähle „{{leader}}“"
+      },
+      "representative": {
+        "title": "Die Rolle „{{representative}}“",
+        "text": "Wenn du möchtest, kann das Team auch eine Rolle „{{representative}}“ haben. Sie bringt die Stimme des Teams in die übergeordnete Rolle ein, an der Seite von „{{leader}}“. Sie wird auf die gleiche Weise hinzugefügt."
+      },
+      "participants": {
+        "title": "Teilnehmende",
+        "text": "Die Teilnehmenden einer Rolle sind ihre Mitglieder sowie „{{leader}}“ und „{{representative}}“ jeder ihrer Unterrollen (andernfalls deren Mitglieder). Sie werden zu ihren Meetings eingeladen. Ihre Anzahl wird oben im Panel jeder Rolle angezeigt."
+      }
+    },
+    "illustration": {
+      "team": "Team",
+      "members": "Mitglieder",
+      "participants": "Teilnehmende"
+    }
+  },
+  "OnboardingProgress": {
+    "step": "Schritt {{current}} von {{total}}"
+  },
+  "OnboardingTodo": {
+    "title": "Erste Schritte",
+    "expand": "Erste Schritte ausklappen",
+    "collapse": "Erste Schritte einklappen",
+    "menu": "Optionen für Erste Schritte",
+    "dismiss": "Dauerhaft ausblenden",
+    "bookDemo": "Kostenlose Demo buchen",
+    "items": {
+      "orgChart": "Dein Organigramm erstellen",
+      "invite": "Dein Team einladen",
+      "inviteMembers_one": "{{count}} Mitglied ohne Zugang einladen",
+      "inviteMembers_other": "{{count}} Mitglieder ohne Zugang einladen",
+      "recurringMeeting": "Wiederkehrendes Meeting planen",
+      "photos": "Fotos von Mitgliedern hinzufügen",
+      "meeting": "Dein erstes Meeting abhalten",
+      "thread": "Eine erste Diskussion eröffnen"
+    }
+  },
+  "Onboarding": {
+    "finish": "Fertig",
+    "orgName": {
+      "heading": "Erstelle deine Organisation",
+      "defaultName": "Organisation von {{name}}",
+      "joinTeam": "Dein Team nutzt Rolebase bereits? Bitte einen Admin, {{email}} einzuladen. Sobald die Einladung versendet ist, kannst du der Organisation direkt hier beitreten."
+    },
+    "roles": {
+      "manager": {
+        "name": "Leitung",
+        "purpose": "Das Team zu seinen Zielen führen.",
+        "domain": "Organisation der Arbeit des Teams",
+        "accountabilities": "- Ziele und Prioritäten des Teams festlegen\n- Arbeit organisieren und Verantwortlichkeiten verteilen\n- Teammitglieder begleiten und weiterentwickeln"
+      },
+      "representative": {
+        "name": "Vertreter",
+        "purpose": "Das Team gegenüber der gesamten Organisation vertreten.",
+        "domain": "",
+        "accountabilities": "- Bedürfnisse und Feedback des Teams nach oben weitergeben\n- Entscheidungen zurück ins Team tragen"
+      },
+      "circleLead": {
+        "name": "Leader",
+        "purpose": "Den übergreifenden Zweck des Kreises verantworten.",
+        "domain": "Rollenzuweisungen innerhalb des Kreises",
+        "accountabilities": "- Mitglieder den Rollen des Kreises zuweisen\n- Strategien festlegen, die die Priorisierung leiten\n- Bei Prioritätskonflikten den relativen Wert von Aktivitäten abwägen\n- Zweck und Verantwortlichkeiten tragen, die nicht von anderen Rollen abgedeckt sind"
+      },
+      "circleRep": {
+        "name": "Vertreter",
+        "purpose": "Die Spannungen, die diesen Kreis betreffen, in den übergeordneten Kreis einbringen und dort lösen.",
+        "domain": "",
+        "accountabilities": "- Die von den Mitgliedern des Kreises geäußerten Spannungen verstehen\n- Erkennen, welche davon in den übergeordneten Kreis gehören\n- Diese Spannungen im übergeordneten Kreis bearbeiten, um Einschränkungen für den Kreis zu beseitigen"
+      },
+      "leadLink": {
+        "name": "Lead Link",
+        "purpose": "Den übergreifenden Zweck des Kreises tragen und zum Ausdruck bringen.",
+        "domain": "Die Domänen des Kreises",
+        "accountabilities": "- Mitglieder Rollen zuweisen und Zuweisungen aufheben\n- Regelmäßig die Passung der Zuweisungen bewerten und Feedback geben\n- Prioritäten und Strategien des Kreises festlegen\n- Hindernisse für den Zweck des Kreises erkennen und beseitigen"
+      },
+      "repLink": {
+        "name": "Rep Link",
+        "purpose": "Spannungen aus den Rollen des Kreises bearbeiten und an den übergeordneten Kreis weitergeben.",
+        "domain": "",
+        "accountabilities": "- Spannungen der Mitglieder des Kreises verstehen\n- Zunächst versuchen, sie innerhalb des Kreises zu lösen\n- Ungelöste Spannungen über die Governance an den übergeordneten Kreis weitergeben"
+      },
+      "leader": {
+        "name": "Leader",
+        "purpose": "Die operative Arbeit des Kreises koordinieren, um sein Ziel zu erreichen.",
+        "domain": "Das Tagesgeschäft des Kreises",
+        "accountabilities": "- Die Arbeit des Kreises koordinieren (was, von wem, wie alles zusammenpasst)\n- Operative Entscheidungen im Rahmen der Richtlinien treffen\n- Die Perspektive des übergeordneten Kreises in den Kreis tragen (absteigende Verbindung)"
+      },
+      "delegate": {
+        "name": "Delegierter",
+        "purpose": "Den Kreis im übergeordneten Kreis vertreten.",
+        "domain": "",
+        "accountabilities": "- Dem übergeordneten Kreis mitteilen, was kommuniziert werden muss (aufsteigende Verbindung)\n- An den Entscheidungen des übergeordneten Kreises mitwirken"
+      },
+      "secretary": {
+        "name": "Sekretär",
+        "purpose": "Die Aufzeichnungen und den Meeting-Rhythmus des Kreises stabilisieren.",
+        "domain": "Die Aufzeichnungen des Kreises (Governance und Meeting-Protokolle)",
+        "accountabilities": "- Die Meetings des Kreises planen\n- Meeting-Protokolle und Entscheidungen erfassen und veröffentlichen\n- Die Governance-Aufzeichnungen aktuell halten"
+      },
+      "facilitator": {
+        "name": "Moderator",
+        "purpose": "Für einen guten Ablauf der Meetings und die Einhaltung des Entscheidungsprozesses sorgen.",
+        "domain": "",
+        "accountabilities": "- Die Governance- und operativen Meetings des Kreises moderieren\n- Die Agenda vorbereiten und den Entscheidungsprozess leiten\n- Wahlen für die gewählten Rollen des Kreises anstoßen"
+      }
+    },
+    "meetings": {
+      "teamWeekly": "Wöchentliches Team-Meeting",
+      "retrospective": "Monatliche Retrospektive",
+      "tactical": "Taktisches Meeting",
+      "governance": "Governance-Meeting",
+      "operational": "Operatives Meeting",
+      "policy": "Richtlinien-Meeting"
+    },
+    "role": {
+      "heading": "Was ist deine Funktion?"
+    },
+    "objective": {
+      "heading": "Was möchtest du mit Rolebase erreichen?"
+    },
+    "source": {
+      "heading": "Wie hast du von Rolebase erfahren?"
+    },
+    "otherPlaceholder": "Bitte angeben...",
+    "options": {
+      "role": {
+        "executive": "Geschäftsführung",
+        "manager": "Führungskraft",
+        "hr": "Personalwesen",
+        "coach": "Coach / Beratung",
+        "operations": "Operations",
+        "other": "Sonstiges"
+      },
+      "objective": {
+        "clarify_roles": "Rollen und Verantwortlichkeiten klären",
+        "structure_org": "Die Organisation strukturieren",
+        "governance": "Governance einführen",
+        "meetings": "Meetings verbessern",
+        "collaboration": "Zusammenarbeit verbessern",
+        "other": "Sonstiges"
+      },
+      "source": {
+        "search": "Suchmaschine",
+        "social": "Soziale Medien",
+        "word_of_mouth": "Mundpropaganda",
+        "blog": "Blogbeitrag",
+        "ai": "KI-Assistent",
+        "event": "Event oder Konferenz",
+        "other": "Sonstiges"
+      }
+    },
+    "join": {
+      "heading": "Deine Kolleginnen und Kollegen nutzen Rolebase bereits",
+      "description": "Personen mit einer @{{domain}}-Adresse sind Mitglieder dieser Organisationen. Bitte um Beitritt zu einer davon: Ihre Admins erhalten deine Anfrage und können sie annehmen.",
+      "request": "Beitritt anfragen",
+      "pending": "Anfrage gesendet",
+      "refused": "Anfrage nicht angenommen",
+      "pendingHelp": "Du erhältst eine E-Mail, sobald ein Admin geantwortet hat, und findest die Organisation dann hier.",
+      "createHelp": "Dein Team ist nicht in dieser Liste?",
+      "create": "Neue Organisation erstellen"
+    }
+  },
+  "Deletion": {
+    "nothing": "Nichts zu löschen",
+    "confirm": "Gib zur Bestätigung <b>{{expected}}</b> ein",
+    "submit": "Endgültig löschen",
+    "done": "Gelöscht",
+    "doneWithFailedFiles": "Gelöscht, aber {{count}} Datei(en) konnten nicht aus dem Speicher entfernt werden (siehe Backend-Logs)",
+    "stripeKept": "Der Stripe-Kunde und seine Rechnungen bleiben erhalten (Aufbewahrungspflicht).",
+    "counts": {
+      "members_one": "Mitglied",
+      "members_other": "Mitglieder",
+      "users_one": "Mitglied mit Konto",
+      "users_other": "Mitglieder mit Konto",
+      "roles_one": "Rolle",
+      "roles_other": "Rollen",
+      "circles_one": "Rolle im Organigramm",
+      "circles_other": "Rollen im Organigramm",
+      "meetings_one": "Meeting",
+      "meetings_other": "Meetings",
+      "threads_one": "Diskussion",
+      "threads_other": "Diskussionen",
+      "messages_one": "Nachricht",
+      "messages_other": "Nachrichten",
+      "reactions_one": "Reaktion",
+      "reactions_other": "Reaktionen",
+      "votes_one": "Stimme oder Antwort",
+      "votes_other": "Stimmen und Antworten",
+      "tasks_one": "Aufgabe",
+      "tasks_other": "Aufgaben",
+      "decisions_one": "Entscheidung",
+      "decisions_other": "Entscheidungen",
+      "logs_one": "Verlaufseintrag",
+      "logs_other": "Verlaufseinträge",
+      "files_one": "Datei",
+      "files_other": "Dateien",
+      "apiKeys_one": "API-Schlüssel",
+      "apiKeys_other": "API-Schlüssel",
+      "apps_one": "Kalenderintegration",
+      "apps_other": "Kalenderintegrationen"
+    },
+    "org": {
+      "heading": "Organisation löschen",
+      "warning": "Diese Löschung ist endgültig und kann nicht rückgängig gemacht werden.",
+      "deleted": "Endgültig gelöscht",
+      "subscription": "Abonnement {{type}} gekündigt",
+      "subscriptionInfo": "Das aktive Abonnement wird bei der Löschung in Stripe gekündigt.",
+      "kept": "Beibehalten",
+      "keptInfo": "Die Konten der Mitglieder bleiben aktiv, sie verlieren nur den Zugang zu dieser Organisation.",
+      "warningDelayed": "Die Organisation wird sofort archiviert: Ihre Mitglieder verlieren den Zugang und ihr aktives Abonnement wird gekündigt. Nach 30 Tagen wird sie endgültig gelöscht.",
+      "deletedDelayed": "Nach 30 Tagen endgültig gelöscht"
+    },
+    "user": {
+      "heading": "Benutzer löschen",
+      "warning": "Diese Löschung ist endgültig und entfernt die personenbezogenen Daten der Person (DSGVO).",
+      "accountDeleted": "Konto gelöscht",
+      "accountDeletedInfo": "Das Konto, seine Sitzungen und seine Zugänge werden gelöscht.",
+      "accountAnonymized": "Konto anonymisiert und deaktiviert",
+      "accountAnonymizedInfo": "E-Mail, Name, Passwort und Sitzungen werden gelöscht. Der Datensatz des Kontos bleibt bestehen, weil Inhalte anderer Organisationen damit verknüpft sind.",
+      "deletedOrgs_one": "1 Organisation gelöscht",
+      "deletedOrgs_other": "{{count}} Organisationen gelöscht",
+      "deletedOrgsInfo": "Diese Organisationen werden mit ihrem gesamten Inhalt gelöscht: Die Person ist ihr einziger Inhaber oder niemand sonst hat daran teilgenommen. Organisationen mit mehreren Inhabern werden nur gelöscht, wenn sie angehakt sind.",
+      "cancelledSubscriptions_one": "1 aktives Abonnement in Stripe gekündigt.",
+      "cancelledSubscriptions_other": "{{count}} aktive Abonnements in Stripe gekündigt.",
+      "sharedOrgs_one": "1 Organisation beibehalten",
+      "sharedOrgs_other": "{{count}} Organisationen beibehalten",
+      "sharedOrgsInfo": "Diese Organisationen bleiben unverändert. Das Mitglied behält seinen Namen und seine Inhalte, nur seine Verknüpfung mit dem Konto und seine Einladung werden entfernt.",
+      "sharedContent": "Mit dem Konto verknüpfte Inhalte, unverändert beibehalten",
+      "manual": "Manuell zu erledigen",
+      "manualCrisp": "Den Kontakt und seine Unterhaltungen in Crisp löschen",
+      "manualBrevo": "Den Kontakt in Brevo löschen",
+      "ownHeading": "Mein Konto löschen",
+      "ownWarning": "Diese Löschung ist endgültig und entfernt deine personenbezogenen Daten.",
+      "ownSubmit": "Mein Konto löschen",
+      "orgForced": "Einziger Inhaber",
+      "orgCoOwned": "Mitinhaber",
+      "orgArchived": "Archiviert",
+      "ownDeletedOrgsInfo": "Deine archivierten Organisationen, deren einziger Inhaber du warst oder an denen niemand sonst teilgenommen hat, werden mit ihrem gesamten Inhalt gelöscht."
+    }
+  },
+  "OrgDeletionCard": {
+    "title": "Organisation löschen",
+    "description": "Die Organisation wird sofort archiviert und nach 30 Tagen mit ihrem gesamten Inhalt endgültig gelöscht.",
+    "done": "Organisation gelöscht"
+  },
+  "AccountDeletionCard": {
+    "title": "Mein Konto löschen",
+    "description": "Dein Konto und deine personenbezogenen Daten werden endgültig gelöscht.",
+    "button": "Mein Konto löschen",
+    "blocked_one": "Verlasse oder lösche diese Organisation, um dein Konto zu löschen:",
+    "blocked_other": "Verlasse oder lösche diese {{count}} Organisationen, um dein Konto zu löschen:"
+  },
+  "OrgLeaveCard": {
+    "title": "Organisation verlassen",
+    "description": "Du verlierst den Zugang zu dieser Organisation. Ein Admin kann dich erneut einladen.",
+    "lastOwner": "Du bist der einzige Inhaber dieser Organisation: Gib die Rolle Inhaber einem anderen Mitglied oder lösche die Organisation.",
+    "button": "Verlassen",
+    "done": "Du hast {{name}} verlassen",
+    "confirm": {
+      "heading": "{{name}} verlassen?",
+      "info": "Du verlierst den Zugang zu dieser Organisation. Ein Admin kann dich erneut einladen."
+    }
+  },
+  "AccountDeletedPage": {
+    "heading": "Dein Konto wurde gelöscht",
+    "info": "Dein Konto und deine personenbezogenen Daten wurden gelöscht. Danke, dass du Rolebase genutzt hast.",
+    "website": "Zu rolebase.io",
+    "signup": "Neues Konto erstellen"
+  },
+  "OrgAccessRequests": {
+    "heading": "Zugangsanfragen",
+    "accept": "Annehmen",
+    "refuse": "Ablehnen",
+    "toastAccepted": "{{name}} ist der Organisation beigetreten",
+    "toastRefused": "Anfrage von {{name}} abgelehnt",
+    "seatsLimit": "Dein Abonnement hat keinen freien Platz mehr für ein neues Mitglied."
+  }
+}

@@ -1,0 +1,91 @@
+---
+title: 'Organigramm'
+description: 'Visualisiere deine Organisationsstruktur und bewege dich darin mit dem interaktiven Organigramm.'
+order: 3
+---
+
+## Überblick
+
+Das interaktive Organigramm ist der wichtigste Weg, deine Organisationsstruktur zu visualisieren. Es zeigt Rollen als verschachtelte Container, wobei eine Rolle mit Unterrollen ein Team oder eine Abteilung darstellt, oder als klassischen Baum von oben nach unten, wenn du diese Darstellung bevorzugst. Du kannst:
+
+- Auf eine Rolle **klicken**, um hineinzuzoomen und ihre Unterrollen zu sehen.
+- **Ziehen**, um dich im Organigramm zu bewegen.
+- **Scrollen**, um hinein- und herauszuzoomen.
+- Mit der Ansichtsauswahl zwischen Ansichten wechseln.
+- Die **Minikarte** unten rechts auf dem Desktop nutzen, die dir zeigt, wo du dich befindest, sobald das Organigramm größer als der Bildschirm wird, und darauf klicken oder sie ziehen, um dich zu bewegen.
+- Mit einem **Rechtsklick** auf eine Rolle, ein Mitglied oder den Hintergrund das Menü der dort verfügbaren Aktionen öffnen (siehe unten).
+
+Probiere es an der Beispielorganisation unten aus: Klicke auf eine Rolle, um in ihre Unterrollen hineinzuzoomen, ziehe, um dich zu bewegen, und scrolle, um zu zoomen.
+
+<OrgChartView demo="demo" height="560px" showAllNodes={false} shortcuts />
+
+## Rechtsklick-Menü
+
+Ein Rechtsklick öffnet die an der angeklickten Stelle verfügbaren Aktionen, ohne das Organigramm zu verlassen:
+
+- Auf einer **Rolle** die Aktionen ihres Panels: sie bearbeiten, in eine andere Rolle verschieben, duplizieren, exportieren, in eine Basisrolle umwandeln oder von einer trennen und archivieren. Verschieben und Duplizieren öffnen ein Formular, in dem du die Zielrolle auswählst.
+- Auf einem **Mitglied**: es aus der Rolle entfernen, in der du es angeklickt hast.
+- Auf dem **Hintergrund** die Optionen des Organigramms: Tastenkürzel, Basisrollen, unbesetzte Rollen, [Verlauf](/de/docs/history) und Teilen. Jede Option öffnet sich in einem Panel neben dem Organigramm.
+
+Jedes Menü zeigt nur, was dein [Governance-Modus](/de/docs/governance-modes) und deine Rechte erlauben.
+
+## Ansichten
+
+Das Organigramm bietet drei Ansichten, die sich jeweils um die ausgewählte Rolle herum einklappen und mit oder ohne Mitglieder anzeigen lassen. Die Standardansicht legst du in den [Einstellungen der Organisation](/de/docs/organizations) fest, und mit der Ansichtsauswahl kannst du jederzeit die Ansicht wechseln.
+
+| Ansicht                  | Beschreibung                                                                                                                                      |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Kreise**               | Zeigt jede Rolle verschachtelt in ihrer übergeordneten Rolle. Die Größe jeder Rolle hängt von der Zahl ihrer Unterrollen und Mitglieder ab.       |
+| **Hierarchischer Baum**  | Zeigt alle Rollen als Organigramm von oben nach unten, jede Rolle in einer Karte, die mit ihrer übergeordneten Rolle verbunden ist, mit den Mitgliedern, die sie besetzen. |
+| **Fotoverzeichnis**      | Zeigt alle Mitglieder der Organisation auf einen Blick, ohne die Rollen.                                                                          |
+
+### Eine Ansicht einklappen
+
+Die Option **Eingeklappt** in der Ansichtsauswahl gilt für die Ansichten **Kreise** und **Hierarchischer Baum**. Sie zeigt nur die ausgewählte Rolle, ihre übergeordneten Rollen und deren direkte Rollen, alle in derselben Größe, statt der ganzen Organisation. In einer großen Organisation bleibt das Organigramm so angenehm lesbar. In der Ansicht **Hierarchischer Baum** zeigt eine eingeklappte Rolle ihre Vertreter, und ihre Mitglieder siehst du, wenn du sie öffnest.
+
+### Mitglieder anzeigen
+
+Die Option **Mitglieder anzeigen** in der Ansichtsauswahl ist standardmäßig aktiviert: Jede Rolle listet die Mitglieder auf, die sie besetzen. Deaktiviere sie, um nur die Struktur zu sehen. Die Mitglieder verschwinden dann aus dem Organigramm und belegen keinen Platz mehr: Die Rollen rücken entsprechend zusammen. Diese Einstellung gilt für die Ansichten **Kreise** und **Hierarchischer Baum** und wird auch beim Bildexport übernommen.
+
+### Hierarchischer Baum
+
+Die Ansicht **Hierarchischer Baum** stellt dieselbe Struktur als Organigramm von oben nach unten dar, wie es die meisten Organisationen gewohnt sind. Jede Rolle steht in einer Karte, die mit ihrer übergeordneten Rolle verbunden ist, und die Mitglieder erscheinen in der Karte der Rolle, die sie besetzen.
+
+Alle Interaktionen bleiben dieselben wie in der Kreisansicht: Klicke auf eine Rolle, um sie zu öffnen, verschiebe Rollen oder Mitglieder per Drag-and-drop, zoome und bewege dich frei.
+
+<OrgChartView demo="classic" view="Tree" height="560px" shortcuts />
+
+<Callout type="tip" title="Navigation">
+  Unabhängig von der Standardansicht können alle jederzeit die Ansicht wechseln
+  und in jede Rolle klicken, um ihren Inhalt zu erkunden. Die aktuelle Ansicht
+  ist Teil der Seitenadresse, sodass ein geteilter Link das Organigramm in der
+  Ansicht und auf der Rolle öffnet, die du auf dem Bildschirm hattest.
+</Callout>
+
+## Teilen (Link und Einbettung)
+
+Beim Teilen wird eine öffentliche Seite deines Organigramms veröffentlicht, die alle mit dem Link ansehen können, ganz ohne Rolebase-Konto. Admins der Organisation öffnen sie über die Einstellungsschaltfläche über dem Organigramm oder über das Rechtsklick-Menü auf dem Hintergrund und aktivieren dann **Teilen aktivieren**.
+
+Das Panel trennt zwei Entscheidungen. Unter **Veröffentlichungseinstellungen** enthält die öffentliche Seite die Namen und den Zweck der Rollen, und **Mitglieder veröffentlichen** fügt die Mitglieder hinzu, nur mit Namen und Fotos. Diese Einstellung wird in der Organisation gespeichert und gilt für alle deine Links; alles andere bleibt privat.
+
+Unter **Link-Einstellungen** wählst du die Ansicht, mit der sich die Seite öffnet, ob Besuchende zoomen und sich bewegen können und ob der Hintergrund transparent bleibt, damit er sich in deine eigene Website einfügt. Diese Einstellungen sind Teil der Adresse, sodass du mehrere Links mit unterschiedlichen Einstellungen erstellen kannst. Das Panel gibt dir einen Link zum Teilen und einen iframe-Code, um das Organigramm in eine Seite deiner Website einzubetten.
+
+Der Link enthält die Kennung deiner Organisation, die gewählte Ansicht und die aktivierten Optionen:
+
+```
+https://rolebase.io/share/?orgId=DEINE_ORGANISATIONS_ID&view=Circles&zoom
+```
+
+Der iframe-Code umschließt denselben Link und ist bereit zum Einfügen in das HTML deiner Seite. Du kannst `width` und `height` an dein Layout anpassen:
+
+```html
+<iframe src="https://rolebase.io/share/?orgId=DEINE_ORGANISATIONS_ID&view=Circles&zoom" width="95%" height="800" frameborder="0"></iframe>
+```
+
+Wenn du **Teilen aktivieren** ausschaltest, wird die öffentliche Seite sofort entfernt.
+
+## Nächste Schritte
+
+- [Leg mit Rolebase los](/de/docs/getting-started) und erstelle deine ersten Rollen mit dem Leitfaden, der ins Organigramm integriert ist
+- [Verstehe Rollen](/de/docs/circles-and-roles) und wie sie die Organisationsstruktur bilden
+- [Füge Mitglieder hinzu](/de/docs/members) und weise sie Rollen zu

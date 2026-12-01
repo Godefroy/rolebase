@@ -1,5 +1,5 @@
 ---
-import { getTranslations, getLangFromUrl, langPath } from '../utils/i18n'
+import { getTranslations, getLangFromUrl, langPath, blogLang } from '../utils/i18n'
 import Icon from './Icon.astro'
 import Logo from './Logo.astro'
 import LangSelect from './LangSelect.astro'
@@ -8,6 +8,7 @@ const lang = getLangFromUrl(Astro.url)
 const t = await getTranslations(lang)
 
 const lp = (path: string) => langPath(lang, path)
+const blp = (path: string) => langPath(blogLang(lang), path)
 
 const linkClass = 'no-underline hover:underline'
 ---
@@ -42,10 +43,10 @@ const linkClass = 'no-underline hover:underline'
 
       <div class="flex flex-col gap-2">
         <span class="font-medium text-text-main">{t.footer.comparisons}</span>
-        <a href={lp('/blog/alternative-holaspirit')} class={linkClass}>{t.footer.alternatives.holaspirit}</a>
-        <a href={lp('/blog/alternative-nestr')} class={linkClass}>{t.footer.alternatives.nestr}</a>
-        <a href={lp('/blog/alternative-glassfrog')} class={linkClass}>{t.footer.alternatives.glassfrog}</a>
-        <a href={lp('/blog/alternative-peerdom')} class={linkClass}>{t.footer.alternatives.peerdom}</a>
+        <a href={blp('/blog/alternative-holaspirit')} class={linkClass}>{t.footer.alternatives.holaspirit}</a>
+        <a href={blp('/blog/alternative-nestr')} class={linkClass}>{t.footer.alternatives.nestr}</a>
+        <a href={blp('/blog/alternative-glassfrog')} class={linkClass}>{t.footer.alternatives.glassfrog}</a>
+        <a href={blp('/blog/alternative-peerdom')} class={linkClass}>{t.footer.alternatives.peerdom}</a>
       </div>
 
       <div class="flex flex-col gap-2">

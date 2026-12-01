@@ -1,0 +1,113 @@
+---
+title: 'member'
+description: "Mitglied, steht für ein Mitglied einer Organisation. Mitglieder können Rollen zugewiesen werden und an Meetings und Aufgaben teilnehmen."
+category: 'org-members'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung des Mitglieds |
+| `orgId` | `uuid` | Verweis auf die Organisation |
+| `name` | `String` | Anzeigename des Mitglieds |
+| `description` | `String` | Beschreibung oder Biografie des Mitglieds |
+| `archivedAt` | `Timestamp` | Zeitpunkt der Archivierung des Mitglieds; null, wenn aktiv |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung des Mitglieds |
+| `picture` | `String` | URL des Profilbilds des Mitglieds (optional) |
+| `pictureFileId` | `uuid` | Verweis auf die gespeicherte Profilbilddatei (optional) |
+| `userId` | `uuid` | Verweis auf das verknüpfte Benutzerkonto (optional) |
+| `inviteEmail` | `String` | Für die Einladung verwendete E-Mail-Adresse (optional) |
+| `inviteDate` | `Timestamp` | Zeitpunkt, zu dem die Einladung gesendet wurde (optional) |
+| `role` | `Member_Role_Enum` | Rolle des Mitglieds in der Organisation: Owner, Admin, Member oder Readonly |
+
+## Beziehungen
+
+**Objektbeziehungen:**
+
+- `org`: Die Organisation, zu der dieses Mitglied gehört
+- `pictureFile`: Die gespeicherte Profilbilddatei
+- `user`: Das verknüpfte Benutzerkonto
+
+**Array-Beziehungen:**
+
+- `circle_members`: Zugehörigkeiten zu Kreisen
+- `meeting_attendees`: Anwesenheitseinträge bei Meetings
+
+## Query-Beispiele
+
+### Mitglieder einer Organisation auflisten
+
+```graphql
+query GetMembers($orgId: uuid!) {
+  member(where: { orgId: { _eq: $orgId } }) {
+    id
+    name
+    description
+    role
+    circle_members {
+      circle {
+        name
+      }
+    }
+  }
+}
+```
+
+### Ein bestimmtes Mitglied abrufen
+
+```graphql
+query GetMember($id: uuid!) {
+  member_by_pk(id: $id) {
+    id
+    name
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Ein Mitglied erstellen
+
+```graphql
+mutation CreateMember {
+  insert_member_one(
+    object: {
+      name: "John Doe"
+      description: "Software Engineer"
+      orgId: "your-org-id"
+    }
+  ) {
+    id
+    name
+    role
+  }
+}
+```
+
+### Ein Mitglied aktualisieren
+
+```graphql
+mutation UpdateMember {
+  update_member_by_pk(
+    pk_columns: { id: "member-id" }
+    _set: { name: "Jane Doe", description: "Senior Engineer" }
+  ) {
+    id
+    name
+    description
+  }
+}
+```
+
+## Berechtigungen
+
+- **Inhaber/Admin:** Können Mitglieder erstellen, aktualisieren und archivieren
+- Alle Mitglieder der Organisation können die Informationen der Mitglieder ihrer Organisation einsehen, solange die Organisation nicht archiviert ist
+
+<Callout type="info" title="Hinweise">
+  Die Kombination aus `orgId` und `userId` muss eindeutig sein. Wenn ein
+  Mitglied eingeladen wird, werden `inviteEmail` und `inviteDate` gesetzt.
+  Sobald die Einladung angenommen ist, wird `userId` mit dem Benutzerkonto
+  verknüpft.
+</Callout>

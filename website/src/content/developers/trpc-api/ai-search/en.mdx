@@ -13,7 +13,7 @@ Generates a role draft from its name, for an authenticated user.
 | Input | Type | Description |
 | --- | --- | --- |
 | `name` | `String` | Role name the draft is written from, 100 characters at most. Required. |
-| `lang` | `String` | Language the draft is written in, as a language code such as `fr` or `fr-FR`. Supported languages are `en` and `fr`; any other code writes the draft in English. Required. |
+| `lang` | `String` | Language the draft is written in, as a language code such as `fr` or `fr-FR`. Supported languages are `en`, `fr` and `de`; any other code writes the draft in English. Required. |
 
 It returns a `role_ai` record with `name`, `purpose`, `domain`, `accountabilities`, `checklist`, `indicators` and `notes`, ready to copy into a [`role`](/en/developers/graphql-api/role). Drafts are cached per name and language, so the same pair answers from storage instead of calling the model again. Each user can trigger 20 model calls per hour (drafts answered from the cache are not counted); beyond that, the procedure answers `TOO_MANY_REQUESTS`.
 

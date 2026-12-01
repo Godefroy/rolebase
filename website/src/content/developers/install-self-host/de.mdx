@@ -1,0 +1,97 @@
+---
+title: 'Installation & Self-Hosting'
+description: 'Richte deine Entwicklungsumgebung ein, starte Rolebase lokal und hoste deine eigene Instanz.'
+order: 1
+---
+
+## Voraussetzungen
+
+Bevor du beginnst, stelle sicher, dass Folgendes installiert ist:
+
+- **Node.js** (v18 oder neuer)
+- **npm** (wird mit Node.js geliefert)
+- **Docker** und **Docker Compose** (erforderlich für die lokale Entwicklung mit Nhost)
+- **Nhost CLI** (global installiert)
+
+<Callout type="warning" title="Docker erforderlich">
+  Nhost führt seine Backend-Dienste (PostgreSQL, Hasura, Auth, Storage) in
+  Docker-Containern aus. Stelle sicher, dass Docker Desktop läuft, bevor du
+  fortfährst.
+</Callout>
+
+## Das Repository klonen
+
+```bash
+git clone https://github.com/Godefroy/rolebase.git
+cd rolebase
+```
+
+## Abhängigkeiten installieren
+
+Rolebase nutzt npm-Workspaces. Installiere alle Abhängigkeiten vom Stammverzeichnis aus:
+
+```bash
+npm install
+```
+
+Damit werden die Abhängigkeiten aller Pakete installiert: `webapp`, `backend`, `shared` und weitere.
+
+## Nhost einrichten
+
+Rolebase nutzt [Nhost](https://nhost.io) für Authentifizierung, Datenbank (PostgreSQL über Hasura) und Speicher. Für die lokale Entwicklung führst du Nhost mit der CLI lokal aus.
+
+### Bei Nhost anmelden
+
+```bash
+nhost login
+```
+
+### Das Nhost-Backend starten
+
+```bash
+nhost up
+```
+
+Damit werden über Docker lokale Instanzen von PostgreSQL, Hasura, Nhost Auth und Nhost Storage gestartet. Beim ersten Start kann das Herunterladen der Images einige Minuten dauern.
+
+<Callout type="info" title="Hasura Console">
+  Sobald Nhost läuft, erreichst du die Hasura Console unter
+  `http://localhost:9695`, um das Datenbankschema zu untersuchen und GraphQL-Queries
+  auszuführen.
+</Callout>
+
+## Secrets konfigurieren
+
+Erstelle eine Datei `.secrets` im Stammverzeichnis der Nhost-Konfiguration, falls noch keine existiert. Diese Datei enthält umgebungsspezifische Secrets (SMTP-Zugangsdaten, API-Schlüssel usw.), die bestimmte Backend-Funktionen benötigen.
+
+<Callout type="warning" title="Secrets nicht committen">
+  Die Datei `.secrets` wird von git ignoriert. Committe niemals Zugangsdaten oder
+  API-Schlüssel in das Repository.
+</Callout>
+
+## Den Entwicklungsserver starten
+
+Starte die Webapp im Entwicklungsmodus:
+
+```bash
+npm run dev
+```
+
+Öffne dann deinen Browser unter `http://localhost:5175`.
+
+## Kollaboratives Bearbeiten
+
+Die Echtzeit-Bearbeitung von Notizen und Beschreibungen (Yjs) wird vom Backend (`packages/backend`) bereitgestellt, auf dem WebSocket-Pfad `/collab/<room>` seines eigenen Ports (8888 in der lokalen Entwicklung). `npm run dev` startet sie zusammen mit dem restlichen Backend, und die Webapp verbindet sich über ihre Backend-URL damit. Das Backend lädt jedes Dokument aus der Datenbank und speichert die Änderungen selbst, also betreibe nur eine einzige Backend-Instanz.
+
+Zum Hosten deployst du das Backend wie gewohnt: Die Kollaboration nutzt dieselben Nhost-Secrets. Stelle sicher, dass dein Reverse Proxy oder Ingress WebSocket-Upgrades auf `/collab/` weiterleitet.
+
+Jede Verbindung muss das Access Token der Person mitführen. Das Backend prüft bei Hasura, ob die Person die Entität der Notiz lesen darf, und verwirft die Änderungen von Personen, die sie nur lesen dürfen.
+
+## Projektstruktur
+
+Das Repository ist ein Monorepo mit npm-Workspaces. Die vollständige Aufschlüsselung der Pakete findest du in der [Architekturübersicht](/de/developers).
+
+## Nächste Schritte
+
+- Lies den Leitfaden [Die API nutzen](/de/developers/use-the-api), um die GraphQL-API kennenzulernen.
+- Durchsuche die [GraphQL-API](/de/developers/graphql-api) für das vollständige Entitätsschema.

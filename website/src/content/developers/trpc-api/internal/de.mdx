@@ -1,0 +1,51 @@
+---
+title: 'Interne Prozeduren'
+description: 'tRPC-Prozeduren für geplante Jobs, Hasura-Event-Trigger und die Administration der Plattform, zur Referenz aufgeführt.'
+order: 8
+---
+
+Diese Prozeduren existieren für die Plattform selbst, nicht für Integrationen. Ein API-Schlüssel kann sie nicht aufrufen: Sie authentifizieren sich entweder mit dem Webhook-Secret, das mit dem Scheduler und Hasura geteilt wird, oder mit einem Access Token mit der Rolle `admin`. Sie sind hier aufgeführt, damit eine selbst gehostete Instanz weiß, was läuft und warum.
+
+## Geplante Jobs (`cron`)
+
+Werden nach Zeitplan mit dem Webhook-Secret aufgerufen. Keiner nimmt einen Input entgegen.
+
+| Prozedur | Was sie tut |
+| --- | --- |
+| `cron.createNextRecurringMeetings` | Erstellt die kommenden Termine der Konfigurationen wiederkehrender Meetings. |
+| `cron.endOldMeetings` | Schließt Meetings, die nach ihrem Ende noch laufen. |
+| `cron.purgeArchivedOrgs` | Löscht endgültig, mit ihrem Inhalt und ihren Dateien, die Organisationen, die vor mehr als 30 Tagen archiviert wurden, innerhalb eines Zeitbudgets pro Durchlauf. |
+| `cron.resendInvitations` | Sendet eine Erinnerung für noch ausstehende Einladungen. |
+| `cron.resolveProposals` | Schließt die Vorschläge ab, deren Frist abgelaufen ist. |
+| `cron.sendDigestEmails` | Sendet die E-Mails mit der Aktivitätsübersicht. |
+| `cron.sendOnboardingReminders` | Sendet die Onboarding-Erinnerungen, einmal pro Person: keine Organisation eine Stunde nach der Anmeldung, keine Einladung einen Tag nach der Einrichtung. |
+
+## Event-Trigger
+
+Werden von Hasura bei einer Änderung in der Datenbank aufgerufen, mit dem Webhook-Secret.
+
+| Prozedur | Was sie tut |
+| --- | --- |
+| `trigger` | Überträgt eine eingefügte, geänderte oder gelöschte Zeile in den Suchindex und die verbundenen Kalender. |
+| `proposal.onVote` | Schließt einen Vorschlag ab, sobald die Stimmen das Ergebnis sicher machen. |
+
+Kalenderanbieter übertragen ihre eigenen Änderungen außerdem über die REST-Routen `POST /apps/googlecalendar/notify` und `POST /apps/office365/notify`, beschrieben auf der Seite [Kalender-Apps](/de/developers/trpc-api/calendar-apps).
+
+## Administration
+
+Einem Access Token mit der Rolle `admin` vorbehalten.
+
+| Prozedur | Was sie tut |
+| --- | --- |
+| `participants.recomputeCache` | Baut den Cache hinter [`circle_participant`](/de/developers/graphql-api/circle_participant) neu auf. |
+| `search.reindexAll` | Leert den gesamten Suchindex und baut ihn neu auf. |
+| `superAdmin.deleteOrg` | Löscht eine Organisation und ihren gesamten Inhalt endgültig, aus `{ orgId }`: Ihre Dateien werden aus dem Speicher entfernt und ihr aktives Abonnement wird in Stripe gekündigt. Die Konten der Mitglieder bleiben erhalten. |
+| `superAdmin.deleteUser` | Löscht eine Person, aus `{ userId, orgIds }`: löscht die Organisationen, deren alleiniger Inhaber sie ist oder an denen sonst niemand teilgenommen hat, sowie die in `orgIds` aufgeführten Organisationen mit mehreren Inhabern, löst ihre Mitglieder aus den anderen Organisationen (die ansonsten unverändert bleiben) und löscht das Konto, oder anonymisiert und deaktiviert es, solange Inhalte anderer Organisationen noch darauf verweisen. Ein Aufruf für das eigene Konto wird abgelehnt. |
+| `superAdmin.getUserDeletionPreview` | Listet auf, was `superAdmin.deleteUser` löschen, lösen oder behalten würde, aus `{ userId, orgIds }`, mit den Organisationen der Person und der Angabe, ob jede davon sicher gelöscht wird, im Ermessen des Admins liegt oder behalten wird. |
+| `superAdmin.impersonate` | Stellt einen kurzlebigen persönlichen Access Token aus, um eine Sitzung als eine andere Person zu öffnen, aus `{ userId }`. Eine deaktivierte Person wird abgelehnt. |
+| `superAdmin.restoreOrg` | Stellt eine archivierte Organisation wieder her, aus `{ orgId }`. Ihr gekündigtes Abonnement bleibt gekündigt. Das Archivieren läuft über [`org.archiveOrg`](/de/developers/trpc-api/organizations), das Admins offensteht. |
+| `superAdmin.setUserDisabled` | Deaktiviert ein Benutzerkonto (Anmeldung abgelehnt), aus `{ userId, disabled: true }`, oder aktiviert es wieder mit `disabled: false`. Ein Aufruf für das eigene Konto wird abgelehnt. |
+
+## Health Check
+
+`healthz` ist eine öffentliche Query, die mit `ok` antwortet und von der Hosting-Plattform genutzt wird, um zu prüfen, ob das Backend läuft.

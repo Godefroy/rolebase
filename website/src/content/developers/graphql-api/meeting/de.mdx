@@ -1,0 +1,158 @@
+---
+title: 'meeting'
+description: "Plane einmalige oder wiederkehrende Meetings in einem Kreis, mit strukturierten Schritten, Teilnehmenden und einem Videocall-Link. Hier findest du Felder, Queries und Mutations."
+category: 'meetings'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung des Meetings |
+| `orgId` | `uuid` | Verweis auf die Organisation |
+| `circleId` | `uuid` | Verweis auf den Kreis |
+| `title` | `String` | Titel des Meetings |
+| `summary` | `String` | Zusammenfassung oder Notizen des Meetings |
+| `startDate` | `Timestamp` | Beginn des Meetings |
+| `endDate` | `Timestamp` | Ende des Meetings |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung des Meetings |
+| `ended` | `Boolean` | Gibt an, ob das Meeting beendet ist (Standard: false) |
+| `archivedAt` | `Timestamp` | Zeitpunkt der Archivierung des Meetings; null, wenn aktiv |
+| `private` | `Boolean` | Gibt an, ob das Meeting privat ist (Standard: false) |
+| `invitedReadonly` | `Boolean` | Gibt an, ob eingeladene Mitglieder nur Lesezugriff haben (Standard: false) |
+| `currentStepId` | `uuid` | ID des aktuell aktiven Schritts (optional) |
+| `stepsConfig` | `[meeting_step_config]` | Konfigurations-Array, das die Struktur des Meetings festlegt |
+| `videoConf` | `videoconf` | Details zur Videokonferenz (optional) |
+| `recurringId` | `uuid` | Verweis auf die Konfiguration des wiederkehrenden Meetings (optional) |
+| `recurringDate` | `Timestamp` | Datum innerhalb der wiederkehrenden Serie (optional) |
+
+## Beziehungen
+
+**Objektbeziehungen:**
+
+- `org`: Die Organisation, zu der dieses Meeting gehört
+- `circle`: Der Kreis, mit dem dieses Meeting verknüpft ist
+- `recurring`: Die Konfiguration des wiederkehrenden Meetings (wenn es Teil einer Serie ist)
+
+**Array-Beziehungen:**
+
+- `meeting_attendees`: Mitglieder, die am Meeting teilnehmen
+- `steps`: Schritte oder Agendapunkte des Meetings
+
+## Query-Beispiele
+
+### Meetings einer Organisation auflisten
+
+```graphql
+query GetMeetings($orgId: uuid!) {
+  meeting(where: { archivedAt: { _is_null: true }, orgId: { _eq: $orgId } }) {
+    id
+    title
+    startDate
+    endDate
+    ended
+    circle {
+      role {
+        name
+      }
+    }
+    meeting_attendees {
+      member {
+        name
+      }
+      present
+    }
+    steps {
+      id
+      data
+    }
+    videoConf
+  }
+}
+```
+
+### Ein bestimmtes Meeting abrufen
+
+```graphql
+query GetMeeting($id: uuid!) {
+  meeting_by_pk(id: $id) {
+    id
+    title
+    startDate
+    endDate
+    circle {
+      role {
+        name
+      }
+    }
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Ein Meeting erstellen
+
+```graphql
+mutation CreateMeeting {
+  insert_meeting_one(
+    object: {
+      orgId: "your-org-id"
+      circleId: "circle-id"
+      title: "Weekly Team Sync"
+      startDate: "2024-01-15T10:00:00Z"
+      endDate: "2024-01-15T11:00:00Z"
+      summary: "Team sync meeting"
+      stepsConfig: [
+        { id: "step-1", type: Tour, title: "Notes" }
+        { id: "step-2", type: Threads, title: "Discussions" }
+        { id: "step-3", type: Checklist, title: "Checklist" }
+        { id: "step-4", type: Indicators, title: "Indicators" }
+        { id: "step-5", type: Tasks, title: "Tasks" }
+      ]
+      private: false
+      invitedReadonly: false
+      meeting_attendees: {
+        data: [{ memberId: "member-id-1" }, { memberId: "member-id-2" }]
+      }
+    }
+  ) {
+    id
+    title
+    startDate
+  }
+}
+```
+
+### Den Status eines Meetings aktualisieren
+
+```graphql
+mutation UpdateMeeting {
+  update_meeting_by_pk(
+    pk_columns: { id: "meeting-id" }
+    _set: { ended: true, summary: "Meeting notes and outcomes..." }
+  ) {
+    id
+    ended
+    summary
+  }
+}
+```
+
+## Berechtigungen
+
+Der Zugriff auf Meetings hängt von mehreren Faktoren ab:
+
+- **Teilnehmende des Kreises:** Können auf die Meetings ihres Kreises zugreifen und sie verwalten
+- **Private Meetings:** Nur für die Teilnehmenden des Kreises und eingeladene Teilnehmende sichtbar
+- **Mitglieder der Organisation:** Können auf nicht private Meetings zugreifen
+- **Eingeladene Teilnehmende:** Können je nach Einstellung `invitedReadonly` teilnehmen
+- Der Kreis des Meetings muss zur Organisation des Meetings gehören
+
+<Callout type="info" title="Hinweise">
+  Meetings unterstützen über das Array `stepsConfig` strukturierte Agenden.
+  Videokonferenzen lassen sich mit verschiedenen Anbietern integrieren.
+  Wiederkehrende Meetings werden über die Entität `meeting_recurring` verwaltet.
+  Die Kombination der Einstellungen `private` und `invitedReadonly` ermöglicht
+  eine flexible Zugriffssteuerung.
+</Callout>

@@ -1,0 +1,159 @@
+documentation: Dokumentation
+guides: Anleitungen
+developers: Entwickler
+docsTabs:
+  user: Nutzerdokumentation
+  developer: Entwicklerdokumentation
+toc: Auf dieser Seite
+terms: Impressum
+languageName: Deutsch
+bookDemo: Demo buchen
+login: Anmelden / Registrieren
+features: Funktionen
+pricing: Preise
+support: Support
+about: Über uns
+privacyPolicy: Datenschutzerklärung
+trademark: Markenrichtlinie
+termsOfSale: Allgemeine Verkaufsbedingungen
+updatedOn: Aktualisiert am
+
+blog:
+  label: Blog
+  title: Rolebase-Blog
+  subtitle: Bleib auf dem Laufenden über die neuesten News, Produkt-Updates und Impulse rund um Selbstorganisation.
+  similarPosts: Weiterlesen
+  keyTakeaways: Das Wichtigste in Kürze
+  otherLangs: Unsere Blogartikel gibt es auf Englisch und Französisch.
+  otherLangsLink: Zum englischen Blog
+
+clientCases:
+  label: Fallstudien
+  title: Fallstudien zu Rolebase
+  subtitle: Entdecke, wie unsere Kunden ihre Governance mit Rolebase verändern.
+  sector: Branche
+  teamSize: Teamgröße
+  employees: Mitarbeitende
+
+glossary:
+  label: Glossar
+  subtitle: Die wichtigsten Begriffe und Definitionen zu geteilter Governance und Role Based Management.
+  definition: Definition
+
+partners:
+  label: Partner
+  visitWebsite: Website besuchen
+
+cta:
+  title: Teste Rolebase kostenlos
+  description: Kläre Rollen, führe effiziente Meetings und triff im Team bessere Entscheidungen.
+  button: Demo buchen
+  buttonSelfServe: Organisation erstellen
+
+sidebar:
+  toc: Inhaltsverzeichnis
+  tagline: Rolebase ist die Open-Source-Plattform für selbstorganisierte Organisationen.
+  discover: Rolebase entdecken
+
+footer:
+  product: Produkt
+  comparisons: Vergleiche
+  resources: Ressourcen
+  company: Unternehmen
+  alternatives:
+    holaspirit: Alternative zu Holaspirit
+    nestr: Alternative zu Nestr
+    glassfrog: Alternative zu GlassFrog
+    peerdom: Alternative zu Peerdom
+
+# Product and plans, emitted as the `SoftwareApplication` JSON-LD of the
+# homepage and the pricing page. Mirror any plan change in the visible
+# `PricingCard`s of `content/pages/pricing/`.
+product:
+  description: Rolebase ist die Open-Source-Plattform, mit der du deine Rollen abbildest, bessere Meetings führst und jedes Team sich selbst organisieren lässt.
+  plans:
+    - name: Small
+      price: '0'
+      description: Ideal zum Testen und für die Zusammenarbeit im kleinen Team. Alle Funktionen, bis zu 5 aktive Mitglieder, unbegrenzt viele inaktive Mitglieder im Organigramm.
+    - name: Startup
+      price: '5'
+      unitText: Nutzer
+      billingDurationMonths: 1
+      description: Hol dein ganzes Team an Bord. Alle Funktionen, unbegrenzt viele aktive Mitglieder, 1 Std./Monat Coaching, Priority Support.
+    - name: Enterprise
+      description: Fordere eine Demo und ein auf deinen Bedarf zugeschnittenes Angebot an. Unbegrenzt viele Gäste, individuelle Beratung und Integrationen, Priority Support.
+
+# Example organization rendered in the interactive org-chart islands.
+demo:
+  views:
+    circles: Kreise
+    tree: Hierarchischer Baum
+    members: Fotoverzeichnis
+  ui:
+    clickRole: Klicke auf eine Rolle
+    scrollZoom: Nutze {key} + Scrollen, um das Organigramm zu zoomen
+    name: Name
+    purpose: Zweck
+    domain: Domäne
+    accountabilities: Verantwortlichkeiten
+  roles:
+    nova:
+      name: Nova
+      purpose: Digitale Produkte entwickeln, die Menschen gerne nutzen.
+    product:
+      name: Produkt
+      purpose: Nutzerbedürfnisse in ein stimmiges, wertvolles Produkt verwandeln.
+      domain: Produkt-Roadmap, Spezifikationen, Prioritäten.
+      accountabilities: |-
+        Die Roadmap pflegen.
+        Spezifikationen schreiben und abwägen.
+        Nutzung und Zufriedenheit messen.
+    design:
+      name: Design
+      purpose: Jede Interaktion klar, barrierefrei und angenehm gestalten.
+      domain: Designsystem, Interface-Mockups, Nutzerforschung.
+      accountabilities: |-
+        Das Designsystem pflegen.
+        Interface-Mockups erstellen.
+        Nutzerforschung durchführen.
+    dev:
+      name: Entwicklung
+      purpose: Zuverlässige Software in einem nachhaltigen Tempo ausliefern.
+      domain: Codebasis, Infrastruktur, technische Qualität.
+      accountabilities: |-
+        Funktionen entwickeln und reviewen.
+        Den Build grün halten.
+        Performance und Sicherheit im Blick behalten.
+    business:
+      name: Business
+      purpose: Den Umsatz steigern und dauerhafte Kundenbeziehungen aufbauen.
+      domain: Vertrieb, Marketing, Partnerschaften.
+      accountabilities: |-
+        Akquise und Vertrieb vorantreiben.
+        Kundenbeziehungen pflegen.
+        Umsatz und wichtige Kennzahlen verfolgen.
+    leader:
+      name: Leader
+    tech:
+      name: Technologie
+    sales:
+      name: Vertrieb
+    engineering:
+      name: Engineering
+    infra:
+      name: Infrastruktur
+    field:
+      name: Außendienst
+    marketing:
+      name: Marketing
+    ceo:
+      name: Geschäftsführung
+    cto:
+      name: Technische Leitung
+    csales:
+      name: Vertriebsleitung
+    cfinance:
+      name: Finanzleitung
+
+video:
+  play: Video abspielen

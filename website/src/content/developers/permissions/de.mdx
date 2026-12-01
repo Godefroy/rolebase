@@ -1,0 +1,120 @@
+---
+title: 'Berechtigungen'
+description: 'So funktioniert die Autorisierung in Rolebase: Organisationsrollen, Leitung von Circles, Governance-Modi und wie die Regeln in Hasura durchgesetzt und in der App gespiegelt werden.'
+order: 1.5
+---
+
+Die Autorisierung in Rolebase kombiniert zwei Dimensionen: die **Organisationsrolle** eines Mitglieds und seine **strukturelle Stellung** im Organigramm, gefiltert durch den **Governance-Modus** der Organisation. Dieselben Regeln werden serverseitig durch die Row-Level-Permissions von Hasura durchgesetzt und clientseitig gespiegelt, sodass die Oberfläche nie eine Aktion anbietet, die der Server ablehnen würde.
+
+<Callout type="info" title="Erinnerung zum Datenmodell">
+  Eine `role` ist eine wiederverwendbare Definition (Zweck, Domäne, Verantwortlichkeiten). Ein `circle` ist eine Instanz einer Rolle, die im Organigramm platziert ist, mit einem übergeordneten Element und Mitgliedern. Die App zeigt beide als „Rollen“ an, die API behält die beiden Entitäten bei. Die Felder findest du in der API-Referenz.
+</Callout>
+
+## Organisationsrollen
+
+Jedes Mitglied hat genau eine Rolle auf Organisationsebene, gespeichert in der Entität `member`:
+
+| Rolle | Bedeutung |
+| --- | --- |
+| `Owner` | Volle Kontrolle. Kann immer alles bearbeiten, in jedem Governance-Modus, und ist die einzige Rolle, die den Governance-Modus ändern oder die Abrechnung verwalten kann. |
+| `Admin` | Rechte eines Mitglieds plus Mitgliederverwaltung (Mitglieder anlegen und einladen). |
+| `Member` | Nimmt teil und bearbeitet je nach Governance-Modus und struktureller Stellung. |
+| `Readonly` | Kann ansehen, aber nicht bearbeiten. |
+
+Auf dieser Seite bezeichnet „Org-Mitglied“ ein Mitglied, dessen Rolle nicht `Readonly` ist.
+
+## Strukturelle Stellung
+
+Die Autorisierung für einen bestimmten Circle hängt von der Position des Mitglieds im Organigramm ab, ausgedrückt über die View `circle_leader`.
+
+Ein Circle wird **geleitet** von:
+
+- den Mitgliedern seiner **Parent-Link-Sub-Circles** (seinen *Vertretern*), sofern er welche hat, andernfalls
+- seinen **direkten Mitgliedern**.
+
+```sql
+-- circle_leader (vereinfacht): Vertreter, sonst direkte Mitglieder
+WITH sub_circle_leader AS (
+  SELECT sub."parentId" AS "circleId", cm."memberId"
+  FROM circle sub
+  JOIN role r ON sub."roleId" = r.id
+  JOIN circle_member cm ON cm."circleId" = sub.id
+  WHERE r."parentLink" = true AND sub.archived = false AND cm.archived = false
+)
+SELECT c.id AS "circleId", cm."memberId"
+  FROM circle c
+  LEFT JOIN circle_member cm ON cm."circleId" = c.id
+  WHERE NOT EXISTS (SELECT 1 FROM sub_circle_leader s WHERE s."circleId" = c.id)
+    AND cm.archived = false
+UNION
+SELECT "circleId", "memberId" FROM sub_circle_leader;
+```
+
+Aus dieser View leiten sich drei Prädikate ab:
+
+- **Leader eines Circles**: Das Mitglied steht für diesen Circle in `circle_leader`.
+- **Owner eines Circles**: Das Mitglied leitet den *Owner-Circle* des Circles, also seinen Großelter-Circle, wenn die Rolle des Circles ein Parent Link ist, andernfalls seinen direkten übergeordneten Circle.
+- **Vertreter**: ein Mitglied eines Parent-Link-Sub-Circles, also ein Leader des Circles, für den dieser Sub-Circle steht.
+
+<Callout type="tip" title="Nutze die View, statt sie neu abzuleiten">
+  Hasura-Klauseln verweisen auf die Relation `leaders` (zum Beispiel `parent.leaders`), statt „Vertreter oder direkte Mitglieder“ neu abzuleiten. Die App nutzt dieselbe Logik über `OrgData.getCirclePermissions`, sodass beide Schichten synchron bleiben.
+</Callout>
+
+## Governance-Modi
+
+Der `governanceMode` der Organisation legt fest, welche Stellungen direkt handeln dürfen:
+
+- **Free**: Jedes Org-Mitglied bearbeitet das gesamte Organigramm.
+- **Agile**: Die zuständige Leitung bearbeitet direkt, Strukturänderungen hängen nicht von einem Entscheidungsprozess ab.
+- **Strict**: Strukturänderungen laufen über Vorschläge, also gibt es keine direkten Strukturänderungen. Die Zuweisung von Mitgliedern bleibt der Leitung offen.
+
+Die Organisationsrolle `Owner` umgeht die Governance beim Bearbeiten und darf in jedem Modus immer handeln.
+
+## Was jedes Mitglied darf
+
+Die folgende Matrix beschreibt Org-Mitglieder, die nicht `Owner` sind. Der `Owner` darf immer alles.
+
+### Struktur: `circle`, `role`, `circle_link`
+
+| Modus | Wer einen Circle erstellen / verschieben / archivieren, eine Rolle bearbeiten oder Links verwalten darf |
+| --- | --- |
+| Free | Jeder `Admin` oder `Member` |
+| Agile | Die Leitung des übergeordneten Circles (bei einem Parent-Link-Circle die Leitung des Großelter-Circles), bei `circle_link` die Leitung des gastgebenden Circles |
+| Strict | Niemand direkt. Änderungen werden angewendet, wenn ein Vorschlag abgeschlossen wird (serverseitig, mit Admin-Rechten). |
+
+Basisrollen (`role.base = true`) sind unabhängig vom Modus dem `Owner` vorbehalten.
+
+### Mitgliedschaft: `circle_member`
+
+| Modus | Wer die Mitglieder eines Circles hinzufügen / entfernen darf |
+| --- | --- |
+| Free | Jeder `Admin` oder `Member` |
+| Agile | Die Leitung des Circles: seine Vertreter oder, wenn er keine hat, sein Owner |
+| Strict | Die Leitung des Circles, genau wie in Agile (die Zuweisung von Mitgliedern ist operativ, nicht strukturell) |
+
+Deshalb kann ein Vertreter den Circle, den er leitet, und dessen Sub-Circles auch unter strikter Governance besetzen.
+
+## Durchsetzung
+
+### Server (Hasura)
+
+Die Row-Level-Permissions jeder Tabelle enthalten die Regeln für die Rolle `user`:
+
+- `nhost/metadata/databases/default/tables/public_circle.yaml`
+- `nhost/metadata/databases/default/tables/public_role.yaml`
+- `nhost/metadata/databases/default/tables/public_circle_link.yaml`
+- `nhost/metadata/databases/default/tables/public_circle_member.yaml`
+
+Jedes `_or` aus Permission-Klauseln folgt derselben Form: eine bedingungslose `Owner`-Klausel, eine `Free`-Klausel für `Admin`/`Member` und Leader-Klauseln auf Basis der Relation `leaders` (für die Struktur auf nicht strikte Modi beschränkt, für `circle_member` ohne Einschränkung). Leader-Klauseln verlangen außerdem, dass die Organisationsrolle des Leaders `Member`, `Admin` oder `Owner` ist, wie die Prüfung `isOrgMember` von `OrgData`: Ein `Readonly`-Mitglied, das einen Circle leitet, erhält kein Bearbeitungsrecht. Nachdem du eine YAML-Datei bearbeitet hast, wende sie an, damit die laufende Instanz der maßgeblichen Quelle entspricht.
+
+### Client (App)
+
+Dieselbe Logik steckt in `OrgData.getCirclePermissions(circle, role, memberId, governanceMode, isOrgMember, isOrgOwner)`, die `canEditCircle`, `canEditRole`, `canEditMembers`, `canEditSubCircles` und `canEditSubCirclesParentLinks` zurückgibt. Der Circle-Kontext legt darüber eine `editable`-Sperre für schreibgeschützte Kontexte (Vorschau, Teilen, Entwurf im Speicher). Die Oberfläche bietet nur Aktionen an, die der Server erlaubt, und der Server setzt sie unabhängig von der Oberfläche durch.
+
+<Callout type="warning" title="Ändere beide Schichten gemeinsam">
+  Eine Berechtigung ist doppelt kodiert. Wenn du eine Regel änderst, aktualisiere die Hasura-Klausel(n) für Insert und Update sowie die entsprechende Logik in `OrgData` und prüfe dann, dass beide übereinstimmen.
+</Callout>
+
+## API-Zugriff
+
+Ein API-Schlüssel trägt die Berechtigungen der Person, der er gehört, daher unterliegen API-Aufrufe denselben hier beschriebenen Regeln. Zur Authentifizierung siehe [Die API nutzen](/de/developers/use-the-api), und für die Sicht der Nutzer auf diese Regeln [Governance-Modi](/de/docs/governance-modes).

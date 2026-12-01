@@ -1,0 +1,142 @@
+---
+title: 'log'
+description: "Jede Änderung an einer Entität und jede Benutzeraktion hinterlässt einen Log-Eintrag, der den Verlauf der Organisation bewahrt und das Rückgängigmachen der Aktion ermöglicht. Hier findest du Felder und Beispiele."
+category: 'other'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung des Log-Eintrags (automatisch generiert) |
+| `orgId` | `uuid` | Verweis auf die Organisation |
+| `userId` | `uuid` | Benutzer, der die Änderung vorgenommen hat |
+| `memberId` | `uuid` | Mitglied, das die Änderung vorgenommen hat |
+| `memberName` | `String` | Name des Mitglieds (bleibt bei gelöschten Mitgliedern erhalten) |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung des Log-Eintrags (standardmäßig der aktuelle Zeitstempel) |
+| `display` | `JSON` | Art des Logs und in der Oberfläche anzuzeigende Daten |
+| `changes` | `JSON` | Strukturiertes Log der Änderungen an Entitäten für Rückgängig/Wiederherstellen |
+| `canceled` | `Boolean` | Gibt an, ob dieser Log-Eintrag rückgängig gemacht wurde (standardmäßig false) |
+| `cancelLogId` | `uuid` | Verweis auf den rückgängig gemachten Log-Eintrag (optional) |
+| `cancelMemberId` | `uuid` | Mitglied, das die Aktion rückgängig gemacht hat (optional) |
+| `cancelMemberName` | `String` | Name des Mitglieds, das die Aktion rückgängig gemacht hat (optional) |
+| `meetingId` | `uuid` | Meeting, während dessen dieses Log erstellt wurde (optional) |
+| `decisionId` | `uuid` | Entscheidung, aus der dieses Log hervorgegangen ist (optional) |
+
+## Struktur der Änderungen an Entitäten
+
+Das Feld `changes` erfasst Änderungen an Entitäten mit folgender Struktur:
+
+```typescript
+type EntityChange = {
+  type: 'Create' | 'Update' | 'Delete'
+  id: string
+  data?: Entity // Für Create/Delete
+  prevData?: Entity // Für Update (vorheriger Zustand)
+  newData?: Entity // Für Update (neuer Zustand)
+}
+```
+
+## Beziehungen
+
+### Objektbeziehungen
+
+- `org`: Die Organisation, zu der dieses Log gehört
+- `user`: Der Benutzer, der die Änderung vorgenommen hat
+- `member`: Das Mitglied, das die Änderung vorgenommen hat
+- `cancelLog`: Der rückgängig gemachte Log-Eintrag (falls es sich um ein Rückgängigmachen handelt)
+- `cancelMember`: Das Mitglied, das die Aktion rückgängig gemacht hat
+
+## Query-Beispiele
+
+### Aktuelle Logs auflisten
+
+```graphql
+query GetRecentLogs($orgId: uuid!) {
+  log(
+    where: { orgId: { _eq: $orgId } }
+    order_by: { createdAt: desc }
+    limit: 10
+  ) {
+    id
+    createdAt
+    memberName
+    display
+    changes
+    canceled
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Einen Log-Eintrag erstellen
+
+```graphql
+mutation CreateLog {
+  insert_log_one(
+    object: {
+      orgId: "your-org-id"
+      memberId: "member-id"
+      memberName: "John Doe"
+      display: { type: "task_created", title: "New Task" }
+      changes: {
+        type: "Create"
+        id: "task-id"
+        data: { title: "New Task", status: "TODO" }
+      }
+    }
+  ) {
+    id
+    createdAt
+    display
+  }
+}
+```
+
+### Einen Log-Eintrag rückgängig machen (Undo)
+
+```graphql
+mutation CancelLog {
+  insert_log_one(
+    object: {
+      orgId: "your-org-id"
+      memberId: "member-id"
+      memberName: "Jane Doe"
+      cancelLogId: "original-log-id"
+      cancelMemberId: "original-member-id"
+      cancelMemberName: "John Doe"
+      display: { type: "task_creation_canceled" }
+      changes: {
+        type: "Delete"
+        id: "task-id"
+        data: { title: "New Task", status: "TODO" }
+      }
+    }
+  ) {
+    id
+    cancelLog {
+      id
+      display
+    }
+  }
+}
+```
+
+## Berechtigungen
+
+Der Zugriff auf Logs wird nach folgenden Regeln gesteuert:
+
+- Mitglieder der Organisation können die Logs ihrer Organisation ansehen
+- Das Erstellen von Logs erfordert eine Mitgliedschaft in der Organisation mit einer geeigneten Rolle
+- Die `userId` wird automatisch auf den authentifizierten Benutzer gesetzt
+- Log-Einträge können nach ihrer Erstellung nicht gelöscht werden. Nur das Feld `canceled` kann aktualisiert werden
+- Das Rückgängigmachen erfolgt durch das Erstellen neuer Log-Einträge (statt die ursprünglichen zu ändern)
+
+<Callout type="info">
+  Das Feld `display` enthält verständliche Informationen über die Aktion,
+  während das Feld `changes` die technischen Details für
+  Rückgängig/Wiederherstellen speichert. Die Namen der Mitglieder bleiben
+  erhalten, damit die Einträge lesbar bleiben, auch wenn Mitglieder später
+  gelöscht werden.
+</Callout>

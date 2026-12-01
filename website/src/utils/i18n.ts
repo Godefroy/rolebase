@@ -39,3 +39,24 @@ export function getLangFromId(id: string): Lang {
 export function langPath(lang: Lang, path: string): string {
   return `/${lang}${path}`
 }
+
+/** Language of the blog shown to a reader of `lang` (the blog has fewer languages). */
+export function blogLang(lang: Lang): Lang {
+  return hasBlog(lang) ? lang : defaultLang
+}
+
+/** Whether the blog has posts in `lang`. */
+export function hasBlog(lang: Lang): boolean {
+  return (config.blogLangs as readonly Lang[]).includes(lang)
+}
+
+/**
+ * Languages a page exists in, from its path. Blog posts exist in fewer
+ * languages. With `indexed`, the blog index also counts only the languages
+ * that have posts: the others show an empty, unindexed page.
+ */
+export function getPageLangs(path: string, { indexed = false } = {}): readonly Lang[] {
+  const [, , section, slug] = path.replace(/\.html$/, '').replace(/\/$/, '').split('/')
+  if (section !== 'blog' || (!slug && !indexed)) return langs
+  return config.blogLangs
+}

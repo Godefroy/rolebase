@@ -1,0 +1,73 @@
+---
+title: 'Apps & Integrationen'
+description: 'Verbinde Rolebase mit deinem Kalender und bleib synchron.'
+order: 11
+---
+
+## Überblick
+
+Rolebase lässt sich mit externen Tools verbinden, damit deine Arbeitsabläufe vernetzt bleiben. Derzeit unterstützt Rolebase die Kalendersynchronisierung mit **Microsoft Office 365** und **Google Calendar**.
+
+## Kalender-Integrationen
+
+Mit den Kalender-Integrationen erscheinen Rolebase-Meetings direkt in deiner bevorzugten Kalender-App. Wenn ein Meeting in Rolebase erstellt, geändert oder gelöscht wird, übernimmt dein verbundener Kalender die Änderung.
+
+### Office 365
+
+So verbindest du Office 365:
+
+1. Öffne deine Kontoeinstellungen oder den Apps-Bereich der Organisation.
+2. Wähle **Office 365**.
+3. Du wirst zur Anmeldeseite von Microsoft weitergeleitet.
+4. Melde dich an und erlaube Rolebase den Zugriff auf deinen Kalender.
+5. Nach der Autorisierung werden Rolebase-Meetings mit deinem Outlook-Kalender synchronisiert.
+
+### Google Calendar
+
+So verbindest du Google Calendar:
+
+1. Öffne deine Kontoeinstellungen oder den Apps-Bereich der Organisation.
+2. Wähle **Google Calendar**.
+3. Du wirst zum Zustimmungsbildschirm von Google weitergeleitet.
+4. Melde dich an und erlaube Rolebase, Kalendertermine zu verwalten.
+5. Nach der Autorisierung erscheinen Rolebase-Meetings in deinem Google Calendar.
+
+<Callout type="info" title="Berechtigungen">
+  Beide Integrationen fordern nur die minimal nötigen Kalenderberechtigungen an.
+  Du kannst den Zugriff jederzeit in deinen Microsoft- oder Google-Kontoeinstellungen
+  widerrufen.
+</Callout>
+
+## Was synchronisiert wird
+
+| Element                 | Synchronisiert?                 |
+| ----------------------- | ------------------------------- |
+| Titel des Meetings      | Ja                              |
+| Datum und Uhrzeit       | Ja                              |
+| Wiederholung            | Ja                              |
+| Teilnehmende            | Ja                              |
+| Meeting-Link            | Ja                              |
+| Aufgaben und Diskussionen | Nein (nutze direkt Rolebase)  |
+
+## iCal-Export
+
+Auch ohne verbundene Kalender-App kannst du Meetings als **iCal-Feeds** exportieren. Kopiere die iCal-URL und abonniere sie in einer beliebigen Kalender-App, die `.ics`-Abonnements unterstützt. Der Feed aktualisiert sich automatisch, wenn sich Meetings ändern.
+
+<Callout type="tip" title="Abonnieren statt herunterladen">
+  Nutze die Funktion „Kalender abonnieren“ deiner Kalender-App (nicht
+  „Importieren“), damit Änderungen automatisch synchronisiert werden.
+</Callout>
+
+## KI-Assistenten
+
+Du kannst einen KI-Assistenten wie ChatGPT, Claude oder Mistral Vibe mit deinen Organisationen verbinden. Er kann dann Fragen zu deinem Organigramm beantworten, ein Meeting vorbereiten oder Aufgaben für dich aktualisieren, mit deinen Berechtigungen. Die Anleitung [Rolebase mit einem KI-Assistenten nutzen](/de/guides/use-an-ai-assistant) erklärt die Einrichtung.
+
+## Für Entwickler
+
+Wenn du eigene Integrationen mit Rolebase bauen möchtest (Aufgaben mit externen Tools synchronisieren, Bots bauen, Dashboards erstellen), sieh dir den Bereich [Entwickler](/de/developers) und die Anleitung [Die API nutzen](/de/developers/use-the-api) an.
+
+## Nächste Schritte
+
+- [Wiederkehrende Meetings einrichten](/de/docs/meetings), damit dein Kalender synchron bleibt.
+- [Deine Daten exportieren](/de/docs/export) im XLSX- oder JSON-Format.
+- Entdecke die [Abonnements](/de/docs/subscriptions), um Kalender-Integrationen mit kostenpflichtigen Tarifen freizuschalten.

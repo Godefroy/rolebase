@@ -11,7 +11,7 @@ interface Props {
 const { post, lang } = Astro.props
 
 function formatDate(date: Date) {
-  return date.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', {
+  return date.toLocaleDateString(lang, {
     year: 'numeric',
     month: 'long',
     day: 'numeric',

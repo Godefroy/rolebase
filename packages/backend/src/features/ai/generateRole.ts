@@ -10,6 +10,7 @@ import { getOpenai } from './openai'
 const languages: Record<string, string> = {
   en: 'English',
   fr: 'French',
+  de: 'German',
 }
 const defaultLang = 'en'
 const maxNameLength = 100

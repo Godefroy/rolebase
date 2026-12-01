@@ -73,7 +73,10 @@ export default defineConfig({
         return item
       },
       // Exclude root URL (redirects to /en/) to avoid duplicate hreflang entries
-      filter: (page) => page !== `${site}/`,
+      // and the blog index of languages without posts (an empty, unindexed page)
+      filter: (page) =>
+        page !== `${site}/` &&
+        !langs.some((l) => !(config.blogLangs as readonly string[]).includes(l) && page.replace(/\/$/, "") === `${site}/${l}/blog`),
       i18n: {
         defaultLocale: defaultLang,
         locales: Object.fromEntries(langs.map((l) => [l, l])),

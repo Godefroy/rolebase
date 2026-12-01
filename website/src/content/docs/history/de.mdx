@@ -1,0 +1,72 @@
+---
+title: 'Verlauf'
+description: 'Verfolge jede Änderung am Organigramm, sieh, wer sie wann vorgenommen hat, und mache sie rückgängig.'
+order: 4.7
+---
+
+## Überblick
+
+Der Verlauf zeichnet jede Änderung am Organigramm auf: erstellte, verschobene, duplizierte oder archivierte Rollen, zugewiesene oder entfernte Mitglieder, in andere Rollen eingeladene Rollen und bearbeitete Rolleninhalte. Jeder Eintrag nennt seinen Urheber, datiert die Änderung und lässt sich rückgängig machen.
+
+Der Verlauf umfasst die Struktur der Organisation. Diskussionen, Aufgaben, Meetings und Entscheidungen haben ihre eigene Spur in den [Neuigkeiten](/de/docs/news-feed).
+
+## Den Verlauf öffnen
+
+Der Verlauf ist ein Bereich der Seite [Organigramm](/de/docs/org-chart). Es gibt zwei Wege, ihn zu öffnen:
+
+- Klicke auf die Einstellungsschaltfläche über dem Organigramm und dann auf **Verlauf**.
+- Klicke mit der rechten Maustaste auf den Hintergrund des Organigramms und dann auf **Verlauf**.
+
+Die Einträge sind nach Tagen gruppiert, die neuesten zuerst, und beim Herunterscrollen lädt die Liste weitere Einträge.
+
+## Einen Eintrag lesen
+
+Jeder Eintrag zeigt Foto und Namen seines Urhebers, einen Satz, der die Änderung beschreibt, und die Uhrzeit. Die im Satz genannten Rollen und Mitglieder sind Links: Klicke darauf, um sie im Organigramm zu öffnen.
+
+Ein rückgängig gemachter Eintrag erscheint durchgestrichen, gefolgt von einem neuen Eintrag mit dem Namen des Mitglieds, das ihn rückgängig gemacht hat.
+
+## Was aufgezeichnet wird
+
+| Aktion | Was sie umfasst |
+| --- | --- |
+| **Rolle erstellt** | Eine Rolle, die in einer anderen Rolle erstellt oder aus einer bestehenden dupliziert wurde |
+| **Rolle verschoben** | Eine Rolle, die in eine andere Rolle verschoben wurde |
+| **Rolle archiviert** | Eine Rolle, die mit allem darunter archiviert wurde |
+| **Mitglied zugewiesen** | Ein Mitglied, das einer Rolle hinzugefügt oder daraus entfernt wurde |
+| **Rolle eingeladen** | Eine Rolle, die in eine andere Rolle eingeladen wurde, und das Entfernen dieser Einladung |
+| **Rolle bearbeitet** | Name, Zweck, Domäne, Verantwortlichkeiten und weitere Inhalte einer Rolle |
+
+Änderungen, die durch einen angenommenen [Vorschlag](/de/docs/proposals) angewendet werden, werden genauso aufgezeichnet, unter dem Namen des Mitglieds, das den Vorschlag verfasst hat.
+
+## Eine Aktion rückgängig machen
+
+Zeige auf einen Eintrag und klicke auf die Schaltfläche rechts davon. Ein Fenster öffnet sich mit der Aktion, einem Link **Änderungen anzeigen**, der die Werte vorher und nachher zeigt, und einer Schaltfläche **Diese Aktion rückgängig machen**.
+
+Beim Rückgängigmachen wird die Änderung mit deinen eigenen Rechten in umgekehrter Richtung ausgeführt. Eine Aktion lässt sich rückgängig machen, wenn du dieselbe Änderung in deinem [Governance-Modus](/de/docs/governance-modes) selbst hättest vornehmen können. Die Schaltfläche erscheint also nur bei den Einträgen, die du zurücknehmen darfst. Der Inhaber der Organisation kann alles rückgängig machen.
+
+Zwei Fälle gehen über ein einfaches Zurücknehmen hinaus:
+
+- Wenn du die Archivierung einer Rolle rückgängig machst, wird die Rolle zusammen mit allem wiederhergestellt, was mit ihr archiviert wurde.
+- Wenn du die Erstellung einer Rolle rückgängig machst, werden diese Rolle und alles, was seitdem darunter entstanden ist, archiviert.
+
+<Callout type="warning" title="Wenn sich die Daten seitdem geändert haben">
+  Wenn sich die von der Aktion betroffenen Rollen oder Mitglieder seitdem geändert
+  haben, warnt dich Rolebase und bittet dich, mit einem Kontrollkästchen zu
+  bestätigen, da diese neueren Änderungen verloren gehen können.
+</Callout>
+
+Ein Rückgängigmachen wird als eigener Eintrag aufgezeichnet und ist endgültig. Um zum vorherigen Zustand zurückzukehren, nimm die Änderung erneut vor.
+
+## Aktionen während eines Meetings
+
+Die Seite eines [Meetings](/de/docs/meetings) listet unter **Aktionen während des Meetings** die Änderungen am Organigramm auf, die während des Meetings vorgenommen wurden. Öffne den Abschnitt, um sie zu lesen, und mache bei Bedarf dort eine davon rückgängig.
+
+## Durch eine Entscheidung angewendete Änderungen
+
+Wenn ein [Vorschlag](/de/docs/proposals) angenommen wird, gelangen die Änderungen, die er enthielt, in das aktuelle Organigramm und landen im Verlauf. Die vom Vorschlag gespeicherte [Entscheidung](/de/docs/decisions) listet sie unter **Änderungen am Organigramm** auf. So steht das Protokoll dessen, was entschieden wurde, neben dem Protokoll dessen, was angewendet wurde.
+
+## Nächste Schritte
+
+- [Entdecke das Organigramm](/de/docs/org-chart) und seine anderen Bereiche.
+- [Wähle einen Governance-Modus](/de/docs/governance-modes), um festzulegen, wer was ändert.
+- [Erstelle einen Vorschlag](/de/docs/proposals), um gemeinsam über eine Strukturänderung zu entscheiden.

@@ -1,0 +1,130 @@
+---
+title: 'meeting_recurring'
+description: "Wiederkehrendes Meeting: legt den Zeitplan, die Vorlage und die Einstellungen einer wiederkehrenden Meeting-Serie innerhalb eines Kreises fest."
+category: 'meetings'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung der wiederkehrenden Konfiguration |
+| `orgId` | `uuid` | Verweis auf die Organisation |
+| `circleId` | `uuid` | Verweis auf den Kreis |
+| `templateId` | `uuid` | Verweis auf die Meeting-Vorlage |
+| `rrule` | `String` | Wiederholungsregel im iCal-Format (RFC 5545) |
+| `duration` | `Smallint` | Dauer des Meetings in Minuten |
+| `scope` | `participants_scope` | Konfiguration für die Auswahl der Teilnehmenden |
+| `private` | `Boolean` | Gibt an, ob die Meetings der Serie privat sind (Standard: false) |
+| `invitedReadonly` | `Boolean` | Gibt an, ob eingeladene Mitglieder nur Lesezugriff haben (Standard: false) |
+| `videoConf` | `JSON` | Standardeinstellungen für Videokonferenzen (optional) |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung der wiederkehrenden Konfiguration |
+| `archivedAt` | `Timestamp` | Zeitpunkt der Archivierung der wiederkehrenden Konfiguration; null, wenn aktiv |
+
+## Beziehungen
+
+**Objektbeziehungen:**
+
+- `org`: Die Organisation, zu der dieses wiederkehrende Meeting gehört
+- `circle`: Der Kreis, mit dem dieses wiederkehrende Meeting verknüpft ist
+- `template`: Die Meeting-Vorlage, die für jede Instanz verwendet wird
+
+**Array-Beziehungen:**
+
+- `meetings`: Einzelne Meeting-Instanzen der wiederkehrenden Serie
+
+## Wiederholungsregel
+
+Das Feld `rrule` folgt dem iCalendar-Format (RFC 5545). Beispiele:
+
+- `FREQ=WEEKLY;BYDAY=MO`: Jeden Montag
+- `FREQ=WEEKLY;INTERVAL=2;BYDAY=TU,TH`: Alle zwei Wochen am Dienstag und Donnerstag
+- `FREQ=MONTHLY;BYMONTHDAY=1`: Am ersten Tag jedes Monats
+
+## Query-Beispiele
+
+### Wiederkehrende Meetings auflisten
+
+```graphql
+query MeetingRecurrings($orgId: uuid!) {
+  meeting_recurring(where: { orgId: { _eq: $orgId } }) {
+    id
+    orgId
+    circleId
+    circle {
+      role {
+        name
+        colorHue
+      }
+    }
+    scope
+    templateId
+    template {
+      title
+      stepsConfig
+    }
+    rrule
+    duration
+    videoConf
+    createdAt
+    meetings {
+      id
+      recurringDate
+    }
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Ein wiederkehrendes Meeting erstellen
+
+```graphql
+mutation CreateMeetingRecurring {
+  insert_meeting_recurring_one(
+    object: {
+      orgId: "org-id"
+      circleId: "circle-id"
+      templateId: "template-id"
+      rrule: "FREQ=WEEKLY;INTERVAL=1;BYDAY=MO"
+      duration: 60
+      scope: { type: "circle_members" }
+      private: false
+      invitedReadonly: false
+    }
+  ) {
+    id
+    rrule
+    duration
+  }
+}
+```
+
+### Ein wiederkehrendes Meeting aktualisieren
+
+```graphql
+mutation UpdateMeetingRecurring($id: uuid!) {
+  update_meeting_recurring_by_pk(
+    pk_columns: { id: $id }
+    _set: { rrule: "FREQ=WEEKLY;INTERVAL=2;BYDAY=TU,TH", duration: 90 }
+  ) {
+    id
+    rrule
+    duration
+  }
+}
+```
+
+## Berechtigungen
+
+- **Teilnehmende des Kreises:** Können in ihren Kreisen wiederkehrende Meetings erstellen und verwalten
+- **Mitglieder der Organisation:** Können nicht private wiederkehrende Meetings sehen
+- Der Kreis und die Vorlage müssen zur Organisation des wiederkehrenden Meetings gehören
+
+<Callout type="info" title="Hinweise">
+  Jedes wiederkehrende Meeting muss auf eine Vorlage verweisen, die seine
+  Struktur festlegt. Meeting-Instanzen werden automatisch anhand der
+  Wiederholungsregel erstellt. Änderungen an der Konfiguration wirken sich nicht
+  auf vergangene Meeting-Instanzen aus. Das Feld `rrule` muss der
+  iCalendar-Spezifikation entsprechen.
+</Callout>

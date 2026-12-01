@@ -1,0 +1,57 @@
+---
+title: 'user_app'
+description: "Liste die Kalender-Apps auf, die ein Benutzer verbunden hat, Google Calendar oder Microsoft 365, mit ihren öffentlichen Einstellungen. App-Typen, Felder und Rechte."
+category: 'other'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung der App-Verbindung (automatisch generiert) |
+| `userId` | `uuid` | Verweis auf den Benutzer |
+| `type` | `Text` | Art der Anwendung: GoogleCalendar oder Office365 |
+| `config` | `JSON` | Öffentliche Konfiguration der Anwendung |
+| `createdAt` | `Date` | Zeitpunkt der Erstellung der App-Verbindung |
+| `archivedAt` | `Timestamp` | Zeitpunkt der Archivierung der App-Verbindung; null, wenn aktiv |
+
+## Anwendungstypen
+
+Das Feld `type` akzeptiert die folgenden Werte:
+
+- **GoogleCalendar**: Integration von Google Calendar
+- **Office365**: Integration des Microsoft-365-Kalenders
+
+## Beziehungen
+
+### Objektbeziehungen
+
+- `user`: Der Benutzer, zu dem diese App-Verbindung gehört
+
+## Query-Beispiele
+
+### Apps eines Benutzers auflisten
+
+```graphql
+query GetUserApps {
+  user_app {
+    id
+    type
+    config
+    userId
+  }
+}
+```
+
+## Berechtigungen
+
+Der Zugriff auf App-Verbindungen ist auf den Benutzer beschränkt, dem sie gehören:
+
+- Benutzer können ihre eigenen App-Verbindungen einsehen (beschränkt auf die Felder `config`, `id`, `type` und `userId`)
+
+<Callout type="info">
+  Jeder Benutzer kann mehrere App-Verbindungen haben, es gibt jedoch eine
+  Unique-Constraint auf dem Paar (`userId`, `type`), also eine Verbindung pro
+  App-Typ und Benutzer. Die Felder `secretConfig`, `tmpData` und `createdAt`
+  existieren in der Datenbank, werden aber nicht über die API bereitgestellt.
+</Callout>

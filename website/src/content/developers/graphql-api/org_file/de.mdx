@@ -1,0 +1,70 @@
+---
+title: 'org_file'
+description: "Verknüpfe eine gespeicherte Datei mit einer Organisation, damit ihre Mitglieder sie sehen. Entfernst du die Verknüpfung, bleibt die Datei gespeichert. Felder und Rechte."
+category: 'org-members'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung der Dateiverknüpfung |
+| `orgId` | `uuid` | Verweis auf die Organisation |
+| `fileId` | `uuid` | Verweis auf die Datei |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung der Dateiverknüpfung |
+
+## Beziehungen
+
+**Objektbeziehungen:**
+
+- `org`: Die Organisation, zu der diese Dateiverknüpfung gehört
+- `file`: Die verknüpfte Datei
+
+## Query-Beispiele
+
+### Dateien einer Organisation auflisten
+
+```graphql
+query GetOrgFiles($orgId: uuid!) {
+  org_file(where: { orgId: { _eq: $orgId } }) {
+    id
+    file {
+      name
+      mimeType
+      size
+      createdAt
+    }
+    org {
+      name
+    }
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Eine Dateiverknüpfung für eine Organisation erstellen
+
+```graphql
+mutation CreateOrgFile {
+  insert_org_file_one(object: { orgId: "your-org-id", fileId: "file-id" }) {
+    id
+    file {
+      name
+      mimeType
+    }
+  }
+}
+```
+
+## Berechtigungen
+
+Der Zugriff auf Dateien der Organisation richtet sich nach der Mitgliedschaft in der Organisation:
+
+- **Mitglied / Admin / Inhaber:** Können die mit ihrer Organisation verknüpften Dateien einsehen, neue Dateiverknüpfungen erstellen und Dateiverknüpfungen löschen, auf die sie Zugriff haben
+
+<Callout type="info" title="Hinweise">
+  Dateien können mit mehreren Organisationen verknüpft sein. Das Löschen einer
+  Verknüpfung löscht nicht die Datei selbst. Metadaten und Inhalt der Dateien
+  werden über die Entität `file` verwaltet.
+</Callout>

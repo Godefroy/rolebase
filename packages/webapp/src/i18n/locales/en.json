@@ -16,7 +16,7 @@
     "question": "Question",
     "questionPlaceholder": "Who, what, where, when?",
     "choices": "Choices",
-    "choicePlacholder": "Choice #{n}}",
+    "choicePlacholder": "Choice #{{n}}",
     "addChoice": "Add a choice",
     "options": "Options",
     "multiple": "Multiple choices",

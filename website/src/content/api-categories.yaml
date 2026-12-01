@@ -5,33 +5,39 @@
   title:
     en: Organization & Members
     fr: Organisation & Membres
+    de: Organisation & Mitglieder
 
 - id: circles-roles
   order: 1
   title:
     en: Circles & Roles
     fr: Cercles & Rôles
+    de: Kreise & Rollen
 
 - id: meetings
   order: 2
   title:
     en: Meetings
     fr: Réunions
+    de: Meetings
 
 - id: tasks
   order: 3
   title:
     en: Tasks
     fr: Tâches
+    de: Aufgaben
 
 - id: threads
   order: 4
   title:
     en: Threads
     fr: Fils de discussion
+    de: Diskussionen
 
 - id: other
   order: 5
   title:
     en: Other
     fr: Autres
+    de: Sonstiges

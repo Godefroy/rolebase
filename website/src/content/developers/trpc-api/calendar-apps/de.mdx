@@ -1,0 +1,47 @@
+---
+title: 'Kalender-Apps'
+description: 'tRPC-Prozeduren des Routers apps: Google Calendar oder Office 365 verbinden, Kalender auflisten und auswählen, eine App trennen.'
+order: 6
+---
+
+Prozeduren des Routers `apps`, die die Kalenderverbindungen einer Person steuern. Eine Verbindung wird als Zeile [`user_app`](/de/developers/graphql-api/user_app) gespeichert, und jede Prozedur hier wirkt auf die ID der App, daher wird sie abgelehnt, wenn die App einer anderen Person gehört. Google Calendar und Office 365 sind die beiden unterstützten Typen.
+
+## Query `apps.listCalendars`
+
+Listet die Kalender auf, die über eine verbundene App erreichbar sind.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | ID der `user_app`. Erforderlich. |
+
+Sie gibt ein Array von `{ id, name, isDefault, canEdit }` zurück, wobei `canEdit` angibt, ob Rolebase Meetings in diesen Kalender schreiben kann.
+
+## Mutation `apps.selectCalendars`
+
+Legt fest, aus welchen Kalendern die App die Verfügbarkeit liest und welcher Kalender die Meetings jeder Organisation erhält.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | ID der `user_app`. Erforderlich. |
+| `availabilityCalendars` | `[String]` | IDs der Kalender, die zur Berechnung der Verfügbarkeit gelesen werden. Erforderlich. |
+| `orgsCalendars` | `[Object]` | Paare `{ orgId, calendarId }`, eines pro Organisation, deren Meetings in einen Kalender übertragen werden. Erforderlich. |
+
+Beide Listen ersetzen die vorherige Auswahl, sende also jedes Mal die vollständige Auswahl. Die Prozedur gibt nichts zurück.
+
+```typescript
+await trpc.apps.selectCalendars.mutate({
+  id: userAppId,
+  availabilityCalendars: ['primary'],
+  orgsCalendars: [{ orgId, calendarId: 'primary' }],
+})
+```
+
+## Mutation `apps.uninstall`
+
+Trennt eine Kalender-App, was die Synchronisierung beendet und die gespeicherten Zugangsdaten entfernt. Die Prozedur nimmt `{ id }` entgegen und gibt nichts zurück.
+
+## Eine App verbinden
+
+Die Installation einer App läuft über den OAuth-Ablauf des Anbieters, den die App abschließt, indem sie den Autorisierungscode an `apps.googlecalendar.authRedirect` oder `apps.office365.authRedirect` übergibt. Beide nehmen `{ code, codeVerifier }` entgegen und erstellen die Zeile `user_app` aus den erhaltenen Tokens. `codeVerifier` ist der PKCE-Verifier, dessen S256-Challenge in der Autorisierungs-URL gesendet wurde, zusammen mit einem zufälligen `state`, den die App auf der Rückkehrseite prüft, sodass ein in einem anderen Browser erhaltener Code nicht eingelöst werden kann. Die Weiterleitungs-URL ist im Backend festgelegt, daher ist der Ablauf dafür gedacht, aus der Rolebase-Oberfläche gestartet zu werden, nicht aus einer Integration.
+
+Jeder Anbieter hat außerdem einen Webhook, den der Kalenderdienst aufruft, wenn sich ein Termin ändert: `POST /apps/googlecalendar/notify` und `POST /apps/office365/notify`. Sie authentifizieren sich mit den Kanaldaten des Anbieters, nicht mit einem API-Schlüssel.

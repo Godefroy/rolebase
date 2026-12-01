@@ -1,0 +1,113 @@
+{
+  "NhostEmail": {
+    "email-confirm-change": {
+      "subject": "Bestätige die Änderung deiner E-Mail-Adresse",
+      "title": "E-Mail-Adresse ändern",
+      "description": "Du hast beantragt, die E-Mail-Adresse deines Rolebase-Kontos zu ändern. Falls du das nicht warst, ignoriere diese Nachricht.",
+      "cta": "Änderung der E-Mail-Adresse bestätigen"
+    },
+    "email-verify": {
+      "subject": "Bestätige deine E-Mail-Adresse",
+      "title": "Willkommen bei Rolebase!",
+      "description": "Um dein Konto zu aktivieren, bestätige bitte mit einem Klick auf den Button unten.",
+      "cta": "Meine E-Mail-Adresse bestätigen"
+    },
+    "password-reset": {
+      "subject": "Setze dein Passwort zurück",
+      "title": "Passwort ändern",
+      "description": "Du hast beantragt, dein Passwort zurückzusetzen. Falls du das nicht warst, ignoriere diese Nachricht.",
+      "cta": "Mein Passwort ändern"
+    },
+    "signin-passwordless": {
+      "subject": "Sicherer Anmeldelink",
+      "title": "Bei Rolebase anmelden",
+      "description": "Klicke auf diesen Einmal-Link, um dich bei deinem Rolebase-Konto anzumelden.",
+      "cta": "Anmelden"
+    },
+    "signin-otp": {
+      "subject": "Dein Rolebase-Anmeldecode: ${ticket}",
+      "title": "Bei Rolebase anmelden",
+      "description": "Um dich bei deinem Rolebase-Konto anzumelden, gib bitte den folgenden Code ein.",
+      "hint": "Kehre zum Rolebase-Tab zurück und gib diesen Code ein. Er ersetzt alle zuvor gesendeten Codes."
+    }
+  },
+  "Meeting": {
+    "subject": "Meeting gestartet: {{title}} - {{role}}",
+    "title": "Meeting {{title}} - {{role}}",
+    "preview": "Das Meeting beginnt jetzt 🙌",
+    "activity": "Das Meeting beginnt jetzt 🙌",
+    "cta": "Meeting öffnen"
+  },
+  "MemberActivity": {
+    "OrgInvitation": {
+      "subject": "Einladung in die Organisation {{org}}",
+      "title": "Einladung in die Organisation {{org}}",
+      "preview": "{{member}} lädt dich ein, {{org}} auf Rolebase beizutreten.",
+      "activity": "<b>{{member}}</b> lädt dich ein, <b>{{org}}</b> auf Rolebase beizutreten.",
+      "cta": "Einladung annehmen"
+    },
+    "OrgAccessRequest": {
+      "subject": "{{member}} möchte {{org}} beitreten",
+      "title": "Beitrittsanfrage für {{org}}",
+      "preview": "{{member}} ({{email}}) möchte {{org}} auf Rolebase beitreten.",
+      "activity": "<b>{{member}}</b> ({{email}}) möchte <b>{{org}}</b> auf Rolebase beitreten.",
+      "cta": "Anfrage ansehen"
+    },
+    "OrgAccessAccepted": {
+      "subject": "Du bist {{org}} beigetreten",
+      "title": "Willkommen bei {{org}}",
+      "preview": "{{member}} hat deine Anfrage angenommen, {{org}} auf Rolebase beizutreten.",
+      "activity": "<b>{{member}}</b> hat deine Anfrage angenommen, <b>{{org}}</b> auf Rolebase beizutreten.",
+      "cta": "{{org}} öffnen"
+    },
+    "OrgAccessRefused": {
+      "subject": "Deine Beitrittsanfrage für {{org}}",
+      "title": "Deine Beitrittsanfrage für {{org}}",
+      "preview": "Deine Anfrage, {{org}} auf Rolebase beizutreten, wurde nicht angenommen.",
+      "activity": "Deine Anfrage, <b>{{org}}</b> auf Rolebase beizutreten, wurde nicht angenommen. Du kannst dich an die Admins wenden oder deine eigene Organisation erstellen.",
+      "cta": "Rolebase öffnen"
+    }
+  },
+  "Digest": {
+    "subject": "Neueste Aktivitäten auf Rolebase",
+    "threads": {
+      "heading": "Diskussionen",
+      "description": "Neues in den Diskussionen, denen du folgst:",
+      "activities_zero": "Neue Diskussion!",
+      "activities_one": "{{count}} neue Nachricht",
+      "activities_other": "{{count}} neue Nachrichten"
+    },
+    "meetings": {
+      "heading": "Meetings",
+      "description": "Diese Meetings haben stattgefunden:",
+      "title": "Meeting {{title}}"
+    }
+  },
+  "OnboardingReminder": {
+    "noOrg": {
+      "subject": "Erstelle das Organigramm deines Teams",
+      "title": "Dein Rolebase-Konto ist bereit",
+      "paragraph1": "Hallo {{name}}, jetzt musst du nur noch deine Organisation erstellen.",
+      "paragraph2": "Gib ihr einen Namen und füge dann deine wichtigsten Rollen und die Personen hinzu, die sie innehaben. Das Organigramm entsteht dabei Schritt für Schritt vor deinen Augen.",
+      "paragraph3": "Lade dann dein Team ein, damit alle sehen, wer was macht.",
+      "cta": "Meine Organisation erstellen"
+    },
+    "noSetup": {
+      "subject": "Vervollständige das Organigramm von {{org}}",
+      "title": "{{org}} ist fast bereit",
+      "paragraph1": "Hallo {{name}}, deine Organisation {{org}} ist erstellt. Jetzt musst du nur noch festlegen, wie sie funktioniert, und die Personen hinzufügen, die dazugehören.",
+      "paragraph2": "Das dauert zwei Minuten: Das Organigramm entsteht Schritt für Schritt, und du kannst danach alles ändern.",
+      "paragraph3": "Danach kannst du dein Team einladen.",
+      "cta": "Einrichtung abschließen"
+    },
+    "noInvite": {
+      "subject": "Brauchst du Unterstützung bei {{org}}?",
+      "title": "Unterstützung für die nächsten Schritte?",
+      "paragraph1": "Hallo {{name}}, ich bin Godefroy, Gründer von Rolebase. Das Organigramm von {{org}} steht. Wenn du eine Frage zu den nächsten Schritten hast (Rollen beschreiben, ein erstes Meeting durchführen, dein Team dazuholen), antworte einfach auf diese E-Mail, und ich antworte dir persönlich.",
+      "paragraph2": "Wenn du so weit bist: Um jemanden einzuladen, brauchst du nur die E-Mail-Adresse, und die ersten 5 Konten sind kostenlos.",
+      "paragraph2Members_one": "Wenn du so weit bist, kann das Mitglied, das du hinzugefügt hast, das Organigramm ansehen: Um es einzuladen, brauchst du nur seine E-Mail-Adresse, und die ersten 5 Konten sind kostenlos.",
+      "paragraph2Members_other": "Wenn du so weit bist, können die {{count}} Mitglieder, die du hinzugefügt hast, das Organigramm ansehen: Um sie einzuladen, brauchst du nur ihre E-Mail-Adressen, und die ersten 5 Konten sind kostenlos.",
+      "cta": "{{org}} öffnen"
+    }
+  }
+}

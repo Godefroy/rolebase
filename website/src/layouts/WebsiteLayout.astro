@@ -7,12 +7,13 @@ interface Props {
   /** Appends ` | <brand>` to the document title. */
   titleBrand?: boolean
   description?: string
+  noindex?: boolean
 }
 
-const { title, titleBrand = true, description } = Astro.props
+const { title, titleBrand = true, description, noindex } = Astro.props
 ---
 
-<BaseLayout title={title} titleBrand={titleBrand} description={description}>
+<BaseLayout title={title} titleBrand={titleBrand} description={description} noindex={noindex}>
   <div class="relative overflow-hidden flex-1">
     <CirclesBackground />
     <main class="max-w-7xl mx-auto py-12 px-6">

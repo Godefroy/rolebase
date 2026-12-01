@@ -1,0 +1,80 @@
+---
+title: 'MCP-Konnektor'
+description: 'Gib ChatGPT, Claude oder Mistral Vibe mit dem MCP-Konnektor und einem API-Schlüssel Zugriff auf deine Rolebase-Daten.'
+order: 11.2
+---
+
+## Überblick
+
+Der MCP-Konnektor verbindet einen [KI-Assistenten](/de/guides/use-an-ai-assistant) mit deinem Rolebase-Konto. MCP (Model Context Protocol) ist der offene Standard, über den sich Assistenten mit anderen Diensten verbinden. Die Einrichtung erfolgt in zwei Schritten: Erstelle in Rolebase einen API-Schlüssel und füge dann den Konnektor in deinem Assistenten hinzu.
+
+## Einen API-Schlüssel erstellen
+
+1. Öffne in Rolebase das Einstellungsmenü und gehe zu **Mein Konto > API-Schlüssel**.
+2. Klicke auf **API-Schlüssel erstellen**, benenne ihn nach dem Assistenten (zum Beispiel „Claude“) und klicke dann auf **Erstellen**.
+3. Kopiere den Schlüssel mit der Kopierschaltfläche.
+
+## Den Konnektor hinzufügen
+
+Jeder Assistent fragt nach der Server-URL, `https://api.rolebase.io/mcp`, und nach deinem API-Schlüssel, den er mit jeder Anfrage sendet.
+
+<Callout type="tip">
+  Die Seite **Mein Konto > MCP-Client** in den Rolebase-Einstellungen zeigt diese
+  Schritte für jeden Assistenten, mit Server-URL und API-Schlüssel zum Kopieren
+  bereit. Sie kann den Schlüssel auch für dich erstellen.
+</Callout>
+
+### Claude
+
+1. Öffne in Claude die [Plugins](https://claude.ai/customize/connectors), klicke auf **Hinzufügen** und füge dann einen benutzerdefinierten Konnektor hinzu.
+2. Nenne ihn „Rolebase“ und gib die Server-URL ein.
+3. Wähle unter **Authentifizierung** die Option **Keine Anmeldung**.
+4. Wähle unter **Anfrage-Header** `x-api-key` und füge deinen API-Schlüssel als Wert ein.
+5. Klicke auf **Hinzufügen**.
+
+Der Konnektor ist dann im Web, in der Desktop-App und auf dem Smartphone verfügbar.
+
+<Callout type="warning" title="Claude Team und Enterprise">
+  In diesen Tarifen fügt ein Inhaber den Konnektor für die gesamte
+  Claude-Organisation hinzu, mit einem einzigen API-Schlüssel. Alle Mitglieder
+  würden dann in Rolebase mit dem Konto dieses Inhabers handeln.
+</Callout>
+
+### Mistral Vibe
+
+1. Öffne die Seite **Konnektoren** und füge auf dem Tab **Benutzerdefinierter MCP-Konnektor** einen Konnektor hinzu.
+2. Nenne ihn `rolebase`, gib die Server-URL ein und klicke dann auf **Verbinden**.
+3. Wenn Mistral Vibe nach der Authentifizierung fragt, wähle die Option Bearer-Token und füge deinen API-Schlüssel ein.
+
+### ChatGPT
+
+ChatGPT akzeptiert nur Konnektoren ohne Authentifizierung oder mit OAuth-Anmeldung. Der API-Schlüssel kommt deshalb in die URL des Konnektors:
+
+```
+https://api.rolebase.io/mcp/DEIN_API_SCHLUESSEL
+```
+
+<Callout type="warning" title="Schlüssel in der URL">
+  Diese URL enthält deinen API-Schlüssel: Wer sie hat, kann in Rolebase in deinem
+  Namen handeln. Teile sie mit niemandem und lösche den Schlüssel in Rolebase,
+  falls er öffentlich geworden ist.
+</Callout>
+
+1. Öffne in ChatGPT im Web die **Einstellungen** und dann **Apps** (bei manchen Konten **Konnektoren** genannt).
+2. Aktiviere in den erweiterten Einstellungen den **Entwicklermodus**, falls ChatGPT danach fragt.
+3. Erstelle eine App: Nenne sie „Rolebase“, füge die obige URL mit deinem Schlüssel ein und wähle **Keine Authentifizierung**.
+4. Aktiviere in einer Unterhaltung die Rolebase-App über das Menü **+**.
+
+Eigene Apps sind in den kostenpflichtigen ChatGPT-Tarifen verfügbar, je nachdem, welche Optionen OpenAI für dein Konto freischaltet.
+
+### Entwicklertools
+
+Wie du Claude Code, Codex, Cursor oder VS Code verbindest, erfährst du auf der Seite [MCP-Server](/de/developers/mcp) im Bereich Entwickler. Diese Agenten können statt des Konnektors auch den [Rolebase-Skill](/de/developers/skill) nutzen: Er ruft die Rolebase-API direkt mit deinem API-Schlüssel auf.
+
+## Die Verbindung prüfen
+
+Frage deinen Assistenten „Welche Rolebase-Organisationen habe ich?“. Er sollte sie auflisten. Meldet er einen fehlenden oder ungültigen API-Schlüssel, prüfe die URL oder erstelle einen neuen Schlüssel und füge den Konnektor erneut hinzu.
+
+## Zugriff widerrufen
+
+Lösche den API-Schlüssel unter **Mein Konto > API-Schlüssel**. Der Assistent verliert sofort den Zugriff, und deine anderen Schlüssel funktionieren weiter.

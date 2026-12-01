@@ -1,0 +1,96 @@
+---
+title: 'meeting_step'
+description: "Jeder Agendapunkt eines Meetings ist ein Schritt für Notizen, Diskussionen, die Checkliste, Indikatoren oder Aufgaben. Hier findest du Schritttypen, Felder, Queries und Mutations."
+category: 'meetings'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung des Schritts |
+| `meetingId` | `uuid` | Verweis auf das Meeting |
+| `stepConfigId` | `String` | Verweis auf die Konfiguration des Schritts im stepsConfig des Meetings |
+| `type` | `Meeting_Step_Type_Enum` | Typ des Meeting-Schritts |
+| `data` | `meeting_step_data` | Schrittspezifische Daten und Inhalte |
+| `notes` | `String` | Notizen und Dokumentation zum Schritt |
+
+## Beziehungen
+
+**Objektbeziehungen:**
+
+- `meeting`: Das Meeting, zu dem dieser Schritt gehört
+
+## Schritttypen
+
+- **Tour:** Notizen (historischer Name des Notiz- bzw. Rundenschritts)
+- **Threads:** Schritt zur Durchsicht der Diskussionen
+- **Checklist:** Durchsicht der Checkliste des Kreises
+- **Indicators:** Durchsicht der Indikatoren des Kreises
+- **Tasks:** Schritt zur Verwaltung der Aufgaben
+
+## Query-Beispiele
+
+### Schritte eines Meetings abrufen
+
+```graphql
+query GetMeetingSteps($meetingId: uuid!) {
+  meeting_step(where: { meetingId: { _eq: $meetingId } }) {
+    id
+    type
+    stepConfigId
+    data
+    notes
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Einen Meeting-Schritt erstellen
+
+```graphql
+mutation CreateMeetingStep {
+  insert_meeting_step_one(
+    object: {
+      meetingId: "meeting-id"
+      stepConfigId: "step-1"
+      type: Tour
+      data: {}
+      notes: "Opening check-in round"
+    }
+  ) {
+    id
+    type
+    data
+  }
+}
+```
+
+### Daten und Notizen eines Schritts aktualisieren
+
+```graphql
+mutation UpdateMeetingStep($id: uuid!, $data: json!, $notes: String!) {
+  update_meeting_step_by_pk(
+    pk_columns: { id: $id }
+    _set: { data: $data, notes: $notes }
+  ) {
+    id
+    data
+    notes
+  }
+}
+```
+
+## Berechtigungen
+
+- **Teilnehmende des Kreises:** Können die Schritte in den Meetings ihres Kreises sehen und aktualisieren
+- **Teilnehmende des Meetings:** Können die Schritte sehen und sie aktualisieren, wenn sie keinen Nur-Lesen-Zugriff haben
+- **Mitglieder der Organisation:** Können die Schritte nicht privater Meetings sehen
+
+<Callout type="info" title="Hinweise">
+  Schritte werden anhand des `stepsConfig` der Meeting-Vorlage erstellt. Die
+  Struktur des Felds `data` hängt vom Schritttyp ab. Der Fortschritt durch die
+  Schritte wird über das Feld `currentStepId` des Meetings verfolgt. Notizen
+  können während und nach dem Meeting aktualisiert werden.
+</Callout>

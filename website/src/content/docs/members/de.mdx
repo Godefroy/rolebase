@@ -1,0 +1,117 @@
+---
+title: 'Mitglieder'
+description: 'Verwalte Teammitglieder, Einladungen und Organisationsrollen.'
+order: 5
+---
+
+## Überblick
+
+Mitglieder sind die Personen in deiner Organisation. Jedes Mitglied hat ein Profil, eine oder mehrere Rollen und eine Rolle auf Organisationsebene, die seine Berechtigungen festlegt.
+
+## Mitglieder erstellen
+
+Es gibt zwei Wege, Mitglieder hinzuzufügen:
+
+### Direkt erstellen
+
+Admins und Inhaber können einen Mitgliedseintrag direkt anlegen, indem sie einen Namen angeben. So entsteht ein Platzhalter-Mitglied, das später über eine Einladung mit einem Benutzerkonto verknüpft werden kann.
+
+### Einladung per E-Mail
+
+Der häufigste Weg:
+
+1. Öffne **Einstellungen**, dann **Mitglieder** unter **Organisation**.
+2. Klicke auf **Einladen** und gib eine oder mehrere E-Mail-Adressen ein.
+3. Jede eingeladene Person erhält eine E-Mail mit einem Link zum Beitreten.
+4. Wenn sie annimmt, wird ihr Benutzerkonto mit dem Mitgliedseintrag verknüpft.
+
+<Callout type="info" title="Ausstehende Einladungen">
+  Ausstehende Einladungen werden automatisch in abnehmender Häufigkeit erneut
+  gesendet, bis sie angenommen oder manuell zurückgezogen werden. Den Status
+  der Einladungen kannst du in der Mitgliederliste verfolgen.
+</Callout>
+
+## Organisationsrollen
+
+Jedes Mitglied hat eine Rolle auf Organisationsebene, die seine Berechtigungen steuert:
+
+| Rolle         | Berechtigungen                                                                                                                         |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **Inhaber**   | Voller Zugriff. Kann Abonnements und Abrechnung verwalten und die Organisation löschen. Nur ein Inhaber pro Organisation.              |
+| **Admin**     | Kann Mitglieder einladen und verwalten sowie die Einstellungen der Organisation ändern.                                                |
+| **Mitglied**  | Kann an Rollen, Meetings, Aufgaben und Diskussionen teilnehmen. Kann Inhalte bearbeiten, auf die es Zugriff hat.                       |
+| **Nur Lesen** | Kann die Struktur und die Inhalte der Organisation ansehen, aber keine Änderungen vornehmen und nicht teilnehmen.                      |
+
+<Callout type="warning" title="Inhaber-Rolle">
+  In der Regel gibt es einen Inhaber pro Organisation. Die Inhaber-Rolle umfasst
+  alle Admin-Berechtigungen und zusätzlich die Möglichkeit, Abonnements zu
+  verwalten und folgenreiche Aktionen wie das Löschen der Organisation
+  auszuführen.
+</Callout>
+
+## Mitgliederprofile
+
+Jedes Mitglied hat ein Profil mit:
+
+- **Name**: der Anzeigename, der überall in der App erscheint.
+- **Bild**: das Profilfoto oder der Avatar.
+- **Beschreibung**: eine kurze Vorstellung des Werdegangs und der Fähigkeiten des Mitglieds.
+
+Profile helfen Teammitgliedern, sich kennenzulernen, besonders in größeren Organisationen oder verteilten Teams.
+
+## Rollen zuweisen
+
+Sobald ein Mitglied in der Organisation existiert, kann es Rollen zugewiesen werden:
+
+1. Navigiere zu einer Rolle.
+2. Wähle eine Unterrolle aus oder erstelle eine neue.
+3. Weise das Mitglied dieser Rolle zu.
+
+Ein Mitglied kann mehrere Rollen in der ganzen Organisation innehaben. Seine Mitgliedschaften ergeben sich aus den Rollen, die es innehat.
+
+## Mitglieder archivieren
+
+Wenn ein Mitglied die Organisation verlässt, kannst du es **archivieren**, statt es zu löschen:
+
+- Archivierte Mitglieder werden aus allen aktiven Rollen entfernt.
+- Ihre bisherige Beteiligung an Meetings, Aufgaben und Diskussionen bleibt erhalten.
+- Archivierte Mitglieder zählen nicht mehr zu den platzbasierten Grenzen des Abonnements.
+- Sie können wiederhergestellt werden, wenn sie zurückkommen.
+
+Um ein Mitglied zu archivieren, öffne sein Profil und wähle **Archivieren** im Aktionsmenü. Archivierte Mitglieder kannst du jederzeit über den Link **Archivierte Mitglieder anzeigen** auf der Seite Mitglieder ansehen. Im Profil eines archivierten Mitglieds kann ein Admin es wiederherstellen.
+
+<Callout type="tip" title="Der Verlauf bleibt erhalten">
+  Archivieren lässt den Verlauf der Organisation unangetastet und gibt einen
+  Platz im Abonnement frei. Ein wiederhergestelltes Mitglied erhält seine
+  bisherigen Zugriffe zurück.
+</Callout>
+
+## Eine Organisation verlassen
+
+Jedes Mitglied kann eine Organisation unter **Einstellungen > Mitglieder** in der Karte **Organisation verlassen** verlassen. Sein Mitglied wird archiviert und es verliert sofort den Zugriff. Ein Admin kann es später erneut einladen.
+
+Der letzte Inhaber einer Organisation kann sie nicht verlassen: Er gibt zuerst die Inhaber-Rolle an ein anderes Mitglied weiter oder löscht die Organisation.
+
+## Ablauf der Einladung im Detail
+
+Der Einladungsprozess läuft so ab:
+
+1. Ein Admin oder Inhaber gibt die E-Mail-Adresse der eingeladenen Person ein.
+2. Rolebase erstellt einen Mitgliedseintrag und sendet eine Einladungs-E-Mail.
+3. Die eingeladene Person klickt auf den Link und registriert sich oder meldet sich mit einem bestehenden Konto an.
+4. Ihr Benutzerkonto wird mit dem Mitgliedseintrag verknüpft.
+5. Sie erhält sofort Zugriff entsprechend der ihr zugewiesenen Organisationsrolle.
+
+Wer sich über den Einladungslink anmeldet, landet direkt wieder bei der Einladung, sobald das Konto bereit ist. Wer sich an anderer Stelle anmeldet, bekommt die Organisationen angeboten, die auf die eigene E-Mail-Adresse warten, sodass die Einladung auch ohne den Link erreichbar bleibt.
+
+## Zugriffsanfragen
+
+Wenn sich jemand mit einer beruflichen E-Mail-Adresse registriert, zeigt Rolebase die Organisationen an, in denen Kolleginnen und Kollegen derselben Domain Mitglied sind. Die Person kann den Beitritt zu einer davon anfragen oder eine eigene Organisation erstellen.
+
+Die Admins und Inhaber der Organisation erhalten dann eine E-Mail. Die Anfrage erscheint oben unter **Einstellungen > Mitglieder** mit den Schaltflächen **Annehmen** und **Ablehnen**. Beim Annehmen wird die Person sofort Mitglied, mit der Organisationsrolle Mitglied. In beiden Fällen wird sie per E-Mail informiert.
+
+## Nächste Schritte
+
+- [Lege deine Rollenstruktur fest](/de/docs/circles-and-roles) und weise Mitglieder Rollen zu.
+- [Halte Meetings ab](/de/docs/meetings) mit deinem Team.
+- [Richte Abonnements ein](/de/docs/subscriptions), wenn deine Mitgliederzahl den kostenlosen Tarif übersteigt.

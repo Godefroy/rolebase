@@ -11,7 +11,7 @@
     "binding": "ASSETS",
     // The Worker runs for the root language redirect, the website pages (to
     // keep their 404) and the oEmbed of the share page.
-    "run_worker_first": ["/", "/en/*", "/fr/*", "/share", "/share/*"],
+    "run_worker_first": ["/", "/en/*", "/fr/*", "/de/*", "/share", "/share/*"],
     // `build.format: "file"` emits `page.html`, served at `/page`.
     "html_handling": "auto-trailing-slash",
     // Any other navigation without a file is the webapp (index.html).

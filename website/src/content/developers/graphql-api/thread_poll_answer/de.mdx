@@ -1,0 +1,100 @@
+---
+title: 'thread_poll_answer'
+description: "Speichere die Stimme jedes Mitglieds zu einer Umfrage in einer Diskussion, als Punkte, die jeder Option gegeben werden. Felder, Beziehungen, Queries und Mutations."
+category: 'threads'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung der Antwort auf die Umfrage (automatisch generiert) |
+| `activityId` | `uuid` | Verweis auf die Aktivität in der Diskussion (Umfrage) |
+| `userId` | `uuid` | Verweis auf den Benutzer, der die Antwort abgegeben hat |
+| `memberId` | `uuid` | Verweis auf das Mitglied, das die Antwort abgegeben hat |
+| `choicesPoints` | `Int[]` | Array ganzzahliger Punkte, die jeder Option der Umfrage zugewiesen werden |
+| `createdAt` | `Timestamp` | Zeitpunkt, zu dem die Antwort abgegeben wurde (Standard: aktueller Zeitstempel) |
+
+## Beziehungen
+
+### Objektbeziehungen
+
+- `activity`: Die Aktivität in der Diskussion (Umfrage), zu der diese Antwort gehört
+
+## Query-Beispiele
+
+### Antworten auf eine Umfrage auflisten
+
+```graphql
+query GetPollAnswers($activityId: uuid!) {
+  thread_poll_answer(where: { activityId: { _eq: $activityId } }) {
+    id
+    activityId
+    userId
+    choicesPoints
+    createdAt
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Eine Antwort auf eine Umfrage abgeben
+
+```graphql
+mutation CreateThreadPollAnswer($values: thread_poll_answer_insert_input!) {
+  insert_thread_poll_answer_one(object: $values) {
+    id
+    activityId
+    userId
+    choicesPoints
+    createdAt
+  }
+}
+```
+
+### Eine Antwort auf eine Umfrage aktualisieren
+
+```graphql
+mutation UpdateThreadPollAnswer(
+  $id: uuid!
+  $values: thread_poll_answer_set_input!
+) {
+  update_thread_poll_answer_by_pk(pk_columns: { id: $id }, _set: $values) {
+    id
+    activityId
+    userId
+    choicesPoints
+    createdAt
+  }
+}
+```
+
+### Antworten auf eine Umfrage löschen
+
+```graphql
+mutation DeleteThreadPollAnswers($activityId: uuid!) {
+  delete_thread_poll_answer(where: { activityId: { _eq: $activityId } }) {
+    returning {
+      id
+    }
+  }
+}
+```
+
+## Berechtigungen
+
+Der Zugriff auf Antworten auf Umfragen richtet sich nach der Mitgliedschaft in der Organisation:
+
+- **Ansehen**: Benutzer können die Antworten auf Umfragen in Diskussionen einsehen, auf die sie Zugriff haben
+- **Erstellen**: Mitglieder der Organisation (mit der Rolle Member, Admin oder Owner) können Antworten abgeben. Die `userId` wird automatisch auf den authentifizierten Benutzer gesetzt
+- **Aktualisieren**: Benutzer können nur ihre eigenen Antworten aktualisieren
+- **Löschen**: Benutzer können ihre eigenen Antworten löschen. Wer die Umfrage erstellt hat, kann alle Antworten auf diese Umfrage löschen. Admins und Inhaber der Organisation können alle Antworten löschen
+
+<Callout type="info">
+  Jeder Benutzer kann pro Umfrage nur eine Antwort abgeben. Das Feld
+  `choicesPoints` ist ein Array von Ganzzahlen, in dem jedes Element die Punkte
+  für die entsprechende Option der Umfrage darstellt. Antworten auf Umfragen
+  eignen sich für Entscheidungsfindung, Terminplanung, Meinungsbilder und
+  schnelle Befragungen.
+</Callout>

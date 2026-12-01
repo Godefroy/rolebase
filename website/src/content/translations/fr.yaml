@@ -24,6 +24,8 @@ blog:
   subtitle: "Restez informé des dernières actualités, mises à jour produit et réflexions sur l'auto-gouvernance."
   similarPosts: Continuer la lecture
   keyTakeaways: Points clés
+  otherLangs: Nos articles de blog sont disponibles en anglais et en français.
+  otherLangsLink: Lire le blog en anglais
 
 clientCases:
   label: Cas clients

@@ -1,0 +1,82 @@
+---
+title: 'thread_activity_reaction'
+description: "Lass Mitglieder auf eine Nachricht in einer Diskussion mit einem Emoji antworten, statt eine neue zu schreiben. Felder, Beziehungen, Queries, Mutations und Rechte."
+category: 'threads'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung der Reaktion (automatisch generiert) |
+| `activityId` | `uuid` | Verweis auf die Aktivität in der Diskussion, auf die reagiert wird |
+| `userId` | `uuid` | Verweis auf den Benutzer, der die Reaktion hinzugefügt hat |
+| `memberId` | `uuid` | Verweis auf das Mitglied, das die Reaktion hinzugefügt hat |
+| `shortcode` | `String` | Unicode-Emoji-Zeichen oder Shortcode |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung der Reaktion (Standard: aktueller Zeitstempel) |
+
+## Beziehungen
+
+### Objektbeziehungen
+
+- `activity`: Die Aktivität in der Diskussion, zu der diese Reaktion gehört
+
+## Query-Beispiele
+
+### Reaktionen auf eine Aktivität auflisten
+
+```graphql
+query GetActivityReactions($activityId: uuid!) {
+  thread_activity_reaction(
+    where: { activityId: { _eq: $activityId } }
+    order_by: { createdAt: asc }
+  ) {
+    id
+    shortcode
+    userId
+    createdAt
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Eine Reaktion hinzufügen
+
+```graphql
+mutation CreateActivityReaction {
+  insert_thread_activity_reaction_one(
+    object: { activityId: "activity-id", shortcode: "👍" }
+  ) {
+    id
+    shortcode
+    createdAt
+  }
+}
+```
+
+### Eine Reaktion entfernen
+
+```graphql
+mutation DeleteActivityReaction {
+  delete_thread_activity_reaction_by_pk(id: "reaction-id") {
+    id
+    shortcode
+  }
+}
+```
+
+## Berechtigungen
+
+Der Zugriff auf Reaktionen richtet sich nach der Mitgliedschaft in der Organisation:
+
+- **Ansehen**: Mitglieder der Organisation können die Reaktionen in ihren Diskussionen einsehen
+- **Erstellen**: Mitglieder der Organisation (mit der Rolle Member, Admin oder Owner) können Reaktionen hinzufügen. Die `userId` wird automatisch auf den authentifizierten Benutzer gesetzt
+- **Löschen**: Benutzer können nur ihre eigenen Reaktionen entfernen
+
+<Callout type="info">
+  Jedes Mitglied kann einer Aktivität mehrere verschiedene Emoji-Reaktionen
+  hinzufügen, doppelte Emoji-Reaktionen desselben Mitglieds werden jedoch
+  verhindert. Reaktionen werden meist als Emoji-Zähler pro Aktivität angezeigt
+  und eignen sich für schnelle Umfragen oder um die Stimmung zu erfassen.
+</Callout>

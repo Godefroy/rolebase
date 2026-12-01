@@ -1,0 +1,123 @@
+---
+title: 'tRPC-API'
+description: 'Rufe die Backend-Prozeduren von Rolebase (tRPC) auf, die die GraphQL-API ergänzen.'
+order: 3
+---
+
+## Überblick
+
+Die meisten Daten in Rolebase werden über die [GraphQL-API](/de/developers/graphql-api) gelesen und geschrieben, die für Integrationen empfohlene Schnittstelle. Daneben stellt das Backend eine **tRPC-API** bereit: die typisierte RPC-Schicht, die die Web-App für Operationen nutzt, die über einfaches CRUD hinausgehen, etwa eine Organisation mit ihren Startrollen erstellen, eine Rolle mit ihren Nachfahren archivieren, Daten exportieren oder ein Mitglied einladen.
+
+Dieser Abschnitt dokumentiert die Prozeduren, die außerhalb der App nützlich sind, mit einer Seite pro Router. Die [internen Prozeduren](/de/developers/trpc-api/internal) (Webhooks, geplante Jobs, Suchindexierung) sind zur Referenz aufgeführt und nicht für direkte Aufrufe gedacht.
+
+<Callout type="info" title="Zuerst GraphQL">
+  Nutze zum Lesen und Schreiben von Entitäten bevorzugt die GraphQL-API. Greife
+  nur für die folgenden Aktionen zu tRPC, die Geschäftslogik kapseln, die die
+  GraphQL-Schicht nicht bereitstellt.
+</Callout>
+
+## Endpoint
+
+Die tRPC-API wird an der Wurzel des Backends bereitgestellt:
+
+- **Produktion:** `https://api.rolebase.io`
+- **Lokale Entwicklung:** `http://localhost:8888`
+
+Sie folgt dem Standard-HTTP-Protokoll von tRPC (Queries per `GET`, Mutations per `POST`) und funktioniert daher mit jedem [tRPC-Client](https://trpc.io/docs/client/introduction) oder mit einfachem HTTP.
+
+## Authentifizierung
+
+tRPC-Prozeduren authentifizieren sich mit einem **API-Schlüssel**, demselben Schlüssel wie bei der [GraphQL-API](/de/developers/graphql-api). Erstelle ihn in der App unter [Einstellungen > API-Schlüssel](/settings/api-keys) und sende ihn im Header `x-api-key`:
+
+```
+x-api-key: <dein-api-schluessel>
+```
+
+Die Prozeduren laufen mit den Berechtigungen der Person, der der Schlüssel gehört. Schlüssel eines deaktivierten Kontos werden abgelehnt. Einige Prozeduren sind öffentlich (etwa das Lesen einer Einladung oder einer geteilten Organisation), und die internen Prozeduren nutzen stattdessen ein Webhook-Secret.
+
+<Callout type="info" title="Access Tokens">
+  Die Web-App authentifiziert sich mit dem Nhost-Access-Token der angemeldeten
+  Person (`Authorization: Bearer <token>`), den das Backend ebenfalls
+  akzeptiert. Diese Tokens sind kurzlebig und an eine Browser-Sitzung gebunden,
+  daher sollten externe Integrationen einen API-Schlüssel verwenden. Prozeduren
+  nur für Administratoren bleiben Access Tokens mit der Rolle `admin`
+  vorbehalten.
+</Callout>
+
+## Typisierter Client
+
+Am saubersten rufst du die API mit einem typisierten tRPC-Client auf, der den Router-Typ aus dem Backend-Paket importiert:
+
+```typescript
+import { createTRPCClient, httpBatchLink } from '@trpc/client'
+import type { AppRouter } from '@rolebase/backend'
+
+const trpc = createTRPCClient<AppRouter>({
+  links: [
+    httpBatchLink({
+      url: 'https://api.rolebase.io',
+      headers: () => ({
+        'x-api-key': apiKey,
+      }),
+    }),
+  ],
+})
+
+// Query
+const data = await trpc.org.getPublicData.query({ orgId })
+
+// Mutation
+const { id } = await trpc.org.createOrg.mutate({ name: 'Acme', slug: 'acme' })
+```
+
+## Rohes HTTP
+
+Du kannst Prozeduren auch über einfaches HTTP ohne tRPC-Client aufrufen.
+
+```bash
+# Query: GET /<procedure>?input=<url-codiertes-json>
+curl 'https://api.rolebase.io/org.getPublicData?input=%7B%22orgId%22%3A%22DEINE_ORG_ID%22%7D' \
+  -H 'x-api-key: DEIN_API_SCHLUESSEL'
+
+# Mutation: POST /<procedure> mit dem Input als JSON-Body
+curl -X POST 'https://api.rolebase.io/circle.archiveCircle' \
+  -H 'x-api-key: DEIN_API_SCHLUESSEL' \
+  -H 'Content-Type: application/json' \
+  -d '{"circleId": "DEINE_CIRCLE_ID"}'
+```
+
+Die Antwort ist in `{ "result": { "data": <wert> } }` verpackt.
+
+## Fehler
+
+Ein fehlgeschlagener Aufruf antwortet mit `{ "error": { "message": ..., "data": { "code": ..., "httpStatus": ... } } }`, und ein typisierter Client wirft einen `TRPCClientError` mit demselben Code. Die Codes sind für alle Prozeduren gleich, daher erwähnen die Referenzseiten nur, was für eine Prozedur spezifisch ist.
+
+| Code                    | Status | Bedeutung                                                                                                                      |
+| ----------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `UNAUTHORIZED`          | 401    | API-Schlüssel fehlt oder ist ungültig, oder die Prozedur erfordert eine angemeldete Person.                                     |
+| `FORBIDDEN`             | 403    | Der Person mit dem Schlüssel fehlt die erforderliche Rolle oder Berechtigung für diese Entität, oder die Organisation ist archiviert. |
+| `NOT_FOUND`             | 404    | Die ID existiert nicht oder ist für die Person mit dem Schlüssel nicht sichtbar.                                                |
+| `BAD_REQUEST`           | 400    | Input vom Schema der Prozedur abgelehnt, oder ein Zustand, der die Aktion verhindert.                                          |
+| `INTERNAL_SERVER_ERROR` | 500    | Unerwarteter Fehler, einschließlich eines abgelehnten Aufrufs an einen externen Dienst.                                         |
+
+## Prozeduren
+
+Prozeduren sind in Router gruppiert, und ein Aufruf kombiniert den Namen des Routers mit dem Namen der Prozedur: `org.createOrg`, `circle.archiveCircle`.
+
+| Router                                                                     | Prozeduren                                                                       |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| [Organisationen](/de/developers/trpc-api/organizations) (`org`)            | Eine Organisation erstellen, exportieren, importieren, teilen und archivieren    |
+| [Mitglieder](/de/developers/trpc-api/members) (`member`)                   | Einladungen, Zugriffsanfragen, Zugriffsrollen, archivieren und wiederherstellen  |
+| [Rollen](/de/developers/trpc-api/roles) (`circle`, `proposal`)             | Eine Rolle mit ihren Nachfahren archivieren, einen Vorschlag abschließen         |
+| [Meetings](/de/developers/trpc-api/meetings) (`meeting`)                   | Access Token für Video-Meetings                                                  |
+| [KI und Suche](/de/developers/trpc-api/ai-search) (`ai`, `search`)         | Rollenentwürfe, Meeting-Zusammenfassungen, eingeschränkter Suchschlüssel         |
+| [Kalender-Apps](/de/developers/trpc-api/calendar-apps) (`apps`)            | Kalender auflisten und auswählen, eine App trennen                               |
+| [Abonnements](/de/developers/trpc-api/subscriptions) (`orgSubscription`)   | Stripe-Abrechnung, Rechnungen und Zahlungsmethoden                               |
+| [Benutzer](/de/developers/trpc-api/users) (`user`)                         | Prüfen, ob eine E-Mail-Adresse den Anmeldecode erhält, dein Konto löschen        |
+| [Intern](/de/developers/trpc-api/internal) (`cron`, `trigger`, ...)        | Geplante Jobs und Webhooks, zur Referenz aufgeführt                              |
+
+## Nächste Schritte
+
+- Durchsuche die [GraphQL-API](/de/developers/graphql-api) nach Entitäten, Queries und Mutations.
+- Teste Queries live im [GraphQL Playground](/de/developers/graphql-api/playground).
+- [Richte die Entwicklungsumgebung ein](/de/developers/install-self-host), um den Quellcode des Backends zu erkunden.

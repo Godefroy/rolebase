@@ -1,0 +1,44 @@
+---
+title: 'circle_leader'
+description: "Die Leader eines Kreises haben besondere Rechte über seine Mitglieder, Rollen, Governance, Meetings und Entscheidungen. Hier findest du Felder, Beziehungen und Berechtigungen."
+category: 'circles-roles'
+---
+
+<Callout type="warning" title="Nicht über die öffentliche API zugänglich">
+  Diese Entität ist nicht direkt über die öffentliche API zugänglich. Sie wird
+  intern von Rolebase verwaltet.
+</Callout>
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `circleId` | `uuid` | Verweis auf den Kreis |
+| `memberId` | `uuid` | Verweis auf das als Leader zugewiesene Mitglied |
+| `orgId` | `uuid` | Verweis auf die Organisation |
+
+## Beziehungen
+
+**Objektbeziehungen:**
+
+- `circle`: Der Kreis, zu dem diese Leitungszuweisung gehört
+- `member`: Das als Leader des Kreises zugewiesene Mitglied
+
+## Berechtigungen
+
+- **Inhaber und Admins der Organisation:** Können Leader von Kreisen zuweisen
+- **Leader des übergeordneten Kreises:** Können Leader für untergeordnete Kreise zuweisen
+
+Leader eines Kreises haben innerhalb ihrer Kreise besondere Berechtigungen:
+
+- Verwaltung der Mitglieder des Kreises
+- Erstellung und Änderung der Rollen des Kreises
+- Verwaltung der Governance des Kreises
+- Erstellung und Verwaltung von Kreisverknüpfungen
+- Leitung von Meetings und Treffen von Entscheidungen
+
+<Callout type="info" title="Hinweise">
+  Ein Kreis kann mehrere Leader haben. Leader eines Kreises erben die
+  Leitungsberechtigungen in untergeordneten Kreisen. Die Leitungszuweisungen
+  bestimmen die Governance-Berechtigungen in der gesamten Kreishierarchie.
+</Callout>

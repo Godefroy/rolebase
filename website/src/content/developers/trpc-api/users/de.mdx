@@ -1,0 +1,49 @@
+---
+title: 'Benutzer'
+description: 'tRPC-Prozeduren des Routers user: prüfen, ob eine E-Mail-Adresse den Anmeldecode erhalten kann, und dein eigenes Konto löschen.'
+order: 7.5
+---
+
+Prozeduren des Routers `user`. Das Konto selbst (Name, Sprache, Metadaten) wird per GraphQL gelesen und geschrieben; dieser Router bündelt die Prüfungen, die serverseitig Netzwerkzugriff erfordern.
+
+## Query `user.checkEmailDomain`
+
+Gibt an, ob eine Domain E-Mails empfangen kann, indem ihre MX-Einträge abgefragt werden. Die App ruft sie auf, bevor sie einen Anmeldecode sendet, um sofort eine Adresse zu markieren, deren Domain nicht existiert oder keinen Mailserver hat. Diese Prozedur ist öffentlich, weil sie vor der Anmeldung genutzt wird, daher erhält sie nur die Domain, nie die vollständige Adresse.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `domain` | `String` | Zu prüfende Domain, zum Beispiel `example.com`. Erforderlich. |
+
+Sie gibt `{ valid, disposable }` zurück. `valid` ist `false`, wenn die Domain fehlerhaft oder unbekannt ist, keinen MX-Eintrag hat, erklärt, keine E-Mails anzunehmen, oder ein Wegwerf-Postfach ist (Yopmail, Mailinator...), wobei `disposable` dann `true` ist und die App die Adresse ablehnt. Jeder andere DNS-Fehler, etwa eine Abfrage, die länger als zwei Sekunden dauert, wird nicht der Domain angelastet: Die Antwort ist dann `true`, damit die Anmeldung immer möglich bleibt. Das Backend speichert jede Antwort eine Stunde lang im Arbeitsspeicher.
+
+```typescript
+const { valid } = await trpc.user.checkEmailDomain.query({
+  domain: 'example.com',
+})
+```
+
+## Query `user.checkEmailDelivery`
+
+Gibt an, ob der an eine Adresse gesendete Anmeldecode nicht zugestellt werden konnte: unbekanntes Postfach oder unbekannte Domain, ungültige Adresse oder eine Adresse, die der E-Mail-Anbieter blockiert. Die App fragt sie nach dem Senden eines Codes zwei Minuten lang ab, um sofort anzuzeigen, dass die Adresse falsch zu sein scheint. Bounces meldet der E-Mail-Anbieter an das Backend, das sie eine Stunde lang im Arbeitsspeicher behält. Diese Prozedur ist öffentlich, weil sie vor der Anmeldung genutzt wird.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `email` | `String` | Adresse, an die der Code gesendet wurde. Erforderlich. |
+| `since` | `Number` | Zeitstempel in Millisekunden: Nur Bounces ab diesem Zeitpunkt zählen. Erforderlich. |
+
+Sie gibt `{ bounced }` zurück.
+
+```typescript
+const { bounced } = await trpc.user.checkEmailDelivery.query({
+  email: 'jane@example.com',
+  since: Date.now() - 60_000,
+})
+```
+
+## Query `user.getDeletionPreview`
+
+Listet auf, was das Löschen des Kontos der aktuellen Person löschen oder lösen würde: das Konto, seine API-Schlüssel und Kalenderintegrationen, seine archivierten Organisationen, die mit ihm gelöscht werden, und die unverändert behaltenen Inhalte anderer Organisationen. Die Prozedur nimmt keinen Input entgegen. Diese Prozedur ist für den MCP-Server nicht verfügbar.
+
+## Mutation `user.deleteAccount`
+
+Löscht das Konto der aktuellen Person endgültig. Die Prozedur nimmt keinen Input entgegen. Der Aufruf wird mit `PRECONDITION_FAILED` abgelehnt, solange die Person noch Mitglied einer aktiven Organisation ist: Sie muss diese zuerst verlassen oder löschen. Ihre archivierten Organisationen, deren alleiniger Inhaber sie war oder an denen sonst niemand teilgenommen hat, werden mit dem Konto gelöscht. Das Konto wird gelöscht, oder anonymisiert und deaktiviert, solange Inhalte anderer Organisationen noch darauf verweisen. Diese Prozedur ist für den MCP-Server nicht verfügbar.

@@ -1,0 +1,142 @@
+---
+title: 'circle'
+description: "Kreis: wie er seine Mitglieder, Rollen und untergeordneten Kreise verschachtelt, mit allen Feldern und Beziehungen, die die Entität im GraphQL-Schema bereitstellt."
+category: 'circles-roles'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung des Kreises |
+| `orgId` | `uuid` | Verweis auf die Organisation |
+| `roleId` | `uuid` | Verweis auf die mit diesem Kreis verknüpfte Rolle |
+| `parentId` | `uuid` | Verweis auf den übergeordneten Kreis (optional, null für Kreise der obersten Ebene) |
+| `archivedAt` | `Timestamp` | Zeitpunkt der Archivierung des Kreises; null, wenn aktiv |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung des Kreises |
+
+## Beziehungen
+
+**Objektbeziehungen:**
+
+- `org`: Die Organisation, zu der dieser Kreis gehört
+- `parent`: Der übergeordnete Kreis (falls vorhanden)
+- `role`: Die Rolle, die Zweck und Verantwortlichkeiten dieses Kreises festlegt
+
+**Array-Beziehungen:**
+
+- `children`: Untergeordnete Kreise innerhalb dieses Kreises
+- `members`: Mitgliedschaften im Kreis
+- `leaders`: Leitungszuweisungen des Kreises
+- `participants`: Alle Teilnehmenden (einschließlich der von untergeordneten Kreisen geerbten)
+- `meetings`: Mit diesem Kreis verknüpfte Meetings
+- `meetings_recurring`: Wiederkehrende Meetings dieses Kreises
+- `tasks`: Diesem Kreis zugewiesene Aufgaben
+- `decisions`: Innerhalb dieses Kreises getroffene Entscheidungen
+- `threads`: Diskussionen in diesem Kreis
+- `hostCircleLinks`: Verknüpfungen, bei denen dieser Kreis andere Kreise aufnimmt
+- `invitedCircleLinks`: Verknüpfungen, bei denen dieser Kreis in andere Kreise eingeladen ist
+
+## Query-Beispiele
+
+### Kreise einer Organisation auflisten
+
+```graphql
+query GetCircles($orgId: uuid!) {
+  circle(where: { orgId: { _eq: $orgId } }) {
+    id
+    role {
+      name
+      purpose
+    }
+    members {
+      member {
+        name
+      }
+    }
+    children {
+      id
+      role {
+        name
+      }
+    }
+    parent {
+      id
+      role {
+        name
+      }
+    }
+  }
+}
+```
+
+### Einen bestimmten Kreis abrufen
+
+```graphql
+query GetCircle($id: uuid!) {
+  circle_by_pk(id: $id) {
+    id
+    role {
+      name
+    }
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Einen Kreis erstellen
+
+```graphql
+mutation CreateCircle {
+  insert_circle_one(
+    object: {
+      orgId: "your-org-id"
+      roleId: "role-id"
+      parentId: "parent-circle-id"
+    }
+  ) {
+    id
+    role {
+      name
+    }
+  }
+}
+```
+
+### Einen Kreis verschieben
+
+Das einzige direkt änderbare Feld eines Kreises ist seine `parentId` (um ihn unter einen anderen Kreis zu verschieben).
+
+```graphql
+mutation MoveCircle {
+  update_circle_by_pk(
+    pk_columns: { id: "circle-id" }
+    _set: { parentId: "new-parent-circle-id" }
+  ) {
+    id
+    parentId
+  }
+}
+```
+
+<Callout type="info" title="Archivierung">
+  `archivedAt` ist bei einem Kreis nicht direkt beschreibbar. Das Archivieren
+  eines Kreises ist eine verschachtelte Operation, die die Anwendung übernimmt:
+  Sie archiviert gemeinsam die Rolle, die Mitglieder, die eingeladenen Rollen,
+  die Meetings, die wiederkehrenden Meetings, die Diskussionen, die Aufgaben und
+  die Entscheidungen des gesamten Teilbaums und lässt sich über den Verlauf
+  rückgängig machen.
+</Callout>
+
+## Berechtigungen
+
+Der Zugriff auf Kreise folgt dem [`governanceMode`](/de/docs/governance-modes) der Organisation. Im Modus `Free` kann jedes Mitglied das Organigramm ändern. Im Modus `Agile` ändern die Leader eines Kreises ihn direkt. Im Modus `Strict` laufen strukturelle Änderungen über Vorschläge, während die Inhaber der Organisation immer bearbeiten können. Leader brauchen die Organisationsrolle `Member`, `Admin` oder `Owner`, um zu bearbeiten. Mitglieder der Organisation können ihre Kreise ansehen.
+
+<Callout type="info" title="Hinweise">
+  Kreise bilden über die Beziehung `parentId` einen hierarchischen Baum. Jeder
+  Kreis muss eine zugehörige Rolle haben, die seinen Zweck und seine
+  Verantwortlichkeiten festlegt. Zu den Teilnehmenden eines Kreises gehören die
+  direkten Mitglieder sowie die Leader untergeordneter und verknüpfter Kreise.
+  Meetings, Aufgaben und Entscheidungen sind innerhalb von Kreisen organisiert.
+</Callout>

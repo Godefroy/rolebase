@@ -1,0 +1,31 @@
+---
+title: 'Meetings'
+description: 'tRPC-Prozedur des Routers meeting und der iCal-Feed, der den Kalender einer Organisation für externe Kalender-Clients bereitstellt.'
+order: 4
+---
+
+Die Meetings selbst werden per GraphQL über [`meeting`](/de/developers/graphql-api/meeting), [`meeting_step`](/de/developers/graphql-api/meeting_step), [`meeting_attendee`](/de/developers/graphql-api/meeting_attendee) und [`meeting_recurring`](/de/developers/graphql-api/meeting_recurring) gelesen und geschrieben. Der Router `meeting` gibt nur den Token aus, der die Endpoints freischaltet, bei denen sich ein externer Client nicht mit einem API-Schlüssel authentifizieren kann.
+
+## Query `meeting.getMeetingsToken`
+
+Gibt den iCal-Feed-Token des eigenen Mitglieds der aufrufenden Person in einer Organisation zurück, für jedes Mitglied einschließlich Readonly.
+
+| Input | Typ | Beschreibung |
+| --- | --- | --- |
+| `orgId` | `uuid` | Ziel-Organisation. Erforderlich. |
+
+Der Token ist an die Organisation und an das Mitglied der aufrufenden Person gebunden: Er schaltet nur den Feed dieses Mitglieds frei und funktioniert nicht mehr, sobald das Mitglied die Organisation verlässt. Behandle ihn wie ein Geheimnis.
+
+```typescript
+const token = await trpc.meeting.getMeetingsToken.query({ orgId })
+```
+
+## iCal-Feed
+
+Das Backend stellt die Meetings eines Mitglieds außerdem als iCal-Kalender bereit, über eine einfache REST-Route statt einer tRPC-Prozedur, da Kalender-Clients nur eine URL abfragen können.
+
+```
+GET https://api.rolebase.io/meeting/ical?orgId=<uuid>&memberId=<uuid>&token=<token>&lang=<en|fr|de>
+```
+
+Alle vier Query-Parameter sind erforderlich. `token` ist der von `getMeetingsToken` zurückgegebene Token, und `memberId` ist die ID des eigenen Mitglieds der aufrufenden Person in dieser Organisation. Der Feed antwortet mit 401 bei einem ungültigen Token, bei einem für ein anderes Mitglied ausgestellten Token oder wenn das Mitglied nicht mehr aktiv ist, und mit 404, sobald die Organisation nicht mehr existiert, sodass ein Client, der eine gelöschte Organisation abfragt, aufhört, statt es endlos erneut zu versuchen.

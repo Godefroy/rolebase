@@ -1,0 +1,96 @@
+---
+title: 'thread_extra_member'
+description: "Lade ein Mitglied aus einem anderen Kreis in eine Diskussion ein, um sie über die Teilnehmenden des Kreises hinaus zu öffnen. Felder, Beziehungen, Queries und Mutations."
+category: 'threads'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung des Eintrags für das zusätzliche Mitglied (automatisch generiert) |
+| `threadId` | `uuid` | Verweis auf die Diskussion |
+| `memberId` | `uuid` | Verweis auf das hinzugefügte Mitglied |
+
+## Beziehungen
+
+### Objektbeziehungen
+
+- `thread`: Die Diskussion, zu der dieses zusätzliche Mitglied gehört
+- `member`: Das zusätzliche Mitglied, das der Diskussion hinzugefügt wurde
+
+## Query-Beispiele
+
+### Zusätzliche Mitglieder einer Diskussion auflisten
+
+```graphql
+query GetThreadExtraMembers($threadId: uuid!) {
+  thread_extra_member(where: { threadId: { _eq: $threadId } }) {
+    id
+    member {
+      id
+      name
+    }
+    threadId
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Einer Diskussion ein zusätzliches Mitglied hinzufügen
+
+```graphql
+mutation AddThreadExtraMember {
+  insert_thread_extra_member_one(
+    object: { threadId: "thread-id", memberId: "member-id" }
+  ) {
+    id
+    threadId
+    memberId
+  }
+}
+```
+
+### Ein zusätzliches Mitglied entfernen
+
+```graphql
+mutation RemoveExtraMember {
+  delete_thread_extra_member_by_pk(id: "extra-member-id") {
+    id
+    memberId
+  }
+}
+```
+
+## Berechtigungen
+
+### Lesen (Select)
+
+Benutzer können die zusätzlichen Mitglieder einer Diskussion sehen, wenn sie eine dieser Bedingungen erfüllen:
+
+- Sie sind Teilnehmende des Kreises der Diskussion
+- Sie sind selbst ein zusätzliches Mitglied der Diskussion
+- Bei nicht privaten Diskussionen sind sie Mitglied der Organisation
+
+### Erstellen (Insert)
+
+Benutzer können Diskussionen zusätzliche Mitglieder hinzufügen, wenn sie eine dieser Bedingungen erfüllen:
+
+- Sie sind Teilnehmende des Kreises der Diskussion
+- Sie sind selbst ein zusätzliches Mitglied der Diskussion
+- Bei nicht privaten Diskussionen sind sie Mitglied der Organisation mit der Rolle Member, Admin oder Owner
+
+Das hinzugefügte Mitglied muss zur Organisation der Diskussion gehören.
+
+### Entfernen (Delete)
+
+Benutzer können zusätzliche Mitglieder unter denselben Bedingungen wie beim Erstellen aus Diskussionen entfernen.
+
+<Callout type="info">
+  Jedes Mitglied kann nur einmal pro Diskussion hinzugefügt werden (gesichert
+  durch eine Unique-Constraint auf `threadId` und `memberId`). Zusätzliche
+  Mitglieder können entfernt werden, ohne den Inhalt der Diskussion zu
+  beeinflussen, und die Datenschutzeinstellungen der Diskussion gelten für alle
+  Teilnehmenden, einschließlich der zusätzlichen Mitglieder.
+</Callout>

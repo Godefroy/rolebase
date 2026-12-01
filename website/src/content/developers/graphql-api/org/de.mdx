@@ -1,0 +1,108 @@
+---
+title: 'org'
+description: "Organisation, die oberste Entität, die alle anderen Entitäten wie Kreise, Rollen, Mitglieder, Meetings und Aufgaben enthält."
+category: 'org-members'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung der Organisation |
+| `name` | `String` | Name der Organisation |
+| `slug` | `String` | URL-freundliche eindeutige Kennung (optional) |
+| `archivedAt` | `Timestamp` | Zeitpunkt der Archivierung der Organisation; null, wenn aktiv |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung der Organisation |
+| `defaultGraphView` | `String` | Standardansicht des Organigramms: `Circles`, `Tree` oder `Members` (optional) |
+| `defaultGraphFolded` | `Boolean` | Standardansicht um die ausgewählte Rolle herum einklappen (Standard: false) |
+| `defaultGraphMembers` | `Boolean` | Mitglieder innerhalb der Rollen anzeigen (Standard: true) |
+| `governanceMode` | `governance_mode` | Wer das Organigramm ändern darf: `Free` (alle Mitglieder), `Agile` (Leader der Rollen), `Strict` (nur über Vorschläge). Standard: `Free` |
+| `onboardingTodo` | `String` | Ergebnis der Box "Erste Schritte": `completed` oder `dismissed`, null, solange sie angezeigt wird. Bearbeitbar durch einen Admin oder Owner |
+| `shareMembers` | `Boolean` | Ob die Informationen der Mitglieder öffentlich geteilt werden (Standard: false) |
+| `shareOrg` | `Boolean` | Ob die Informationen der Organisation öffentlich geteilt werden (Standard: false) |
+
+## Beziehungen
+
+**Eins-zu-eins:**
+
+- `org_subscription`: Abonnementinformationen der Organisation
+
+**Eins-zu-viele:**
+
+- `circles`: Kreise der Organisation
+- `decisions`: Entscheidungen der Organisation
+- `files`: Dateien der Organisation
+- `logs`: Aktivitätsprotokolle
+- `meeting_templates`: Meeting-Vorlagen
+- `meetings`: Meetings
+- `meetings_recurring`: Wiederkehrende Meetings
+- `members`: Mitglieder der Organisation
+- `news`: Neuigkeiten
+- `roles`: Rollen der Organisation
+- `task_views`: Aufgabenansichten
+- `tasks`: Aufgaben
+- `threads`: Diskussionen
+
+## Query-Beispiele
+
+### Eine bestimmte Organisation abrufen
+
+```graphql
+query GetOrganization($id: uuid!) {
+  org_by_pk(id: $id) {
+    id
+    name
+    slug
+    archivedAt
+    createdAt
+    members {
+      id
+      name
+      role
+    }
+    circles {
+      id
+      name
+    }
+  }
+}
+```
+
+## Mutation-Beispiele
+
+### Eine Organisation aktualisieren
+
+```graphql
+mutation UpdateOrganization {
+  update_org_by_pk(
+    pk_columns: { id: "your-org-id" }
+    _set: {
+      name: "New Organization Name"
+      shareMembers: true
+      governanceMode: Strict
+    }
+  ) {
+    id
+    name
+    shareMembers
+    governanceMode
+  }
+}
+```
+
+## Berechtigungen
+
+- **Inhaber:** Voller Zugriff auf alle Einstellungen und Daten der Organisation
+- **Admin:** Kann die meisten Einstellungen und Daten der Organisation verwalten
+- **Mitglied:** Kann die Daten der Organisation je nach Freigabeeinstellungen einsehen
+- Eine archivierte (gelöschte) Organisation ist für ihre Mitglieder ausgeblendet
+
+<Callout type="info" title="Hinweise">
+  Das Feld `slug` muss über alle Organisationen hinweg eindeutig sein. Das Feld
+  `governanceMode` legt fest, wer das Organigramm ändern darf: Mit `Free` können
+  alle Mitglieder es bearbeiten, `Agile` beschränkt die Bearbeitung auf die
+  Leader der Rollen, und `Strict` macht es schreibgeschützt, sodass Änderungen
+  über Vorschläge laufen. Nur der Inhaber kann `governanceMode` ändern. Die
+  Flags `shareMembers` und `shareOrg` steuern die Sichtbarkeit der Daten der
+  Organisation für externe Benutzer.
+</Callout>

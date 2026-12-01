@@ -1,0 +1,135 @@
+---
+title: 'Rollen'
+description: 'Verstehe, wie Rolebase Kreise und Rollen zu einem einzigen Konzept vereint: der Rolle.'
+order: 4
+---
+
+Rollen sind die Bausteine deiner Organisation in Rolebase. Eine Rolle beschreibt einen klaren Verantwortungsbereich: warum sie existiert, worüber sie entscheidet und was von ihr erwartet wird. Statt fester Stellenbezeichnungen beschreibst du die Arbeit selbst und weist dann eine oder mehrere Personen zu, die sie übernehmen.
+
+Wenn deine Organisation wächst, verschachteln sich die Rollen ineinander und bilden dein gesamtes Organigramm. So haben alle ein gemeinsames, stets aktuelles Bild davon, wer was macht. Diese Seite erklärt, wie Rollen funktionieren und mit welchen Optionen du sie gestalten kannst. Wenn es deine Organisation noch nicht gibt, führt dich [Erste Schritte mit Rolebase](/de/docs/getting-started) durch ihre Erstellung und die Einrichtung deiner ersten Rollen.
+
+## Das einheitliche Modell
+
+In Holakratie oder Soziokratie ist die Organisationsstruktur meist in zwei getrennte Konzepte aufgeteilt: **Kreise** (Teams) und **Rollen** (individuelle Verantwortlichkeiten). In Rolebase sind diese beiden Konzepte **zu einem einzigen vereint: der Rolle**.
+
+Eine Rolle kann eine einfache individuelle Verantwortung sein oder andere Rollen enthalten. In diesem Fall übernimmt sie die Funktion dessen, was klassische Frameworks einen „Kreis“ nennen. Du kannst die Begriffe „Kreis“ und „Rolle“ in Rolebase also gleichbedeutend verwenden.
+
+<Callout type="info" title="Kernidee">
+  In Rolebase ist ein Kreis einfach eine Rolle, die andere Rollen enthält. Es
+  gibt keine eigene Entität „Kreis“. Alles ist eine Rolle.
+</Callout>
+
+Im Organigramm unten ist „Product“ eine Rolle, die die Rollen „Design“ und „Engineering“ enthält, und übernimmt damit die Funktion eines Kreises. Jede Rolle kann Mitglieder haben. Um eine Rolle in ihrer übergeordneten Rolle zu vertreten (was die Holakratie „Lead Link“ nennt), fügst du eine Unterrolle hinzu, bei der die Option „Vertritt die übergeordnete Rolle“ aktiviert ist.
+
+<OrgChartView demo="demo" height="560px" focus="circle-product" showAllNodes={false} />
+
+Dieser einheitliche Ansatz gibt dir maximale Flexibilität: Jede Rolle kann jederzeit zu einem Kreis werden, indem du ihr Unterrollen hinzufügst, ohne etwas umwandeln oder umstrukturieren zu müssen.
+
+## Eigenschaften einer Rolle
+
+Jede Rolle hat die folgenden Eigenschaften:
+
+| Eigenschaft                | Beschreibung                                               |
+| -------------------------- | ---------------------------------------------------------- |
+| **Zweck**                  | Warum diese Rolle existiert, ihre Mission oder Daseinsgrund |
+| **Domäne**                 | Worüber diese Rolle exklusive Autorität hat                |
+| **Verantwortlichkeiten**   | Laufende Tätigkeiten, die von der Rolle erwartet werden    |
+| **Checkliste**             | Wiederkehrende Punkte zur Überprüfung (in Meetings genutzt) |
+| **Indikatoren**            | Kennzahlen und Leistungsindikatoren, die verfolgt werden   |
+| **Notizen**                | Freie Notizen und Dokumentation                            |
+
+Diese Eigenschaften sind dieselben, ob es sich um eine einfache individuelle Rolle handelt oder um eine Rolle, die als Kreis fungiert (also Unterrollen enthält).
+
+## Eine Rolle erstellen
+
+1. Öffne die übergeordnete Rolle, in der du die neue Rolle erstellen möchtest.
+2. Klicke auf **Hinzufügen** und wähle **Rolle**.
+3. Gib ihr einen Namen und fülle bei Bedarf Zweck, Domäne und Verantwortlichkeiten aus.
+4. Die neue Rolle erscheint als Unterrolle im Organigramm.
+
+Eine Rolle mit Unterrollen wird im Organigramm als Kreis dargestellt, eine Blattrolle (ohne Unterrollen) als einfache Rolle.
+
+## Verschachtelung: Wie Kreise entstehen
+
+Da ein Kreis nur eine Rolle mit Unterrollen ist, entsteht die Hierarchie der Organisation ganz natürlich durch das Verschachteln von Rollen:
+
+```
+Organisation (Rolle der obersten Ebene)
+├── Produkt (Rolle mit Unterrollen = Kreis)
+│   ├── Design (Blattrolle)
+│   ├── Engineering (Rolle mit Unterrollen = Kreis)
+│   │   ├── Frontend (Blattrolle)
+│   │   └── Backend (Blattrolle)
+│   └── QA (Blattrolle)
+├── Marketing (Rolle mit Unterrollen = Kreis)
+│   ├── Content (Blattrolle)
+│   └── Social Media (Blattrolle)
+└── Betrieb (Blattrolle)
+```
+
+Um eine Rolle zu verschieben, öffne sie, wähle **Verschieben** in ihrem Aktionsmenü und gib dann die Rolle an, in die sie verschoben wird. **Duplizieren** funktioniert genauso und kopiert die Rolle mit ihren Unterrollen und Mitgliedern. Im Organigramm erreichst du dasselbe, indem du eine Rolle in eine andere ziehst.
+
+<Callout type="tip" title="Entsprechung in Holakratie / Soziokratie">
+  Ein holakratischer oder soziokratischer Kreis wird in Rolebase als Rolle
+  umgesetzt, die andere Rollen enthält. Zweck, Domäne und Verantwortlichkeiten
+  des Kreises sind einfach die Eigenschaften dieser übergeordneten Rolle.
+</Callout>
+
+## Basisrollen
+
+Eine **Basisrolle** ist eine vordefinierte Rolle, die du an mehreren Stellen im Organigramm wiederverwenden kannst. Basisrollen werden nicht automatisch zugewiesen: Sie liefern eine gemeinsame Definition (Zweck, Domäne, Verantwortlichkeiten) und ermöglichen es dir, schnell eine Instanz zu erstellen, wo immer du sie brauchst. Wenn du eine Basisrolle bearbeitest, werden alle Stellen aktualisiert, an denen sie verwendet wird.
+
+Das ist praktisch für wiederkehrende Rollen, zum Beispiel die Rollen der Holakratie (Lead Link, Rep Link, Sekretär, Moderator) oder der Soziokratie.
+
+Du kannst jede Rolle über ihr Aktionsmenü mit **In Basisrolle umwandeln** zu einer Basisrolle machen. Sie kommt dann in die Liste der Basisrollen und lässt sich anderswo wiederverwenden. Da das Bearbeiten einer Basisrolle alle Stellen aktualisiert, an denen sie verwendet wird, können nur die Inhaber der Organisation eine Rolle in eine Basisrolle umwandeln oder sie danach bearbeiten.
+
+Wenn eine Rolle bereits von einer Basisrolle stammt, bietet ihr Aktionsmenü stattdessen **Von der Basisrolle trennen** an. Diese Stelle erhält dann eine eigene, unabhängige Kopie, die den aktuellen Inhalt behält und sich frei anpassen lässt. Die gemeinsame Basisrolle und die anderen Stellen, die sie verwenden, bleiben unverändert. Die Trennung ist endgültig, die Kopie bleibt also von da an unabhängig.
+
+## Rollen mit KI generieren
+
+Rolebase kann mithilfe von KI Rollenvorschläge generieren. Auf Grundlage des Zwecks und des Kontexts der übergeordneten Rolle schlägt die KI Unterrollen mit vorausgefülltem Zweck, Domäne und Verantwortlichkeiten vor. Du kannst die Vorschläge prüfen und bearbeiten, bevor du sie übernimmst.
+
+## Mitglieder
+
+Mitglieder werden einer Rolle direkt zugewiesen. Wenn eine Rolle Unterrollen enthält (also als Kreis fungiert), gilt eine Person, die eine dieser Unterrollen innehat, auch als Mitglied der übergeordneten Rolle.
+
+## Eine Rolle in ihrer übergeordneten Rolle vertreten
+
+Rolebase hat keinen eingebauten „Leader“. Stattdessen aktivierst du bei einer Rolle die Option **„Vertritt die übergeordnete Rolle“**: Ihre Mitglieder vertreten dann diese Rolle in ihrer übergeordneten Rolle und erhalten Governance-Befugnisse über sie. So bildest du **Lead Link** und **Rep Link** der Holakratie ab (auf Französisch *Premier lien* und *Second lien*) oder jede andere Vertretungs- oder Koordinationsrolle, die du brauchst.
+
+## Eingeladene Rollen
+
+Du kannst **eine Rolle in eine andere Rolle einladen**, um eine bereichsübergreifende Zusammenarbeit zwischen Rollen zu ermöglichen, die nicht in einer direkten Eltern-Kind-Beziehung stehen. Ein Mitglied der eingeladenen Rolle kann dann an der Governance und an der operativen Arbeit der gastgebenden Rolle teilnehmen. (Das entspricht einem *Link* in der Holakratie.)
+
+Das ist nützlich für:
+
+- Teamübergreifende Koordination.
+- Gemeinsame Services oder Plattform-Teams.
+- Temporäre Projektgruppen, die sich über mehrere Rollen erstrecken.
+
+## Datenschutzeinstellungen
+
+Rollen können als **privat** markiert werden. Eine private Rolle und ihre Inhalte (Unterrollen, Meetings, Diskussionen, Aufgaben) sind nur für die Mitglieder dieser Rolle sichtbar. Das ist nützlich für sensible Bereiche wie Personal oder Finanzen.
+
+<Callout type="info" title="Sichtbarkeit">
+  Private Rollen sind für Nicht-Mitglieder in der Organigramm-Ansicht und in den
+  Suchergebnissen ausgeblendet. Nur Mitglieder der Rolle können die Inhalte einer
+  privaten Rolle sehen und darauf zugreifen.
+</Callout>
+
+## Eine Rolle archivieren
+
+Wenn eine Rolle nicht mehr gebraucht wird, archiviere sie über ihr Aktionsmenü. Beim Archivieren bleibt der gesamte Verlauf erhalten, statt etwas zu löschen: Die Rolle und alles, was darunter liegt (Unterrollen, Mitglieder, eingeladene Rollen, Meetings, wiederkehrende Meetings, Diskussionen, Aufgaben und Entscheidungen), werden gemeinsam in einem einzigen Schritt archiviert.
+
+<Callout type="info" title="Wiederherstellen">
+  Das Archivieren bleibt umkehrbar. Stelle eine Rolle jederzeit wieder her, indem
+  du die Aktion im [Verlauf](/de/docs/history) rückgängig machst oder die archivierte
+  Rolle öffnest und Wiederherstellen wählst. Die Rolle kommt mit allem zurück, was
+  mit ihr archiviert wurde.
+</Callout>
+
+## Nächste Schritte
+
+- [Füge Mitglieder](/de/docs/members) zu deinen Rollen hinzu und weise ihnen Verantwortlichkeiten zu.
+- [Führe Meetings](/de/docs/meetings) in deinen Rollen durch.
+- [Erstelle Aufgaben](/de/docs/tasks) und [Diskussionen](/de/docs/threads), um die Arbeit zu koordinieren.

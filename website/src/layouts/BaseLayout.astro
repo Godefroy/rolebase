@@ -4,7 +4,7 @@ import Footer from '../components/Footer.astro'
 import SocialPreview from '../components/SocialPreview.astro'
 import JsonLd from '../components/JsonLd.astro'
 import config from '../../website.config'
-import { getLangFromUrl } from '../utils/i18n'
+import { getLangFromUrl, getPageLangs } from '../utils/i18n'
 import { getCanonicalPath } from '../utils/getCanonicalPath'
 import '../styles/global.css'
 
@@ -29,6 +29,8 @@ interface Props {
   /** Shows the user / developer documentation tabs in the header. */
   docsTabs?: boolean
   image?: ImageMetadata
+  /** Keeps the page out of search engines and of the hreflang alternates. */
+  noindex?: boolean
 }
 
 const {
@@ -40,6 +42,7 @@ const {
   staticHeader = false,
   docsTabs = false,
   image,
+  noindex = false,
 } = Astro.props
 // Index pages carry very short titles ("Blog", "Introduction"), so the ancestor
 // pages and the brand are appended to give them a full document title. Titles
@@ -50,6 +53,7 @@ const currentPath = Astro.url.pathname
 const lang = getLangFromUrl(Astro.url)
 const canonicalPath = getCanonicalPath(currentPath)
 const hasLangPrefix = canonicalPath.startsWith(`/${lang}`)
+const pageLangs = getPageLangs(canonicalPath, { indexed: true })
 const altPath = (l: string) => hasLangPrefix ? canonicalPath.replace(`/${lang}`, `/${l}`) : canonicalPath
 
 /** Absolute URL of a site-relative path, for the tags that require one. */
@@ -84,10 +88,11 @@ const siteWebsite = {
     {description && <meta name="description" content={description} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
-    {hasLangPrefix && config.langs.map((l) => (
+    {noindex && <meta name="robots" content="noindex" />}
+    {hasLangPrefix && !noindex && pageLangs.map((l) => (
       <link rel="alternate" hreflang={l} href={absoluteUrl(altPath(l))} />
     ))}
-    {hasLangPrefix && (
+    {hasLangPrefix && !noindex && (
       <link rel="alternate" hreflang="x-default" href={absoluteUrl(altPath(config.defaultLang))} />
     )}
     <link

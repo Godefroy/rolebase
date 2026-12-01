@@ -1,0 +1,76 @@
+---
+name: german-translation
+description: Register, style and terminology for German (de) text in Rolebase (webapp, backend and email translations, website content). Use whenever writing or translating German text.
+---
+
+
+## Faithfulness
+- Translate faithfully what the English AND French versions say. EN is the source; FR shows the intended meaning and tone. Same information, same structure, same emphasis. No additions, no omissions, no rewriting of claims.
+- Write natural, idiomatic German (Germany standard, with ß). Never a word-for-word calque.
+- Register: informal "du" everywhere (du, dein, dich, dir; imperatives "Klicke", "Erstelle"). Capitalize nothing special: "du" lower case. Never "Sie".
+- Gender: prefer neutral forms (Teilnehmende, Mitglieder, Personen, Leitung, das Team). When no neutral form exists, use the generic masculine in short UI labels (Vertreter, Moderator). No gender star or colon.
+- Never use em dashes (—). Use commas, colons, parentheses or separate sentences.
+- Keep product terms, brand names and code identifiers in English: Rolebase, GraphQL, API, MCP, tRPC, field names, entity names (role, circle, member, task...) inside code or backticks.
+
+## Terminology (EN | FR | DE)
+- role | rôle | Rolle
+- circle (only where EN/FR literally say circle/cercle) | cercle | Kreis
+- sub-role | sous-rôle | Unterrolle
+- parent role | rôle parent | übergeordnete Rolle
+- base role | rôle de base | Basisrolle
+- invited role | rôle invité | eingeladene Rolle
+- org chart | organigramme | Organigramm (never "Graph")
+- organization / org | organisation | Organisation
+- member | membre | Mitglied
+- participant | participant | Teilnehmende (pl.), teilnehmende Person (sg.)
+- leader | leader | Leader
+- representative | représentant | Vertreter
+- owner (org role) | propriétaire | Inhaber
+- admin | administrateur | Admin / Administrator
+- read-only (org role) | lecture seule | Nur Lesen
+- purpose | raison d'être | Zweck
+- domain | domaine | Domäne
+- accountabilities | redevabilités | Verantwortlichkeiten
+- checklist | checklist | Checkliste
+- indicators | indicateurs | Indikatoren
+- governance | gouvernance | Governance
+- governance modes Free / Agile / Strict | Libre / Agile / Stricte | Frei / Agil / Strikt
+- shared governance | gouvernance partagée | geteilte Governance
+- self-management | autogestion | Selbstorganisation
+- self-managed organization | organisation autogérée | selbstorganisierte Organisation
+- Holacracy | holacratie | Holakratie
+- sociocracy | sociocratie | Soziokratie
+- consent | consentement | Konsent (vote by consent: Konsent-Abstimmung, "I consent": Ich gebe meinen Konsent)
+- objection | objection | Einwand
+- tension | tension | Spannung
+- proposal | proposition | Vorschlag
+- decision | décision | Entscheidung
+- poll | sondage | Umfrage
+- vote | vote | Abstimmung / abstimmen
+- thread / discussion | sujet / discussion | Diskussion
+- meeting | réunion | Meeting
+- meeting template | modèle de réunion | Meeting-Vorlage
+- meeting step | étape | Schritt
+- agenda | ordre du jour / déroulé | Agenda
+- governance meeting | réunion de gouvernance | Governance-Meeting
+- tactical meeting | réunion de triage | taktisches Meeting
+- facilitator | facilitateur | Moderator
+- secretary | secrétaire | Sekretär
+- Lead Link / Rep Link | Premier Lien / Second Lien | Lead Link / Rep Link
+- check-in | tour de météo / inclusion | Check-in
+- task | tâche | Aufgabe
+- task statuses Open / In progress / In review / Blocked / Done | À faire / En cours / En revue / Bloquée / Terminée | Offen / In Bearbeitung / In Prüfung / Blockiert / Erledigt
+- news (feed) | actualités | Neuigkeiten
+- activity | activité | Aktivität
+- archive | archiver | archivieren
+- invite / invitation | inviter / invitation | einladen / Einladung
+- subscription / plan | abonnement / offre | Abonnement / Tarif
+- free plan | offre gratuite | kostenloser Tarif
+- integrations / apps | intégrations / applications | Integrationen / Apps
+- settings | paramètres | Einstellungen
+- sign in / sign up | se connecter / s'inscrire | anmelden / registrieren
+- email | email | E-Mail
+- API key | clé API | API-Schlüssel
+- share (public org chart page) | partager | teilen
+- template | modèle | Vorlage
+- dashboard | tableau de bord | Dashboard

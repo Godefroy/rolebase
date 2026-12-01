@@ -1,0 +1,107 @@
+---
+title: 'news'
+description: "Dieser berechnete Aktivitäts-Feed sammelt die Diskussionen, Entscheidungen und abgeschlossenen Meetings einer Organisation. So ist die View aufgebaut und abfragbar."
+category: 'other'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung des Neuigkeiten-Eintrags (automatisch generiert) |
+| `orgId` | `uuid` | Verweis auf die Organisation |
+| `circleId` | `uuid` | Verweis auf den Kreis (optional) |
+| `threadId` | `uuid` | Verweis auf die Quelldiskussion (falls zutreffend) |
+| `decisionId` | `uuid` | Verweis auf die Quellentscheidung (falls zutreffend) |
+| `meetingId` | `uuid` | Verweis auf das Quell-Meeting (falls zutreffend) |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung des Neuigkeiten-Eintrags |
+
+## Implementierung
+
+Die Entität news ist als SQL-View umgesetzt, die Folgendes kombiniert:
+
+1. **Diskussionen außerhalb der Vorbereitung**: Alle nicht archivierten Diskussionen außer denen mit dem Status "Preparation"
+2. **Nicht archivierte Entscheidungen**: Alle Entscheidungen, die nicht archiviert wurden
+3. **Abgeschlossene Meetings**: Meetings, die beendet und nicht archiviert sind
+
+## Beziehungen
+
+### Objektbeziehungen
+
+- `org`: Die Organisation, zu der dieser Neuigkeiten-Eintrag gehört
+- `circle`: Der mit diesem Neuigkeiten-Eintrag verknüpfte Kreis (falls vorhanden)
+- `thread`: Die Quelldiskussion (wenn der Eintrag aus einer Diskussion stammt)
+- `decision`: Die Quellentscheidung (wenn der Eintrag aus einer Entscheidung stammt)
+- `meeting`: Das Quell-Meeting (wenn der Eintrag aus einem Meeting stammt)
+
+## Query-Beispiele
+
+### Aktuelle Neuigkeiten auflisten
+
+```graphql
+query GetRecentNews($orgId: uuid!) {
+  news(
+    where: { orgId: { _eq: $orgId } }
+    order_by: { createdAt: desc }
+    limit: 10
+  ) {
+    id
+    createdAt
+    thread {
+      title
+      status
+    }
+    decision {
+      title
+      description
+    }
+    meeting {
+      title
+      summary
+    }
+    circle {
+      role {
+        name
+      }
+    }
+  }
+}
+```
+
+### Neuigkeiten mit Filtern und Aggregation abfragen
+
+```graphql
+query GetFilteredNews($where: news_bool_exp!) {
+  news(
+    where: { _and: [{ orgId: { _eq: $orgId } }, $where] }
+    order_by: { createdAt: desc }
+  ) {
+    id
+    createdAt
+    threadId
+    decisionId
+    meetingId
+    org {
+      name
+    }
+  }
+  news_aggregate(where: { _and: [{ orgId: { _eq: $orgId } }, $where] }) {
+    aggregate {
+      count
+    }
+  }
+}
+```
+
+## Berechtigungen
+
+Der Zugriff auf Neuigkeiten richtet sich nach der Mitgliedschaft in der Organisation:
+
+- Mitglieder der Organisation können alle Neuigkeiten-Einträge ihrer Organisation einsehen. Jeder Eintrag enthält nur Verweise (UUIDs) auf die Quellentität. Der Zugriff auf die eigentlichen Daten der Diskussion, Entscheidung oder des Meetings hängt von den Berechtigungen der jeweils verknüpften Entität ab
+
+<Callout type="info">
+  Neuigkeiten-Einträge werden automatisch aus den Quellentitäten erzeugt. Jeder
+  Eintrag steht für genau eine Quelle (eine Diskussion, eine Entscheidung oder
+  ein Meeting). Diese Entität ist schreibgeschützt, da es sich um eine SQL-View
+  handelt.
+</Callout>

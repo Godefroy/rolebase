@@ -1,0 +1,72 @@
+---
+title: 'file'
+description: "Speichere das Profilbild eines Mitglieds oder eine mit einer Organisation verknüpfte Datei in einem Storage-Bucket. Hier findest du Bucket-Einstellungen, Felder, Queries und Zugriffsregeln."
+category: 'other'
+---
+
+## Felder
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `id` | `uuid` | Eindeutige Kennung der Datei (automatisch generiert) |
+| `bucketId` | `String` | Verweis auf den Storage-Bucket |
+| `name` | `String` | Ursprünglicher Name der Datei (optional) |
+| `mimeType` | `String` | MIME-Typ der Datei (optional) |
+| `size` | `Integer` | Größe der Datei in Bytes (optional) |
+| `etag` | `String` | Entity-Tag für Caching und bedingte Anfragen (optional) |
+| `isUploaded` | `Boolean` | Gibt an, ob die Datei vollständig hochgeladen wurde (optional) |
+| `metadata` | `JSON` | Zusätzliche Metadaten zur Datei (optional) |
+| `createdAt` | `Timestamp` | Zeitpunkt der Erstellung der Datei (standardmäßig der aktuelle Zeitstempel) |
+| `updatedAt` | `Timestamp` | Zeitpunkt der letzten Aktualisierung der Datei (standardmäßig der aktuelle Zeitstempel) |
+| `uploadedByUserId` | `uuid` | Verweis auf den Benutzer, der die Datei hochgeladen hat (optional) |
+
+## Beziehungen
+
+### Objektbeziehungen
+
+- `bucket`: Der Storage-Bucket, der die Datei enthält
+
+### Array-Beziehungen
+
+- `members`: Mitglieder, die diese Datei verwenden (z. B. als Profilbild)
+- `orgs`: Mit dieser Datei verknüpfte Organisationen
+
+## Storage-Buckets
+
+Dateien werden in Buckets gespeichert, die die Speicherparameter festlegen:
+
+- `cacheControl`: Einstellungen für die Cache-Steuerung
+- `downloadExpiration`: Ablaufzeit des Download-Links
+- `maxUploadFileSize`: Maximal erlaubte Dateigröße
+- `minUploadFileSize`: Minimal erlaubte Dateigröße
+- `presignedUrlsEnabled`: Gibt an, ob vorsignierte URLs für einen sicheren, zeitlich begrenzten Zugriff aktiviert sind
+
+## Query-Beispiele
+
+### Eine bestimmte Datei abrufen
+
+```graphql
+query GetFile($id: uuid!) {
+  file(id: $id) {
+    id
+    name
+    mimeType
+    size
+    createdAt
+    metadata
+  }
+}
+```
+
+## Berechtigungen
+
+- Authentifizierte Benutzer und öffentliche Anfragen lesen die Metadaten einer Datei über ihre `id` mit der Query `file`. Die Listen-Query `files` und ihr Aggregat werden nicht bereitgestellt
+- Alle authentifizierten Benutzer können Dateien hochladen
+
+<Callout type="info">
+  Dateien werden sicher in konfigurierbaren Storage-Buckets gespeichert.
+  Vorsignierte URLs ermöglichen einen sicheren, zeitlich begrenzten Zugriff, und
+  die Prüfung des MIME-Typs sorgt für eine korrekte Verarbeitung der Dateien.
+  ETags unterstützen Caching und bedingte Anfragen für eine effiziente
+  Auslieferung der Dateien.
+</Callout>

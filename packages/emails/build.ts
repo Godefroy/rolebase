@@ -19,7 +19,7 @@ const types = [
   'signin-otp',
 ]
 
-const langs = ['fr', 'en']
+const langs = ['fr', 'en', 'de']
 
 async function build() {
   for (const lang of langs) {
@@ -33,7 +33,7 @@ async function build() {
 
       // Write files
       if (!fs.existsSync(folder)) {
-        fs.mkdirSync(folder)
+        fs.mkdirSync(folder, { recursive: true })
       }
       fs.writeFileSync(path.join(folder, 'body.html'), body, 'utf8')
       fs.writeFileSync(path.join(folder, 'subject.txt'), subject, 'utf8')

@@ -1,6 +1,5 @@
 ---
-import config from '../../website.config'
-import { getTranslations, getLangFromUrl, getLangHref, type Lang } from '../utils/i18n'
+import { getTranslations, getLangFromUrl, getLangHref, getPageLangs, type Lang } from '../utils/i18n'
 
 const lang = getLangFromUrl(Astro.url)
 
@@ -14,7 +13,7 @@ const { currentPath = Astro.url.pathname, class: className } = Astro.props
 // Build one entry per locale. Each option uses its own native name
 // (so "Français" appears as "Français" regardless of the current UI language).
 const langOptions = await Promise.all(
-  config.langs.map(async (l) => {
+  getPageLangs(currentPath).map(async (l) => {
     const t = await getTranslations(l as Lang)
     return {
       lang: l as Lang,

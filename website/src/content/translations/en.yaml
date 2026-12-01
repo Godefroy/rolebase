@@ -24,6 +24,8 @@ blog:
   subtitle: Stay up to date with the latest news, product updates, and insights about self-governance.
   similarPosts: Continue reading
   keyTakeaways: Key takeaways
+  otherLangs: Our blog posts are available in English and French.
+  otherLangsLink: Read the blog in English
 
 clientCases:
   label: Case Studies

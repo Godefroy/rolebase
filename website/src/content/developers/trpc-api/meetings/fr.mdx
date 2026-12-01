@@ -25,7 +25,7 @@ const token = await trpc.meeting.getMeetingsToken.query({ orgId })
 Le backend expose aussi les réunions d’un membre sous forme de calendrier iCal, sur une route REST plutôt qu’une procédure tRPC, car les clients de calendrier savent seulement interroger une URL.
 
 ```
-GET https://api.rolebase.io/meeting/ical?orgId=<uuid>&memberId=<uuid>&token=<token>&lang=<en|fr>
+GET https://api.rolebase.io/meeting/ical?orgId=<uuid>&memberId=<uuid>&token=<token>&lang=<en|fr|de>
 ```
 
 Les quatre paramètres sont requis. `token` est celui renvoyé par `getMeetingsToken` et `memberId` est l’identifiant du membre de l’appelant dans cette organisation. Le flux répond 401 sur un token invalide, sur un token émis pour un autre membre ou quand le membre n’est plus actif, et 404 quand l’organisation n’existe plus, pour qu’un client qui interroge une organisation supprimée s’arrête au lieu de réessayer indéfiniment.
