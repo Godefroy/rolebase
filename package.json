@@ -28,7 +28,7 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-storybook": "^0.6.13",
+    "eslint-plugin-storybook": "^10.6.9",
     "patch-package": "^8.0.0",
     "prettier": "^3.10.1",
     "turbo": "^2.11.12",
