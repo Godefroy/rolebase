@@ -93,7 +93,7 @@
     "@types/react-dom": "^18.0.10",
     "@typescript/native-preview": "^7.0.0-dev.20260707.2",
     "@vitejs/plugin-react": "^6.3.0",
-    "rollup-plugin-visualizer": "^5.9.2",
+    "rollup-plugin-visualizer": "^7.3.0",
     "storybook": "^10.6.7",
     "typescript": "^5.0.4",
     "vite": "^8.3.8",
