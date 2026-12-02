@@ -54,6 +54,6 @@
     "qs": "^6.17.1"
   },
   "allowScripts": {
-    "workerd@1.20261119.1": true
+    "workerd@1.20261123.1": true
   }
 }
