@@ -3,6 +3,7 @@ import settings from '../settings'
 
 Sentry.init({
   dsn: settings.sentry.dsn,
+  enabled: settings.sentry.enabled,
   // Performance Monitoring (sampled to limit memory and CPU overhead)
   tracesSampleRate: 0.1,
 })

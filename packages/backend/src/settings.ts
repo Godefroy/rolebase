@@ -70,6 +70,12 @@ export default {
 
   sentry: {
     dsn: 'https://20336fa427da0be7bc9da97586db14e4@sentry.lonestone.io/4',
+    // Only deployed backends report errors, never local or self-hosted dev ones
+    enabled:
+      process.env.NODE_ENV !== 'development' &&
+      !/^https?:\/\/(localhost|127\.0\.0\.1|host\.docker\.internal)(:|\/|$)/.test(
+        process.env.BACKEND_URL || 'http://localhost'
+      ),
   },
 
   security: {
