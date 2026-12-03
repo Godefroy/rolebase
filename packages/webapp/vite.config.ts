@@ -5,6 +5,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import { defineConfig, PluginOption } from 'vite'
 import svgr from 'vite-plugin-svgr'
+import staleAssetsReload from './vite/staleAssetsReload'
 import umamiAppRoots from './vite/umamiAppRoots'
 
 const plugins: PluginOption[] = [
@@ -12,6 +13,7 @@ const plugins: PluginOption[] = [
   svgr(),
   react(),
   umamiAppRoots(),
+  staleAssetsReload(),
   // visualizer({
   //   template: 'treemap',
   // }),
