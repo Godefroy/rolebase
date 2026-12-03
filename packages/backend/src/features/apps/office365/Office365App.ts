@@ -13,6 +13,7 @@ import {
 } from '@rolebase/shared/model/user_app'
 import { Meeting_Set_Input } from '../../../gql'
 import settings from '../../../settings'
+import { captureError } from '../../../utils/sentry'
 import { sha1 } from '../../../utils/sha1'
 import AbstractCalendarApp, {
   MeetingEvent,
@@ -111,8 +112,15 @@ export default class Office365App
 
     // Fix subscription if missing
     // We call this function here because it's cheap
-    // and it happens at a user interaction
-    await this.fixMissingSubscription(orgCalendar.calendarId)
+    // and it happens at a user interaction.
+    // A failure only delays syncing changes made in Outlook, so the event
+    // is still pushed to the calendar.
+    try {
+      await this.fixMissingSubscription(orgCalendar.calendarId)
+    } catch (error) {
+      console.error(error)
+      captureError(error as Error)
+    }
 
     // Get event if it exists
     const existingEvent = await this.fetchMeetingEvent(
@@ -831,8 +839,11 @@ export default class Office365App
         await this.ensureValidAccessToken(true)
         tries++
       } else {
+        const body = await response.text().catch(() => '')
         throw new Error(
-          `API fetch error ${path} => status ${response.status} ${response.statusText}`
+          `API fetch error ${path} => status ${response.status} ${
+            response.statusText
+          } ${body.slice(0, 500)}`
         )
       }
     }
@@ -850,9 +861,8 @@ export default class Office365App
         '@odata.nextLink'?: string
       }>(path)
 
-      if (!response.value) {
-        throw new Error('No value in response body ' + JSON.stringify(response))
-      }
+      // apiFetch returns {} on 204/404 (e.g. a deleted calendar): no rows
+      if (!response.value) break
       rows.push(...response.value)
 
       if (response['@odata.nextLink']) {
