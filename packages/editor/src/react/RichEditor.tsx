@@ -398,7 +398,7 @@ const RichEditorSession = forwardRef<
 
   // Update collaboration user info (member name can load after mount)
   useEffect(() => {
-    if (!editor || !collab) return
+    if (!editor || editor.isDestroyed || !collab) return
     editor.commands.updateUser({
       name: collaboration?.username ?? '',
       color: collaboration?.cursorColor ?? '#888888',
@@ -417,14 +417,14 @@ const RichEditorSession = forwardRef<
 
   // Focus once collaboration is ready
   useEffect(() => {
-    if (autoFocus && collab && synced && editor) {
+    if (autoFocus && collab && synced && editor && !editor.isDestroyed) {
       editor.commands.focus('end')
     }
   }, [collab, synced, editor])
 
   // Controlled value: apply external changes when not focused
   useEffect(() => {
-    if (!editor || collab || value === undefined) return
+    if (!editor || editor.isDestroyed || collab || value === undefined) return
     if (editor.isFocused) return
     if (editor.getMarkdown() === value) return
     editor.commands.setContent(value, {
