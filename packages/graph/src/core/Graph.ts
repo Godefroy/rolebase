@@ -661,7 +661,8 @@ export abstract class Graph<
   // (e.g. the org chart tour). Undefined when the layout has no such node.
   getNodeClientRect(nodeId: string): NodeClientRect | undefined {
     const node = this.nodes.find((n) => n.data.id === nodeId)
-    if (!node) return
+    // No element once the graph is destroyed (e.g. switching to another view)
+    if (!node || !this.element) return
     const { x, y, k } = this.zoomTransform
     const bounds = this.element.getBoundingClientRect()
     const isRect = node.shape === NodeShape.Rect
