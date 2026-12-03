@@ -8670,7 +8670,10 @@ export function refetchGetPrevMeetingStepsQuery(variables: GetPrevMeetingStepsQu
     }
 export const CreateMeetingStepDocument = gql`
     mutation createMeetingStep($values: meeting_step_insert_input!) {
-  insert_meeting_step_one(object: $values) {
+  insert_meeting_step_one(
+    object: $values
+    on_conflict: {constraint: meeting_step_meetingId_stepConfigId_key, update_columns: []}
+  ) {
     ...MeetingStep
   }
 }
