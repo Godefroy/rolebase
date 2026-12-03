@@ -19,7 +19,7 @@ import {
   useToast,
 } from '@chakra-ui/react'
 import { useGetCirclesStatsQuery } from '@gql'
-import React, { useRef } from 'react'
+import React, { useRef, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { useOrgContext, useOrgEditActions } from '@/org/contexts/OrgContext'
 
@@ -42,6 +42,7 @@ export default function CircleDeleteModal({
   const { archiveCircle } = useOrgEditActions()
   const toast = useToast()
   const cancelRef = useRef<HTMLButtonElement>(null)
+  const [isDeleting, setIsDeleting] = useState(false)
   const roleName = orgData?.getRole(circle?.roleId)?.name ?? ''
 
   // Get all circles ids that will be archived
@@ -71,8 +72,13 @@ export default function CircleDeleteModal({
     decisionsCount > 0
 
   const handleDelete = async () => {
-    if (!circle) return
-    await archiveCircle(id)
+    if (!circle || isDeleting) return
+    setIsDeleting(true)
+    try {
+      await archiveCircle(id)
+    } finally {
+      setIsDeleting(false)
+    }
     toast({
       title: t('CircleDeleteModal.toast', { name: roleName }),
       status: 'success',
@@ -167,6 +173,7 @@ export default function CircleDeleteModal({
             <Button
               colorScheme="red"
               isDisabled={loading || !!error}
+              isLoading={isDeleting}
               onClick={handleDelete}
               ml={3}
             >
