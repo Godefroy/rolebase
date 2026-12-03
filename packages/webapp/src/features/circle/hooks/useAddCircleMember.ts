@@ -17,9 +17,17 @@ export default function useAddCircleMember() {
 
   return useCallback(
     async (circleId: string, memberId: string) => {
-      const { data, errors } = await createCircleMember({
-        variables: { memberId, circleId, orgId: orgId! },
-      })
+      let result: Awaited<ReturnType<typeof createCircleMember>>
+      try {
+        result = await createCircleMember({
+          variables: { memberId, circleId, orgId: orgId! },
+        })
+      } catch (error) {
+        // Already a member (double click or local cache lagging behind)
+        if (String(error).includes('circle_member_active_unique')) return
+        throw error
+      }
+      const { data, errors } = result
       if (errors?.length) throw errors[0]
       const circleMember = data?.insert_circle_member_one!
 
