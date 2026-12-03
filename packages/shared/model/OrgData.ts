@@ -616,9 +616,10 @@ export class OrgData {
 
   // Member ids included in a participants scope
   getScopeMemberIds(scope: ParticipantsScope): string[] {
-    const memberIds = new Set(scope.members)
+    // Rows inserted without scope used to get the column default '[]'
+    const memberIds = new Set(scope.members ?? [])
 
-    for (const circle of scope.circles) {
+    for (const circle of scope.circles ?? []) {
       const participants = this.getParticipants(circle.id, !!circle.children)
       for (const participant of participants) {
         const memberId = participant.member.id
@@ -646,8 +647,8 @@ export class OrgData {
 
     return data.filter(
       ({ scope }) =>
-        scope.members.includes(memberId) ||
-        scope.circles.some(
+        scope.members?.includes(memberId) ||
+        scope.circles?.some(
           ({ id, children, excludeMembers }) =>
             !excludeMembers.includes(memberId) &&
             (memberCirclesIds.has(id) ||
