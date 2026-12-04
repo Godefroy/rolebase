@@ -92,6 +92,13 @@
       "paragraph3": "Lade dann dein Team ein, damit alle sehen, wer was macht.",
       "cta": "Meine Organisation erstellen"
     },
+    "noOrgColleagues": {
+      "subject": "Tritt deinem Team auf Rolebase bei",
+      "title": "Dein Rolebase-Konto ist bereit",
+      "paragraph1": "Hallo {{name}}, dein Team nutzt Rolebase bereits in der Organisation {{org}}.",
+      "paragraph2": "Frag mit einem Klick nach Zugang: Die Admins erhalten deine Anfrage und schalten dich frei.",
+      "cta": "Meinem Team beitreten"
+    },
     "noSetup": {
       "subject": "Vervollständige das Organigramm von {{org}}",
       "title": "{{org}} ist fast bereit",

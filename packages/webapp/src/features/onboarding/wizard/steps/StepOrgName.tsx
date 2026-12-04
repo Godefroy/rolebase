@@ -35,16 +35,14 @@ export default function StepOrgName() {
   const domainIcon = watch('domainIcon')
   const checkSlug = useCheckOrgSlug(formMethods)
 
-  // The org name can be prefilled: check its slug right away, and replace a
-  // prefilled slug that is taken by a free variant
-  useEffect(() => {
-    const { isDirty } = formMethods.getFieldState('orgName')
-    checkSlug(!isDirty && !formMethods.getFieldState('slug').isDirty)
-  }, [])
-
-  const handleBlur = () => {
-    checkSlug()
+  // A slug derived from the name (prefilled or typed) that is taken is
+  // replaced by a free variant. One typed by hand is only flagged.
+  const handleCheckSlug = () => {
+    checkSlug(!formMethods.getFieldState('slug').isDirty)
   }
+
+  // The org name can be prefilled: check its slug right away
+  useEffect(handleCheckSlug, [])
 
   // The org doesn't exist yet: show the uploaded image from memory, else the
   // email domain's icon from Google's service
@@ -83,7 +81,7 @@ export default function StepOrgName() {
         <FormControl isInvalid={!!errors.orgName}>
           <FormLabel>{t('OrgCreateModal.create.name')}</FormLabel>
           <Input
-            {...register('orgName', { onBlur: handleBlur })}
+            {...register('orgName', { onBlur: handleCheckSlug })}
             autoComplete="off"
           />
         </FormControl>
@@ -98,7 +96,7 @@ export default function StepOrgName() {
           <Input
             {...register('slug', {
               onChange: () => clearErrors('slug'),
-              onBlur: handleBlur,
+              onBlur: handleCheckSlug,
             })}
             maxLength={30}
           />

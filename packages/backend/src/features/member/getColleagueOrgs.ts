@@ -1,7 +1,10 @@
 import { gql } from '../../gql'
 import { authedProcedure } from '../../trpc/authedProcedure'
 import { adminRequest } from '../../utils/adminRequest'
-import { getUserColleagueOrgs } from './utils/getUserColleagueOrgs'
+import {
+  ColleagueOrgInfo,
+  getUserColleagueOrgs,
+} from './utils/getUserColleagueOrgs'
 
 export type OrgAccessRequestStatus = 'Pending' | 'Accepted' | 'Refused'
 
@@ -20,8 +23,15 @@ const MAX_ORGS = 3
 // a new org.
 export default authedProcedure.query(async (opts): Promise<ColleagueOrg[]> => {
   const userId = opts.ctx.userId!
-  const { orgs } = await getUserColleagueOrgs(userId, { limit: MAX_ORGS })
-  if (orgs.length === 0) return []
+  const { orgs: allOrgs } = await getUserColleagueOrgs(userId, {
+    limit: MAX_ORGS,
+  })
+  if (allOrgs.length === 0) return []
+
+  // Next to the team's org, an org with a single account is usually a
+  // colleague's duplicate or test: leave it out
+  const isTeamOrg = (org: ColleagueOrgInfo) => org.accountsCount > 1
+  const orgs = allOrgs.some(isTeamOrg) ? allOrgs.filter(isTeamOrg) : allOrgs
 
   const { org_access_request } = await adminRequest(GET_USER_ACCESS_REQUESTS, {
     userId,

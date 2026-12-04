@@ -92,6 +92,13 @@
       "paragraph3": "Then invite your team so everyone can see who does what.",
       "cta": "Create my organization"
     },
+    "noOrgColleagues": {
+      "subject": "Join your team on Rolebase",
+      "title": "Your Rolebase account is ready",
+      "paragraph1": "Hi {{name}}, your colleagues already use Rolebase in the {{org}} organization.",
+      "paragraph2": "Ask to join it in one click: its admins get your request and let you in.",
+      "cta": "Join my team"
+    },
     "noSetup": {
       "subject": "Finish the {{org}} org chart",
       "title": "{{org}} is almost ready",

@@ -15,7 +15,7 @@ const isAvailable = (slug: string) =>
 // Flags a taken slug on the org name step. Otherwise it is only known when
 // the org is created, at the end of the wizard. Returns whether it is free.
 // With `suggest`, a taken slug is replaced by a free variant instead, for a
-// prefilled name the person didn't choose (e.g. their archived org's name).
+// slug derived from the name rather than typed by hand.
 export default function useCheckOrgSlug(
   formMethods: UseFormReturn<OnboardingValues>
 ) {

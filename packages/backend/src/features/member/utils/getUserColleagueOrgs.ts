@@ -10,13 +10,20 @@ export interface ColleagueUser {
   locale: string
 }
 
+export interface ColleagueOrgInfo {
+  id: string
+  name: string
+  // Active members with an account
+  accountsCount: number
+}
+
 // Active orgs where accounts with the same company email domain as the user
 // are members, and the user is not. Only an owned (verified) address of a
 // company domain reveals them. `orgId` restricts the search to one org.
 export async function getUserColleagueOrgs(
   userId: string,
   { orgId, limit }: { orgId?: string; limit?: number } = {}
-): Promise<{ user?: ColleagueUser; orgs: { id: string; name: string }[] }> {
+): Promise<{ user?: ColleagueUser; orgs: ColleagueOrgInfo[] }> {
   const { user } = await adminRequest(GET_USER_FOR_COLLEAGUES, { userId })
   const email = user?.email?.toLowerCase()
   if (!user || !email || !user.emailVerified) return { orgs: [] }
@@ -41,7 +48,14 @@ export async function getUserColleagueOrgs(
     orgFilter: orgId ? { id: { _eq: orgId } } : {},
     limit: limit ?? null,
   })
-  return { user: colleagueUser, orgs: org }
+  return {
+    user: colleagueUser,
+    orgs: org.map(({ id, name, accounts }) => ({
+      id,
+      name,
+      accountsCount: accounts.aggregate?.count ?? 0,
+    })),
+  }
 }
 
 const GET_USER_FOR_COLLEAGUES = gql(`
@@ -82,6 +96,13 @@ const GET_COLLEAGUE_ORGS = gql(`
     ) {
       id
       name
+      accounts: members_aggregate(
+        where: { archivedAt: { _is_null: true }, userId: { _is_null: false } }
+      ) {
+        aggregate {
+          count
+        }
+      }
     }
   }
 `)

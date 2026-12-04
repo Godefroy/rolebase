@@ -8,12 +8,14 @@ import { gql } from '../../gql'
 import settings from '../../settings'
 import { webhookProcedure } from '../../trpc/webhookProcedure'
 import { adminRequest } from '../../utils/adminRequest'
+import { getUserColleagueOrgs } from '../member/utils/getUserColleagueOrgs'
 import { updateUserMetadata } from '../user/utils/updateUserMetadata'
 
 const hour = 60 * 60 * 1000
 
 // Onboarding reminders, one email each, sent once per user:
-// - noOrg: signed in (code validated) 1 to 48 hours ago, still no organization
+// - noOrg: signed in (code validated) 1 to 48 hours ago, still no organization.
+//   When colleagues already have an org, it offers to join it instead
 // - noSetup: organization created 1 to 48 hours ago, setup left unfinished
 // - noInvite: organization set up 24 to 72 hours ago, nobody invited yet.
 //   An offer of help from the founder, who gets the replies
@@ -30,11 +32,16 @@ export default webhookProcedure.mutation(async () => {
     const metadata: UserMetadata = user.metadata || {}
     if (!user.email || metadata.onboardingReminders?.noOrg) continue
 
+    // The onboarding offers to request access to the colleagues' orgs
+    const {
+      orgs: [colleagueOrg],
+    } = await getUserColleagueOrgs(user.id, { limit: 1 })
     await sendReminder({
       type: 'noOrg',
+      texts: colleagueOrg ? 'noOrgColleagues' : undefined,
       email: user.email,
       lang: user.locale,
-      replace: { name: user.displayName },
+      replace: { name: user.displayName, org: colleagueOrg?.name ?? '' },
       ctaUrl: `${settings.url}/`,
     })
     await markSent(user.id, metadata, 'noOrg')
@@ -97,6 +104,8 @@ type ReminderType = 'noOrg' | 'noSetup' | 'noInvite'
 
 interface ReminderParams {
   type: ReminderType
+  // Key of the texts, when they differ from the type
+  texts?: string
   email: string
   lang: string
   replace: Record<string, string>
@@ -109,6 +118,7 @@ interface ReminderParams {
 
 async function sendReminder({
   type,
+  texts = type,
   email,
   lang,
   replace,
@@ -118,7 +128,7 @@ async function sendReminder({
   replyTo,
 }: ReminderParams) {
   const t = (key: string) =>
-    i18n.t(`emails:OnboardingReminder.${type}.${key}`, {
+    i18n.t(`emails:OnboardingReminder.${texts}.${key}`, {
       lng: lang,
       replace,
       count,

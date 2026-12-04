@@ -92,6 +92,13 @@
       "paragraph3": "Invitez ensuite votre équipe pour que chacun voie qui fait quoi.",
       "cta": "Créer mon organisation"
     },
+    "noOrgColleagues": {
+      "subject": "Rejoignez votre équipe sur Rolebase",
+      "title": "Votre compte Rolebase est prêt",
+      "paragraph1": "Bonjour {{name}}, vos collègues utilisent déjà Rolebase dans l’organisation {{org}}.",
+      "paragraph2": "Demandez à la rejoindre en un clic : ses administrateurs reçoivent votre demande et vous ouvrent l’accès.",
+      "cta": "Rejoindre mon équipe"
+    },
     "noSetup": {
       "subject": "Terminez l’organigramme de {{org}}",
       "title": "{{org}} est presque prête",
