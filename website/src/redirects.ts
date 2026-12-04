@@ -19,6 +19,11 @@ export const redirects: Redirects = {
   '/en/developers/custom-integrations': '/en/developers/use-the-api',
   '/fr/developers/custom-integrations': '/fr/developers/use-the-api',
 
+  // The guides have no index page: their section root is the documentation
+  '/en/guides': '/en/docs',
+  '/fr/guides': '/fr/docs',
+  '/de/guides': '/de/docs',
+
   // Removed glossary entry "Topic/Sujet" → Discussions documentation
   '/en/glossary/sujet': '/en/docs/threads',
   '/fr/glossary/sujet': '/fr/docs/threads',
