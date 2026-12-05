@@ -16,23 +16,23 @@
     "lint:format": "prettier --loglevel warn --write \"./{packages,functions}/**/*.{js,jsx,ts,tsx,css,md,json}\" "
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261125.1",
+    "@cloudflare/workers-types": "^5.20261128.1",
     "@graphql-codegen/add": "^8.0.0",
     "@graphql-codegen/cli": "^8.0.0",
-    "@graphql-codegen/client-preset": "^7.0.0",
+    "@graphql-codegen/client-preset": "^7.0.1",
     "@graphql-codegen/typescript-operations": "^7.0.2",
     "@graphql-codegen/typescript-react-apollo": "6.0.1",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.72.2",
     "eslint": "^8.57.1",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-storybook": "^10.6.9",
     "patch-package": "^8.0.0",
     "prettier": "^3.10.1",
     "turbo": "^2.11.13",
-    "wrangler": "^4.168.0"
+    "wrangler": "^4.169.0"
   },
   "overrides": {
     "@joshwooding/vite-plugin-react-docgen-typescript": "^0.9.1",
