@@ -30,7 +30,7 @@ import {
   useCreateDecisionMutation,
   useUpdateDecisionMutation,
 } from '@gql'
-import { yupResolver } from '@hookform/resolvers/yup'
+import { yupFormResolver } from '@utils/yupFormResolver'
 import { nameSchema } from '@rolebase/shared/schemas'
 import React from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
@@ -51,7 +51,7 @@ interface Values {
   private: boolean
 }
 
-const resolver = yupResolver(
+const resolver = yupFormResolver<Values>(
   yup.object().shape({
     title: nameSchema.required(),
     circleId: yup.string().required(),

@@ -39,7 +39,7 @@ import {
   useThreadPollAnswersSubscription,
   useUpdateThreadActivityMutation,
 } from '@gql'
-import { yupResolver } from '@hookform/resolvers/yup'
+import { yupFormResolver } from '@utils/yupFormResolver'
 import {
   PollChoice,
   ThreadActivityPollFragment,
@@ -87,7 +87,7 @@ const defaultValues: Values = {
   endWhenAllVoted: false,
 }
 
-const resolver = yupResolver(
+const resolver = yupFormResolver<Values>(
   yup.object().shape({
     question: yup.string().required(),
     choices: yup.array().of(

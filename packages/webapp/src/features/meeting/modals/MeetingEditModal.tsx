@@ -40,7 +40,7 @@ import {
   MeetingTemplateFragment,
   useUpdateMeetingMutation,
 } from '@gql'
-import { yupResolver } from '@hookform/resolvers/yup'
+import { yupFormResolver } from '@utils/yupFormResolver'
 import { VideoConf, VideoConfTypes } from '@rolebase/shared/model/meeting'
 import {
   defaultParticipantsScope,
@@ -85,7 +85,7 @@ interface Values extends StepsValues, VideoConfValues {
   invitedReadonly: boolean
 }
 
-const resolver = yupResolver(
+const resolver = yupFormResolver<Values>(
   yup
     .object()
     .shape({

@@ -1,7 +1,7 @@
 import useUploadOrgIcon from '@/org/hooks/useUploadOrgIcon'
 import { useAuth } from '@/user/hooks/useAuth'
 import { useChangeMetadataMutation } from '@gql'
-import { yupResolver } from '@hookform/resolvers/yup'
+import { yupFormResolver } from '@utils/yupFormResolver'
 import { getOrgPath } from '@rolebase/shared/helpers/getOrgPath'
 import { nameSchema, slugSchema } from '@rolebase/shared/schemas'
 import { useEffect, useMemo, useState } from 'react'
@@ -92,7 +92,7 @@ export default function useOnboardingForm(prefillFromDomain = true) {
   })
 
   const formMethods = useForm<OnboardingValues>({
-    resolver: yupResolver(schema),
+    resolver: yupFormResolver<OnboardingValues>(schema),
     defaultValues: {
       roleChoice: '',
       roleOther: '',

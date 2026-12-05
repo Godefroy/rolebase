@@ -20,7 +20,7 @@ import {
   VStack,
 } from '@chakra-ui/react'
 import { Governance_Mode_Enum, useUpdateOrgMutation } from '@gql'
-import { yupResolver } from '@hookform/resolvers/yup'
+import { yupFormResolver } from '@utils/yupFormResolver'
 import { getOrgPath } from '@rolebase/shared/helpers/getOrgPath'
 import { nameSchema } from '@rolebase/shared/schemas'
 import React, { useEffect } from 'react'
@@ -46,7 +46,7 @@ interface Values {
   defaultGraphMembers: boolean
 }
 
-const resolver = yupResolver(
+const resolver = yupFormResolver<Values>(
   yup.object().shape({
     name: nameSchema.required(),
   })

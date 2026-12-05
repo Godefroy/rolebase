@@ -26,7 +26,7 @@ import {
   useCreateThreadMutation,
   useUpdateThreadActivityMutation,
 } from '@gql'
-import { yupResolver } from '@hookform/resolvers/yup'
+import { yupFormResolver } from '@utils/yupFormResolver'
 import ParticipantsNumber from '@/participants/components/ParticipantsNumber'
 import CircleFormController from '@/circle/components/CircleFormController'
 import useCurrentMember from '@/member/hooks/useCurrentMember'
@@ -72,7 +72,7 @@ interface Values {
   resolutionDate: string | null
 }
 
-const resolver = yupResolver(
+const resolver = yupFormResolver<Values>(
   yup.object().shape({
     title: yup.string().required(),
   })
