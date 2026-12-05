@@ -28,7 +28,7 @@ import {
   VStack,
 } from '@chakra-ui/react'
 import { RoleFragment, RoleSummaryFragment, useGetRoleQuery } from '@gql'
-import { yupResolver } from '@hookform/resolvers/yup'
+import { yupFormResolver } from '@utils/yupFormResolver'
 import { nameSchema } from '@rolebase/shared/schemas'
 import React, { useEffect, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
@@ -51,7 +51,7 @@ interface Values {
   colorHue: number | null
 }
 
-const resolver = yupResolver(
+const resolver = yupFormResolver<Values>(
   yup.object().shape({
     name: nameSchema.required(),
   })

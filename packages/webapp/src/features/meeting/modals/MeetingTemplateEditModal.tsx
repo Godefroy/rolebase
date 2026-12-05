@@ -23,7 +23,7 @@ import {
   useCreateMeetingTemplateMutation,
   useUpdateMeetingTemplateMutation,
 } from '@gql'
-import { yupResolver } from '@hookform/resolvers/yup'
+import { yupFormResolver } from '@utils/yupFormResolver'
 import { nameSchema, stepsConfigSchema } from '@rolebase/shared/schemas'
 import React from 'react'
 import { Controller, useForm } from 'react-hook-form'
@@ -44,7 +44,7 @@ interface Values extends StepsValues {
   circleId: string | null
 }
 
-const resolver = yupResolver(
+const resolver = yupFormResolver<Values>(
   yup.object().shape({
     title: nameSchema.required(),
     stepsConfig: stepsConfigSchema,

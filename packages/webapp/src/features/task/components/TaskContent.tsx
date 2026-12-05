@@ -48,7 +48,7 @@ import {
   useTaskThreadsQuery,
   useUpdateTaskMutation,
 } from '@gql'
-import { yupResolver } from '@hookform/resolvers/yup'
+import { yupFormResolver } from '@utils/yupFormResolver'
 import { nameSchema } from '@rolebase/shared/schemas'
 import { getDateTimeLocal } from '@utils/dates'
 import { format } from 'date-fns'
@@ -82,7 +82,7 @@ interface Values {
   private: boolean
 }
 
-const resolver = yupResolver(
+const resolver = yupFormResolver<Values>(
   yup.object().shape({
     title: nameSchema.required(),
     circleId: yup.string().required(),

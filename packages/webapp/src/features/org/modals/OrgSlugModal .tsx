@@ -15,7 +15,7 @@ import {
   ModalOverlay,
   UseModalProps,
 } from '@chakra-ui/react'
-import { yupResolver } from '@hookform/resolvers/yup'
+import { yupFormResolver } from '@utils/yupFormResolver'
 import { slugSchema } from '@rolebase/shared/schemas'
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -35,7 +35,7 @@ interface Values {
   slug: string | null
 }
 
-const resolver = yupResolver(
+const resolver = yupFormResolver<Values>(
   yup.object().shape({
     slug: slugSchema.required(),
   })
