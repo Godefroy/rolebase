@@ -22,6 +22,12 @@ on:
       - '.github/workflows/build-and-release-nhost-run.yaml'
   workflow_dispatch:
 
+# One release at a time: a newer push waits for the running one rather than
+# cancelling a deploy mid-flight.
+concurrency:
+  group: release-production
+  cancel-in-progress: false
+
 jobs:
   test-and-deploy:
     uses: ./.github/workflows/test_and_release.yaml
