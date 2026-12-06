@@ -1,3 +1,4 @@
+import useHasKeyboard from '@/common/hooks/useHasKeyboard'
 import { useOrgContext, useOrgEditActions } from '@/org/contexts/OrgContext'
 import useOrgEditPermissions from '@/org/hooks/useOrgEditPermissions'
 import CircleSearchInput from '@/search/components/CircleSearchInput'
@@ -30,6 +31,7 @@ interface Props extends UseModalProps {
 
 export default function CircleCopyModal({ circleId, ...modalProps }: Props) {
   const { t } = useTranslation()
+  const hasKeyboard = useHasKeyboard()
   const { orgData } = useOrgContext()
   const { copyCircle } = useOrgEditActions()
   const { canAddSubCircleTo } = useOrgEditPermissions()
@@ -113,16 +115,18 @@ export default function CircleCopyModal({ circleId, ...modalProps }: Props) {
             </FormControl>
           )}
 
-          <Alert status="info" mt={5}>
-            <AlertIcon />
-            <AlertDescription>
-              <Trans
-                i18nKey="CircleCopyModal.dragHint"
-                values={{ key: cmdOrCtrlKey }}
-                components={{ kbd: <Kbd /> }}
-              />
-            </AlertDescription>
-          </Alert>
+          {hasKeyboard && (
+            <Alert status="info" mt={5}>
+              <AlertIcon />
+              <AlertDescription>
+                <Trans
+                  i18nKey="CircleCopyModal.dragHint"
+                  values={{ key: cmdOrCtrlKey }}
+                  components={{ kbd: <Kbd /> }}
+                />
+              </AlertDescription>
+            </Alert>
+          )}
         </ModalBody>
 
         <ModalFooter>

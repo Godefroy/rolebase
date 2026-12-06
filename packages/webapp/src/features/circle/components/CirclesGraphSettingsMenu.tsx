@@ -1,5 +1,6 @@
 import AnchoredMenu from '@/common/atoms/actionsMenu/AnchoredMenu'
 import { menuListProps } from '@/common/atoms/actionsMenu/menuListProps'
+import useHasKeyboard from '@/common/hooks/useHasKeyboard'
 import useUpdatableQueryParams from '@/common/hooks/useUpdatableQueryParams'
 import { graphButtonsProps } from '@/graph/components/graphButtonsProps'
 import useOrgAdmin from '@/member/hooks/useOrgAdmin'
@@ -51,6 +52,7 @@ export default function CirclesGraphSettingsMenu({ anchor, onClose }: Props) {
   const isAdmin = useOrgAdmin()
   const isOwner = useOrgOwner()
   const { hasBackend } = useOrgContext()
+  const hasKeyboard = useHasKeyboard()
 
   // Any current selection is cleared so a single panel is open at a time.
   const openPanel = (panel: CirclesPanel) =>
@@ -65,12 +67,14 @@ export default function CirclesGraphSettingsMenu({ anchor, onClose }: Props) {
 
   const items = (
     <>
-      <MenuItem
-        icon={<HelpIcon size={20} />}
-        onClick={() => openPanel('shortcuts')}
-      >
-        {t('GraphShortcuts.button')}
-      </MenuItem>
+      {hasKeyboard && (
+        <MenuItem
+          icon={<HelpIcon size={20} />}
+          onClick={() => openPanel('shortcuts')}
+        >
+          {t('GraphShortcuts.button')}
+        </MenuItem>
+      )}
 
       {isOwner && hasBackend && (
         <MenuItem
