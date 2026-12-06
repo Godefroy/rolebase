@@ -5,6 +5,8 @@ import { getLangFromUrl, getTranslations } from '../utils/i18n'
 interface Props {
   // Which example organization to render ('demo' | 'simple')
   demo?: string
+  // Real org chart of a client case (its slug), instead of an example
+  clientCase?: string
   // Graph framing ('Circles' | 'Tree' | 'Members')
   view?: string
   // Fold the view around the selected role
@@ -23,6 +25,7 @@ interface Props {
 
 const {
   demo = 'demo',
+  clientCase,
   view = 'Circles',
   folded = false,
   shortcuts = false,
@@ -39,6 +42,7 @@ const t = await getTranslations(lang)
   <OrgChartView
     client:only="react"
     demo={demo}
+    clientCase={clientCase}
     view={view}
     folded={folded}
     shortcuts={shortcuts}

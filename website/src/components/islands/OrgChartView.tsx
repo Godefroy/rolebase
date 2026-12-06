@@ -8,6 +8,7 @@ import {
   type DemoOrgKey,
   type DemoTexts,
 } from '@rolebase/graph/demo'
+import { getClientCaseOrgData } from '../../demo/clientCaseOrgData'
 import { currentLang, track } from '../../utils/analytics'
 import WebappProviders from './WebappProviders'
 
@@ -15,6 +16,8 @@ interface Props {
   // Which example organization to render ('demo' | 'simple'), as a string
   // since it comes from the Astro wrapper props.
   demo?: string
+  // Real org chart of a client case (its slug), instead of an example
+  clientCase?: string
   // Translated role texts (the `demo` i18n subtree), passed from the wrapper
   texts: DemoTexts
   // Graph framing ('Circles' | 'Tree' | 'Members'), as a string from the wrapper
@@ -39,6 +42,7 @@ interface Props {
 // illustrates, where the product opens a tree on its first card.
 export default function OrgChartView({
   demo = 'demo',
+  clientCase,
   texts,
   view = CirclesGraphViews.Circles,
   folded = false,
@@ -58,8 +62,11 @@ export default function OrgChartView({
   )
 
   const org: OrgData = useMemo(
-    () => getDemoOrgData(demo as DemoOrgKey, texts),
-    [demo, texts]
+    () =>
+      clientCase
+        ? getClientCaseOrgData(clientCase)
+        : getDemoOrgData(demo as DemoOrgKey, texts),
+    [demo, clientCase, texts]
   )
 
   // Zoom in on the focused circle once the graph has settled (its initial
@@ -89,7 +96,7 @@ export default function OrgChartView({
     if (usageTracked.current) return
     usageTracked.current = true
     track('site_orgchart_demo_used', {
-      demo,
+      demo: clientCase ?? demo,
       page: location.pathname,
       lang: currentLang(),
     })

@@ -388,3 +388,74 @@ export function getDemoFragments(
 export function getDemoOrgData(key: DemoOrgKey, texts: DemoTexts): OrgData {
   return new OrgData(getDemoFragments(key, texts))
 }
+
+// --- Org chart from a plain description ------------------------------------
+
+// A real org chart shown as is (a client case): circles with their role name,
+// color and members, members with their picture URL
+export interface OrgChartSpec {
+  circles: {
+    id: string
+    parentId?: string
+    name: string
+    colorHue?: number
+    members?: string[]
+  }[]
+  members: { id: string; name: string; picture?: string }[]
+}
+
+export function getOrgDataFromSpec(spec: OrgChartSpec): OrgData {
+  const now = '2024-01-01T00:00:00.000Z'
+  return new OrgData({
+    circles: spec.circles.map(
+      (circle) =>
+        ({
+          id: circle.id,
+          orgId: ORG_ID,
+          roleId: `role-${circle.id}`,
+          parentId: circle.parentId ?? null,
+          archivedAt: null,
+        }) as CircleFragment
+    ),
+    roles: spec.circles.map(
+      (circle) =>
+        ({
+          ...ROLE_BASE,
+          id: `role-${circle.id}`,
+          name: circle.name,
+          colorHue: circle.colorHue ?? null,
+        }) as RoleFragment
+    ),
+    circleMembers: spec.circles.flatMap((circle) =>
+      (circle.members ?? []).map(
+        (memberId) =>
+          ({
+            id: `cm-${circle.id}-${memberId}`,
+            orgId: ORG_ID,
+            circleId: circle.id,
+            memberId,
+            createdAt: now,
+            archivedAt: null,
+          }) as CircleMemberFragment
+      )
+    ),
+    circleLinks: [],
+    members: spec.members.map(
+      (member) =>
+        ({
+          id: member.id,
+          orgId: ORG_ID,
+          name: member.name,
+          description: '',
+          picture: member.picture ?? null,
+          pictureFileId: null,
+          userId: null,
+          inviteEmail: null,
+          inviteDate: null,
+          role: null,
+          archivedAt: null,
+        }) as MemberFragment
+    ),
+    governanceMode: Governance_Mode_Enum.Free,
+  })
+}

@@ -1,0 +1,25 @@
+{
+  "circles": [
+    { "id": "referents", "name": "Référents outils & secteurs", "colorHue": 203 },
+    { "id": "transports", "parentId": "referents", "name": "🚇Transports", "members": ["arnaud", "matthieu"] },
+    { "id": "mecanique", "parentId": "referents", "name": "🔧Mécanique", "members": ["gwenaelle", "enzo", "arnaud", "lucas", "matthieu", "alexandre"] },
+    { "id": "aeronautique", "parentId": "referents", "name": "🚀Aéronautique", "members": ["enzo", "chloe", "alexandre"] },
+    { "id": "energie", "parentId": "referents", "name": "🔥Énergie", "members": ["enzo", "arnaud", "matthieu"] },
+    { "id": "askor", "parentId": "referents", "name": "🅰️ASKOR", "colorHue": 216, "members": ["enzo"] },
+    { "id": "medical", "parentId": "referents", "name": "⚕️Médical", "members": ["matthieu", "chloe", "mickael"] },
+    { "id": "numerique", "parentId": "referents", "name": "🖧Numérique", "members": ["gwenaelle", "lou", "lucas", "pauline"] },
+    { "id": "eee", "parentId": "referents", "name": "⚡EEE (Équipements électriques et électroniques)", "members": ["gwenaelle", "arnaud", "lucas"] }
+  ],
+  "members": [
+    { "id": "alexandre", "name": "Alexandre" },
+    { "id": "arnaud", "name": "Arnaud" },
+    { "id": "chloe", "name": "Chloé" },
+    { "id": "enzo", "name": "Enzo" },
+    { "id": "gwenaelle", "name": "Gwenaëlle" },
+    { "id": "lou", "name": "Lou" },
+    { "id": "lucas", "name": "Lucas" },
+    { "id": "matthieu", "name": "Matthieu" },
+    { "id": "mickael", "name": "Mickaël" },
+    { "id": "pauline", "name": "Pauline" }
+  ]
+}
