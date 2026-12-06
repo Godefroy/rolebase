@@ -190,6 +190,7 @@ export default function CirclesPage() {
             height={boxSize.height}
             focusCrop={focusCrop}
             selectedCircleId={parentId ? `${parentId}_${circleId}` : circleId}
+            selectedMemberId={memberId ?? undefined}
             onReady={() => setReady(true)}
           />
         )}

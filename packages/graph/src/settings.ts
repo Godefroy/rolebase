@@ -98,6 +98,11 @@ export default {
     minFontSize: 9,
     maxFontSize: 14,
   },
+  // Zoom on a selected member: when framing its circle would leave the member
+  // smaller than this on screen, the zoom centers on the member instead
+  memberFocus: {
+    minScreenDiameter: 80,
+  },
   // Overview of the whole layout, in the bottom right corner of the graph
   minimap: {
     // Smallest side of the map, capped to a ratio of the graph on that same

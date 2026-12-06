@@ -19,6 +19,8 @@ export interface GraphProps<Data, TGraph extends Graph<Data>> {
   focusCrop?: Position
   focusCircleScale?: ZoomFocusCircleScale
   selectedCircleId?: string
+  // Member selected in the selected circle: the zoom keeps it readable
+  selectedMemberId?: string
   panzoomDisabled?: boolean
   // Let the page scroll over the graph (see GraphParams)
   scrollable?: boolean
@@ -45,6 +47,7 @@ export default function useGraph<Data, TGraph extends Graph<Data>>({
   focusCrop,
   focusCircleScale,
   selectedCircleId,
+  selectedMemberId,
   panzoomDisabled,
   scrollable,
   showAllNodes,
@@ -123,10 +126,10 @@ export default function useGraph<Data, TGraph extends Graph<Data>>({
     []
   )
 
-  // Focus on a circle
+  // Focus on a circle (and on a member in it)
   useEffect(() => {
-    graphRef.current?.selectCircle(selectedCircleId)
-  }, [selectedCircleId])
+    graphRef.current?.selectCircle(selectedCircleId, selectedMemberId)
+  }, [selectedCircleId, selectedMemberId])
 
   return graph
 }

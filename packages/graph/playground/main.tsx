@@ -62,6 +62,7 @@ function App() {
   )
   const [view, setView] = useState<CirclesGraphViews>(CirclesGraphViews.Circles)
   const [selected, setSelected] = useState<string>()
+  const [selectedMember, setSelectedMember] = useState<string>()
   const [size, setSize] = useState({ width: innerWidth, height: innerHeight })
   const org = useMemo(getOrg, [])
 
@@ -74,9 +75,18 @@ function App() {
 
   const events = useMemo(
     () => ({
-      onCircleClick: setSelected,
-      onMemberClick: (circleId: string) => setSelected(circleId),
-      onClickOutside: () => setSelected(undefined),
+      onCircleClick: (circleId: string) => {
+        setSelected(circleId)
+        setSelectedMember(undefined)
+      },
+      onMemberClick: (circleId: string, memberId: string) => {
+        setSelected(circleId)
+        setSelectedMember(memberId)
+      },
+      onClickOutside: () => {
+        setSelected(undefined)
+        setSelectedMember(undefined)
+      },
     }),
     []
   )
@@ -101,6 +111,7 @@ function App() {
           colorMode={colorMode}
           events={events}
           selectedCircleId={selected}
+          selectedMemberId={selectedMember}
         />
         <div
           style={{

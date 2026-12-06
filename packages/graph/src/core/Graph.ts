@@ -12,6 +12,7 @@ import {
   GraphParams,
   NodeData,
   NodeShape,
+  NodeType,
   Position,
   RootElement,
   TreeLink,
@@ -108,6 +109,8 @@ export abstract class Graph<
   private cullRequest: number | undefined
   // Last programmatic focus, replayed against the new size when a resize
   // interrupts its animation (e.g. opening the side panel resizes the graph)
+  // Member selected in the selected circle: the zoom keeps it readable
+  public selectedMemberId: string | undefined
   private lastFocusNodeId: string | undefined
   private lastFocusAdaptScale = false
   private lastFocusTime = -Infinity
@@ -294,7 +297,8 @@ export abstract class Graph<
     this.inputData = data
   }
 
-  selectCircle(id: string | undefined) {
+  selectCircle(id: string | undefined, memberId?: string) {
+    this.selectedMemberId = memberId
     this.selectedCircleId = id
     this.emit('selectCircle', id)
     if (id) {
@@ -449,16 +453,12 @@ export abstract class Graph<
     }
   }
 
-  // Zoom to coordinates, framing a circle of the given radius.
-  // `minScale` keeps the zoom from going below a scale.
-  zoomTo(x: number, y: number, radius = 0, instant = false, minScale = 0) {
+  // Zoom to coordinates, framing a circle of the given radius
+  zoomTo(x: number, y: number, radius = 0, instant = false) {
     const scale = radius
       ? Math.min(
           this.maxScale,
-          Math.max(
-            minScale,
-            (this.graphMinSize * this.fitRatio) / (radius * 2)
-          )
+          (this.graphMinSize * this.fitRatio) / (radius * 2)
         )
       : this.zoomTransform.k
 
@@ -612,13 +612,49 @@ export abstract class Graph<
       this.focusCard(node, instant)
       return
     }
-    this.zoomTo(
-      node.x,
-      node.y,
-      adaptScale ? this.focusCircleScale(node) : 0,
-      instant,
-      adaptScale ? this.openScale(node) : 0
+    if (!adaptScale) {
+      this.zoomTo(node.x, node.y, 0, instant)
+      return
+    }
+    const scale = this.circleFocusScale(node)
+
+    // A member selected in a big circle would end up a speck when framing the
+    // whole circle: zoom on the member instead, as far out as it stays readable
+    const member = this.selectedMemberNode(node)
+    const { minScreenDiameter } = settings.memberFocus
+    if (member && member.r * 2 * scale < minScreenDiameter) {
+      this.zoomToScale(
+        member.x,
+        member.y,
+        minScreenDiameter / (member.r * 2),
+        instant
+      )
+      return
+    }
+    this.zoomToScale(node.x, node.y, scale, instant)
+  }
+
+  // Scale framing a circle, never below the scale at which it opens
+  circleFocusScale(node: NodeData) {
+    const radius = this.focusCircleScale(node)
+    return Math.min(
+      this.maxScale,
+      Math.max(
+        this.openScale(node),
+        (this.graphMinSize * this.fitRatio) / (radius * 2)
+      )
     )
+  }
+
+  // Node of the selected member among the direct members of a circle
+  private selectedMemberNode(node: NodeData): NodeData | undefined {
+    const memberId = this.selectedMemberId
+    if (!memberId || this.layoutKind === GraphLayoutKind.Tree) return
+    for (const child of node.children ?? []) {
+      if (child.data.type !== NodeType.MembersCircle) continue
+      const member = child.children?.find((m) => m.data.entityId === memberId)
+      if (member) return member
+    }
   }
 
   // Smallest zoom scale at which a circle shows its content rather than its

@@ -66,7 +66,8 @@ export class CirclesGraph extends Graph<OrgData> {
     super.destroy()
   }
 
-  selectCircle(id: string | undefined) {
+  selectCircle(id: string | undefined, memberId?: string) {
+    this.selectedMemberId = memberId
     // Apply the selection first, so React knows the focused circle before the
     // relayout (it must stay visible while moved nodes are hidden)
     this.selectedCircleId = id
