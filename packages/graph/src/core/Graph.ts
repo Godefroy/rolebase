@@ -449,12 +449,16 @@ export abstract class Graph<
     }
   }
 
-  // Zoom to coordinates
-  zoomTo(x: number, y: number, radius = 0, instant = false) {
+  // Zoom to coordinates, framing a circle of the given radius.
+  // `minScale` keeps the zoom from going below a scale.
+  zoomTo(x: number, y: number, radius = 0, instant = false, minScale = 0) {
     const scale = radius
       ? Math.min(
           this.maxScale,
-          (this.graphMinSize * this.fitRatio) / (radius * 2)
+          Math.max(
+            minScale,
+            (this.graphMinSize * this.fitRatio) / (radius * 2)
+          )
         )
       : this.zoomTransform.k
 
@@ -470,12 +474,7 @@ export abstract class Graph<
     instant = false,
     verticalRatio = 0.5
   ) {
-    let k = Math.min(this.maxScale, scale)
-
-    // Prevent from zooming to an intermediate state where opacity of members is too low
-    if (k > 0.8 && k < 1) {
-      k = 0.8
-    }
+    const k = Math.min(this.maxScale, scale)
 
     const cropHeight = this.cropHeight
     const offsetY =
@@ -617,8 +616,18 @@ export abstract class Graph<
       node.x,
       node.y,
       adaptScale ? this.focusCircleScale(node) : 0,
-      instant
+      instant,
+      adaptScale ? this.openScale(node) : 0
     )
+  }
+
+  // Smallest zoom scale at which a circle shows its content rather than its
+  // centered title (same threshold as the culling), with a small margin. The
+  // framing radius of a small circle can leave it below that scale on a small
+  // screen, showing only its name.
+  openScale(node: NodeData) {
+    const { threshold } = settings.titles
+    return ((threshold * this.graphMinSize) / (node.r * 2)) * 1.05
   }
 
   // Zoom on a node
