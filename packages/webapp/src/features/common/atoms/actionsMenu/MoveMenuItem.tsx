@@ -6,7 +6,7 @@ import { MoveIcon } from 'src/icons'
 export default function MoveMenuItem(props: MenuItemProps) {
   const { t } = useTranslation()
   return (
-    <MenuItem icon={<MoveIcon size={20} />} {...props}>
+    <MenuItem icon={<MoveIcon size={16} />} {...props}>
       {t('common.move')}
     </MenuItem>
   )

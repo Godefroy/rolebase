@@ -28,7 +28,7 @@ export default function ActionsMenu({
   const { t } = useTranslation()
 
   return (
-    <Menu isLazy onOpen={onOpen} onClose={onClose}>
+    <Menu size="sm" isLazy onOpen={onOpen} onClose={onClose}>
       <MenuButton
         aria-label={t('ActionsMenu.label')}
         as={IconButton}

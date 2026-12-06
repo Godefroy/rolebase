@@ -6,7 +6,7 @@ import { DeleteIcon } from 'src/icons'
 export default function DeleteMenuItem(props: MenuItemProps) {
   const { t } = useTranslation()
   return (
-    <MenuItem icon={<DeleteIcon size={20} />} {...props}>
+    <MenuItem icon={<DeleteIcon size={16} />} {...props}>
       {t('common.delete')}
     </MenuItem>
   )

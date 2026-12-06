@@ -6,7 +6,7 @@ import { ExportCircleIcon } from 'src/icons'
 export default function ExportMenuItem(props: MenuItemProps) {
   const { t } = useTranslation()
   return (
-    <MenuItem icon={<ExportCircleIcon size={20} />} {...props}>
+    <MenuItem icon={<ExportCircleIcon size={16} />} {...props}>
       {t('common.export')}
     </MenuItem>
   )

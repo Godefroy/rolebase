@@ -69,7 +69,7 @@ export default function CirclesGraphSettingsMenu({ anchor, onClose }: Props) {
     <>
       {hasKeyboard && (
         <MenuItem
-          icon={<HelpIcon size={20} />}
+          icon={<HelpIcon size={16} />}
           onClick={() => openPanel('shortcuts')}
         >
           {t('GraphShortcuts.button')}
@@ -78,7 +78,7 @@ export default function CirclesGraphSettingsMenu({ anchor, onClose }: Props) {
 
       {isOwner && hasBackend && (
         <MenuItem
-          icon={<RoleIcon size={20} />}
+          icon={<RoleIcon size={16} />}
           onClick={() => openPanel('baseRoles')}
         >
           {t('CirclesGraphOptions.baseRoles')}
@@ -86,7 +86,7 @@ export default function CirclesGraphSettingsMenu({ anchor, onClose }: Props) {
       )}
 
       <MenuItem
-        icon={<VacantCircle size={20} />}
+        icon={<VacantCircle size={16} />}
         onClick={() => openPanel('vacantRoles')}
       >
         {t('CirclesGraphOptions.vacantRoles')}
@@ -94,7 +94,7 @@ export default function CirclesGraphSettingsMenu({ anchor, onClose }: Props) {
 
       {hasBackend && (
         <MenuItem
-          icon={<LogsIcon size={20} />}
+          icon={<LogsIcon size={16} />}
           onClick={() => openPanel('logs')}
         >
           {t('CirclesGraphOptions.logs')}
@@ -103,7 +103,7 @@ export default function CirclesGraphSettingsMenu({ anchor, onClose }: Props) {
 
       {isAdmin && hasBackend && (
         <MenuItem
-          icon={<ShareIcon size={20} />}
+          icon={<ShareIcon size={16} />}
           onClick={() => openPanel('share')}
         >
           {t('CirclesGraphOptions.share')}
@@ -121,7 +121,7 @@ export default function CirclesGraphSettingsMenu({ anchor, onClose }: Props) {
   }
 
   return (
-    <Menu isLazy placement="bottom-end">
+    <Menu size="sm" isLazy placement="bottom-end">
       <MenuButton
         as={IconButton}
         aria-label={t('CirclesGraphOptions.settings')}

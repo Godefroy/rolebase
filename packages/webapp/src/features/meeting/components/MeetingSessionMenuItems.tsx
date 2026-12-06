@@ -20,7 +20,7 @@ export default function MeetingSessionMenuItems() {
     <>
       {isEnded && !forceEdit && (
         <MenuItem
-          icon={<EditIcon size={20} />}
+          icon={<EditIcon size={16} />}
           onClick={() => handleChangeForceEdit(true)}
         >
           {t('MeetingActionsMenu.forceEdit')}
@@ -28,13 +28,13 @@ export default function MeetingSessionMenuItems() {
       )}
 
       {isStarted && (
-        <MenuItem icon={<CancelIcon size={20} />} onClick={handleCancelStart}>
+        <MenuItem icon={<CancelIcon size={16} />} onClick={handleCancelStart}>
           {t('MeetingActionsMenu.cancelStart')}
         </MenuItem>
       )}
 
       {isEnded && (
-        <MenuItem icon={<PlayIcon size={20} />} onClick={handleNextStep}>
+        <MenuItem icon={<PlayIcon size={16} />} onClick={handleNextStep}>
           {t('MeetingActionsMenu.restart')}
         </MenuItem>
       )}

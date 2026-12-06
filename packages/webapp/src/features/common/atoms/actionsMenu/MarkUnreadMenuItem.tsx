@@ -6,7 +6,7 @@ import { MarkUnreadIcon } from 'src/icons'
 export default function MarkUnreadMenuItem(props: MenuItemProps) {
   const { t } = useTranslation()
   return (
-    <MenuItem icon={<MarkUnreadIcon size={20} />} {...props}>
+    <MenuItem icon={<MarkUnreadIcon size={16} />} {...props}>
       {t('common.markUnread')}
     </MenuItem>
   )

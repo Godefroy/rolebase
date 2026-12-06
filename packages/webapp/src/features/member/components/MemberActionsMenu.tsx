@@ -74,7 +74,7 @@ export default function MemberActionsMenu({
     <>
       {canRemoveFromRole && (
         <MenuItem
-          icon={<RemoveMemberIcon size={20} />}
+          icon={<RemoveMemberIcon size={16} />}
           onClick={() => openModal('removeFromRole')}
         >
           {t('MemberActionsMenu.removeFromRole')}

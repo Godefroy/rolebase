@@ -6,7 +6,7 @@ import { ArchiveIcon } from 'src/icons'
 export default function ArchiveMenuItem(props: MenuItemProps) {
   const { t } = useTranslation()
   return (
-    <MenuItem icon={<ArchiveIcon size={20} />} {...props}>
+    <MenuItem icon={<ArchiveIcon size={16} />} {...props}>
       {t('common.archive')}
     </MenuItem>
   )

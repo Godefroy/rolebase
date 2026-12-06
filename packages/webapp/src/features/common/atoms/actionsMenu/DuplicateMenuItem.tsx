@@ -6,7 +6,7 @@ import { CopyIcon } from 'src/icons'
 export default function DuplicateMenuItem(props: MenuItemProps) {
   const { t } = useTranslation()
   return (
-    <MenuItem icon={<CopyIcon size={20} />} {...props}>
+    <MenuItem icon={<CopyIcon size={16} />} {...props}>
       {t('common.duplicate')}
     </MenuItem>
   )

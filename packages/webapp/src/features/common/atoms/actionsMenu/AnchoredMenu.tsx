@@ -38,7 +38,13 @@ export default function AnchoredMenu({ anchor, onClose, children }: Props) {
   }, [])
 
   return (
-    <Menu isOpen={isOpen} onClose={handleClose} isLazy placement="bottom-start">
+    <Menu
+      size="sm"
+      isOpen={isOpen}
+      onClose={handleClose}
+      isLazy
+      placement="bottom-start"
+    >
       <MenuButton
         as={Box}
         position="fixed"

@@ -139,7 +139,7 @@ export default function CircleActionsMenu({
       )}
       {canMakeBaseRole && (
         <MenuItem
-          icon={<RoleIcon size={20} />}
+          icon={<RoleIcon size={16} />}
           onClick={() => openModal('makeBaseRole')}
         >
           {t('common.makeBaseRole')}
@@ -147,7 +147,7 @@ export default function CircleActionsMenu({
       )}
       {canSeparateBaseRole && (
         <MenuItem
-          icon={<SeparateIcon size={20} />}
+          icon={<SeparateIcon size={16} />}
           onClick={() => openModal('separateBaseRole')}
         >
           {t('common.separateBaseRole')}

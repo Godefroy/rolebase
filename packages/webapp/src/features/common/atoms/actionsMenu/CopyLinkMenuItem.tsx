@@ -12,7 +12,7 @@ export default function CopyLinkMenuItem({ url, ...props }: Props) {
   const { t } = useTranslation()
   const handleCopyLink = useCopyUrl(url)
   return (
-    <MenuItem icon={<LinkIcon size={20} />} onClick={handleCopyLink} {...props}>
+    <MenuItem icon={<LinkIcon size={16} />} onClick={handleCopyLink} {...props}>
       {t('common.copyLink')}
     </MenuItem>
   )

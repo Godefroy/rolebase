@@ -124,6 +124,15 @@ const theme = extendTheme({
     },
   },
   components: {
+    Menu: {
+      sizes: {
+        // Compact menus (actions menus), with 16px item icons
+        sm: {
+          list: { fontSize: 'sm', minW: '10rem', py: 1 },
+          item: { px: 2.5, py: 1 },
+        },
+      },
+    },
     Avatar: {
       baseStyle: ({ name }: { name?: string }) => ({
         container: {

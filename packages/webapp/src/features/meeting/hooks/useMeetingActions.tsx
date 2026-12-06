@@ -66,7 +66,7 @@ export default function useMeetingActions(
       <>
         {canEdit && (
           <>
-            <MenuItem icon={<SettingsIcon size={20} />} onClick={openEdit}>
+            <MenuItem icon={<SettingsIcon size={16} />} onClick={openEdit}>
               {t('MeetingActionsMenu.edit')}
             </MenuItem>
             {sessionItems}
