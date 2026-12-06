@@ -1,6 +1,4 @@
 /* eslint-disable */
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-node/core';
 
 import { CirclesGraphViews } from '@rolebase/shared/model/graph'
@@ -10,6 +8,8 @@ import { ParticipantsScope } from '@rolebase/shared/model/participants'
 import { LogDisplay, EntitiesChanges } from '@rolebase/shared/model/log'
 import { UserMetadata } from '@rolebase/shared/model/user'
 
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 export enum App_Type_Enum {
   GoogleCalendar = 'GoogleCalendar',
   Office365 = 'Office365'
