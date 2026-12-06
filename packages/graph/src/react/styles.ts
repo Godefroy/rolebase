@@ -38,6 +38,11 @@ export const graphStyles = `
 .rb-graph {
   position: relative;
   overflow: hidden;
+  /* A long press opens the context menu: no text selection, no system
+     callout on avatars (iOS) */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   font-family: ${settings.style.fontFamily};
 }
 .rb-graph-scrollable {

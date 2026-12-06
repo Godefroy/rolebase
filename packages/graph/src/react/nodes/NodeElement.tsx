@@ -5,6 +5,7 @@ import settings from '../../settings'
 import { NodeData, NodeShape, NodeType } from '../../types'
 import { useGraphRenderContext } from '../GraphRenderContext'
 import { useDragNode } from '../hooks/useDragNode'
+import { useLongPress } from '../hooks/useLongPress'
 import useMounted from '../hooks/useMounted'
 import { nodeSize } from '../styles'
 
@@ -28,6 +29,7 @@ export default function NodeElement({
   style,
   className,
   children,
+  onContextMenu,
   ...divProps
 }: Props) {
   const { graph, colorMode, isStatic } = useGraphRenderContext()
@@ -40,6 +42,9 @@ export default function NodeElement({
 
   // Drag & drop
   const { canDrag, handleMouseDown } = useDragNode(graph, node)
+
+  // Context menu on a touch long press too
+  const longPressProps = useLongPress(onContextMenu)
 
   // Animate from parent position only when the node was added by the last
   // data update. Nodes mounted because they entered the viewport (windowing)
@@ -109,6 +114,7 @@ export default function NodeElement({
       }
       onMouseDown={handleMouseDown}
       {...divProps}
+      {...longPressProps}
     >
       {children}
     </div>

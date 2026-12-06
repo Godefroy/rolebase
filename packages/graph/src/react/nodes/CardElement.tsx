@@ -2,6 +2,7 @@ import React, { memo } from 'react'
 import { cardTitleHeight, titleLineCount } from '../../core/layouts/tree'
 import { NodeData } from '../../types'
 import { useGraphRenderContext } from '../GraphRenderContext'
+import { useLongPress } from '../hooks/useLongPress'
 import NodeElement from './NodeElement'
 
 interface Props {
@@ -48,6 +49,7 @@ export default memo(function CardElement({ node, selected, hidden }: Props) {
           )
         }
       : undefined
+  const hiddenChildrenLongPress = useLongPress(handleContextMenu)
 
   return (
     <>
@@ -62,7 +64,7 @@ export default memo(function CardElement({ node, selected, hidden }: Props) {
           }}
           aria-hidden
           onClick={handleClick}
-          onContextMenu={handleContextMenu}
+          {...hiddenChildrenLongPress}
         >
           …
         </div>

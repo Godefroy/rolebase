@@ -63,6 +63,8 @@ function App() {
   const [view, setView] = useState<CirclesGraphViews>(CirclesGraphViews.Circles)
   const [selected, setSelected] = useState<string>()
   const [selectedMember, setSelectedMember] = useState<string>()
+  // Stand-in for the app context menu: says what was targeted, and where
+  const [menu, setMenu] = useState<{ x: number; y: number; label: string }>()
   const [size, setSize] = useState({ width: innerWidth, height: innerHeight })
   const org = useMemo(getOrg, [])
 
@@ -86,11 +88,40 @@ function App() {
       onClickOutside: () => {
         setSelected(undefined)
         setSelectedMember(undefined)
+        setMenu(undefined)
       },
+      onCircleContextMenu: (
+        circleId: string,
+        position: { x: number; y: number }
+      ) => setMenu({ ...position, label: `Role ${circleId}` }),
+      onMemberContextMenu: (
+        circleId: string,
+        memberId: string,
+        position: { x: number; y: number }
+      ) => setMenu({ ...position, label: `Member ${memberId}` }),
     }),
     []
   )
   const dark = colorMode === 'dark'
+
+  // Like the app menu: a press, a scroll or a zoom outside closes it
+  useEffect(() => {
+    if (!menu) return
+    const handleOutside = (event: Event) => {
+      if ((event.target as Element).closest?.('.playground-menu')) return
+      setMenu(undefined)
+    }
+    // Deferred: the touch that opened the menu by a long press ends after it
+    const timeout = setTimeout(() => {
+      addEventListener('pointerdown', handleOutside, true)
+      addEventListener('wheel', handleOutside, true)
+    })
+    return () => {
+      clearTimeout(timeout)
+      removeEventListener('pointerdown', handleOutside, true)
+      removeEventListener('wheel', handleOutside, true)
+    }
+  }, [menu])
 
   return (
     <GraphProvider>
@@ -113,6 +144,25 @@ function App() {
           selectedCircleId={selected}
           selectedMemberId={selectedMember}
         />
+        {menu && (
+          <div
+            className="playground-menu"
+            onClick={() => setMenu(undefined)}
+            style={{
+              position: 'fixed',
+              left: menu.x,
+              top: menu.y,
+              zIndex: 40,
+              padding: '8px 12px',
+              borderRadius: 8,
+              background: dark ? '#2D3748' : '#fff',
+              boxShadow: '0 4px 16px rgba(0, 0, 0, 0.2)',
+              fontSize: 14,
+            }}
+          >
+            {menu.label}
+          </div>
+        )}
         <div
           style={{
             position: 'absolute',
