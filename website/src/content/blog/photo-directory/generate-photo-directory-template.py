@@ -9,10 +9,11 @@ Files produced, under `public/downloads/` and served on `/downloads/<file>`
     modele-trombinoscope.docx       FR, linked from fr.mdx
 
 Each document carries three portrait pages: a filled example using the demo
-avatars of the site (`public/demo-avatars/`), a blank grid of twelve cards to
-fill in, and a photo consent form to hand to each person before their photo
-goes in. The cards are laid out as a Word table, so the reader replaces a
-photo by clicking in its cell and inserting a picture, and types over the rest.
+avatars of the org chart (`packages/graph/assets/demo-avatars/`), a blank grid
+of twelve cards to fill in, and a photo consent form to hand to each person
+before their photo goes in. The cards are laid out as a Word table, so the
+reader replaces a photo by clicking in its cell and inserting a picture, and
+types over the rest.
 
 These binaries are build artefacts committed to the repo. Edit the definitions
 below and re-run this script rather than editing the files themselves.
@@ -32,7 +33,7 @@ from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[4]
 OUT = ROOT / "public" / "downloads"
-AVATARS = ROOT / "public" / "demo-avatars"
+AVATARS = ROOT.parent / "packages" / "graph" / "assets" / "demo-avatars"
 
 PURPLE = RGBColor(0x98, 0x70, 0xF0)
 GREY = RGBColor(0x6B, 0x6B, 0x6B)

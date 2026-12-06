@@ -7,7 +7,7 @@ import {
 } from '@rolebase/shared/model/log'
 import { OrgData } from '@rolebase/shared/model/OrgData'
 import { useCallback, useMemo, useRef, useState } from 'react'
-import type { DemoFragments } from './orgDemoData'
+import type { DemoFragments } from '@rolebase/graph/demo'
 
 // A "live" in-memory org draft for the demo. It exposes the same surface as the
 // webapp's proposal draft (so the webapp's edit-action hook works on it), but

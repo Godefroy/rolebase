@@ -75,6 +75,7 @@ export abstract class Graph<
     titleVisibility: new Map(),
     cullScale: 1,
     levelHiddenIds: new Set(),
+    nameHiddenIds: new Set(),
     criticalScales: [],
   }
   // Ids of nodes added by the last data update (they animate on enter)
@@ -186,6 +187,13 @@ export abstract class Graph<
         if (isConstrainedDevice) {
           this.element?.classList.remove('rb-graph-zooming')
         }
+      })
+      // Sizes kept constant on screen (member names, top titles) follow the
+      // scale of the last culling pass: catch up once the gesture ends
+      .on('end.cull', () => {
+        if (this.unmounted) return
+        const last = this.lastCullTransform
+        if (last && last.k !== this.zoomTransform.k) this.scheduleCull()
       })
       .on('zoom', (event: d3.D3ZoomEvent<RootElement, any>) => {
         if (this.unmounted) return

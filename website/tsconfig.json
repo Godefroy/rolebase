@@ -5,6 +5,7 @@
     "baseUrl": ".",
     "paths": {
       "@rolebase/graph": ["../packages/graph/src/index.ts"],
+      "@rolebase/graph/demo": ["../packages/graph/demo.ts"],
       "@rolebase/shared/*": ["../packages/shared/*"],
       "@gql": ["../packages/webapp/src/graphql.generated.ts"],
       "@/*": ["../packages/webapp/src/features/*"],

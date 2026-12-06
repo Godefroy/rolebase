@@ -1,6 +1,6 @@
 import { CirclesGraphViews } from '@rolebase/shared/model/graph'
 import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react'
-import type { DemoOrgKey, DemoTexts } from '../../../demo/orgDemoData'
+import type { DemoOrgKey, DemoTexts } from '@rolebase/graph/demo'
 import IslandSpinner from '../IslandSpinner'
 import DemoViewTabs from './DemoViewTabs'
 

@@ -441,17 +441,40 @@ export const graphStyles = `
 .rb-graph.rb-graph-show-all .circle-leader {
   opacity: 1 !important;
 }
-.rb-graph .member-name {
-  color: white;
-  text-shadow:
-    -1px -1px 0 rgba(0, 0, 0, 0.3),
-    1px -1px 0 rgba(0, 0, 0, 0.3),
-    -1px 1px 0 rgba(0, 0, 0, 0.3),
-    1px 1px 0 rgba(0, 0, 0, 0.3);
-  font-size: ${nodeSize / 6}px;
+/* Light silhouette of a member without a picture, cut by the avatar circle */
+.rb-graph .member-silhouette {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  fill: var(--member-silhouette-color);
+  opacity: 0.32;
+  pointer-events: none;
 }
-.rb-graph .member-name:hover {
-  display: block !important;
+/* Name tag laid over the bottom of the avatar. Its font size is set inline,
+   in node units, so that it keeps a readable size on screen at any zoom. A
+   chip in the colors of the circle, slightly see-through to blend with the
+   chart, reads on any photo in both themes. */
+.rb-graph .member-name {
+  position: absolute;
+  top: 82%;
+  left: 50%;
+  translate: -50% -50%;
+  /* Above the hover, selection and drop-target outline of the node */
+  z-index: 1;
+  max-width: max(92%, 6em);
+  padding: 0.12em 0.5em 0.16em;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--member-name-bg) 78%, transparent);
+  color: var(--member-name-color);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
 }
 `
 

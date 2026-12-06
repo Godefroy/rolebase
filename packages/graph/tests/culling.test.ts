@@ -215,6 +215,33 @@ describe('computeVisibleNodes', () => {
     expect(visible.levelHiddenIds.size).toBe(0)
   })
 
+  it('hides the names of members shown under a centered title', () => {
+    const visible = computeVisibleNodes({
+      root: layout.root,
+      transform: fit,
+      width: 1000,
+      height: 1000,
+      graphMinSize: 1000,
+      renderAll: true,
+    })
+
+    const members = visible.nodes.filter(
+      (n) => n.data.type === NodeType.Member
+    )
+    expect(members.length).toBeGreaterThan(0)
+    for (const member of members) {
+      // Every circle containing the member, up to the root
+      let underCenterTitle = false
+      for (let node = member.parent; node; node = node.parent) {
+        if (visible.titleVisibility.get(node.data.id)?.center) {
+          underCenterTitle = true
+        }
+      }
+      expect(visible.nameHiddenIds.has(member.data.id)).toBe(underCenterTitle)
+    }
+    expect(visible.nameHiddenIds.size).toBeGreaterThan(0)
+  })
+
   it('returns all nodes and titles with renderAll', () => {
     const visible = computeVisibleNodes({
       root: layout.root,

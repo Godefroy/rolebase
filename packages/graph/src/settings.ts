@@ -88,6 +88,16 @@ export default {
     memberRowPadding: 7,
     memberAvatarSize: 30,
   },
+  // Name label of a member in packed circles, sized in on-screen pixels at the
+  // zoom scale of the last culling pass
+  memberName: {
+    // Hidden below this on-screen avatar diameter
+    minDiameter: 40,
+    // Font size: this ratio of the on-screen diameter, within these bounds
+    sizeRatio: 0.1,
+    minFontSize: 9,
+    maxFontSize: 14,
+  },
   // Overview of the whole layout, in the bottom right corner of the graph
   minimap: {
     // Smallest side of the map, capped to a ratio of the graph on that same

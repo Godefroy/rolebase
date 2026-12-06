@@ -220,6 +220,9 @@ export interface VisibleNodes {
   // Nodes inside a circle that displays its centered title:
   // faded out and click-through
   levelHiddenIds: Set<string>
+  // Members inside a circle that displays its centered title, but still shown
+  // (Members view, export): their name would cover the title, so it is hidden
+  nameHiddenIds: Set<string>
   // Zoom scales at which the culling must be recomputed
   // (visibility thresholds of children of visible circles)
   criticalScales: number[]

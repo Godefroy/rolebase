@@ -53,6 +53,7 @@ export function computeVisibleNodes({
   const titles: NodeData[] = []
   const titleVisibility = new Map<string, TitleVisibility>()
   const levelHiddenIds = new Set<string>()
+  const nameHiddenIds = new Set<string>()
   const criticalScales: number[] = []
   const { x: tx, y: ty, k } = transform
   const {
@@ -81,7 +82,13 @@ export function computeVisibleNodes({
 
   // `levelHidden`: the node is inside a circle that displays its centered
   // title (zoom scale too low for its size), so it's faded out and click-through
-  const visit = (node: NodeData, levelHidden: boolean) => {
+  // `underCenterTitle`: an ancestor circle displays its centered title, even
+  // when its content stays shown (Members view, export)
+  const visit = (
+    node: NodeData,
+    levelHidden: boolean,
+    underCenterTitle = false
+  ) => {
     // Whether the node's own box is on screen. In a pack layout it is implied
     // by the subtree test below (the subtree is the node's own circle); in a
     // tree layout a card can be off screen while its descendants are not.
@@ -134,15 +141,15 @@ export function computeVisibleNodes({
           return
         }
 
+        let childrenUnderCenterTitle = underCenterTitle
         if (renderAll || isTitleVisible(node, kMin, kMax, graphMinSize)) {
           titles.push(node)
           // Discrete center/top state at the actual scale (not the conservative
           // mount range): this is what the title renders, with no per-frame
           // --zoom-scale dependency.
-          titleVisibility.set(
-            node.data.id,
-            computeTitleVisibility(node, k, graphMinSize)
-          )
+          const visibility = computeTitleVisibility(node, k, graphMinSize)
+          titleVisibility.set(node.data.id, visibility)
+          if (visibility.center) childrenUnderCenterTitle = true
           // Re-cull when this title crosses its on-screen size threshold,
           // so its center/top state flips at the right scale (covers leaf
           // circles, which don't push a children threshold below)
@@ -153,14 +160,14 @@ export function computeVisibleNodes({
 
         if (renderAll) {
           for (const child of node.children) {
-            visit(child, false)
+            visit(child, false, childrenUnderCenterTitle)
           }
           return
         }
 
         if (showAllNodes) {
           for (const child of node.children) {
-            visit(child, false)
+            visit(child, false, childrenUnderCenterTitle)
           }
           return
         }
@@ -180,7 +187,11 @@ export function computeVisibleNodes({
           kMax >= titlesMaxScale || kMax * size >= threshold * graphMinSize
         if (childrenMaybeVisible) {
           for (const child of node.children) {
-            visit(child, levelHidden || !childrenVisible)
+            visit(
+              child,
+              levelHidden || !childrenVisible,
+              childrenUnderCenterTitle
+            )
           }
         }
         return
@@ -206,13 +217,14 @@ export function computeVisibleNodes({
         if (levelHidden && !showAllMembers && ownVisible) {
           levelHiddenIds.add(node.data.id)
         }
+        if (underCenterTitle && ownVisible) nameHiddenIds.add(node.data.id)
         return
 
       case NodeType.MembersCircle:
         // Invisible grouping circle: traverse only
         if (node.children) {
           for (const child of node.children) {
-            visit(child, levelHidden)
+            visit(child, levelHidden, underCenterTitle)
           }
         }
         return
@@ -258,6 +270,7 @@ export function computeVisibleNodes({
     titleVisibility,
     cullScale: k,
     levelHiddenIds,
+    nameHiddenIds,
     criticalScales,
   }
 }

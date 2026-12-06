@@ -13,7 +13,7 @@ import {
   getDemoFragments,
   type DemoOrgKey,
   type DemoTexts,
-} from '../../../demo/orgDemoData'
+} from '@rolebase/graph/demo'
 import useLiveDraft, { type LiveDraft } from '../../../demo/useLiveDraft'
 
 const ORG_ID = 'demo-org'

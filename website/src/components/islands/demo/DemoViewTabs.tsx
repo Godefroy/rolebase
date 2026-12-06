@@ -1,5 +1,5 @@
 import { CirclesGraphViews } from '@rolebase/shared/model/graph'
-import type { DemoViewsText } from '../../../demo/orgDemoData'
+import type { DemoViewsText } from '@rolebase/graph/demo'
 
 interface Props {
   value: CirclesGraphViews

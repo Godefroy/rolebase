@@ -154,7 +154,9 @@ export default function StaticCirclesGraph({
                 <MemberElement
                   key={node.data.id}
                   node={node}
+                  cullScale={visible.cullScale}
                   levelHidden={levelHidden}
+                  nameHidden={visible.nameHiddenIds.has(node.data.id)}
                 />
               )
             ) : null

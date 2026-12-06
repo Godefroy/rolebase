@@ -1,5 +1,5 @@
 import type { CirclesGraphViews } from '@rolebase/shared/model/graph'
-import type { DemoOrgKey, DemoTexts } from '../../../demo/orgDemoData'
+import type { DemoOrgKey, DemoTexts } from '@rolebase/graph/demo'
 import DemoGraphEditor from './DemoGraphEditor'
 import DemoOrgProvider from './DemoOrgProvider'
 import DemoProviders from './DemoProviders'

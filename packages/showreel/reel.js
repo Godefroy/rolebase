@@ -1127,7 +1127,7 @@ window.renderFrame = (t) => {
         new Promise((res) => {
           const im = new Image()
           im.onload = res
-          im.src = `../../website/public/demo-avatars/${n}.jpg`
+          im.src = `../graph/assets/demo-avatars/${n}.jpg`
           IMGS[i] = im
         })
     )

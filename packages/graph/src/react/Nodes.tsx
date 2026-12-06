@@ -15,7 +15,8 @@ interface Props {
 }
 
 export default memo(function Nodes({ graph }: Props) {
-  const { nodes, levelHiddenIds } = useVisibleNodes(graph)
+  const { nodes, levelHiddenIds, nameHiddenIds, cullScale } =
+    useVisibleNodes(graph)
   const selectedCircleId = useGraphSelectedCircleId(graph)
   const enteringIds = graph.enteringIds
   const repositionedIds = graph.repositionedIds
@@ -87,7 +88,9 @@ export default memo(function Nodes({ graph }: Props) {
             <MemberElement
               key={node.data.id}
               node={node}
+              cullScale={cullScale}
               levelHidden={levelHidden}
+              nameHidden={nameHiddenIds.has(node.data.id)}
               hidden={hidden}
             />
           )
@@ -99,6 +102,8 @@ export default memo(function Nodes({ graph }: Props) {
           parent={group.parent}
           nodes={group.nodes}
           levelHiddenIds={levelHiddenIds}
+          nameHiddenIds={nameHiddenIds}
+          cullScale={cullScale}
         />
       ))}
     </>

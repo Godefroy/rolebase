@@ -7,7 +7,7 @@ import {
   getDemoOrgData,
   type DemoOrgKey,
   type DemoTexts,
-} from '../../demo/orgDemoData'
+} from '@rolebase/graph/demo'
 import { currentLang, track } from '../../utils/analytics'
 import WebappProviders from './WebappProviders'
 

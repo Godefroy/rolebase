@@ -7,17 +7,24 @@ import type {
 } from '@rolebase/shared/gql'
 import { Governance_Mode_Enum } from '@rolebase/shared/gql'
 import { OrgData } from '@rolebase/shared/model/OrgData'
+import alice from '../../assets/demo-avatars/alice.jpg?url'
+import bruno from '../../assets/demo-avatars/bruno.jpg?url'
+import camille from '../../assets/demo-avatars/camille.jpg?url'
+import chloe from '../../assets/demo-avatars/chloe.jpg?url'
+import emma from '../../assets/demo-avatars/emma.jpg?url'
+import tom from '../../assets/demo-avatars/tom.jpg?url'
 
-// Static, backend-free example organizations used by the website islands:
-// - the read-only documentation graph (OrgChartView)
-// - the editable homepage demo, which seeds an in-memory proposal draft from
-//   these fragments.
+// Static, backend-free example organizations, for bundled clients only (the
+// avatars are imported as asset URLs, resolved by Vite):
+// - the website islands: the read-only documentation graph (OrgChartView) and
+//   the editable homepage demo, which seeds an in-memory proposal draft from
+//   these fragments
+// - the playground of this package
 //
 // The structure (hierarchy, members, colors, avatars) lives here; all
-// user-facing role text is translated and passed in from the i18n files
-// (`src/content/translations/*.yaml`, key `demo`) by the Astro wrapper.
-// Member avatars are served from /public/demo-avatars by absolute URL so the
-// client island renders them without bundler processing.
+// user-facing role text is translated and passed in by the caller (the
+// website reads it from its i18n files, key `demo`). A role without a text is
+// named after its key.
 
 export type DemoOrgKey = 'demo' | 'simple' | 'classic'
 
@@ -113,7 +120,9 @@ const ROLE_BASE = {
 
 function buildRoles(texts: DemoTexts, specs: RoleSpec[]): RoleFragment[] {
   return specs.map((spec) => {
-    const text = texts.roles[spec.key] ?? { name: spec.key }
+    const text = texts.roles[spec.key] ?? {
+      name: spec.key[0].toUpperCase() + spec.key.slice(1),
+    }
     return {
       ...ROLE_BASE,
       id: spec.id,
@@ -139,16 +148,12 @@ interface DemoMember {
 }
 
 const DEMO_MEMBERS: DemoMember[] = [
-  { id: 'member-alice', name: 'Alice', avatar: '/demo-avatars/alice.jpg' },
-  { id: 'member-bruno', name: 'Bruno', avatar: '/demo-avatars/bruno.jpg' },
-  { id: 'member-chloe', name: 'Chloé', avatar: '/demo-avatars/chloe.jpg' },
-  { id: 'member-emma', name: 'Emma', avatar: '/demo-avatars/emma.jpg' },
-  { id: 'member-tom', name: 'Tom', avatar: '/demo-avatars/tom.jpg' },
-  {
-    id: 'member-camille',
-    name: 'Camille',
-    avatar: '/demo-avatars/camille.jpg',
-  },
+  { id: 'member-alice', name: 'Alice', avatar: alice },
+  { id: 'member-bruno', name: 'Bruno', avatar: bruno },
+  { id: 'member-chloe', name: 'Chloé', avatar: chloe },
+  { id: 'member-emma', name: 'Emma', avatar: emma },
+  { id: 'member-tom', name: 'Tom', avatar: tom },
+  { id: 'member-camille', name: 'Camille', avatar: camille },
 ]
 
 // The member tied to the demo's mock logged-in user (so useCurrentMember

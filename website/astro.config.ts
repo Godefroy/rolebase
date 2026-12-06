@@ -26,6 +26,9 @@ const sharedDir = fileURLToPath(new URL('../packages/shared', import.meta.url))
 const graphEntry = fileURLToPath(
   new URL('../packages/graph/src/index.ts', import.meta.url)
 )
+const graphDemoEntry = fileURLToPath(
+  new URL('../packages/graph/demo.ts', import.meta.url)
+)
 const webappSrc = fileURLToPath(
   new URL('../packages/webapp/src', import.meta.url)
 )
@@ -117,6 +120,8 @@ export default defineConfig({
       // the website islands or from within the bundled webapp source.
       alias: [
         { find: '@gql', replacement: `${webappSrc}/graphql.generated.ts` },
+        // Before '@rolebase/graph', which would match it as a prefix
+        { find: '@rolebase/graph/demo', replacement: graphDemoEntry },
         { find: '@rolebase/graph', replacement: graphEntry },
         { find: /^@rolebase\/shared\//, replacement: `${sharedDir}/` },
         { find: '@rolebase/shared', replacement: sharedDir },

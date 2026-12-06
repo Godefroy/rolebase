@@ -10,6 +10,9 @@ interface Props {
   // Entering sibling nodes to reveal together
   nodes: NodeData[]
   levelHiddenIds: Set<string>
+  nameHiddenIds: Set<string>
+  // Zoom scale at the last culling pass
+  cullScale: number
 }
 
 // Animates a set of entering sibling nodes as a SINGLE composited layer.
@@ -30,6 +33,8 @@ export default memo(function EnterGroup({
   parent,
   nodes,
   levelHiddenIds,
+  nameHiddenIds,
+  cullScale,
 }: Props) {
   const mounted = useMounted()
   const r = parent.r
@@ -73,7 +78,9 @@ export default memo(function EnterGroup({
             <MemberElement
               key={node.data.id}
               node={node}
+              cullScale={cullScale}
               levelHidden={levelHiddenIds.has(node.data.id)}
+              nameHidden={nameHiddenIds.has(node.data.id)}
               inEnterGroup
             />
           ) : null

@@ -20,7 +20,7 @@ import {
 } from '@rolebase/graph'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { DemoUiText } from '../../../demo/orgDemoData'
+import type { DemoUiText } from '@rolebase/graph/demo'
 
 // What the panel next to the org chart shows: a selection made in the chart,
 // or the org chart shortcuts (the app opens them as a panel too).
