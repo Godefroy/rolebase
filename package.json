@@ -16,7 +16,7 @@
     "lint:format": "prettier --loglevel warn --write \"./{packages,functions}/**/*.{js,jsx,ts,tsx,css,md,json}\" "
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261128.1",
+    "@cloudflare/workers-types": "^5.20261129.1",
     "@graphql-codegen/add": "^8.0.0",
     "@graphql-codegen/cli": "^8.0.0",
     "@graphql-codegen/client-preset": "^7.0.1",
@@ -32,7 +32,7 @@
     "patch-package": "^8.0.0",
     "prettier": "^3.10.1",
     "turbo": "^2.11.13",
-    "wrangler": "^4.169.0"
+    "wrangler": "^4.170.0"
   },
   "overrides": {
     "@joshwooding/vite-plugin-react-docgen-typescript": "^0.9.1",
