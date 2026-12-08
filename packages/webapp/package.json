@@ -79,7 +79,7 @@
   },
   "devDependencies": {
     "@parcel/watcher": "^2.6.0",
-    "@storybook/addon-docs": "^10.6.9",
+    "@storybook/addon-docs": "^11.0.0",
     "@storybook/addon-links": "^10.6.9",
     "@storybook/react-vite": "^10.6.9",
     "@types/d3": "^7.4.3",
