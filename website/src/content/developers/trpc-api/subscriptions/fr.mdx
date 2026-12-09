@@ -43,6 +43,6 @@ const invoices = await trpc.orgSubscription.getSubscriptionInvoices.query({ orgI
 | `updateSubscriptionBillingDetails` | Mutation | Met à jour le nom, l’email et l’adresse de facturation. Prend `{ orgId, billingDetails }`. |
 | `updateSubscriptionBillingEmail` | Mutation | Met à jour uniquement l’email de facturation. Prend `{ orgId, email }`. |
 
-Le nombre de sièges suit les membres : inviter, accepter une invitation ou archiver un membre met à jour la quantité Stripe, aucune procédure ici ne la change.
+Le nombre de sièges suit les membres : [inviter, accepter une invitation ou archiver un membre](/fr/developers/trpc-api/members) met à jour la quantité Stripe, aucune procédure ici ne la change.
 
 Stripe appelle aussi le backend de lui-même, sur la route REST `POST /orgSubscription/stripeWebhook`, par laquelle le résultat d’un paiement met à jour le statut de l’abonnement stocké.

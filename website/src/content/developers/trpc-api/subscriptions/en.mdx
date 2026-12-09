@@ -43,6 +43,6 @@ const invoices = await trpc.orgSubscription.getSubscriptionInvoices.query({ orgI
 | `updateSubscriptionBillingDetails` | Mutation | Updates the billing name, email and address. Takes `{ orgId, billingDetails }`. |
 | `updateSubscriptionBillingEmail` | Mutation | Updates the billing email alone. Takes `{ orgId, email }`. |
 
-Seat counts follow the members: inviting, accepting an invitation or archiving a member updates the Stripe quantity, so no procedure here changes it.
+Seat counts follow the members: [inviting, accepting an invitation or archiving a member](/en/developers/trpc-api/members) updates the Stripe quantity, so no procedure here changes it.
 
 Stripe also calls the backend on its own, on the `POST /orgSubscription/stripeWebhook` REST route, which is how a payment result updates the stored subscription status.

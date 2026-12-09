@@ -43,6 +43,6 @@ const invoices = await trpc.orgSubscription.getSubscriptionInvoices.query({ orgI
 | `updateSubscriptionBillingDetails` | Mutation | Aktualisiert Name, E-Mail und Adresse für die Rechnung. Nimmt `{ orgId, billingDetails }` entgegen. |
 | `updateSubscriptionBillingEmail` | Mutation | Aktualisiert nur die Rechnungs-E-Mail. Nimmt `{ orgId, email }` entgegen. |
 
-Die Anzahl der Plätze folgt den Mitgliedern: Ein Mitglied einzuladen, eine Einladung anzunehmen oder ein Mitglied zu archivieren, aktualisiert die Stripe-Menge, daher ändert keine Prozedur hier sie.
+Die Anzahl der Plätze folgt den Mitgliedern: [Ein Mitglied einzuladen, eine Einladung anzunehmen oder ein Mitglied zu archivieren](/de/developers/trpc-api/members), aktualisiert die Stripe-Menge, daher ändert keine Prozedur hier sie.
 
 Stripe ruft das Backend außerdem selbst auf, über die REST-Route `POST /orgSubscription/stripeWebhook`, über die das Ergebnis einer Zahlung den Status des gespeicherten Abonnements aktualisiert.

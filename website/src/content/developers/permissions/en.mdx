@@ -21,6 +21,8 @@ Every member has one organization-level role, stored on the `member` entity:
 | `Member` | Participates and edits according to the governance mode and structural standing. |
 | `Readonly` | Can view but not edit. |
 
+This role is granted and changed through the [`member` router's tRPC procedures](/en/developers/trpc-api/members).
+
 Throughout this page, "org member" means a member whose role is not `Readonly`.
 
 ## Structural standing
