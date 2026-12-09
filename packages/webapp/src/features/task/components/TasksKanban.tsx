@@ -21,8 +21,7 @@ export default function TasksKanban({
   showMember,
 }: Props) {
   const updateTaskStatus = useUpdateTaskStatus()
-  const { handleBeforeCapture, handleDragStart, handleDragUpdate, stopScroll } =
-    useDragScroll()
+  const { handleDragStart, handleDragUpdate, stopScroll } = useDragScroll()
 
   // Move a task
   const handleDragEnd = useCallback(
@@ -63,7 +62,6 @@ export default function TasksKanban({
     <DragDropContext
       key={!onOrderChange ? 0 : 1}
       enableDefaultSensors={!!onOrderChange}
-      onBeforeCapture={handleBeforeCapture}
       onDragStart={handleDragStart}
       onDragUpdate={handleDragUpdate}
       onDragEnd={handleDragEnd}

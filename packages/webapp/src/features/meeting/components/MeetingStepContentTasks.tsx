@@ -103,7 +103,6 @@ export default function MeetingStepContentTasks({ step }: Props) {
             overflowContainer={{
               expandLeft: true,
               expandRight: true,
-              maxHeight: '70vh',
             }}
           />
         </TasksModuleProvider>

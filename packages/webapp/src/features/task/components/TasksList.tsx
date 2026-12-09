@@ -38,8 +38,7 @@ export default function TasksList({
   const isMember = useOrgMember()
 
   const { openCreateTask } = useContext(TasksModuleContext)
-  const { handleBeforeCapture, handleDragStart, handleDragUpdate, stopScroll } =
-    useDragScroll()
+  const { handleDragStart, handleDragUpdate, stopScroll } = useDragScroll()
 
   // Same condition as TaskItem's card layout
   const isCard = !!(showCircle || showMember || showDueDate)
@@ -71,7 +70,6 @@ export default function TasksList({
     <DragDropContext
       key={!onOrderChange ? 0 : 1}
       enableDefaultSensors={!!onOrderChange}
-      onBeforeCapture={handleBeforeCapture}
       onDragStart={handleDragStart}
       onDragUpdate={handleDragUpdate}
       onDragEnd={handleDragEnd}
