@@ -29,7 +29,7 @@
     "@fullcalendar/react": "^6.1.5",
     "@fullcalendar/rrule": "^6.1.5",
     "@fullcalendar/timegrid": "^6.1.22",
-    "@hello-pangea/dnd": "^16.2.0",
+    "@hello-pangea/dnd": "^18.0.1",
     "@hookform/resolvers": "^7.0.9",
     "@nhost/nhost-js": "^4.10.0",
     "@rolebase/editor": "*",
