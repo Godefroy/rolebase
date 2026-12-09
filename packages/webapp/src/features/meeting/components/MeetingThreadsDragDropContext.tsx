@@ -1,3 +1,4 @@
+import useDragScroll from '@/common/hooks/useDragScroll'
 import {
   Meeting_Step_Type_Enum,
   ThreadFragment,
@@ -181,9 +182,13 @@ export default function MeetingThreadsDragDropContext({
     []
   )
 
+  // Keep the scroll in sync with drops, also between steps
+  const { handleDragStart, handleDragUpdate, stopScroll } = useDragScroll()
+
   // Drag and drop a thread in a step or across steps
   const handleDragEnd = useCallback(
     ({ source, destination }: DropResult) => {
+      stopScroll()
       const sameStep = destination?.droppableId === source.droppableId
       const sameIndex = destination?.index === source.index
       if (!destination || (sameStep && sameIndex)) {
@@ -200,7 +205,7 @@ export default function MeetingThreadsDragDropContext({
         change(source.droppableId, sourceThreads)
       }
     },
-    [threadsByStep]
+    [threadsByStep, stopScroll]
   )
 
   // Add a thread to a step
@@ -256,6 +261,8 @@ export default function MeetingThreadsDragDropContext({
       <DragDropContext
         key={disabled ? 0 : 1}
         enableDefaultSensors={!disabled}
+        onDragStart={handleDragStart}
+        onDragUpdate={handleDragUpdate}
         onDragEnd={handleDragEnd}
       >
         {children}

@@ -81,7 +81,9 @@ export default function TasksPage() {
     >
       {!taskId && <Title>{t('TasksPage.heading')}</Title>}
 
-      <Box h="100%" px={7} py={10} overflowX="auto">
+      {/* Only scroll container of the tasks, on both axes: drag and drop
+          does not follow a scrolling parent */}
+      <Box position="absolute" inset={0} px={7} py={10} overflow="auto">
         <TasksContent isFullPage />
       </Box>
     </ScrollableLayout>

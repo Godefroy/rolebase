@@ -1,3 +1,4 @@
+import useDragScroll from '@/common/hooks/useDragScroll'
 import useOrgMember from '@/member/hooks/useOrgMember'
 import { Box, Button, HTMLChakraProps, Text } from '@chakra-ui/react'
 import { TaskFragment } from '@gql'
@@ -37,6 +38,7 @@ export default function TasksList({
   const isMember = useOrgMember()
 
   const { openCreateTask } = useContext(TasksModuleContext)
+  const { handleDragStart, handleDragUpdate, stopScroll } = useDragScroll()
 
   // Same condition as TaskItem's card layout
   const isCard = !!(showCircle || showMember || showDueDate)
@@ -44,6 +46,7 @@ export default function TasksList({
   // Move a task
   const handleDragEnd = useCallback(
     (result: DropResult) => {
+      stopScroll()
       const taskId = result.draggableId
       const index = result.destination?.index
       const task = tasks.find((t) => t.id === taskId)
@@ -60,13 +63,15 @@ export default function TasksList({
 
       onOrderChange?.(tasksIds)
     },
-    [tasks, onOrderChange]
+    [tasks, onOrderChange, stopScroll]
   )
 
   return (
     <DragDropContext
       key={!onOrderChange ? 0 : 1}
       enableDefaultSensors={!!onOrderChange}
+      onDragStart={handleDragStart}
+      onDragUpdate={handleDragUpdate}
       onDragEnd={handleDragEnd}
     >
       {tasks.length === 0 && (
