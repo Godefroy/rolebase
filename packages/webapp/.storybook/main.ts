@@ -8,10 +8,13 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 const config: StorybookConfig = {
   stories: ['../src/**/*.stories.@(js|jsx|ts|tsx)'],
 
-  addons: ['@storybook/addon-links', '@storybook/addon-docs'],
+  addons: [
+    getAbsolutePath('@storybook/addon-links'),
+    getAbsolutePath('@storybook/addon-docs'),
+  ],
 
   framework: {
-    name: '@storybook/react-vite',
+    name: getAbsolutePath('@storybook/react-vite'),
     options: {},
   },
 
@@ -36,3 +39,11 @@ const config: StorybookConfig = {
 }
 
 export default config
+
+// Resolve the absolute path of a package, needed in a monorepo
+// where packages are hoisted to the root node_modules
+function getAbsolutePath(value: string): string {
+  return path.dirname(
+    fileURLToPath(import.meta.resolve(`${value}/package.json`))
+  )
+}
