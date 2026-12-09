@@ -31,6 +31,8 @@ declare module 'i18next' {
   interface CustomTypeOptions {
     defaultNS: typeof defaultNS
     resources: (typeof resources)['fr']
+    // Some keys are intentionally empty (e.g. role domains)
+    returnEmptyString: true
   }
 }
 
@@ -46,6 +48,9 @@ i18n
     supportedLngs: Object.keys(resources),
     nonExplicitSupportedLngs: true,
     load: 'languageOnly',
+    // Since i18next 27, an empty translation falls back to the key by default.
+    // Some keys are intentionally empty (e.g. role domains seeded at onboarding)
+    returnEmptyString: true,
     interpolation: {
       escapeValue: false,
     },
