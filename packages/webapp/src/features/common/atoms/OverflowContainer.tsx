@@ -7,6 +7,9 @@ export interface OverflowContainerParams {
   expandRight?: boolean
   expandLeft?: boolean
   expandBottom?: boolean
+  // Scroll vertically in the container above this height, instead of
+  // expanding the page. Drag and drop needs a single scroll container.
+  maxHeight?: string
 }
 
 interface Props extends OverflowContainerParams {
@@ -23,6 +26,7 @@ export default function OverflowContainer({
   expandRight,
   expandLeft,
   expandBottom,
+  maxHeight,
   children,
 }: Props) {
   const placeholderRef = useRef<HTMLDivElement>(null)
@@ -55,10 +59,12 @@ export default function OverflowContainer({
     <Box
       ref={placeholderRef}
       h={expandBottom ? undefined : contentSize?.height}
+      maxH={maxHeight}
     >
       <Box
         overflowX="auto"
-        overflowY={expandBottom ? 'auto' : 'hidden'}
+        overflowY={expandBottom || maxHeight ? 'auto' : 'hidden'}
+        maxH={maxHeight}
         position="absolute"
         width={
           !expandRight && position

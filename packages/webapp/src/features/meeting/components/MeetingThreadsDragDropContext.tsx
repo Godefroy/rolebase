@@ -1,4 +1,4 @@
-import useDragScrollFallback from '@/common/hooks/useDragScrollFallback'
+import useDragScroll from '@/common/hooks/useDragScroll'
 import {
   Meeting_Step_Type_Enum,
   ThreadFragment,
@@ -182,9 +182,9 @@ export default function MeetingThreadsDragDropContext({
     []
   )
 
-  // Keep scrolling when a thread is dragged between steps
-  const { handleDragStart, handleDragUpdate, stopScroll } =
-    useDragScrollFallback()
+  // Keep the scroll in sync with drops, also between steps
+  const { handleBeforeCapture, handleDragStart, handleDragUpdate, stopScroll } =
+    useDragScroll()
 
   // Drag and drop a thread in a step or across steps
   const handleDragEnd = useCallback(
@@ -262,6 +262,7 @@ export default function MeetingThreadsDragDropContext({
       <DragDropContext
         key={disabled ? 0 : 1}
         enableDefaultSensors={!disabled}
+        onBeforeCapture={handleBeforeCapture}
         onDragStart={handleDragStart}
         onDragUpdate={handleDragUpdate}
         onDragEnd={handleDragEnd}

@@ -1,3 +1,4 @@
+import useDragScroll from '@/common/hooks/useDragScroll'
 import { HStack } from '@chakra-ui/react'
 import { TaskFragment, Task_Status_Enum } from '@gql'
 import { DragDropContext, DropResult } from '@hello-pangea/dnd'
@@ -20,10 +21,13 @@ export default function TasksKanban({
   showMember,
 }: Props) {
   const updateTaskStatus = useUpdateTaskStatus()
+  const { handleBeforeCapture, handleDragStart, handleDragUpdate, stopScroll } =
+    useDragScroll()
 
   // Move a task
   const handleDragEnd = useCallback(
     (result: DropResult) => {
+      stopScroll()
       const taskId = result.draggableId
       const status = result.destination?.droppableId as
         Task_Status_Enum | undefined
@@ -52,13 +56,16 @@ export default function TasksKanban({
 
       onOrderChange?.(tasksIds, { ...task, status })
     },
-    [tasks, onOrderChange, updateTaskStatus]
+    [tasks, onOrderChange, updateTaskStatus, stopScroll]
   )
 
   return (
     <DragDropContext
       key={!onOrderChange ? 0 : 1}
       enableDefaultSensors={!!onOrderChange}
+      onBeforeCapture={handleBeforeCapture}
+      onDragStart={handleDragStart}
+      onDragUpdate={handleDragUpdate}
       onDragEnd={handleDragEnd}
     >
       <HStack align="start" pb={5} justifyContent="center" minW="min-content">
