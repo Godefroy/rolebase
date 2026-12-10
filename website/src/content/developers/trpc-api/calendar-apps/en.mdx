@@ -4,7 +4,7 @@ description: 'tRPC procedures of the apps router: connect Google Calendar or Off
 order: 6
 ---
 
-Procedures of the `apps` router, which drive the calendar connections of a user. A connection is stored as a [`user_app`](/en/developers/graphql-api/user_app) row, and every procedure here acts on the app id, so it is refused when the app belongs to another user. Google Calendar and Office 365 are the two supported types.
+Procedures of the `apps` router, which drive the calendar connections of a user. A connection is stored as a [`user_app`](/en/developers/graphql-api/user_app) row, and every procedure here acts on the app id, so it is refused when the app belongs to another user. Google Calendar and Office 365 are the two supported types. The endpoint, API key and error format are shared by every router and described on the [Rolebase tRPC API](/en/developers/trpc-api) page.
 
 ## Query `apps.listCalendars`
 

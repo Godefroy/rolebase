@@ -4,7 +4,7 @@ description: 'Procédures tRPC du routeur member : inviter un membre, accepter u
 order: 2
 ---
 
-Procédures du routeur `member`. Créer une ligne membre et modifier son nom, sa photo ou ses données de travail passe par GraphQL sur l’entité [`member`](/fr/developers/graphql-api/member) ; ces procédures gèrent le parcours d’invitation, le rôle d’accès et le nombre de sièges de l’abonnement, qui demandent tous une logique côté serveur.
+Procédures du routeur `member`. Créer une ligne membre et modifier son nom, sa photo ou ses données de travail passe par GraphQL sur l’entité [`member`](/fr/developers/graphql-api/member) ; ces procédures gèrent le parcours d’invitation, le rôle d’accès et le nombre de sièges de l’abonnement, qui demandent tous une logique côté serveur. L’[introduction à l’API tRPC](/fr/developers/trpc-api) explique comment les appeler avec une clé d’API.
 
 Un rôle d’accès vaut `Readonly`, `Member`, `Admin` ou `Owner` ; voir [Permissions](/fr/developers/permissions) pour ce que chacun accorde.
 

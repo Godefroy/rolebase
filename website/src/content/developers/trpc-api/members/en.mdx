@@ -4,7 +4,7 @@ description: 'tRPC procedures of the member router: invite a member, accept an i
 order: 2
 ---
 
-Procedures of the `member` router. Creating a member row and editing its name, picture or work data is plain GraphQL on the [`member`](/en/developers/graphql-api/member) entity; these procedures handle the invitation flow, the access role and the seat count of the subscription, which all need server-side logic.
+Procedures of the `member` router. Creating a member row and editing its name, picture or work data is plain GraphQL on the [`member`](/en/developers/graphql-api/member) entity; these procedures handle the invitation flow, the access role and the seat count of the subscription, which all need server-side logic. How to call them with an API key is explained in the [introduction to the tRPC API](/en/developers/trpc-api).
 
 An access role is `Readonly`, `Member`, `Admin` or `Owner`, and see [Permissions](/en/developers/permissions) for what each one grants.
 

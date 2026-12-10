@@ -4,7 +4,7 @@ description: 'Procédures tRPC du routeur apps : connecter Google Calendar ou Of
 order: 6
 ---
 
-Procédures du routeur `apps`, qui pilotent les connexions de calendrier d’un utilisateur. Une connexion est stockée dans une ligne [`user_app`](/fr/developers/graphql-api/user_app), et chaque procédure agit sur l’identifiant de l’application : elle est refusée si l’application appartient à un autre utilisateur. Google Calendar et Office 365 sont les deux types pris en charge.
+Procédures du routeur `apps`, qui pilotent les connexions de calendrier d’un utilisateur. Une connexion est stockée dans une ligne [`user_app`](/fr/developers/graphql-api/user_app), et chaque procédure agit sur l’identifiant de l’application : elle est refusée si l’application appartient à un autre utilisateur. Google Calendar et Office 365 sont les deux types pris en charge. Le point d’accès, la clé d’API et le format des erreurs sont communs à tous les routeurs et décrits sur la page [API tRPC de Rolebase](/fr/developers/trpc-api).
 
 ## Requête `apps.listCalendars`
 
