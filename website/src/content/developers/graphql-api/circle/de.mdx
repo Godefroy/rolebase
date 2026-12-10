@@ -131,7 +131,7 @@ mutation MoveCircle {
 
 ## Berechtigungen
 
-Der Zugriff auf Kreise folgt dem [`governanceMode`](/de/docs/governance-modes) der Organisation. Im Modus `Free` kann jedes Mitglied das Organigramm ändern. Im Modus `Agile` ändern die Leader eines Kreises ihn direkt. Im Modus `Strict` laufen strukturelle Änderungen über Vorschläge, während die Inhaber der Organisation immer bearbeiten können. Leader brauchen die Organisationsrolle `Member`, `Admin` oder `Owner`, um zu bearbeiten. Mitglieder der Organisation können ihre Kreise ansehen.
+Der Zugriff auf Kreise folgt dem [`governanceMode`](/de/docs/governance-modes) der Organisation. Im Modus `Free` kann jedes Mitglied das Organigramm ändern. Im Modus `Agile` ändern die Leader eines Kreises ihn direkt. Im Modus `Strict` laufen strukturelle Änderungen über Vorschläge, während die Inhaber der Organisation immer bearbeiten können. Leader brauchen die Organisationsrolle `Member`, `Admin` oder `Owner`, um zu bearbeiten. Mitglieder der Organisation können ihre Kreise ansehen. Wie Organisationsrolle, Leitung und Governance-Modus zusammenwirken, erklärt die Seite [Berechtigungen in Rolebase](/de/developers/permissions).
 
 <Callout type="info" title="Hinweise">
   Kreise bilden über die Beziehung `parentId` einen hierarchischen Baum. Jeder

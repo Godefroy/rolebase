@@ -129,7 +129,7 @@ mutation MoveCircle {
 
 ## Permissions
 
-Circle access follows the organization's [`governanceMode`](/en/docs/governance-modes). In `Free` mode any member can modify the org chart. In `Agile` mode a circle's leaders modify it directly. In `Strict` mode structural changes go through proposals, while organization owners can always edit. Leaders need the `Member`, `Admin` or `Owner` org role to edit. Members of the organization can view its circles.
+Circle access follows the organization's [`governanceMode`](/en/docs/governance-modes). In `Free` mode any member can modify the org chart. In `Agile` mode a circle's leaders modify it directly. In `Strict` mode structural changes go through proposals, while organization owners can always edit. Leaders need the `Member`, `Admin` or `Owner` org role to edit. Members of the organization can view its circles. The [permissions model](/en/developers/permissions) explains how org role, leadership and governance mode combine.
 
 <Callout type="info" title="Notes">
   Circles form a hierarchical tree through the `parentId` relationship. Each
