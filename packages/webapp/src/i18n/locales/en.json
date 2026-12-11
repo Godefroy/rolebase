@@ -392,6 +392,10 @@
     "title": "Home note",
     "placeholder": "Add a note for your organization members…"
   },
+  "DashboardAccessRequests": {
+    "title_one": "{{count}} person asks to join {{org}}",
+    "title_other": "{{count}} people ask to join {{org}}"
+  },
   "DashboardMyRoles": {
     "title": "My Roles"
   },

@@ -53,6 +53,13 @@
       "activity": "<b>{{member}}</b> ({{email}}) demande à rejoindre <b>{{org}}</b> sur Rolebase.",
       "cta": "Voir la demande"
     },
+    "OrgAccessRequestReminder": {
+      "subject": "{{member}} attend toujours de rejoindre {{org}}",
+      "title": "Demande pour rejoindre {{org}}",
+      "preview": "{{member}} ({{email}}) a demandé à rejoindre {{org}} sur Rolebase il y a deux jours et attend votre réponse.",
+      "activity": "<b>{{member}}</b> ({{email}}) a demandé à rejoindre <b>{{org}}</b> sur Rolebase il y a deux jours et attend votre réponse.",
+      "cta": "Voir la demande"
+    },
     "OrgAccessAccepted": {
       "subject": "Vous avez rejoint {{org}}",
       "title": "Bienvenue dans {{org}}",

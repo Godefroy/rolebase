@@ -1,6 +1,7 @@
 import i18n from '@rolebase/emails/i18n'
 import { EmailAddress } from '@rolebase/emails/helpers/sendEmail'
 import sendNotificationEmail from '@rolebase/emails/helpers/sendNotificationEmail'
+import sendMemberActivityEmail from '@rolebase/emails/helpers/sendMemberActivityEmail'
 import emailSettings from '@rolebase/emails/settings'
 import { getOrgPath } from '@rolebase/shared/helpers/getOrgPath'
 import { UserMetadata } from '@rolebase/shared/model/user'
@@ -19,6 +20,9 @@ const hour = 60 * 60 * 1000
 // - noSetup: organization created 1 to 48 hours ago, setup left unfinished
 // - noInvite: organization set up 24 to 72 hours ago, nobody invited yet.
 //   An offer of help from the founder, who gets the replies
+// - access request: a request to join colleagues' org still pending after 48
+//   hours, sent again to the org's admins. The 1-hour window of this hourly
+//   cron sends it once
 // The windows only catch recent signups, so older users never receive them.
 export default webhookProcedure.mutation(async () => {
   const now = Date.now()
@@ -97,6 +101,33 @@ export default webhookProcedure.mutation(async () => {
       },
     })
     await markSent(user.id, metadata, 'noInvite')
+  }
+
+  const { org_access_request: requests } = await adminRequest(
+    GET_PENDING_ACCESS_REQUESTS,
+    { from: at(49), to: at(48) }
+  )
+  for (const request of requests) {
+    const { user, org } = request
+    for (const admin of org.members) {
+      if (!admin.user?.email) continue
+      try {
+        await sendMemberActivityEmail({
+          recipients: [{ Email: admin.user.email, Name: admin.name }],
+          type: 'OrgAccessRequestReminder',
+          lang: admin.user.locale,
+          replace: {
+            member: user.displayName,
+            email: user.email ?? '',
+            org: org.name,
+          },
+          picture: user.avatarUrl || '',
+          ctaUrl: `${settings.url}/orgs/${org.id}/members`,
+        })
+      } catch (error) {
+        console.error('Error sending access request reminder', error)
+      }
+    }
   }
 })
 
@@ -251,6 +282,44 @@ const GET_ORGS_WITHOUT_INVITE = gql(`
           displayName
           locale
           metadata
+        }
+      }
+    }
+  }
+`)
+
+const GET_PENDING_ACCESS_REQUESTS = gql(`
+  query getPendingAccessRequestsToRemind(
+    $from: timestamptz!
+    $to: timestamptz!
+  ) {
+    org_access_request(
+      where: {
+        createdAt: { _gte: $from, _lt: $to }
+        status: { _eq: "Pending" }
+        org: { archivedAt: { _is_null: true } }
+      }
+    ) {
+      user {
+        displayName
+        email
+        avatarUrl
+      }
+      org {
+        id
+        name
+        members(
+          where: {
+            archivedAt: { _is_null: true }
+            role: { _in: [Owner, Admin] }
+            userId: { _is_null: false }
+          }
+        ) {
+          name
+          user {
+            email
+            locale
+          }
         }
       }
     }

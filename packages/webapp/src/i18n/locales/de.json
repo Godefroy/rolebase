@@ -392,6 +392,10 @@
     "title": "Startnotiz",
     "placeholder": "Füge eine Notiz für die Mitglieder deiner Organisation hinzu…"
   },
+  "DashboardAccessRequests": {
+    "title_one": "{{count}} Person möchte {{org}} beitreten",
+    "title_other": "{{count}} Personen möchten {{org}} beitreten"
+  },
   "DashboardMyRoles": {
     "title": "Meine Rollen"
   },

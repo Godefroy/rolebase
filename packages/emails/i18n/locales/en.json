@@ -53,6 +53,13 @@
       "activity": "<b>{{member}}</b> ({{email}}) asks to join <b>{{org}}</b> on Rolebase.",
       "cta": "Review the request"
     },
+    "OrgAccessRequestReminder": {
+      "subject": "{{member}} is still waiting to join {{org}}",
+      "title": "Request to join {{org}}",
+      "preview": "{{member}} ({{email}}) asked to join {{org}} on Rolebase two days ago and is waiting for your answer.",
+      "activity": "<b>{{member}}</b> ({{email}}) asked to join <b>{{org}}</b> on Rolebase two days ago and is waiting for your answer.",
+      "cta": "Review the request"
+    },
     "OrgAccessAccepted": {
       "subject": "You joined {{org}}",
       "title": "Welcome to {{org}}",

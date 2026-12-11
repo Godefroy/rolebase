@@ -9,6 +9,7 @@ import {
 } from '@chakra-ui/react'
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { track } from 'src/analytics'
 import { trpc } from 'src/trpc'
 import { OrgAccessRequest } from '../hooks/useOrgAccessRequests'
 
@@ -28,6 +29,13 @@ export default function OrgAccessRequestItem({ request, onDecided }: Props) {
       await trpc.member.decideOrgAccessRequest.mutate({
         requestId: request.id,
         accept,
+      })
+      // Days the request waited, to see how fast admins answer
+      track('org_access_decided', {
+        accept,
+        waitDays: Math.floor(
+          (Date.now() - new Date(request.createdAt).getTime()) / 86400000
+        ),
       })
       toast({
         title: t(

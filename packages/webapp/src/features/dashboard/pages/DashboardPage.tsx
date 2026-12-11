@@ -1,4 +1,5 @@
 import { Title } from '@/common/atoms/Title'
+import DashboardAccessRequests from '@/dashboard/components/DashboardAccessRequests'
 import DashboardMyRoles from '@/dashboard/components/DashboardMyRoles'
 import DashboardNews from '@/dashboard/components/DashboardNews'
 import { useOrgContext } from '@/org/contexts/OrgContext'
@@ -32,11 +33,16 @@ const DashboardPage = () => {
           w={{ base: '100%', xl: '1200px' }}
           flexDirection={{ base: 'column-reverse', xl: 'row' }}
         >
-          <DashboardNews
+          <VStack
+            spacing={margin}
+            align="stretch"
             w={{ xl: '65%' }}
             mr={{ base: 0, xl: margin }}
             mt={{ base: margin, xl: 0 }}
-          />
+          >
+            <DashboardAccessRequests />
+            <DashboardNews />
+          </VStack>
 
           <VStack spacing={margin} align="stretch" w={{ xl: '45%' }}>
             <DashboardOrgChart />
