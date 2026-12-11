@@ -112,7 +112,7 @@ mutation UpdateRole {
 
 - **View** — All organization members can view roles
 - **Create** — Owners can create any role. Admins and Members can create non-base roles
-- **Update** — Owners can update any role. For non-base roles, access depends on the organization's [`governanceMode`](/en/docs/governance-modes): in `Free` mode Admins and Members can update them; in `Agile` mode the circle's leaders can; in `Strict` mode structural changes go through proposals
+- **Update** — Owners can update any role. For non-base roles, access depends on the organization's [`governanceMode`](/en/docs/governance-modes): in `Free` mode Admins and Members can update them; in `Agile` mode the circle's leaders can; in `Strict` mode structural changes go through [proposals, resolved by the tRPC `proposal` router](/en/developers/trpc-api/roles)
 - **Delete** — Only available through the Hasura admin API
 
 <Callout type="info" title="Notes">

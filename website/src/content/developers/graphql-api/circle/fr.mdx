@@ -125,7 +125,8 @@ mutation MoveCircle {
   cercle est une opération imbriquée gérée par l'application : elle archive
   ensemble le rôle, les membres, les rôles invités, les réunions, les réunions
   récurrentes, les discussions, les tâches et les décisions de tout le
-  sous-arbre, et reste réversible depuis l'historique.
+  sous-arbre, et reste réversible depuis l'historique. Par l'API, elle passe par
+  la mutation tRPC [`circle.archiveCircle`](/fr/developers/trpc-api/roles).
 </Callout>
 
 ## Permissions
