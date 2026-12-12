@@ -55,7 +55,7 @@ It prints weekly cohorts, one line per self-serve signup of the window, invitees
 
 - Change no code and contact nobody without the user's go.
 - Ask decisions and propose options with `AskUserQuestion`.
-- Offer to draft emails to the prospects. Drafts go in the mailbox through an agent in `../perso`.
+- Offer to draft emails to the prospects. Drafts go in the mailbox through an agent in `../godefroy-brain`.
   - Keep them unintrusive: never cite what the person did or skipped in the app (steps, tour, meetings, visits), only offer help.
   - To English speakers, never offer a call: offer help by replying to the email.
   - A call offer always links https://cal.com/lonestone-godefroy/rolebase-demo.
