@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "license": "AGPL-3.0-only",
   "scripts": {
-    "dev": "email dev --dir ./components/templates --port 8090",
+    "dev": "email dev --dir ./components/templates --port 8889",
     "build": "tsx ./build.ts",
     "tsc": "tsgo"
   },

@@ -48,7 +48,7 @@
     "vite-plugin-svgr": "^5.2.0"
   },
   "overrides": {
-    "@types/react": "18.2.21",
+    "@types/react": "18.3.31",
     "@types/react-dom": "18.2.7",
     "katex": "^0.18.2",
     "glob": "^14.0.4",
