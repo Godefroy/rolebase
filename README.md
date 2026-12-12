@@ -121,11 +121,11 @@ You need Node.js, Docker and the [Nhost CLI](https://docs.nhost.io/platform/cli/
 ```bash
 git clone https://github.com/Godefroy/rolebase.git
 cd rolebase
-npm install
+pnpm install
 cp .secrets.template .secrets   # Then fill in the values
 nhost login
 nhost up                         # PostgreSQL, Hasura, Auth and Storage
-npm run dev                      # Webapp and backend, on http://localhost:5175
+pnpm run dev                      # Webapp and backend, on http://localhost:5175
 ```
 
 [`CONTRIBUTING.md`](./CONTRIBUTING.md) covers configuration, external services, emails and the project structure.

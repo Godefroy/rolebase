@@ -17,12 +17,13 @@ import enrichMd from './src/integrations/enrich-md'
 import cloudflareRedirects from './src/integrations/cloudflare-redirects'
 import config from './website.config'
 
-// The website is built in isolation (its own node_modules), so the reused
-// org-chart code is pulled straight from the workspace TypeScript source via
-// Vite aliases / tsconfig paths rather than through npm workspace links. The
-// webapp components' runtime deps (Chakra, Apollo, Tiptap…) resolve from the
-// repo-root node_modules, which is an ancestor of packages/webapp.
+// The website is its own pnpm workspace, so the reused org-chart code is
+// pulled straight from the workspace TypeScript source via Vite aliases /
+// tsconfig paths rather than through workspace links. Each reused source file
+// resolves its runtime deps (Tiptap, d3…) from its own package's node_modules,
+// installed by the root workspace.
 const sharedDir = fileURLToPath(new URL('../packages/shared', import.meta.url))
+const editorDir = fileURLToPath(new URL('../packages/editor', import.meta.url))
 const graphEntry = fileURLToPath(
   new URL('../packages/graph/src/index.ts', import.meta.url)
 )
@@ -102,8 +103,8 @@ export default defineConfig({
     ],
     resolve: {
       // Single instances across the island and the bundled workspace/webapp
-      // source (these live in the repo-root node_modules, the island's React in
-      // website/node_modules) — duplicates would break hooks/contexts/styling.
+      // source, taken from website/node_modules (declared in package.json at the
+      // webapp's versions): duplicates would break hooks/contexts/styling.
       dedupe: [
         'react',
         'react-dom',
@@ -125,6 +126,7 @@ export default defineConfig({
         { find: '@rolebase/graph', replacement: graphEntry },
         { find: /^@rolebase\/shared\//, replacement: `${sharedDir}/` },
         { find: '@rolebase/shared', replacement: sharedDir },
+        { find: /^@rolebase\/editor(?=\/|$)/, replacement: editorDir },
         { find: /^@\//, replacement: `${webappSrc}/features/` },
         { find: /^@images\//, replacement: `${webappSrc}/images/` },
         { find: /^@store\//, replacement: `${webappSrc}/store/` },

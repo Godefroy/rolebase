@@ -1,0 +1,14 @@
+# The website is its own pnpm workspace, apart from the repository's (see CLAUDE.md).
+overrides:
+  '@types/react': 18.3.31
+  '@types/react-dom': 18.2.7
+  katex: ^0.18.2
+  glob: ^14.0.4
+  minimatch: ^11.0.10
+
+patchedDependencies:
+  hast-util-to-estree@3.1.3: patches/hast-util-to-estree@3.1.3.patch
+  iconsax-astro@0.0.2: patches/iconsax-astro@0.0.2.patch
+
+allowBuilds:
+  esbuild: false

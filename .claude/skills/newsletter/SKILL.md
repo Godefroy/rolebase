@@ -36,7 +36,7 @@ Campaigns live in `packages/newsletter/campaigns/{slug}/`, one `fr.md` and one `
 Always test before sending, in each language that changed:
 
 ```bash
-npm run -s newsletter -w @rolebase/newsletter -- test {slug} --lang fr
+pnpm -s --filter @rolebase/newsletter newsletter test {slug} --lang fr
 ```
 
 It sends the email to `NEWSLETTER_TEST_USER_ID` (for a product newsletter, after creating or updating the Brevo campaign draft). Ask the user to check the email in their inbox.
@@ -45,7 +45,7 @@ It sends the email to `NEWSLETTER_TEST_USER_ID` (for a product newsletter, after
 
 Sending reaches every non-disabled user (about 2,000) and cannot be undone. Only send after the user approved the test and explicitly asked to send this campaign.
 
-1. `npm run -s newsletter -w @rolebase/newsletter -- send {slug} --dry-run` and report the user counts and Brevo credits.
+1. `pnpm -s --filter @rolebase/newsletter newsletter send {slug} --dry-run` and report the user counts and Brevo credits.
 2. After explicit confirmation: same command with `--yes` instead of `--dry-run`. It syncs the users to the Brevo lists (adds and updates them, removes disabled ones, keeps unsubscribed contacts unsubscribed), refuses if the Brevo credits do not cover the send plus a reserve for the app's emails, then sends. An interrupted legal send resumes where it stopped (`sent.txt`, gitignored).
 3. Commit the `sentAt` written in the md files (with user approval).
 
@@ -53,7 +53,7 @@ Brevo handles unsubscribes. An unsubscribe blocks the address for every campaign
 
 ## Templates
 
-`src/templates.ts` is also pushed to Brevo as templates (layouts for campaigns made in Brevo's editor): `npm run -s newsletter -w @rolebase/newsletter -- templates`. A new template prints its id, to set in `src/config.ts`.
+`src/templates.ts` is also pushed to Brevo as templates (layouts for campaigns made in Brevo's editor): `pnpm -s --filter @rolebase/newsletter newsletter templates`. A new template prints its id, to set in `src/config.ts`.
 
 ## Env
 

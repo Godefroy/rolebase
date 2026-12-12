@@ -1,7 +1,7 @@
-diff --git a/node_modules/y-websocket/package.json b/node_modules/y-websocket/package.json
+diff --git a/package.json b/package.json
 index 6c6c9d4..68b6bc6 100644
---- a/node_modules/y-websocket/package.json
-+++ b/node_modules/y-websocket/package.json
+--- a/package.json
++++ b/package.json
 @@ -7,7 +7,7 @@
    "types": "./dist/src/y-websocket.d.ts",
    "sideEffects": false,

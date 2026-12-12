@@ -9,7 +9,7 @@ order: 1
 Bevor du beginnst, stelle sicher, dass Folgendes installiert ist:
 
 - **Node.js** (v18 oder neuer)
-- **npm** (wird mit Node.js geliefert)
+- **pnpm** (`corepack enable` installiert die Version, die das Repository nutzt)
 - **Docker** und **Docker Compose** (erforderlich für die lokale Entwicklung mit Nhost)
 - **Nhost CLI** (global installiert)
 
@@ -28,10 +28,10 @@ cd rolebase
 
 ## Abhängigkeiten installieren
 
-Rolebase nutzt npm-Workspaces. Installiere alle Abhängigkeiten vom Stammverzeichnis aus:
+Rolebase nutzt pnpm-Workspaces. Installiere alle Abhängigkeiten vom Stammverzeichnis aus:
 
 ```bash
-npm install
+pnpm install
 ```
 
 Damit werden die Abhängigkeiten aller Pakete installiert: `webapp`, `backend`, `shared` und weitere.
@@ -74,14 +74,14 @@ Erstelle eine Datei `.secrets` im Stammverzeichnis der Nhost-Konfiguration, fall
 Starte die Webapp im Entwicklungsmodus:
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 Öffne dann deinen Browser unter `http://localhost:5175`.
 
 ## Kollaboratives Bearbeiten
 
-Die Echtzeit-Bearbeitung von Notizen und Beschreibungen (Yjs) wird vom Backend (`packages/backend`) bereitgestellt, auf dem WebSocket-Pfad `/collab/<room>` seines eigenen Ports (8888 in der lokalen Entwicklung). `npm run dev` startet sie zusammen mit dem restlichen Backend, und die Webapp verbindet sich über ihre Backend-URL damit. Das Backend lädt jedes Dokument aus der Datenbank und speichert die Änderungen selbst, also betreibe nur eine einzige Backend-Instanz.
+Die Echtzeit-Bearbeitung von Notizen und Beschreibungen (Yjs) wird vom Backend (`packages/backend`) bereitgestellt, auf dem WebSocket-Pfad `/collab/<room>` seines eigenen Ports (8888 in der lokalen Entwicklung). `pnpm run dev` startet sie zusammen mit dem restlichen Backend, und die Webapp verbindet sich über ihre Backend-URL damit. Das Backend lädt jedes Dokument aus der Datenbank und speichert die Änderungen selbst, also betreibe nur eine einzige Backend-Instanz.
 
 Zum Hosten deployst du das Backend wie gewohnt: Die Kollaboration nutzt dieselben Nhost-Secrets. Stelle sicher, dass dein Reverse Proxy oder Ingress WebSocket-Upgrades auf `/collab/` weiterleitet.
 
@@ -89,7 +89,7 @@ Jede Verbindung muss das Access Token der Person mitführen. Das Backend prüft 
 
 ## Projektstruktur
 
-Das Repository ist ein Monorepo mit npm-Workspaces. Die vollständige Aufschlüsselung der Pakete findest du in der [Architekturübersicht](/de/developers).
+Das Repository ist ein Monorepo mit pnpm-Workspaces. Die vollständige Aufschlüsselung der Pakete findest du in der [Architekturübersicht](/de/developers).
 
 ## Nächste Schritte
 

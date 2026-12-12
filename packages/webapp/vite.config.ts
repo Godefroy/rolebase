@@ -79,10 +79,11 @@ export default defineConfig({
       {
         // Prevent yjs from being imported twice (from its CommonJS and ECMAScript version), by forcing an alias on it
         // More info: https://github.com/yjs/yjs/issues/438
+        // yjs comes with @rolebase/editor.
         find: 'yjs',
         replacement: path.resolve(
           __dirname,
-          '../../node_modules/yjs/dist/yjs.mjs'
+          '../editor/node_modules/yjs/dist/yjs.mjs'
         ),
       },
     ],

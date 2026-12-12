@@ -1,5 +1,5 @@
 // Smoke test of the org chart PNG export pipeline (no auth, fake data):
-//   npx tsx scripts/testExportOrgChart.ts
+//   pnpm exec tsx scripts/testExportOrgChart.ts
 import { renderStaticGraphPage } from '@rolebase/graph/server'
 import { CirclesGraphViews } from '@rolebase/shared/model/graph'
 import { Governance_Mode_Enum } from '@rolebase/shared/gql'

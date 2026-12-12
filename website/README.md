@@ -5,8 +5,8 @@ Astro + MDX website. Content editing is handled by [astrocms](https://github.com
 ## Getting started
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 Starts the Astro dev server on port 4324.
@@ -15,10 +15,10 @@ Starts the Astro dev server on port 4324.
 
 | Command             | Description                                                  |
 | ------------------- | ------------------------------------------------------------ |
-| `npm run dev`       | Start Astro dev server on http://localhost:6101              |
-| `npm run build`     | Build the Astro site                                         |
-| `npm run preview`   | Preview the built Astro site                                 |
-| `npm run astrocms`  | Start AstroCMS on http://localhost:4001/astrocms             |
+| `pnpm run dev`       | Start Astro dev server on http://localhost:6101              |
+| `pnpm run build`     | Build the Astro site                                         |
+| `pnpm run preview`   | Preview the built Astro site                                 |
+| `pnpm run astrocms`  | Start AstroCMS on http://localhost:4001/astrocms             |
 
 ## CMS
 

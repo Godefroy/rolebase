@@ -7,10 +7,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-npm ci
-npx turbo build --filter=@rolebase/webapp...
+pnpm install --frozen-lockfile
+pnpm --filter @rolebase/webapp build
 
-(cd website && npm ci && npm run build)
+(cd website && pnpm install --frozen-lockfile && pnpm run build)
 
 rm -rf dist
 mkdir -p dist

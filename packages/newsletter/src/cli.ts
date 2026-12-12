@@ -16,7 +16,7 @@ import { prepareProduct, testProduct } from './product'
 import { getTemplateName, renderTemplate } from './templates'
 import { getRecipientLang, getRecipients, getTestRecipient } from './users'
 
-const usage = `Usage: npm run newsletter -w @rolebase/newsletter -- <command>
+const usage = `Usage: pnpm --filter @rolebase/newsletter newsletter <command>
 
   test <slug> [--lang fr|en]   Send a test to the test user (NEWSLETTER_TEST_USER_ID)
   send <slug> [--dry-run]      Sync the users to Brevo and send the campaign

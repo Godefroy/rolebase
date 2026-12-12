@@ -7,18 +7,23 @@ ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
 WORKDIR /app
 
-COPY ../../package-lock.json ./
-COPY ../../package.json ./
+# pnpm at the version of package.json's packageManager
+RUN corepack enable
+
+COPY ../../package.json ../../pnpm-lock.yaml ../../pnpm-workspace.yaml ./
+COPY ../../patches ./patches
 COPY ../../packages/backend/package.json ./packages/backend/
 COPY ../../packages/shared/package.json ./packages/shared/
 COPY ../../packages/emails/package.json ./packages/emails/
 COPY ../../packages/editor/package.json ./packages/editor/
 COPY ../../packages/graph/package.json ./packages/graph/
 
+# Only the backend and the workspace packages it uses.
 # Next.js comes with @react-email/ui (email preview, dev only) and makes the layer too big for the Nhost registry
-RUN --mount=type=cache,target=/root/.npm \
-  npm ci \
-  && rm -rf node_modules/next node_modules/@next node_modules/@react-email/ui
+# pnpm's store and metadata cache stay out of the layer, and so does pnpm itself.
+RUN --mount=type=cache,id=pnpm,target=/root/.cache/pnpm \
+  COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm install --frozen-lockfile --store-dir /root/.cache/pnpm/store --filter @rolebase/backend... \
+  && rm -rf /root/.cache/node node_modules/.pnpm/next@* node_modules/.pnpm/@next+* node_modules/.pnpm/@react-email+ui@*
 
 COPY ../.. .
 
@@ -34,6 +39,6 @@ ENV NODE_OPTIONS=--max-old-space-size=384
 EXPOSE 8888
 
 WORKDIR /app/packages/backend
-# Run node directly (npm would add a process), under tini to reap Chromium's
+# Run node directly (pnpm would add a process), under tini to reap Chromium's
 # orphan processes and forward signals
 CMD ["/sbin/tini", "--", "node", "--enable-source-maps", "dist/server.js"]

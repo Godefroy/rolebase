@@ -22,14 +22,16 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+      # pnpm at the version of package.json's packageManager
+      - uses: pnpm/action-setup@v4
       - name: Use Node.js ${{ env.NODE_VERSION }}
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
+          cache: pnpm
       - run: |
-          npm ci
-          npm run test
+          pnpm install --frozen-lockfile
+          pnpm run test
 
   # Deploy backend
   deploy:

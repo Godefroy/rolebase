@@ -21,8 +21,8 @@ on:
       - wrangler.jsonc
       - scripts/build-site.sh
       - package.json
-      - package-lock.json
-      - turbo.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
       - .github/workflows/deploy-site.yml
   workflow_dispatch:
 
@@ -41,13 +41,16 @@ jobs:
           # The sitemap reads each page's last commit date.
           fetch-depth: 0
 
+      # pnpm at the version of package.json's packageManager
+      - uses: pnpm/action-setup@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
+          cache: pnpm
           cache-dependency-path: |
-            package-lock.json
-            website/package-lock.json
+            pnpm-lock.yaml
+            website/pnpm-lock.yaml
 
       # Images optimized by sharp, reused from the previous build. A cache entry
       # can't be overwritten, so each run saves a new one and restores the latest.
@@ -64,7 +67,7 @@ jobs:
           SENTRY_ORG: ${{ vars.SENTRY_ORG }}
           SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
 
-      - run: npx wrangler deploy
+      - run: pnpm exec wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

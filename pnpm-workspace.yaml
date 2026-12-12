@@ -1,0 +1,21 @@
+packages:
+  - packages/*
+
+overrides:
+  '@joshwooding/vite-plugin-react-docgen-typescript': ^0.9.1
+  '@typescript-eslint/typescript-estree>minimatch': ^11.0.6
+  gaxios>uuid: ^11.1.1
+  googleapis-common>uuid: ^11.1.1
+  graphql-config>minimatch: ^11.0.6
+  nodemon>minimatch: ^11.0.6
+  qs: ^6.17.1
+
+patchedDependencies:
+  '@fullcalendar/rrule@6.1.8': patches/@fullcalendar__rrule@6.1.8.patch
+  y-websocket@1.5.0: patches/y-websocket@1.5.0.patch
+
+allowBuilds:
+  workerd: true
+  '@parcel/watcher': false
+  esbuild: false
+  leveldown: false

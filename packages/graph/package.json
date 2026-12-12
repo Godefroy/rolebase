@@ -8,6 +8,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@rolebase/shared": "workspace:*",
     "d3": "^7.9.0",
     "d3-hierarchy": "^3.1.2",
     "eventemitter3": "^5.0.4",
@@ -29,7 +30,9 @@
     "@types/react": "^18.3.31",
     "@types/react-dom": "^18.2.7",
     "@typescript/native-preview": "^7.0.0-dev.20260707.2",
+    "@vitejs/plugin-react": "^6.3.0",
     "typescript": "^5.2.2",
+    "vite": "^8.4.0",
     "vitest": "^5.1.2"
   }
 }

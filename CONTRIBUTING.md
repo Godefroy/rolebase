@@ -9,8 +9,8 @@ The [developer documentation](https://rolebase.io/en/developers) covers the API,
 Before committing, please:
 
 - Check diff to avoid superfluous changes: `git diff`
-- Check typing: `npm run tsc`
-- Check linting: `npm run lint`
+- Check typing: `pnpm run tsc`
+- Check linting: `pnpm run lint`
 - Check Migrations:
   - Keep migrations simple and safe, always test them
   - Squash migrations: https://hasura.io/docs/latest/hasura-cli/commands/hasura_migrate_squash/
@@ -41,12 +41,12 @@ Rolebase is licensed under the [AGPL-3.0](./LICENSE). By submitting a pull reque
 
 ## Install
 
-### NPM dependencies
+### Dependencies
 
-Install npm dependencies in all packages:
+Install the dependencies of all packages with [pnpm](https://pnpm.io/installation) (`corepack enable` installs the version the repository uses):
 
 ```
-npm i
+pnpm install
 ```
 
 ### Nhost
@@ -75,7 +75,7 @@ Set up for Windows users :
 
 2.  Upgrade for WSL 2.
 
-3.  On Ubuntu install git, nvm, npm and node (https://learn.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-wsl).
+3.  On Ubuntu install git, nvm, node and pnpm (https://learn.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-wsl).
 
 4.  Clone project on Ubuntu environment and open project from Ubuntu terminal to VSCode.
 
@@ -92,7 +92,7 @@ nhost up
 2.  Run webapp + backend with watch:
 
 ```
-npm run dev
+pnpm run dev
 ```
 
 3.  Open in browser: http://localhost:5175
@@ -103,7 +103,7 @@ You can preview and test some components in Storybook.
 
 ```
 cd packages/webapp
-npm run storybook
+pnpm run storybook
 ```
 
 ## External services
@@ -213,7 +213,7 @@ Set resulting URL in `.secrets` (only locally):
 BACKEND_URL = 'https://XXXXX.devtunnels.ms'
 ```
 
-Finally, restart local server (`npm run dev`).
+Finally, restart local server (`pnpm run dev`).
 
 ## Email templates
 
@@ -225,7 +225,7 @@ To preview emails:
 
 ```
 cd packages/emails
-npm run dev
+pnpm run dev
 ```
 
 Then open `http://localhost:8090/`
@@ -244,7 +244,7 @@ To build `body.html` and `subject.txt` files, run:
 
 ```
 cd packages/emails
-npm run build
+pnpm run build
 ```
 
 ### Fonts
@@ -261,7 +261,7 @@ To test in dev mode, you can update icons with:
 
 ```
 cd packages/webapp
-npm run build-emails-icons
+pnpm run build-emails-icons
 ```
 
 ## Production env

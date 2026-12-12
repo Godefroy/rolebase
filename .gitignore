@@ -7,7 +7,6 @@ node_modules
 .env.default
 .nhost
 .secrets
-.turbo
 
 # Builds
 dist

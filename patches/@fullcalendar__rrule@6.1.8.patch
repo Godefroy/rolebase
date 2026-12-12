@@ -1,7 +1,7 @@
-diff --git a/node_modules/@fullcalendar/rrule/index.js b/node_modules/@fullcalendar/rrule/index.js
+diff --git a/index.js b/index.js
 index d301b06..662b04b 100644
---- a/node_modules/@fullcalendar/rrule/index.js
-+++ b/node_modules/@fullcalendar/rrule/index.js
+--- a/index.js
++++ b/index.js
 @@ -99,7 +99,7 @@ function analyzeRRuleString(str) {
          isTimeSpecified = isTimeSpecified || !result.isTimeUnspecified;
          isTimeZoneSpecified = isTimeZoneSpecified || result.timeZoneOffset !== null;

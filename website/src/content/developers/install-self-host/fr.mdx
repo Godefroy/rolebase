@@ -9,7 +9,7 @@ order: 1
 Avant de commencer, assurez-vous d'avoir installé les éléments suivants :
 
 - **Node.js** (v18 ou ultérieur)
-- **npm** (inclus avec Node.js)
+- **pnpm** (`corepack enable` installe la version utilisée par le dépôt)
 - **Docker** et **Docker Compose** (nécessaires pour le développement local avec Nhost)
 - **Nhost CLI** (installé globalement)
 
@@ -28,10 +28,10 @@ cd rolebase
 
 ## Installer les dépendances
 
-Rolebase utilise les workspaces npm. Installez toutes les dépendances depuis la racine :
+Rolebase utilise les workspaces pnpm. Installez toutes les dépendances depuis la racine :
 
 ```bash
-npm install
+pnpm install
 ```
 
 Cela installe les dépendances de tous les packages : `webapp`, `backend`, `shared`, et plus encore.
@@ -74,14 +74,14 @@ Créez un fichier `.secrets` à la racine de la configuration Nhost s'il n'exist
 Démarrez l'application web en mode développement :
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 Puis ouvrez votre navigateur à l'adresse `http://localhost:5175`.
 
 ## Édition collaborative
 
-L'édition en temps réel des notes et descriptions (Yjs) est servie par le backend (`packages/backend`), sur le chemin WebSocket `/collab/<room>` de son propre port (8888 en développement local). `npm run dev` la démarre avec le reste du backend, et la webapp s'y connecte via l'URL du backend. Le backend charge chaque document depuis la base et enregistre lui-même les modifications : faites tourner une seule instance du backend.
+L'édition en temps réel des notes et descriptions (Yjs) est servie par le backend (`packages/backend`), sur le chemin WebSocket `/collab/<room>` de son propre port (8888 en développement local). `pnpm run dev` la démarre avec le reste du backend, et la webapp s'y connecte via l'URL du backend. Le backend charge chaque document depuis la base et enregistre lui-même les modifications : faites tourner une seule instance du backend.
 
 Pour l'héberger, déployez le backend comme d'habitude : la collaboration utilise les mêmes secrets Nhost. Vérifiez que votre reverse proxy ou votre ingress transmet les upgrades WebSocket sur `/collab/`.
 
@@ -89,7 +89,7 @@ Chaque connexion doit porter le jeton d'accès de l'utilisateur. Le backend vér
 
 ## Structure du projet
 
-Le dépôt est un monorepo avec des workspaces npm. Consultez la [vue d'ensemble de l'architecture](/fr/developers) pour le détail des packages.
+Le dépôt est un monorepo avec des workspaces pnpm. Consultez la [vue d'ensemble de l'architecture](/fr/developers) pour le détail des packages.
 
 ## Prochaines étapes
 
