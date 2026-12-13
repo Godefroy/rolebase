@@ -1,14 +1,16 @@
 ---
 title: 'MCP-Konnektor'
-description: 'Gib ChatGPT, Claude oder Mistral Vibe mit dem MCP-Konnektor und einem API-Schlüssel Zugriff auf deine Rolebase-Daten.'
+description: 'Gib ChatGPT, Claude oder Mistral Vibe mit dem MCP-Konnektor Zugriff auf deine Rolebase-Daten, per Anmeldung bei deinem Konto oder mit einem API-Schlüssel.'
 order: 11.2
 ---
 
 ## Überblick
 
-Der MCP-Konnektor verbindet einen [KI-Assistenten](/de/guides/use-an-ai-assistant) mit deinem Rolebase-Konto. MCP (Model Context Protocol) ist der offene Standard, über den sich Assistenten mit anderen Diensten verbinden. Die Einrichtung erfolgt in zwei Schritten: Erstelle in Rolebase einen API-Schlüssel und füge dann den Konnektor in deinem Assistenten hinzu.
+Der MCP-Konnektor verbindet einen [KI-Assistenten](/de/guides/use-an-ai-assistant) mit deinem Rolebase-Konto. MCP (Model Context Protocol) ist der offene Standard, über den sich Assistenten mit anderen Diensten verbinden. Claude verbindet sich direkt mit deinem Rolebase-Konto. Für die anderen Assistenten erfolgt die Einrichtung in zwei Schritten: Erstelle in Rolebase einen API-Schlüssel und füge dann den Konnektor in deinem Assistenten hinzu.
 
 ## Einen API-Schlüssel erstellen
+
+Dieser Schritt betrifft Mistral Vibe, ChatGPT und die Entwicklertools.
 
 1. Öffne in Rolebase das Einstellungsmenü und gehe zu **Mein Konto > API-Schlüssel**.
 2. Klicke auf **API-Schlüssel erstellen**, benenne ihn nach dem Assistenten (zum Beispiel „Claude“) und klicke dann auf **Erstellen**.
@@ -16,7 +18,7 @@ Der MCP-Konnektor verbindet einen [KI-Assistenten](/de/guides/use-an-ai-assistan
 
 ## Den Konnektor hinzufügen
 
-Jeder Assistent fragt nach der Server-URL, `https://api.rolebase.io/mcp`, und nach deinem API-Schlüssel, den er mit jeder Anfrage sendet.
+Jeder Assistent fragt nach der Server-URL, `https://api.rolebase.io/mcp`. Claude verbindet dich dann mit deinem Rolebase-Konto, die anderen Assistenten senden deinen API-Schlüssel mit jeder Anfrage.
 
 <Callout type="tip">
   Die Seite **Mein Konto > MCP-Client** in den Rolebase-Einstellungen zeigt diese
@@ -27,17 +29,15 @@ Jeder Assistent fragt nach der Server-URL, `https://api.rolebase.io/mcp`, und na
 ### Claude
 
 1. Öffne in Claude die [Plugins](https://claude.ai/customize/connectors), klicke auf **Hinzufügen** und füge dann einen benutzerdefinierten Konnektor hinzu.
-2. Nenne ihn „Rolebase“ und gib die Server-URL ein.
-3. Wähle unter **Authentifizierung** die Option **Keine Anmeldung**.
-4. Wähle unter **Anfrage-Header** `x-api-key` und füge deinen API-Schlüssel als Wert ein.
-5. Klicke auf **Hinzufügen**.
+2. Nenne ihn „Rolebase“, gib die Server-URL ein und klicke auf **Hinzufügen**.
+3. Verbinde den Konnektor: Rolebase bittet dich, dich anzumelden und Claude dann den Zugriff auf dein Konto zu erlauben. Klicke auf **Erlauben**.
 
 Der Konnektor ist dann im Web, in der Desktop-App und auf dem Smartphone verfügbar.
 
-<Callout type="warning" title="Claude Team und Enterprise">
+<Callout type="info" title="Claude Team und Enterprise">
   In diesen Tarifen fügt ein Inhaber den Konnektor für die gesamte
-  Claude-Organisation hinzu, mit einem einzigen API-Schlüssel. Alle Mitglieder
-  würden dann in Rolebase mit dem Konto dieses Inhabers handeln.
+  Claude-Organisation hinzu, dann verbindet jedes Mitglied ihn mit seinem
+  eigenen Rolebase-Konto.
 </Callout>
 
 ### Mistral Vibe
@@ -73,8 +73,10 @@ Wie du Claude Code, Codex, Cursor oder VS Code verbindest, erfährst du auf der 
 
 ## Die Verbindung prüfen
 
-Frage deinen Assistenten „Welche Rolebase-Organisationen habe ich?“. Er sollte sie auflisten. Meldet er einen fehlenden oder ungültigen API-Schlüssel, prüfe die URL oder erstelle einen neuen Schlüssel und füge den Konnektor erneut hinzu.
+Frage deinen Assistenten „Welche Rolebase-Organisationen habe ich?“. Er sollte sie auflisten. Meldet er einen fehlenden oder ungültigen API-Schlüssel, prüfe die URL oder erstelle einen neuen Schlüssel und füge den Konnektor erneut hinzu. Trenne bei Claude den Konnektor und verbinde ihn erneut.
 
 ## Zugriff widerrufen
 
 Lösche den API-Schlüssel unter **Mein Konto > API-Schlüssel**. Der Assistent verliert sofort den Zugriff, und deine anderen Schlüssel funktionieren weiter.
+
+Trenne oder entferne den Konnektor bei Claude in Claude selbst. Wenn du dein Rolebase-Passwort änderst, verlieren außerdem alle mit deinem Konto verbundenen Assistenten innerhalb von 15 Minuten den Zugriff.

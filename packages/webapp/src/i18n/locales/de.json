@@ -69,12 +69,10 @@
       "claude": {
         "steps": [
           "Öffne in Claude <a>Plugins</a>, klicke auf <b>Hinzufügen</b> und füge dann einen benutzerdefinierten Konnektor hinzu.",
-          "Nenne ihn \"Rolebase\" und füge die Server-URL ein.",
-          "Wähle unter <b>Authentifizierung</b> die Option <b>Keine Anmeldung</b>.",
-          "Wähle unter <b>Anfrage-Header</b> <code>x-api-key</code> und füge deinen API-Schlüssel als Wert ein.",
-          "Klicke auf <b>Hinzufügen</b>."
+          "Nenne ihn \"Rolebase\", füge die Server-URL ein und klicke auf <b>Hinzufügen</b>.",
+          "Verbinde den Konnektor: Rolebase bittet dich, dich anzumelden und Claude den Zugriff auf dein Konto zu erlauben."
         ],
-        "note": "Bei Claude Team und Enterprise gilt der von einem Inhaber hinzugefügte Konnektor für alle Mitglieder, die dann mit dem Konto dieses Inhabers in Rolebase handeln würden."
+        "note": "Bei Claude Team und Enterprise verbindet sich jedes Mitglied mit seinem eigenen Rolebase-Konto."
       },
       "chatgpt": {
         "steps": [
@@ -906,6 +904,16 @@
     },
     "error": "Ein Fehler ist aufgetreten, bitte versuche es erneut 🙏",
     "back": "Integrationen"
+  },
+  "OAuth2LoginPage": {
+    "title": "Zugriff erlauben",
+    "heading": "{{client}} den Zugriff auf Rolebase erlauben?",
+    "description": "Dieser Assistent kann deine Organisationen in Rolebase mit deinen Berechtigungen ansehen und bearbeiten.",
+    "account": "Angemeldet als {{email}}",
+    "redirect": "Danach kehrst du zu {{host}} zurück",
+    "approve": "Erlauben",
+    "error": "Diese Autorisierungsanfrage ist ungültig oder abgelaufen. Verbinde dich erneut über deinen Assistenten.",
+    "back": "Zurück zu Rolebase"
   },
   "OrgCreateModal": {
     "join": {

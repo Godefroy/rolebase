@@ -25,7 +25,7 @@ export async function createContext({
   res,
 }: Pick<CreateFastifyContextOptions, 'req' | 'res'>): Promise<Context> {
   // User
-  const userClaims = getUserClaims(req)
+  const userClaims = await getUserClaims(req)
 
   // Admin
   const isAdmin =
@@ -47,9 +47,9 @@ export async function createContext({
   }
 }
 
-export const getUserClaims = (
+export const getUserClaims = async (
   req: FastifyRequest
-): UserHasuraClaims | undefined => {
+): Promise<UserHasuraClaims | undefined> => {
   try {
     const authorizationHeader = req.headers['authorization']
     const accessToken = authorizationHeader?.split(' ')[1]
@@ -58,7 +58,7 @@ export const getUserClaims = (
       return undefined
     }
 
-    return verifyAccessToken(accessToken)[
+    return (await verifyAccessToken(accessToken))[
       'https://hasura.io/jwt/claims'
     ] as UserHasuraClaims
   } catch (error) {

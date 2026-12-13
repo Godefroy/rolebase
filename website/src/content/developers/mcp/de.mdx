@@ -15,7 +15,13 @@ Rolebase stellt einen [Model Context Protocol](https://modelcontextprotocol.io)-
 | Produktion            | `https://api.rolebase.io/mcp` |
 | Lokale Entwicklung    | `http://localhost:8888/mcp`   |
 
-Der Server nutzt den Streamable-HTTP-Transport und hält keine Session zwischen Anfragen. Er authentifiziert sich mit einem [API-Schlüssel](/de/developers/use-the-api#authentifizierung), der im Header `x-api-key` gesendet wird, als `Authorization: Bearer <dein-api-schlüssel>` oder, nur für Clients, die keinen Header akzeptieren, wie ChatGPT, in der URL (`/mcp/<dein-api-schlüssel>`). Ohne Schlüssel antwortet der Server trotzdem auf `initialize` und `tools/list`, damit Clients wie Claude ihn prüfen können, bevor der Schlüssel eingegeben wird, und jeder Tool-Aufruf liefert einen Fehler, der nach dem Schlüssel fragt. Ein ungültiger Schlüssel erhält eine `400`-Antwort, sodass Clients den Fehler anzeigen, statt einen OAuth-Ablauf zu starten.
+Der Server nutzt den Streamable-HTTP-Transport und hält keine Session zwischen Anfragen.
+
+### Authentifizierung
+
+Clients mit OAuth-Unterstützung, wie Claude, verbinden sich mit dem Rolebase-Konto der Person. Ohne Anmeldedaten antwortet der Server mit `401` und einem `WWW-Authenticate`-Header, der auf seine Protected Resource Metadata (RFC 9728) unter `/.well-known/oauth-protected-resource/mcp` verweist. Diese Metadaten nennen den Autorisierungsserver von Rolebase: Der Client weist sich dort mit einem Client ID Metadata Document aus, ohne vorherige Registrierung, und folgt dem Authorization-Code-Ablauf mit PKCE. Das erhaltene Access Token sendet er als `Authorization: Bearer <token>`.
+
+Andere Clients authentifizieren sich mit einem [API-Schlüssel](/de/developers/use-the-api#authentifizierung), der im Header `x-api-key` gesendet wird, als `Authorization: Bearer <dein-api-schlüssel>` oder, nur für Clients, die keinen Header akzeptieren, wie ChatGPT, in der URL (`/mcp/<dein-api-schlüssel>`). Ein ungültiger Schlüssel erhält eine `400`-Antwort, sodass Clients den Fehler anzeigen, statt einen OAuth-Ablauf zu starten.
 
 <Callout type="warning" title="Schlüssel in der URL">
   Nutze die URL-Form nur, wenn der Client keine andere Möglichkeit bietet: Der

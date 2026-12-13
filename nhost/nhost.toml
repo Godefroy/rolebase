@@ -12,9 +12,12 @@ version = 'v2.50.3-ce'
 adminSecret = '{{ secrets.HASURA_GRAPHQL_ADMIN_SECRET }}'
 webhookSecret = '{{ secrets.NHOST_WEBHOOK_SECRET }}'
 
+# RSA, required by the OAuth2 provider of Auth
 [[hasura.jwtSecrets]]
-type = 'HS256'
-key = '{{ secrets.HASURA_GRAPHQL_JWT_SECRET }}'
+type = 'RS256'
+kid = 'rolebase-1'
+key = '{{ secrets.JWT_PUBLIC_KEY }}'
+signingKey = '{{ secrets.JWT_PRIVATE_KEY }}'
 
 [hasura.settings]
 corsDomain = ['*']
@@ -46,7 +49,7 @@ fqdn = ['hasura.rolebase.io']
 version = 22
 
 [auth]
-version = '0.52.0'
+version = '0.54.0'
 
 [auth.resources]
 replicas = 1
@@ -89,6 +92,15 @@ expiresIn = 900
 
 [auth.session.refreshToken]
 expiresIn = 2592000
+
+# OAuth2 provider, used by MCP clients (Claude, ChatGPT...) to connect to the
+# MCP server of the backend. They identify with a Client ID Metadata Document.
+[auth.oauth2Provider]
+enabled = true
+loginURL = '{{ secrets.WEBAPP_URL }}/oauth2/login'
+
+[auth.oauth2Provider.clientIdMetadataDocument]
+enabled = true
 
 [auth.method]
 [auth.method.anonymous]

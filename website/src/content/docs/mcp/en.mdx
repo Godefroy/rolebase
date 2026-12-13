@@ -1,14 +1,16 @@
 ---
 title: 'MCP Connector'
-description: 'Give ChatGPT, Claude or Mistral Vibe access to your Rolebase data with the MCP connector and an API key.'
+description: 'Give ChatGPT, Claude or Mistral Vibe access to your Rolebase data with the MCP connector, by signing in to your account or with an API key.'
 order: 11.2
 ---
 
 ## Overview
 
-The MCP connector links an [AI assistant](/en/guides/use-an-ai-assistant) to your Rolebase account. MCP (Model Context Protocol) is the open standard assistants use to connect to other services. Setting it up takes two steps: create an API key in Rolebase, then add the connector in your assistant.
+The MCP connector links an [AI assistant](/en/guides/use-an-ai-assistant) to your Rolebase account. MCP (Model Context Protocol) is the open standard assistants use to connect to other services. Claude connects straight to your Rolebase account. For the other assistants, setting it up takes two steps: create an API key in Rolebase, then add the connector in your assistant.
 
 ## Create an API key
+
+This step is for Mistral Vibe, ChatGPT and developer tools.
 
 1. In Rolebase, open the settings menu and go to **My account > API keys**.
 2. Click **Create API key**, name it after the assistant (for instance "Claude"), then click **Create**.
@@ -16,7 +18,7 @@ The MCP connector links an [AI assistant](/en/guides/use-an-ai-assistant) to you
 
 ## Add the connector
 
-Every assistant asks for the server URL, `https://api.rolebase.io/mcp`, and for your API key, which it sends with each request.
+Every assistant asks for the server URL, `https://api.rolebase.io/mcp`. Claude then connects you to your Rolebase account, and the other assistants send your API key with each request.
 
 <Callout type="tip">
   The **My account > MCP client** page of the Rolebase settings gives these
@@ -27,17 +29,14 @@ Every assistant asks for the server URL, `https://api.rolebase.io/mcp`, and for 
 ### Claude
 
 1. In Claude, open [Plugins](https://claude.ai/customize/connectors), click **Add**, then add a custom connector.
-2. Name it "Rolebase" and enter the server URL.
-3. Under **Authentication**, choose **No sign-in**.
-4. Under **Request headers**, pick `x-api-key` and paste your API key as the value.
-5. Click **Add**.
+2. Name it "Rolebase", enter the server URL and click **Add**.
+3. Connect the connector: Rolebase asks you to sign in, then to allow Claude to access your account. Click **Allow**.
 
 The connector is then available on the web, in the desktop app and on mobile.
 
-<Callout type="warning" title="Claude Team and Enterprise">
+<Callout type="info" title="Claude Team and Enterprise">
   On these plans, an Owner adds the connector for the whole Claude organization,
-  with a single API key. All members would then act in Rolebase with the
-  Owner's account.
+  then each member connects it with their own Rolebase account.
 </Callout>
 
 ### Mistral Vibe
@@ -72,8 +71,10 @@ To connect Claude Code, Codex, Cursor or VS Code, see the [MCP server](/en/devel
 
 ## Check the connection
 
-Ask your assistant "What are my Rolebase organizations?". It should list them. If it reports a missing or invalid API key, check the URL, or create a new key and add the connector again.
+Ask your assistant "What are my Rolebase organizations?". It should list them. If it reports a missing or invalid API key, check the URL, or create a new key and add the connector again. With Claude, disconnect the connector and connect it again.
 
 ## Revoke access
 
 Delete the API key in **My account > API keys**. The assistant loses access right away, and your other keys keep working.
+
+For Claude, disconnect or remove the connector in Claude. Changing your Rolebase password also cuts the access of every assistant connected to your account, within 15 minutes.

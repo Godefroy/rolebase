@@ -1,14 +1,16 @@
 ---
 title: 'Connecteur MCP'
-description: "Donnez à ChatGPT, Claude ou Mistral Vibe l'accès à vos données Rolebase avec le connecteur MCP et une clé API."
+description: "Donnez à ChatGPT, Claude ou Mistral Vibe l'accès à vos données Rolebase avec le connecteur MCP, en vous connectant à votre compte ou avec une clé API."
 order: 11.2
 ---
 
 ## Vue d'ensemble
 
-Le connecteur MCP relie un [assistant IA](/fr/guides/use-an-ai-assistant) à votre compte Rolebase. MCP (Model Context Protocol) est le standard ouvert qu'utilisent les assistants pour se connecter à d'autres services. La mise en place tient en deux étapes : créer une clé API dans Rolebase, puis ajouter le connecteur dans votre assistant.
+Le connecteur MCP relie un [assistant IA](/fr/guides/use-an-ai-assistant) à votre compte Rolebase. MCP (Model Context Protocol) est le standard ouvert qu'utilisent les assistants pour se connecter à d'autres services. Claude se connecte directement à votre compte Rolebase. Pour les autres assistants, la mise en place tient en deux étapes : créer une clé API dans Rolebase, puis ajouter le connecteur dans votre assistant.
 
 ## Créer une clé API
+
+Cette étape concerne Mistral Vibe, ChatGPT et les outils de développement.
 
 1. Dans Rolebase, ouvrez le menu des paramètres et allez dans **Mon compte > Clés API**.
 2. Cliquez sur **Créer une clé API**, donnez-lui le nom de l'assistant (par exemple « Claude »), puis cliquez sur **Créer**.
@@ -16,7 +18,7 @@ Le connecteur MCP relie un [assistant IA](/fr/guides/use-an-ai-assistant) à vot
 
 ## Ajouter le connecteur
 
-Chaque assistant demande l'URL du serveur, `https://api.rolebase.io/mcp`, et votre clé API, qu'il envoie avec chaque requête.
+Chaque assistant demande l'URL du serveur, `https://api.rolebase.io/mcp`. Claude vous connecte ensuite à votre compte Rolebase, les autres assistants envoient votre clé API avec chaque requête.
 
 <Callout type="tip">
   La page **Mon compte > Client MCP** des paramètres de Rolebase reprend ces
@@ -27,17 +29,14 @@ Chaque assistant demande l'URL du serveur, `https://api.rolebase.io/mcp`, et vot
 ### Claude
 
 1. Dans Claude, ouvrez [Plug-ins](https://claude.ai/customize/connectors), cliquez sur **Ajouter**, puis ajoutez un connecteur personnalisé.
-2. Nommez-le « Rolebase » et saisissez l'URL du serveur.
-3. Dans **Authentification**, choisissez **Aucune connexion**.
-4. Dans **En-têtes de requête**, sélectionnez `x-api-key` et collez votre clé API comme valeur.
-5. Cliquez sur **Ajouter**.
+2. Nommez-le « Rolebase », saisissez l'URL du serveur et cliquez sur **Ajouter**.
+3. Connectez le connecteur : Rolebase vous demande de vous connecter, puis d'autoriser Claude à accéder à votre compte. Cliquez sur **Autoriser**.
 
 Le connecteur est alors disponible sur le web, dans l'application de bureau et sur mobile.
 
-<Callout type="warning" title="Claude Team et Enterprise">
+<Callout type="info" title="Claude Team et Enterprise">
   Sur ces offres, un propriétaire ajoute le connecteur pour toute l'organisation
-  Claude, avec une seule clé API. Tous les membres agiraient alors dans Rolebase
-  avec le compte de ce propriétaire.
+  Claude, puis chaque membre le connecte avec son propre compte Rolebase.
 </Callout>
 
 ### Mistral Vibe
@@ -73,8 +72,10 @@ Pour connecter Claude Code, Codex, Cursor ou VS Code, consultez la page [Serveur
 
 ## Vérifier la connexion
 
-Demandez à votre assistant « Quelles sont mes organisations Rolebase ? ». Il doit les lister. S'il signale une clé API manquante ou invalide, vérifiez l'URL, ou créez une nouvelle clé et ajoutez de nouveau le connecteur.
+Demandez à votre assistant « Quelles sont mes organisations Rolebase ? ». Il doit les lister. S'il signale une clé API manquante ou invalide, vérifiez l'URL, ou créez une nouvelle clé et ajoutez de nouveau le connecteur. Avec Claude, déconnectez puis reconnectez le connecteur.
 
 ## Révoquer l'accès
 
 Supprimez la clé API dans **Mon compte > Clés API**. L'assistant perd l'accès immédiatement, et vos autres clés continuent de fonctionner.
+
+Pour Claude, déconnectez ou supprimez le connecteur dans Claude. Changer votre mot de passe Rolebase coupe aussi l'accès de tous les assistants connectés à votre compte, dans un délai de 15 minutes.

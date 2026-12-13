@@ -41,12 +41,15 @@ export default {
     'decisions',
     'logs',
     'import',
+    'oauth2',
   ],
 
   nhost: {
     subdomain: process.env.NHOST_SUBDOMAIN || 'local',
     region: process.env.NHOST_REGION || '',
     adminSecret: process.env.NHOST_ADMIN_SECRET || 'nhost-admin-secret',
+    // URL of Auth, ending with /v1. Defaults to the one of the subdomain.
+    authUrl: process.env.NHOST_AUTH_URL || '',
   },
 
   jwtSecret:

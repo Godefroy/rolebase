@@ -1,6 +1,7 @@
 import ApiPage from '@/apps/pages/ApiPage'
 import AppsPage from '@/apps/pages/AppsPage'
 import McpPage from '@/apps/pages/McpPage'
+import OAuth2LoginPage from '@/apps/pages/OAuth2LoginPage'
 import OAuthRedirectPage from '@/apps/pages/OAuthRedirectPage'
 import CrispSetUser from '@/common/atoms/CrispSetUser'
 import Loading from '@/common/atoms/Loading'
@@ -80,6 +81,8 @@ export default function PrivateRoute() {
         <Route path="reset-password" element={<Navigate to="/" />} />
         <Route path="signup" element={<Navigate to="/" />} />
         <Route path="import" element={<ImportPage />} />
+        {/* Consent page of the OAuth2 provider of Auth, for MCP clients */}
+        <Route path="oauth2/login" element={<OAuth2LoginPage />} />
 
         <Route path="orgs/:orgId/*" element={<OrgRoute />} />
 

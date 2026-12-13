@@ -86,7 +86,7 @@ async function handleUpgrade(
   let tokenInfo
   try {
     if (!token) throw new Error('Missing token')
-    tokenInfo = verifyCollabToken(token)
+    tokenInfo = await verifyCollabToken(token)
   } catch {
     return rejectUpgrade(socket, 401, 'Unauthorized')
   }
@@ -200,7 +200,7 @@ async function handleRefreshToken(
 ) {
   let tokenInfo
   try {
-    tokenInfo = verifyCollabToken(new TextDecoder().decode(tokenBytes))
+    tokenInfo = await verifyCollabToken(new TextDecoder().decode(tokenBytes))
     if (tokenInfo.userId !== state.userId) throw new Error('User changed')
   } catch {
     conn.close(closeTokenExpired, 'Invalid token')

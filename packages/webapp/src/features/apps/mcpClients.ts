@@ -47,7 +47,8 @@ export const mcpClients: McpClient[] = [
     name: 'Claude',
     stepsLink: 'https://claude.ai/customize/connectors',
     noteKey: 'McpPage.clients.claude.note',
-    snippets: [serverUrlSnippet, apiKeySnippet],
+    // Connects with OAuth: no API key
+    snippets: [serverUrlSnippet],
   },
   {
     id: 'chatgpt',

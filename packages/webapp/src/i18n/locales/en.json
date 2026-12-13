@@ -69,12 +69,10 @@
       "claude": {
         "steps": [
           "In Claude, open <a>Plugins</a>, click <b>Add</b>, then add a custom connector.",
-          "Name it \"Rolebase\" and paste the server URL.",
-          "Under <b>Authentication</b>, choose <b>No sign-in</b>.",
-          "Under <b>Request headers</b>, pick <code>x-api-key</code> and paste your API key as the value.",
-          "Click <b>Add</b>."
+          "Name it \"Rolebase\", paste the server URL and click <b>Add</b>.",
+          "Connect the connector: Rolebase asks you to sign in and allow Claude to access your account."
         ],
-        "note": "On Claude Team and Enterprise, the connector added by an Owner applies to all members, who would then act in Rolebase with the Owner's account."
+        "note": "On Claude Team and Enterprise, each member connects with their own Rolebase account."
       },
       "chatgpt": {
         "steps": [
@@ -905,6 +903,16 @@
     },
     "error": "An error occurred, please try again 🙏",
     "back": "Integrations"
+  },
+  "OAuth2LoginPage": {
+    "title": "Authorize access",
+    "heading": "Allow {{client}} to access Rolebase?",
+    "description": "This assistant will be able to view and edit your organizations in Rolebase, with your permissions.",
+    "account": "Signed in as {{email}}",
+    "redirect": "You will then go back to {{host}}",
+    "approve": "Allow",
+    "error": "This authorization request is invalid or has expired. Connect again from your assistant.",
+    "back": "Back to Rolebase"
   },
   "OrgCreateModal": {
     "join": {

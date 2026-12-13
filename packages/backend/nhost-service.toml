@@ -17,10 +17,6 @@ name = 'NHOST_ADMIN_SECRET'
 value = '{{ secrets.HASURA_GRAPHQL_ADMIN_SECRET }}'
 
 [[environment]]
-name = 'HASURA_GRAPHQL_JWT_SECRET'
-value = '{{ secrets.HASURA_GRAPHQL_JWT_SECRET }}'
-
-[[environment]]
 name = 'NHOST_WEBHOOK_SECRET'
 value = '{{ secrets.NHOST_WEBHOOK_SECRET }}'
 

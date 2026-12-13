@@ -150,7 +150,8 @@ Write Nhost secrets in the file `.secrets`, starting from `.secrets.template`:
 # Nhost config
 NHOST_WEBHOOK_SECRET = nhost-admin-secret
 HASURA_GRAPHQL_ADMIN_SECRET = nhost-admin-secret
-HASURA_GRAPHQL_JWT_SECRET = # Generate a password
+JWT_PRIVATE_KEY = # RSA private key signing the tokens, see below
+JWT_PUBLIC_KEY = # Its public key
 GRAFANA_ADMIN_PASSWORD = # Generate a password
 
 # Env variables injected in nhost.toml
@@ -172,6 +173,15 @@ APPS_OFFICE365_CLIENT_ID = # Office 365 client ID
 APPS_OFFICE365_CLIENT_SECRET = # Office 365 client secret
 APPS_GOOGLECALENDAR_CLIENT_ID = # Google Calendar client ID
 APPS_GOOGLECALENDAR_CLIENT_SECRET = # Google Calendar client secret
+```
+
+Tokens are signed with RSA, required by the OAuth2 provider that MCP clients connect with. Generate the key pair, then write each PEM file in its secret on a single line, with line breaks escaped as `\n` (`.secrets` is read as TOML):
+
+```bash
+openssl genpkey -algorithm RSA -out jwt_private.pem -pkeyopt rsa_keygen_bits:3072
+openssl rsa -pubout -in jwt_private.pem -out jwt_public.pem
+awk 'NF {printf "%s\\n", $0}' jwt_private.pem # Value of JWT_PRIVATE_KEY
+awk 'NF {printf "%s\\n", $0}' jwt_public.pem  # Value of JWT_PUBLIC_KEY
 ```
 
 ### Webapp config
