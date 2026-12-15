@@ -711,8 +711,8 @@ importers:
         specifier: ^11.14.1
         version: 11.14.1(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.2.0)(supports-color@10.2.2))(@types/react@18.3.31)(react@18.2.0)(supports-color@10.2.2)
       '@fontsource/montserrat':
-        specifier: ^4.5.10
-        version: 4.5.14
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fullcalendar/core':
         specifier: ^6.1.5
         version: 6.1.22
@@ -1121,6 +1121,11 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
+  '@babel/parser@8.1.5':
+    resolution: {integrity: sha512-pP3FUZPDnwLHcOIRwVV18efLXxgU/b8NeRTqV/MEzKVNS4L+YmYZCFZfhTK+bG5L0WXRzbPabt12PnmVo18GgQ==}
+    engines: {node: ^22.18.0 || >=24.11.0}
+    hasBin: true
+
   '@babel/parser@8.1.6':
     resolution: {integrity: sha512-ewaBwtMMn8yE9QWL1HFqeLuUYn+x99czIYeK+zy0Be6RvVsSLbXf8T9/MO4u9WUHBtmAfjLbIBNbQUvPuDRE/Q==}
     engines: {node: ^22.18.0 || >=24.11.0}
@@ -1149,6 +1154,10 @@ packages:
     resolution: {integrity: sha512-4d9bEGBJqWmJAih7+fkSQQIzcnmzhXhk4Y7s3iBNj+EMBN/IkmX//3wa0HG0hH4vzf0oJfbqg0FWCmVn7rTFAQ==}
     engines: {node: '>=6.9.0'}
 
+  '@babel/traverse@8.1.5':
+    resolution: {integrity: sha512-isbSapmIVe8ZgZqPLJ5HDBJyMMDm50GaWDbrk1Lq/TC/76Ua+1dFC2dsRFLM1R0PCBWLsynZyzHuWO30Ps+4Kg==}
+    engines: {node: ^22.18.0 || >=24.11.0}
+
   '@babel/traverse@8.1.6':
     resolution: {integrity: sha512-ozfaqpVaO4yW7GxTV8JirKIW0ZrAilzfm/7RpoLo1K1OlZCpJAnUISrcwn7fMaIF/5IB0VVVF8HuKTrAaCg5YA==}
     engines: {node: ^22.18.0 || >=24.11.0}
@@ -1156,6 +1165,10 @@ packages:
   '@babel/types@7.29.18':
     resolution: {integrity: sha512-mE7CnaDw8d6YZeACu9N6OVAI/XJ0G4QmWGBfQ0jC+1UOvZheAwPeygLhDZ1sCce9lR4q/NuCfa4r6Jqs86Mgcg==}
     engines: {node: '>=6.9.0'}
+
+  '@babel/types@8.1.5':
+    resolution: {integrity: sha512-mhkINmhKZEvtLntIA9t/ZT1x+1ESsywcPqoJz8gYfJLyn7R4MPiJrXTWb0u6dC0l3ztVmZTUirvs6GpIRq1StQ==}
+    engines: {node: ^22.18.0 || >=24.11.0}
 
   '@babel/types@8.1.6':
     resolution: {integrity: sha512-lEAb30uuZWs3Ws32qKeh6nWBFz5j9z+Ek8U64bNGkK1VDfd262tjPEFd6c11N9nHFvFGEnAEDTgYcM5VV+AQdA==}
@@ -2001,8 +2014,8 @@ packages:
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
 
-  '@fontsource/montserrat@4.5.14':
-    resolution: {integrity: sha512-fTvrteVzuFUePhr4QYBGoK8G/YHLJ3IhF1HhKg0AxcFvZajJT7rM7ULdmKLSd2PkX44R3aaFZq1zDbmjbGGI+w==}
+  '@fontsource/montserrat@5.3.1':
+    resolution: {integrity: sha512-VdIu3cnNYsyqT7MNt6IV9vLdSjFnoI+ZoZwSoY6Rs28fWKsd9kZ76JcwE2i9ONC98Tkadvrhjy838WMnGa+NwQ==}
 
   '@fullcalendar/core@6.1.22':
     resolution: {integrity: sha512-ju5PJUE++zr8XXCGtlXlrodF6doUy9BDfzx+VmE0B+XDBM2A5cUi/aU3M1ANfw/StmKhwqew7Ps7bXMiv/JREg==}
@@ -8543,10 +8556,10 @@ snapshots:
       '@babel/generator': 8.1.5
       '@babel/helper-compilation-targets': 8.1.5
       '@babel/helpers': 8.1.5
-      '@babel/parser': 8.1.6
+      '@babel/parser': 8.1.5
       '@babel/template': 8.1.5
-      '@babel/traverse': 8.1.6
-      '@babel/types': 8.1.6
+      '@babel/traverse': 8.1.5
+      '@babel/types': 8.1.5
       '@types/convert-source-map': 2.0.3
       '@types/gensync': 1.0.5
       convert-source-map: 2.0.0
@@ -8567,8 +8580,8 @@ snapshots:
 
   '@babel/generator@8.1.5':
     dependencies:
-      '@babel/parser': 8.1.6
-      '@babel/types': 8.1.6
+      '@babel/parser': 8.1.5
+      '@babel/types': 8.1.5
       '@jridgewell/gen-mapping': 0.4.0-beta.0
       '@jridgewell/trace-mapping': 0.3.31
       '@types/jsesc': 2.5.1
@@ -8632,7 +8645,7 @@ snapshots:
   '@babel/helpers@8.1.5':
     dependencies:
       '@babel/template': 8.1.5
-      '@babel/types': 8.1.6
+      '@babel/types': 8.1.5
 
   '@babel/parser@7.29.18':
     dependencies:
@@ -8641,6 +8654,10 @@ snapshots:
   '@babel/parser@7.29.2':
     dependencies:
       '@babel/types': 7.29.18
+
+  '@babel/parser@8.1.5':
+    dependencies:
+      '@babel/types': 8.1.5
 
   '@babel/parser@8.1.6':
     dependencies:
@@ -8659,8 +8676,8 @@ snapshots:
   '@babel/template@8.1.5':
     dependencies:
       '@babel/code-frame': 8.1.5
-      '@babel/parser': 8.1.6
-      '@babel/types': 8.1.6
+      '@babel/parser': 8.1.5
+      '@babel/types': 8.1.5
 
   '@babel/traverse@7.29.0(supports-color@10.2.2)':
     dependencies:
@@ -8686,6 +8703,16 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@babel/traverse@8.1.5':
+    dependencies:
+      '@babel/code-frame': 8.1.5
+      '@babel/generator': 8.1.5
+      '@babel/helper-globals': 8.1.5
+      '@babel/parser': 8.1.5
+      '@babel/template': 8.1.5
+      '@babel/types': 8.1.5
+      obug: 3.0.0
+
   '@babel/traverse@8.1.6':
     dependencies:
       '@babel/code-frame': 8.1.5
@@ -8700,6 +8727,11 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 7.29.17
       '@babel/helper-validator-identifier': 7.29.17
+
+  '@babel/types@8.1.5':
+    dependencies:
+      '@babel/helper-string-parser': 8.1.5
+      '@babel/helper-validator-identifier': 8.1.5
 
   '@babel/types@8.1.6':
     dependencies:
@@ -9727,7 +9759,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.11': {}
 
-  '@fontsource/montserrat@4.5.14': {}
+  '@fontsource/montserrat@5.3.1': {}
 
   '@fullcalendar/core@6.1.22':
     dependencies:
