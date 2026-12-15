@@ -3,7 +3,7 @@ title: 'Structure plate ou hiérarchique : combien de niveaux'
 h1: "Aplatir l’organigramme fait remonter les décisions"
 summary: "Haier, Bayer et Apple montrent ce qui sépare l’entreprise plate de la structure hiérarchique : qui décide et sur quel périmètre, plus que le nombre de niveaux."
 date: 2025-04-02
-update: 2026-11-11
+update: 2026-12-15
 image: './thumbnail.jpg'
 similarPosts:
   - 'horizontal-vs-vertical'
@@ -26,7 +26,11 @@ Le nombre de niveaux sur l’organigramme et la répartition réelle du pouvoir 
 
 ## La structure hiérarchique
 
-Une structure hiérarchique range les gens sur des niveaux, chacun rendant compte à un responsable du niveau au-dessus. L’autorité descend le long de cette ligne hiérarchique. Une question monte jusqu’à quelqu’un dont le périmètre la couvre. La réponse redescend ensuite par le même chemin. Presque toute organisation garde une part de hiérarchie, donc ce qui compte, c’est le nombre de niveaux qu’elle empile et ce que décide chacun d’eux.
+Une structure hiérarchique range les gens sur des niveaux, chacun rendant compte à un responsable du niveau au-dessus. L’autorité descend le long de la ligne hiérarchique. Une question monte jusqu’à quelqu’un dont le périmètre la couvre. La réponse redescend ensuite par le même chemin.
+
+L’armée américaine en est l’exemple type. Quatre soldats forment une équipe menée par un sergent, deux ou trois équipes forment un groupe, et deux à quatre groupes forment une section de 16 à 44 soldats commandée par un lieutenant. Au-dessus viennent la compagnie, le bataillon, la brigade et la division, jusqu’au corps d’armée de 20 000 à 40 000 soldats sous les ordres d’un général de corps d’armée, d’après la [présentation de ses unités par l’armée américaine](https://www.army.mil/ranks/). Un soldat a donc huit niveaux de commandement au-dessus de lui jusqu’au commandant du corps, avec un seul chef à chaque niveau.
+
+Presque toute organisation garde une part de hiérarchie, donc ce qui compte, c’est le nombre de niveaux qu’elle empile et ce que décide chacun d’eux.
 
 Une structure se décrit avec deux nombres. Le premier est le nombre de niveaux entre la personne qui exécute et celle qui arbitre en dernier ressort. Le second, [l’éventail de subordination](/fr/blog/span-of-control), est le nombre de personnes qui rendent compte à un même responsable. Les deux varient en sens inverse : à effectif constant, élargir les éventails supprime des niveaux.
 
@@ -48,7 +52,7 @@ Une organisation non hiérarchique garde peu de rangs fixes et répartit l’aut
 
 La pyramide est née d’un problème de coordination à distance, sur les chemins de fer américains des années 1850. Elle continue de le résoudre, avec [cinq problèmes structurels](/fr/blog/hierarchy-problems) documentés en prime. Trois services expliquent qu’elle tienne depuis cent-soixante-dix ans.
 
-Elle filtre. Raaj Sah et Joseph Stiglitz ont modélisé ce point en 1986 dans l’*American Economic Review*. Une hiérarchie fait passer chaque projet par plusieurs approbations successives et rejette donc une part plus grande des bons projets. Une architecture où plusieurs unités décident en parallèle accepte une part plus grande des mauvais. Un opérateur nucléaire et un fabricant de dispositifs médicaux préfèrent la première erreur, et ils ont raison.
+Elle filtre. Les économistes Raaj Sah et Joseph Stiglitz ont modélisé ce point en 1986 dans l’*American Economic Review*. Une hiérarchie fait passer chaque projet par plusieurs approbations successives et rejette donc une part plus grande des bons projets. Une architecture où plusieurs unités décident en parallèle accepte une part plus grande des mauvais. Un opérateur nucléaire et un fabricant de dispositifs médicaux préfèrent la première erreur, et ils ont raison.
 
 Elle donne une adresse. Quand un sujet dépasse une équipe, tout le monde sait chez qui il monte, et à quel moment il redescend.
 
@@ -137,6 +141,14 @@ Rolebase sert à écrire cette structure. L’organigramme affiche les rôles av
 
 <FaqItem question="Que veut dire concrètement une structure hybride ?">
   Elle consiste à faire varier le nombre de niveaux selon le type d’erreur qu’on redoute. La conformité, la sécurité et la finance gardent des approbations en série. Les équipes produit et terrain reçoivent des droits de décision attachés à leurs rôles. Le point commun des deux régimes est que le périmètre de chacun est écrit et révisable.
+</FaqItem>
+
+<FaqItem question="Pourquoi la hiérarchie est-elle importante dans une organisation ?">
+  La hiérarchie fait passer les projets par des approbations en série, ce qui écarte les mauvais. Elle donne aussi un responsable connu à chaque problème qui dépasse une équipe. Elle offre enfin une trajectoire de carrière, avec un titre, un périmètre et un salaire à chaque niveau. En échange, les décisions ralentissent et des occasions se perdent : Raaj Sah et Joseph Stiglitz ont montré en 1986 que ces mêmes approbations en série rejettent aussi davantage de bons projets.
+</FaqItem>
+
+<FaqItem question="Quels sont les avantages et les inconvénients d’une structure haute ?">
+  Une structure haute garde un encadrement proche, puisque chaque responsable n’a qu’un petit groupe. Tout le monde y sait à qui remonter un problème et quelle promotion vient ensuite. Ses inconvénients grandissent avec le nombre de niveaux : l’information se filtre à chaque étage, les décisions attendent plusieurs approbations, et de bons projets sont rejetés avec les mauvais. Elle convient aux activités où approuver un mauvais projet coûte plus cher que rater un bon, comme le nucléaire ou les dispositifs médicaux.
 </FaqItem>
 
 </FaqList>
