@@ -244,22 +244,38 @@ export class OrgData {
   childrenOf(circleId: string): readonly CircleFragment[] {
     return this.childrenByCircle.get(circleId) ?? []
   }
-  // All descendants of a circle (children, recursively).
+  // All descendants of a circle (children, recursively). Every traversal of
+  // parentId keeps track of the circles already seen, so a cycle in the data
+  // (A parent of B, B parent of A) ends the walk instead of looping forever.
   descendantsOf(circleId: string): readonly CircleFragment[] {
-    return this.childrenOf(circleId).flatMap((c) => [
-      c,
-      ...this.descendantsOf(c.id),
-    ])
+    const seen = new Set<string>([circleId])
+    const walk = (id: string): CircleFragment[] =>
+      this.childrenOf(id).flatMap((c) => {
+        if (seen.has(c.id)) return []
+        seen.add(c.id)
+        return [c, ...walk(c.id)]
+      })
+    return walk(circleId)
   }
   // Ancestors of a circle, from the root down to its direct parent.
   parentsOf(circle: CircleFragment): readonly CircleFragment[] {
     const parents: CircleFragment[] = []
+    const seen = new Set<string>([circle.id])
     let parent = this.parentOf(circle)
-    while (parent) {
+    while (parent && !seen.has(parent.id)) {
+      seen.add(parent.id)
       parents.unshift(parent)
       parent = this.parentOf(parent)
     }
     return parents
+  }
+  // Whether a circle can be moved under a target without creating a cycle:
+  // the target must be neither the circle itself nor one of its descendants.
+  // A null target (root) is always valid.
+  canMoveCircleTo(circleId: string, targetCircleId: string | null): boolean {
+    if (!targetCircleId) return true
+    if (targetCircleId === circleId) return false
+    return !this.andParentsOf(targetCircleId).some((c) => c.id === circleId)
   }
   // Ancestors of a circle plus the circle itself (root first).
   andParentsOf(circleId: string): readonly CircleFragment[] {
@@ -278,7 +294,9 @@ export class OrgData {
 
     let current: CircleFragment | undefined = this.circleById.get(circleId)
     let hue: number | null = null
-    while (current) {
+    const seen = new Set<string>()
+    while (current && !seen.has(current.id)) {
+      seen.add(current.id)
       const role = this.roleById.get(current.roleId)
       if (role && typeof role.colorHue === 'number') {
         hue = role.colorHue
@@ -333,12 +351,18 @@ export class OrgData {
       const cached = this.deepParticipantsCache.get(circleId)
       if (cached) return cached
 
-      const participants = this.getParticipants(circleId)
-      const subCirclesParticipants = this.childrenOf(circleId)
-        // Skip leaders (already in participants)
-        .filter((c) => !this.isParentLink(c))
-        .flatMap((c) => this.getParticipants(c.id, true))
-      const result = [...subCirclesParticipants, ...participants]
+      // Track visited circles so a parentId cycle ends the recursion
+      const seen = new Set<string>()
+      const collect = (id: string): Participant[] => {
+        if (seen.has(id)) return []
+        seen.add(id)
+        const subCirclesParticipants = this.childrenOf(id)
+          // Skip leaders (already in participants)
+          .filter((c) => !this.isParentLink(c))
+          .flatMap((c) => collect(c.id))
+        return [...subCirclesParticipants, ...this.getParticipants(id)]
+      }
+      const result = collect(circleId)
 
       this.deepParticipantsCache.set(circleId, result)
       return result

@@ -360,7 +360,8 @@
   },
   "GraphActions": {
     "noPermission": "Du hast keine Berechtigung dafür",
-    "singleMemberFull": "Diese Rolle kann nur ein Mitglied haben"
+    "singleMemberFull": "Diese Rolle kann nur ein Mitglied haben",
+    "moveIntoItself": "Eine Rolle kann nicht in sich selbst oder in eine ihrer Unterrollen verschoben werden"
   },
   "CircleWithLeaderItem": {
     "linkTooltip": "Die Rolle {{role}} vertreten"

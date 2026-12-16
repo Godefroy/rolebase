@@ -68,6 +68,7 @@ export default function ProposalGraphEditor({
   )
   const draft = useProposalDraft(logs, actingLeader)
   const actions = useDraftOrgEditActions(draft)
+  const getDraftOrgData = draft.getOrgData
 
   const boxRef = useRef<HTMLDivElement>(null)
   const boxSize = useElementSize(boxRef)
@@ -112,6 +113,13 @@ export default function ProposalGraphEditor({
             onMemberClick: (circleId) => setSelectedCircleId(circleId),
             onClickOutside: () => setSelectedCircleId(undefined),
             onCircleMove: async (circleId, targetCircleId) => {
+              // Refuse a move under the circle itself or a descendant, so the
+              // graph resets the drag
+              if (
+                !getDraftOrgData()?.canMoveCircleTo(circleId, targetCircleId)
+              ) {
+                return false
+              }
               await actions.moveCircle(circleId, targetCircleId)
               return true
             },
@@ -127,7 +135,7 @@ export default function ProposalGraphEditor({
               return true
             },
           },
-    [actions, readOnly, contextMenuEvents]
+    [actions, getDraftOrgData, readOnly, contextMenuEvents]
   )
 
   const handleDone = () => {
