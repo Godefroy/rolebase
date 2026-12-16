@@ -14,13 +14,13 @@
     "date-fns-tz": "^3.2.0",
     "dotenv": "^16.0.3",
     "i18next": "^27.2.11",
-    "nodemailer": "^10.6.2",
+    "nodemailer": "^10.6.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-email": "^6.11.18"
+    "react-email": "^6.11.19"
   },
   "devDependencies": {
-    "@react-email/ui": "^6.11.18",
+    "@react-email/ui": "^6.11.19",
     "@types/dotenv": "^8.2.0",
     "@types/node": "^22.13.4",
     "@types/nodemailer": "^8.0.2",
