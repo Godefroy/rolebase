@@ -106,9 +106,14 @@ export default function useGraphEvents(): GraphEvents {
   )
 
   // Move a circle: requires editing the moved circle and adding it under the
-  // target.
+  // target, which must not be the circle itself or one of its descendants.
   const onCircleMove = useCallback(
     async (circleId: string, targetCircleId: string | null) => {
+      // A circle can't go under itself or one of its descendants (cycle)
+      if (!orgData?.canMoveCircleTo(circleId, targetCircleId)) {
+        warn(t('GraphActions.moveIntoItself'))
+        return false
+      }
       if (
         !getPerms(circleId)?.canEditCircle ||
         !canAddSubCircleTo(targetCircleId, !!roleOf(circleId)?.parentLink)

@@ -115,6 +115,8 @@ export default function useDraftOrgEditActions(
       async moveCircle(circleId, targetCircleId) {
         const circle = findCircle(circleId)
         if (!circle) return
+        // Never put a circle under itself or one of its descendants (cycle)
+        if (!getOrg()?.canMoveCircleTo(circleId, targetCircleId)) return
         const target = targetCircleId ? findCircle(targetCircleId) : null
         await draft.applyLog(
           {

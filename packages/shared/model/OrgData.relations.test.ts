@@ -99,6 +99,71 @@ describe('OrgData relations', () => {
     })
   })
 
+  describe('canMoveCircleTo', () => {
+    it('accepts another branch or the root', () => {
+      expect(
+        orgData.canMoveCircleTo('circle-agence-dev', 'circle-agence-am')
+      ).toBe(true)
+      expect(orgData.canMoveCircleTo('circle-agence-dev', null)).toBe(true)
+    })
+
+    it('refuses the circle itself and its descendants', () => {
+      expect(
+        orgData.canMoveCircleTo('circle-agence-dev', 'circle-agence-dev')
+      ).toBe(false)
+      expect(
+        orgData.canMoveCircleTo('circle-agence', 'circle-agence-dev-leader')
+      ).toBe(false)
+    })
+  })
+
+  describe('parentId cycle', () => {
+    // A parent of B, B parent of A, C child of B: no root, one loop
+    const data = new OrgData({
+      circles: [circle('a', 'b'), circle('b', 'a'), circle('c', 'b')],
+      circleMembers: [],
+      circleLinks: [],
+      roles: [
+        {
+          id: 'role',
+          name: 'Role',
+          base: false,
+          singleMember: false,
+          parentLink: false,
+          colorHue: null,
+        },
+      ],
+      members: [],
+      governanceMode: Governance_Mode_Enum.Free,
+    })
+
+    it('parentsOf stops at the loop', () => {
+      expect(data.parentsOf(data.getCircle('c')!).map((p) => p.id)).toEqual([
+        'a',
+        'b',
+      ])
+      expect(data.andParentsOf('a').map((p) => p.id)).toEqual(['b', 'a'])
+    })
+
+    it('descendantsOf visits each circle once', () => {
+      expect(
+        data
+          .descendantsOf('a')
+          .map((c) => c.id)
+          .sort()
+      ).toEqual(['b', 'c'])
+    })
+
+    it('getColor and getParticipants terminate', () => {
+      expect(data.getColor('c')).toBeNull()
+      expect(data.getParticipants('a', true)).toEqual([])
+    })
+
+    it('canMoveCircleTo refuses a move inside the loop', () => {
+      expect(data.canMoveCircleTo('a', 'c')).toBe(false)
+    })
+  })
+
   describe('links', () => {
     const data = new OrgData({
       circles: [circle('host'), circle('target')],
