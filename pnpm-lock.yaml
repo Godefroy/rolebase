@@ -710,9 +710,6 @@ importers:
       '@emotion/styled':
         specifier: ^11.14.1
         version: 11.14.1(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.2.0)(supports-color@10.2.2))(@types/react@18.3.31)(react@18.2.0)(supports-color@10.2.2)
-      '@fontsource/montserrat':
-        specifier: ^4.5.10
-        version: 4.5.14
       '@fullcalendar/core':
         specifier: ^6.1.5
         version: 6.1.22
@@ -2030,9 +2027,6 @@ packages:
 
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
-
-  '@fontsource/montserrat@4.5.14':
-    resolution: {integrity: sha512-fTvrteVzuFUePhr4QYBGoK8G/YHLJ3IhF1HhKg0AxcFvZajJT7rM7ULdmKLSd2PkX44R3aaFZq1zDbmjbGGI+w==}
 
   '@fullcalendar/core@6.1.22':
     resolution: {integrity: sha512-ju5PJUE++zr8XXCGtlXlrodF6doUy9BDfzx+VmE0B+XDBM2A5cUi/aU3M1ANfw/StmKhwqew7Ps7bXMiv/JREg==}
@@ -9898,8 +9892,6 @@ snapshots:
       '@floating-ui/utils': 0.2.11
 
   '@floating-ui/utils@0.2.11': {}
-
-  '@fontsource/montserrat@4.5.14': {}
 
   '@fullcalendar/core@6.1.22':
     dependencies:
