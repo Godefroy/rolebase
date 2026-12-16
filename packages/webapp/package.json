@@ -37,7 +37,7 @@
     "@rolebase/shared": "workspace:*",
     "@sentry/react": "10.38.0",
     "@sentry/vite-plugin": "^11.24.0",
-    "@stripe/react-stripe-js": "^7.1.0",
+    "@stripe/react-stripe-js": "^8.0.0",
     "@stripe/stripe-js": "^10.5.0",
     "@tanstack/react-table": "^8.7.9",
     "@trpc/client": "^11.36.8",
