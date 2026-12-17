@@ -5,7 +5,9 @@ import type { Element } from 'hast'
 const FOLLOW_LIST = new Set([
   'raconte.ai',
   'lonestone.io',
-  'github.com'
+  'github.com',
+  'hcd-institute.fr',
+  'www.hcd-institute.fr'
 ])
 
 export function getExternalLinkRel(element: Element): string[] {
