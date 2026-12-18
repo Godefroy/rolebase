@@ -35,10 +35,16 @@ async function sql(q) {
   return j.result.slice(1)
 }
 
-async function brevo(path) {
+async function brevo(path, attempt = 0) {
   const r = await fetch('https://api.brevo.com/v3' + path, {
     headers: { 'api-key': env.BREVO_API_KEY, accept: 'application/json' },
   })
+  // Rate limited, with an empty body: wait for the window to reset
+  if (r.status === 429 && attempt < 5) {
+    const reset = Number(r.headers.get('x-sib-ratelimit-reset')) || 30
+    await new Promise((resolve) => setTimeout(resolve, (reset + 1) * 1000))
+    return brevo(path, attempt + 1)
+  }
   const body = await r.json()
   if (!r.ok) {
     // e.g. 401 when this IP isn't in Brevo's authorized IPs
