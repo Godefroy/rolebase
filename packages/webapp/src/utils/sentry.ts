@@ -6,6 +6,8 @@ export function configureSentry() {
 
   Sentry.init({
     dsn: settings.sentry.dsn,
+    // Sentry 11 collects user info (IP address) by default: keep it off
+    dataCollection: { userInfo: false },
     integrations: [
       Sentry.browserTracingIntegration(),
       Sentry.replayIntegration(),
