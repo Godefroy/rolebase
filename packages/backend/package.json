@@ -28,7 +28,7 @@
     "@rolebase/emails": "workspace:*",
     "@rolebase/graph": "workspace:*",
     "@rolebase/shared": "workspace:*",
-    "@sentry/node": "^10.38.0",
+    "@sentry/node": "^11.24.0",
     "@trpc/server": "^11.36.8",
     "algoliasearch": "^4.14.2",
     "axios": "^1.22.0",
