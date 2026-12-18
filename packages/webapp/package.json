@@ -35,7 +35,7 @@
     "@rolebase/editor": "workspace:*",
     "@rolebase/graph": "workspace:*",
     "@rolebase/shared": "workspace:*",
-    "@sentry/react": "10.38.0",
+    "@sentry/react": "11.24.0",
     "@sentry/vite-plugin": "^11.24.0",
     "@stripe/react-stripe-js": "^8.0.0",
     "@stripe/stripe-js": "^10.5.0",
