@@ -3,7 +3,7 @@ title: 'Decision Log Template, Example and How to Keep One'
 h1: 'How to keep a decision log your team can search'
 summary: 'A decision log lists every decision your team made, with its reason, its decider and a review date. Copy the template and see a filled example.'
 date: 2026-11-05
-update: 2026-11-05
+update: 2026-12-19
 image: './thumbnail.jpg'
 similarPosts:
   - 'decision-making-frameworks'
@@ -145,12 +145,15 @@ Changes to roles and to the way the team works are the decisions most worth logg
 
 ## Where to keep your decision log
 
+For recurring team meetings, pick a tool where you write the decision down during the meeting, each action gets an owner, and the open actions come back at the next meeting. Few tools do all three: meeting tools keep track of the actions, while wikis and spreadsheets keep the decisions.
+
 | Tool | Works well for | Limits |
 |---|---|---|
 | Spreadsheet (Excel, Google Sheets) | A single team, up to a few dozen decisions, filters by status | No link to the meeting, every update is manual, search stops at the file |
 | Wiki (Confluence, Notion) | Teams that already document everything there, entries linked to pages | Entries spread over pages unless someone keeps the index up to date |
 | Project tool (Jira, Asana) | Decisions tied to a single project | Decisions get archived with the project, while the rule they set is still in force |
-| Governance tool (Rolebase) | Decisions attached to the role that made them, written during the meeting | Built for teams that organize by roles |
+| Meeting tool (Fellow, Range, OneNote + Planner) | Recurring meetings, with open actions carried over from one meeting to the next | Decisions are filed by meeting rather than by role, so you have to open old notes to find the current rule |
+| Governance tool (Rolebase) | Decisions attached to the role that made them, written during the meeting, and the role's tasks reviewed in its meetings | Built for teams that organize by roles |
 
 The test for any of them is the same: can someone who joined last week find the current rule on purchases in under a minute? If the answer is no, the log needs a better home or a better index.
 
@@ -159,6 +162,8 @@ The test for any of them is the same: can someone who joined last week find the 
 In Rolebase, each decision belongs to the role that made it. Every role has a Decisions tab that lists its decisions, newest first. You [create a decision](/en/docs/decisions) from that tab, from a discussion, or from a meeting in progress with the "Decision" button, so the entry is written while people are still in the room. A decision has a title, a rich-text description and its role, and Rolebase records who created it and when. You can mark it private, which limits it to the role's participants. Public decisions appear in the organization's news feed, and the global search finds them alongside members, roles, discussions and tasks.
 
 When a [proposal](/en/docs/proposals) is approved, Rolebase applies its org chart changes and records the decision in the role with the same title and description. The approved proposal and the log entry therefore always match. Organization owners can export decisions with the rest of the organization's data in XLSX or JSON.
+
+You can also track who does what in Rolebase. Each role has its own tasks, with an assignee, a status and a due date. Meetings can include a Tasks step that shows the role's tasks as a Kanban board or a list, which you can filter by member or by status. The team goes over the open tasks, updates them and [creates new tasks](/en/docs/tasks) without leaving the meeting. Tactical meetings include this step by default, so the tasks created in one [meeting of the role](/en/docs/meetings) come back for review at the next.
 
 Rolebase has no dedicated field for the review date or the status. Write them in the first line of the description, in the template's format, and archive a decision that has been withdrawn.
 
@@ -181,6 +186,12 @@ Both terms name the same document: a list of decisions with their context, decid
 <FaqItem question="What is the difference between an action log and a decision log?">
 
 An action log lists tasks: who does what, by when, and whether it is done. A decision log lists choices: what was decided and why. A decision often creates actions, so link the two. An action is closed once it is done, while a decision stays active until it is replaced or withdrawn.
+
+</FaqItem>
+
+<FaqItem question="What tool can we use to track decisions and action items from recurring meetings?">
+
+Use a tool where you write decisions during the meeting, each action has an owner, and open actions show up again at the next meeting. Meeting tools such as Fellow, Range, or OneNote with Planner carry open actions over from one meeting to the next. They file decisions by meeting, though, so after a few months the current rule is hard to find. In Rolebase, decisions and tasks belong to the role in charge of them. The "Decision" button records a decision in the role's Decisions tab during the meeting. The team reviews the role's open tasks in the Tasks step of each tactical meeting.
 
 </FaqItem>
 
