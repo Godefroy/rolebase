@@ -19,7 +19,7 @@
 
 ## Writing a guideline
 
-A guideline is a sentence that steers the agent, in this file, a skill or a doc.
+A guideline tells the agent what to do or what to respect, in this file, a skill or a doc.
 
 Its form depends on what it carries:
 
@@ -29,10 +29,13 @@ Its form depends on what it carries:
 
 In every case:
 
-- A guideline is as short as possible and has only one possible reading.
+- A guideline is as short as possible and can only be understood one way.
 - Each sentence has its own line, so that a change rewrites only one line of the diff.
+- A guideline that grows long is split into sub-bullets, one step or case per line.
 - A reason that is not obvious is given in a few words, so that the guideline also covers unforeseen cases.
 - The incident behind a guideline never appears in it (date, name, commit), since the history lives in `git log`.
+
+When a guideline is added or changed, reread it with those on the same subject, to check that it follows this section and contradicts none of them.
 
 To store it:
 
