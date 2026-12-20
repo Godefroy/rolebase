@@ -1,4 +1,4 @@
-## General rules
+## General guidelines
 
 - Never read `.env`. You can read `.env.example`.
 - Don't co-author git commits with Claude.
@@ -10,16 +10,35 @@
   - Start `pnpm --filter @rolebase/webapp dev` in the background: it runs the codegen and serves the webapp on the next free port, against the shared Nhost backend.
   - The Nhost backend, its database and the backend functions are the main checkout's: check a backend change with the tests, and apply migrations from the main checkout only.
 - Test accounts, even local, only use `@skreo.net` addresses, never a real domain we don't own.
-- Never use Claude's user/project memory. When asked to remember something, add a minimal instruction here in `CLAUDE.md` (or in the relevant skill under `.claude/skills/`).
-- Instruction files (`CLAUDE.md`, skills) hold instructions, not history. No account of what went wrong, no commit SHAs, no "the mistake made". Write the rule, keep it short and actionable.
 - Ask questions and propose choices with `AskUserQuestion`, not in plain text.
   - Put all the context needed to answer (analysis, findings, command or link to use) in the question text itself, in markdown if useful (headings, tables, lists, code): text written before the question may not be displayed, and the user doesn't see your thinking.
   - Keep the actual question short, on the last line of that text.
   - An option's `preview` field renders raw: never put markdown in it.
-- A one-off correction is not a permanent rule. Ask before turning a single request into doctrine.
-- When writing a rule (here, in a skill, in any doc): keep it minimal, actionable and non-redundant. Shortest phrasing that changes behaviour, no restating what another rule already says, no rationale unless the rule is unusable without it.
 - Deletion: when you add or change a table or column linked to an org, a member, a user or a file, update the deletion (`packages/backend/src/features/deletion/utils/orgDeletion.ts` and `userDeletion.ts`): deletion order for RESTRICT foreign keys, account cleanup, files to remove, preview counts and their translations.
 - Permissions: when you change an authorization rule, update BOTH the frontend (`OrgData.getCirclePermissions` / `CircleContext` in `packages/webapp`) and the Hasura YAML (`nhost/metadata/databases/default/tables/public_circle*.yaml`, applied via the `apply-hasura-metadata` skill), and confirm they agree. The `circle_leader` view (representatives, else direct members) is the source of truth for leaders; use the `leaders` relationship rather than re-deriving it.
+
+## Writing a guideline
+
+A guideline is a sentence that steers the agent, in this file, a skill or a doc.
+
+Its form depends on what it carries:
+
+- An action tied to a situation opens on its trigger, followed by the imperative, so that it does not apply elsewhere ("When a pull request is already merged, open a new one").
+- A requirement on a result is a rule in the present tense ("A page title never repeats the site name").
+- A procedure step is in the imperative ("Run the linter").
+
+In every case:
+
+- A guideline is as short as possible and has only one possible reading.
+- Each sentence has its own line, so that a change rewrites only one line of the diff.
+- A reason that is not obvious is given in a few words, so that the guideline also covers unforeseen cases.
+- The incident behind a guideline never appears in it (date, name, commit), since the history lives in `git log`.
+
+To store it:
+
+- When asked to remember something, add a minimal guideline to the skill or doc that covers the subject, failing that to this file, never to Claude's memory.
+- When a correction is a one-off, ask before turning it into a guideline.
+- A guideline exists in only one place, which the other files point to without rewording it.
 
 ## Tech stack
 
