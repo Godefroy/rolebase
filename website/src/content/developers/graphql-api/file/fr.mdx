@@ -60,7 +60,7 @@ query GetFile($id: uuid!) {
 
 ## Permissions
 
-- Les utilisateurs authentifiés et les requêtes publiques lisent les métadonnées d'un fichier par son `id` avec la requête `file`. La requête de liste `files` et son agrégat ne sont pas exposés
+- Les utilisateurs authentifiés et les requêtes publiques lisent les métadonnées d'un fichier par son `id` avec la requête `file`. La requête de liste `files` et son agrégat ne sont pas exposés : listez les [fichiers d'une organisation](/fr/developers/graphql-api/org_file) via `org_file`
 - Tous les utilisateurs authentifiés peuvent téléverser des fichiers
 
 <Callout type="info">

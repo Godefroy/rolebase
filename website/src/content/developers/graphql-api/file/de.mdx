@@ -60,7 +60,7 @@ query GetFile($id: uuid!) {
 
 ## Berechtigungen
 
-- Authentifizierte Benutzer und öffentliche Anfragen lesen die Metadaten einer Datei über ihre `id` mit der Query `file`. Die Listen-Query `files` und ihr Aggregat werden nicht bereitgestellt
+- Authentifizierte Benutzer und öffentliche Anfragen lesen die Metadaten einer Datei über ihre `id` mit der Query `file`. Die Listen-Query `files` und ihr Aggregat werden nicht bereitgestellt. Die [Dateien einer Organisation](/de/developers/graphql-api/org_file) fragst du über `org_file` ab
 - Alle authentifizierten Benutzer können Dateien hochladen
 
 <Callout type="info">
