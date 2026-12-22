@@ -3,7 +3,7 @@ title: 'Chain of Command: What It Is and How to Replace It'
 h1: 'What a chain of command is for, and where it stops working'
 summary: 'Where the chain of command comes from, why it turns into a queue in knowledge work, and what written roles and a decision rule put in its place.'
 date: 2026-08-24
-update: 2026-11-05
+update: 2026-12-22
 image: './thumbnail.jpg'
 similarPosts:
   - 'hierarchy-problems'
@@ -45,6 +45,33 @@ graph TD
 ```
 
 Fayol wrote the bypass himself. Two people at the same level in different departments talk directly when speed matters, then each tells their own boss what they settled. He called it the gang plank and considered the chain unusable without it, because a request that climbs to the shared boss and comes back down costs days for a question two people could close in a minute. Most companies inherited the chain and left the plank behind.
+
+## An example of a chain of command in a company
+
+Take a software company of about 120 people. Its chain of command goes from the board down to the people who do the work:
+
+- the CEO, who answers to the board
+- three executives reporting to the CEO, here a CTO, a head of sales and a CFO
+- department managers under each executive, such as an engineering manager or a sales manager
+- team leads, each in charge of six to eight people
+- the developers, account executives and accountants who report to those team leads and do most of the work
+
+```mermaid
+graph TD
+  A[CEO] --> B[CTO]
+  A --> C[Head of sales]
+  A --> D[CFO]
+  B --> E[Engineering manager]
+  C --> F[Sales manager]
+  E --> G[Team lead, payments]
+  F --> J[Team lead, sales]
+  J --> H[Account executive]
+  G --> I[Developer]
+```
+
+Follow one question through it. An account executive wants to know whether the payments team can ship a feature before a client signs in March. The developer who would build it works in another department. In a strict chain, the account executive and the developer share only one boss, the CEO. The question climbs through the sales team lead, the sales manager and the head of sales to the CEO, then comes back down through the CTO, the engineering manager and the payments team lead. Seven people relay a question the developer could answer in a minute. With Fayol's gang plank, the account executive asks the developer directly, then each tells their own boss what they settled.
+
+Most companies write this chain down in one place only, their [hierarchy chart](/en/blog/hierarchy-chart). That chart shows who reports to whom and leaves out who may promise a client a delivery date.
 
 ## Why a chain slows decisions down
 
