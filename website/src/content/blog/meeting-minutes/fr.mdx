@@ -3,7 +3,7 @@ title: 'Modèle de compte rendu de réunion Word, avec un exemple'
 h1: 'Comment faire un compte rendu de réunion utile'
 summary: 'Téléchargez le modèle Word, notez les décisions pendant la réunion, et le compte rendu est bouclé à la fin de la séance plutôt que le soir même.'
 date: 2023-11-14
-update: 2026-11-24
+update: 2026-12-22
 image: './thumbnail.jpg'
 similarPosts:
   - 'remote-meetings'
@@ -11,60 +11,26 @@ similarPosts:
   - 'tactical-meeting'
 ---
 
-La plupart des comptes rendus, rédigés le soir de la réunion et de mémoire, ne sont jamais relus. Partez d’un modèle de compte rendu de réunion que vous remplissez pendant que les gens parlent encore, pour que le document soit prêt quand tout le monde quitte la salle.
+Le compte rendu de réunion est la trace écrite d’une réunion : qui était présent, ce qui a été décidé et pourquoi, qui fait quoi et pour quand. Un compte rendu de réunion contient en général :
 
-Cette page contient ce modèle en fichier Word et en texte simple, un ordre du jour type, un exemple rempli, le format qui garde un compte rendu retrouvable un an plus tard, et la méthode pour le remplir.
+- le nom de la réunion, sa date, son horaire et son lieu
+- les participants, les excusés et la personne qui rédige
+- les points de l’ordre du jour
+- un résumé des échanges qui ont mené à chaque décision
+- chaque décision et sa raison
+- les actions, chacune avec un responsable nommé et une échéance
+- la date de la prochaine réunion, si elle est connue
 
-Un bon compte rendu indique la date et les participants, suit l’ordre du jour, résume les échanges utiles, consigne chaque décision et sa raison, puis attribue chaque action à une personne avec une échéance. Ajoutez la date de la prochaine réunion si elle est connue. Pour une instance officielle, vérifiez les règles qui s’appliquent avant de reprendre une trame de réunion d’équipe.
+La plupart des comptes rendus, rédigés le soir de la réunion et de mémoire, ne sont jamais relus. Remplissez un modèle de compte rendu de réunion pendant que les gens parlent encore, et le document est prêt quand tout le monde quitte la salle. Cette page contient ce modèle en fichier Word et en texte simple, un exemple rempli, un exemple de relevé de décisions, un exemple de procès-verbal et la méthode pour remplir le modèle. Pour une instance officielle, vérifiez les règles qui s’appliquent avant de reprendre une trame de réunion d’équipe.
 
 ## Modèle de compte rendu de réunion
 
 {/* DOWNLOAD regen: python3 ./generate-meeting-templates.py */}
 <Button label="Télécharger le modèle Word" href="/downloads/compte-rendu-de-reunion-modele.docx" variant="primary" />
 
-Le fichier s’ouvre dans Word, Google Docs, LibreOffice ou Pages. Pour rédiger directement dans un wiki ou un outil de réunion, reprenez la même trame en texte simple.
+Le fichier Word s’ouvre dans Word, Google Docs, LibreOffice ou Pages. Il comporte un en-tête, un bloc par point de l’ordre du jour avec ce qui a été discuté, décidé et pourquoi, un tableau d’actions et la prochaine réunion. Le voici rempli après une réunion produit de 45 minutes.
 
-```
-Réunion :
-Date :
-Horaire :
-Lieu ou lien :
-Participants :
-Excusés :
-Compte rendu rédigé par :
-
-ORDRE DU JOUR
-1.
-2.
-3.
-
-DISCUSSIONS ET DÉCISIONS
-
-Point 1
-  Discuté :
-  Décidé :
-  Pourquoi :
-
-Point 2
-  Discuté :
-  Décidé :
-  Pourquoi :
-
-ACTIONS
-- <Action> | <Responsable> | <Échéance>
--
--
-
-PROCHAINE RÉUNION
-Date :
-Reporté :
-```
-
-**Pourquoi** évite qu’une décision soit rediscutée trois mois plus tard par quelqu’un qui n’était pas dans la salle. **Responsable** désigne une personne nommée, jamais une équipe, parce que quand toute l’équipe porte une action, chacun compte sur les autres pour la faire. Dans une organisation par rôles, le responsable est un rôle plutôt qu’un intitulé de poste, ce qui garde l’action valable quand la personne change. Pour retrouver ces décisions d’une réunion à l’autre, reportez-les aussi dans un [registre des décisions](/fr/blog/decision-log).
-
-### Un exemple rempli
-
-La trame remplie après une réunion produit de 45 minutes donne ceci.
+### Exemple de compte rendu de réunion
 
 - **Réunion :** Point produit hebdo
 - **Date :** 11 mars 2026
@@ -106,7 +72,90 @@ La trame remplie après une réunion produit de 45 minutes donne ceci.
 - **Date :** 18 mars 2026
 - **Reporté :** test de la page tarifs
 
-L’exemple garde les décisions plutôt que le débat. La personne qui le relira dans six mois cherche la décision, sa raison et le responsable, et rien de plus. Une décision introuvable revient à l’ordre du jour, ce qui est l’un des signaux de la [réunionite](/fr/blog/meeting-overload).
+L’exemple garde les décisions plutôt que le débat. La personne qui le relira dans six mois cherche la décision, sa raison et le responsable, donc la discussion tient en une ligne par point. Une décision introuvable revient à l’ordre du jour, ce qui est l’un des signaux de la [réunionite](/fr/blog/meeting-overload). Faute de temps, le point sur le test de la page tarifs passe à la réunion suivante au lieu de recevoir une décision que personne n’a prise.
+
+### Le modèle vierge en texte simple
+
+Pour rédiger directement dans un wiki ou un outil de réunion, reprenez la même trame :
+
+```
+Réunion :
+Date :
+Horaire :
+Lieu ou lien :
+Participants :
+Excusés :
+Compte rendu rédigé par :
+
+ORDRE DU JOUR
+1.
+2.
+3.
+
+DISCUSSIONS ET DÉCISIONS
+
+Point 1
+  Discuté :
+  Décidé :
+  Pourquoi :
+
+Point 2
+  Discuté :
+  Décidé :
+  Pourquoi :
+
+ACTIONS
+- <Action> | <Responsable> | <Échéance>
+-
+-
+
+PROCHAINE RÉUNION
+Date :
+Reporté :
+```
+
+**Pourquoi** évite qu’une décision soit rediscutée trois mois plus tard par quelqu’un qui n’était pas dans la salle. **Responsable** désigne une personne nommée, jamais une équipe, parce que quand toute l’équipe porte une action, chacun compte sur les autres pour la faire. Dans une organisation par rôles, le responsable est un rôle plutôt qu’un intitulé de poste, ce qui garde l’action valable quand la personne change. Pour retrouver ces décisions d’une réunion à l’autre, reportez-les aussi dans un [registre des décisions](/fr/blog/decision-log).
+
+## Exemples de relevé de décisions et de procès-verbal
+
+Avec le modèle de cette page, vous rédigez un compte rendu synthétique, qui garde les échanges à l’origine de chaque décision. Retirez les lignes **Discuté** et **Pourquoi** et vous obtenez un relevé de décisions, assez pour un point d’équipe de routine. Une instance officielle, comme un conseil d’administration, une assemblée générale ou un bureau d’association, rédige un procès-verbal.
+
+### Exemple de relevé de décisions
+
+Un point support de 15 minutes tient en quelques lignes :
+
+```
+Point support, 4 mars 2026
+Participants : Léa, Omar, Inès
+
+Décidé : l’astreinte du week-end passe à une rotation de deux semaines.
+Actions :
+- Publier la nouvelle rotation dans l’agenda de l’équipe | Inès | 6 mars
+- Répondre aux trois demandes de remboursement en attente | Léa | 5 mars
+```
+
+### Exemple de procès-verbal de conseil d’administration
+
+Le procès-verbal ajoute ce qui prouve que les décisions ont été prises dans les règles : le quorum, l’approbation du procès-verbal précédent, chaque résolution avec le résultat du vote, les conflits d’intérêts déclarés et les signatures.
+
+```
+Conseil d’administration du 20 mars 2026, 18h00, au siège social
+Présents : 5 administrateurs sur 7, le quorum est atteint
+Absents : J. Ortiz, M. Chen
+Président de séance : S. Patel. Secrétaire de séance : R. Klein
+
+1. Procès-verbal du 15 janvier 2026 : approuvé sans modification.
+2. Budget 2026 : le conseil approuve le budget présenté.
+   4 voix pour, 0 contre, 1 abstention.
+3. Bail des bureaux : D. Novak déclare un intérêt et quitte la salle.
+   Le conseil approuve le renouvellement du bail pour trois ans.
+   4 voix pour, 0 contre.
+
+La séance est levée à 19h10.
+Signé : S. Patel, président de séance. R. Klein, administrateur.
+```
+
+Les statuts, et pour une société le Code de commerce, fixent ce que le procès-verbal doit mentionner. Vérifiez-les avant de reprendre cet exemple.
 
 ## L’ordre du jour qui nourrit le compte rendu
 
@@ -114,7 +163,7 @@ Un compte rendu se rédige bien plus vite quand l’ordre du jour a déjà la fo
 
 ## Pourquoi garder un compte rendu de chaque réunion
 
-Une fois la réunion terminée, le compte rendu reste la seule trace de ce qu’elle a décidé. Les équipes le rouvrent dans quatre situations :
+Une fois la réunion terminée, le compte rendu reste la seule trace de ce qu’elle a décidé. Les équipes le rouvrent dans ces situations :
 
 - Une nouvelle recrue, ou la personne qui remplace un collègue absent, reprend l’historique d’un projet sans le reconstituer à partir des messageries.
 - Quand quelqu’un remet une décision en cause quelques mois plus tard, le compte rendu montre ce qui a été décidé et pourquoi.
@@ -129,6 +178,8 @@ Le modèle vous donne la structure. Pour bien le remplir, préparez-le avant la 
 
 ### Avant la réunion
 
+- Choisissez la forme : un relevé de décisions pour un point de routine, un compte rendu synthétique quand les décisions ont besoin de leurs raisons, un procès-verbal pour une instance officielle.
+- Confiez la prise de notes à une autre personne que celle qui anime, car il est difficile de mener un échange et de le noter en même temps.
 - Recopiez l’ordre du jour dans le modèle, avec un bloc par point.
 - Remplissez l’en-tête avec la date, les participants, les excusés et le nom de la personne qui rédige le compte rendu.
 
@@ -138,20 +189,33 @@ Le modèle vous donne la structure. Pour bien le remplir, préparez-le avant la 
 - Résumez seulement la partie du débat qui a mené à chaque décision.
 - Notez qui a fait une proposition ou soulevé une objection quand elle a pesé sur la décision.
 - Faites reformuler une décision floue, puis demandez qui prend chaque action et pour quelle date.
+- Notez une question restée sans réponse comme point ouvert, avec la personne qui apportera la réponse.
 
 ### Après la réunion
 
-- Relisez le compte rendu le jour même, vérifiez les noms et les dates, et ajoutez le lien vers les documents montrés en séance.
+- Relisez le compte rendu le jour même et vérifiez qu’il tient en phrases courtes, au présent ou au passé composé, sans « je » (« L’équipe décide de garder le 27 mars »).
+- Vérifiez les noms et les dates, et ajoutez le lien vers les documents montrés en séance.
 - Envoyez-le aux participants et aux absents.
 - Ouvrez la réunion suivante sur les actions du compte rendu précédent, pour marquer chacune comme faite, reportée ou abandonnée.
 
+### Que ne faut-il pas mettre dans un compte rendu ?
+
+Laissez hors du compte rendu :
+
+- le débat mot pour mot, au-delà des raisons qui ont mené à une décision
+- les opinions personnelles et les jugements sur les personnes, comme « Thomas n’avait pas préparé »
+- les apartés et les plaisanteries
+- vos propres commentaires de rédacteur
+- les informations confidentielles comme un salaire, la santé ou la performance d’une personne : indiquez que le point a été abordé et gardez le détail dans le dossier RH
+
 ## Archiver ses comptes rendus pour les retrouver
 
-Un compte rendu sert tant qu’on peut le retrouver, même un an plus tard. Cinq habitudes facilitent la recherche :
+Un compte rendu sert tant qu’on peut le retrouver, même un an plus tard. Ces habitudes facilitent la recherche :
 
 - Utilisez le même modèle pour toutes les réunions, pour qu’une série de comptes rendus se lise de la même façon.
 - Nommez les fichiers sur un seul schéma, par exemple `CR_Ventes_2026-03-11`, pour qu’ils se classent par date.
 - Rangez-les dans un seul espace partagé (Google Drive, SharePoint, Notion ou un outil de réunion), par équipe ou par type de réunion.
+- Mettez un lien vers chaque compte rendu là où l’équipe travaille déjà, comme la page du projet ou le canal de l’équipe.
 - Décidez qui peut les lire et qui peut les modifier.
 - Archivez le compte rendu juste après la réunion, pendant que tout le monde y pense encore.
 

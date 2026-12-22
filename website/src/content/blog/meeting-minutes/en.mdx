@@ -1,9 +1,9 @@
 ---
 title: 'Meeting Minutes Template for Word, Format and Example'
-h1: 'How to Write Meeting Minutes Your Team Will Reread'
+h1: 'Meeting Minutes Template: How to Write Minutes Your Team Will Reread'
 summary: 'Download the Word template, capture the decisions while people are still talking, and your minutes are done before anyone leaves the room.'
 date: 2023-11-14
-update: 2026-11-24
+update: 2026-12-22
 image: './thumbnail.jpg'
 similarPosts:
   - 'remote-meetings'
@@ -11,60 +11,26 @@ similarPosts:
   - 'tactical-meeting'
 ---
 
-Minutes of meeting (MoM), or meeting minutes, are the written record of a meeting: who attended, what was decided and why, and who does what by when. Most minutes, written from memory the evening after the meeting, never get read. Use a meeting minutes template you fill in while people are still talking, so the minutes are finished when the meeting ends.
+Minutes of meeting (MoM), or meeting minutes, are the written record of a meeting: who attended, what was decided and why, and who does what by when. Meeting minutes usually include:
 
-You get the template as a Word file and as plain text, plus an agenda template, a filled example, the format that keeps minutes findable a year later, and the method for filling the template in.
+- the meeting name, date, time and place
+- the attendees, the apologies and the person taking the minutes
+- the agenda items
+- a short summary of the discussion behind each decision
+- each decision and its reason
+- the actions, each with one named owner and a due date
+- the date of the next meeting, when it is known
 
-Good meeting minutes record the meeting date and attendees, follow the agenda, summarize the discussion that matters, state each decision and its reason, and list actions with a named owner and due date. Add the next meeting date when it is known. For a formal body, check its applicable rules before using a team-meeting template.
+Most minutes, written from memory the evening after the meeting, never get read. Fill in a meeting minutes template while people are still talking, and the minutes are finished when the meeting ends. Below you get that template as a Word file and as plain text, a filled example, examples of action minutes and board minutes, and the method for filling the template in. For a board or another formal body, check its own rules before using a team-meeting template.
 
 ## Meeting Minutes Template
 
 {/* DOWNLOAD regen: python3 ./generate-meeting-templates.py */}
 <Button label="Download the Word template" href="/downloads/meeting-minutes-template.docx" variant="primary" />
 
-The file opens in Word, Google Docs, LibreOffice or Pages. To write your minutes straight into a wiki or a meeting tool, use the same structure in plain text.
+The Word file opens in Word, Google Docs, LibreOffice or Pages. It has a header, one block per agenda item with what was discussed, decided and why, an action table and the next meeting. Here it is filled in after a 45-minute product meeting.
 
-```
-Meeting:
-Date:
-Time:
-Location or link:
-Attendees:
-Apologies:
-Minutes taken by:
-
-AGENDA
-1.
-2.
-3.
-
-DISCUSSION AND DECISIONS
-
-Item 1
-  Discussed:
-  Decided:
-  Why:
-
-Item 2
-  Discussed:
-  Decided:
-  Why:
-
-ACTIONS
-- <Action> | <Owner> | <Due date>
--
--
-
-NEXT MEETING
-Date:
-Carried over:
-```
-
-**Why** stops a decision from being relitigated three months later by someone who was not in the room. **Owner** is one named person, never a team, because when everyone owns an action, each person assumes someone else will do it. If you run role-based meetings, the owner is a role rather than a job title, which keeps the action valid after the person changes. To find those decisions again from one meeting to the next, copy them into a [decision log](/en/blog/decision-log) as well.
-
-### A Filled Example
-
-This is the structure filled in after a 45-minute product meeting.
+### Meeting Minutes Example
 
 - **Meeting:** Product weekly
 - **Date:** 11 March 2026
@@ -106,7 +72,99 @@ This is the structure filled in after a 45-minute product meeting.
 - **Date:** 18 March 2026
 - **Carried over:** pricing page test
 
-The example records decisions rather than the debate. Someone reading it in six months wants the decision, the reason and the owner, so that is all it holds.
+The example records decisions rather than the debate. Someone reading it in six months wants the decision, the reason and the owner, so the discussion fits in one line per item. The meeting ran out of time for the pricing page test, so the item moves to the next meeting instead of getting a decision nobody took.
+
+### The Blank Template in Plain Text
+
+To write your minutes straight into a wiki or a meeting tool, copy the same structure:
+
+```
+Meeting:
+Date:
+Time:
+Location or link:
+Attendees:
+Apologies:
+Minutes taken by:
+
+AGENDA
+1.
+2.
+3.
+
+DISCUSSION AND DECISIONS
+
+Item 1
+  Discussed:
+  Decided:
+  Why:
+
+Item 2
+  Discussed:
+  Decided:
+  Why:
+
+ACTIONS
+- <Action> | <Owner> | <Due date>
+-
+-
+
+NEXT MEETING
+Date:
+Carried over:
+```
+
+**Why** stops a decision from being relitigated three months later by someone who was not in the room. **Owner** is one named person, never a team, because when everyone owns an action, each person assumes someone else will do it. If you run role-based meetings, the owner is a role rather than a job title, which keeps the action valid after the person changes. To find those decisions again from one meeting to the next, copy them into a [decision log](/en/blog/decision-log) as well.
+
+## Meeting Minutes Formats
+
+Pick the format before the meeting, based on what readers will do with the minutes:
+
+| Format | What it records | Use it for |
+| --- | --- | --- |
+| Action minutes | Decisions and actions only, with no discussion | Weekly check-ins, stand-ups, routine team meetings |
+| Discussion minutes | For each agenda item, the discussion behind the decision, the decision, its reason and the actions | Project and product meetings, decisions people will question later |
+| Formal minutes | Quorum, motions, who moved them, vote results, conflicts of interest, signatures | Boards of directors, associations, annual general meetings, committees |
+| Verbatim minutes | Every word said, usually from a recording | Hearings and legal proceedings, rarely team meetings |
+
+With the template on this page, you write discussion minutes. Drop the **Discussed** and **Why** lines and you get action minutes.
+
+### Action Minutes Example
+
+A 15-minute support check-in needs no more than this:
+
+```
+Support check-in, 4 March 2026
+Attendees: Lea, Omar, Priya
+
+Decided: weekend on-call moves to a two-week rotation.
+Actions:
+- Publish the new rotation in the team calendar | Priya | 6 March
+- Reply to the three open refund tickets | Lea | 5 March
+```
+
+### Board Meeting Minutes Example
+
+Board minutes add what proves the decisions were made according to the rules: the quorum, the approval of the previous minutes, each motion with the person who moved it and the result of the vote, the conflicts of interest declared and the signatures.
+
+```
+Board of Directors meeting, 20 March 2026, 18:00, head office
+Present: 5 of 7 directors, quorum reached
+Absent: J. Ortiz, M. Chen
+Chair: S. Patel. Secretary: R. Klein
+
+1. Minutes of 15 January 2026: approved without changes.
+2. 2026 budget: L. Moreau moved to approve the budget as presented.
+   Carried, 4 for, 0 against, 1 abstention.
+3. Office lease: D. Novak declared an interest and left the room.
+   K. Ito moved to renew the lease for three years.
+   Carried, 4 for, 0 against.
+
+Meeting closed at 19:10.
+Signed: S. Patel, chair. R. Klein, secretary.
+```
+
+Your bylaws or the law of your country can require more, such as how the meeting was called or who signs the minutes. Check them before reusing this example.
 
 ## The Agenda That Feeds the Minutes
 
@@ -114,7 +172,7 @@ Minutes are far easier to write when the agenda already has the structure the mi
 
 ## Why Teams Keep Minutes of Meeting
 
-Once the meeting is over, the minutes are the only trace of what it decided. Teams go back to them in four situations:
+Once the meeting is over, the minutes are the only trace of what it decided. Teams go back to them in these situations:
 
 - A newcomer, or someone covering for a colleague on leave, needs the history of a project without rebuilding it from chat threads.
 - When someone reopens a decision months later, the minutes show what was decided and why.
@@ -129,6 +187,8 @@ The template gives you the structure. To fill it in well, prepare it before the 
 
 ### Before the Meeting
 
+- Choose the format: action minutes for a routine check-in, discussion minutes when decisions need their reasons, formal minutes for a board.
+- Ask someone other than the person chairing to take the minutes, since it is hard to run a discussion and write it down at the same time.
 - Copy the agenda into the template, one block per item.
 - Fill in the header with the date, the attendees, the apologies and the name of the person taking the minutes.
 
@@ -138,20 +198,33 @@ The template gives you the structure. To fill it in well, prepare it before the 
 - Summarize only the part of the debate that led to each decision.
 - Note who made a proposal or raised an objection when it shaped the decision.
 - Ask for a decision to be restated when it is unclear, then ask who owns each action and by when.
+- Record a question nobody could answer as open, with the person who will bring the answer.
 
 ### After the Meeting
 
-- Reread the minutes the same day, check names and dates, and link the documents shown during the meeting.
+- Reread the minutes the same day and check that they use short sentences in the past tense ("The team decided to keep 27 March").
+- Check names and dates, and link the slides and documents shown during the meeting.
 - Send them to the attendees and to the people who could not come.
 - Open the next meeting with the actions of the previous minutes, so each one is marked done, moved or dropped.
 
+### What Should Not Be Included in Meeting Minutes?
+
+Leave out of the minutes:
+
+- the word-for-word debate, beyond the reasons that led to a decision
+- personal opinions and judgments about people, such as "Dan was unprepared"
+- side conversations and jokes
+- your own comments as the person taking the minutes
+- confidential details such as salaries, health or one person's performance: write that the item was discussed and keep the details in the HR file
+
 ## How to Store Meeting Minutes So You Can Find Them
 
-Minutes stay useful as long as you can find them, even a year later. Five habits make them easy to find:
+Minutes stay useful as long as you can find them, even a year later. These habits make them easy to find:
 
 - Use the same template for every meeting, so a series of minutes reads the same way.
 - Name files on one pattern, for example `Minutes_Sales_2026-03-11`, so they sort by date.
 - Keep them in one shared place (Google Drive, SharePoint, Notion or a meeting tool), filed by team or meeting type.
+- Link each set of minutes from the place the team already works, such as the project page or the team channel.
 - Decide who can read them and who can edit them.
 - File the minutes right after the meeting, while the details are fresh.
 
