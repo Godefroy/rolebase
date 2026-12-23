@@ -16,12 +16,6 @@
 }
 
 .chakra-ui-light {
-  --fc-classic-button: transparent;
-  --fc-classic-button-border: var(--chakra-colors-gray-200);
-  --fc-classic-button-strong: var(--chakra-colors-gray-100);
-  --fc-classic-button-strong-border: var(--chakra-colors-gray-200);
-  --fc-classic-button-outline: var(--chakra-colors-gray-300);
-  --fc-classic-button-foreground: var(--chakra-colors-gray-800);
   --fc-classic-event-contrast: var(--chakra-colors-gray-800);
 
   --fc-classic-faint: var(--chakra-colors-blackAlpha-50);
@@ -40,12 +34,6 @@
 }
 
 .chakra-ui-dark {
-  --fc-classic-button: transparent;
-  --fc-classic-button-border: var(--chakra-colors-whiteAlpha-300);
-  --fc-classic-button-strong: var(--chakra-colors-whiteAlpha-200);
-  --fc-classic-button-strong-border: var(--chakra-colors-whiteAlpha-300);
-  --fc-classic-button-outline: var(--chakra-colors-whiteAlpha-400);
-  --fc-classic-button-foreground: var(--chakra-colors-gray-100);
   --fc-classic-event-contrast: var(--chakra-colors-gray-100);
 
   --fc-classic-faint: var(--chakra-colors-whiteAlpha-100);
@@ -65,56 +53,15 @@
 
 /* Sizes, scoped to the calendar, its popover and its dragged event */
 .rb-calendar-scope {
-  --fc-classic-toolbar-title-font-size: var(--chakra-fontSizes-lg);
-  --fc-classic-toolbar-borderless-padding: 0 var(--chakra-space-5);
-  --fc-classic-button-font-size: var(--chakra-fontSizes-sm);
-  --fc-classic-button-padding: 4px 12px;
-  --fc-classic-icon-button-padding: 4px 8px;
-  --fc-classic-button-radius: var(--chakra-radii-md);
   --fc-classic-event-font-size: 0.8em;
   --fc-classic-slot-header-font-size: 0.85em;
   --fc-classic-small-dot-width: 8px;
   --fc-classic-large-dot-width: 10px;
 }
 
-/* Buttons, bordered on all sides */
-.rb-calendar-button {
-  border-block-style: solid;
-  border-block-width: 1px;
-}
-
 /* No borders between day headers */
 .rb-calendar-day-header {
   border-inline-color: transparent;
-}
-
-/* Small screens: title on the first row, navigation and views below */
-.rb-calendar-toolbar-small {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  row-gap: 0.5em;
-  margin-bottom: 0.5em;
-}
-.rb-calendar-toolbar-small-center {
-  order: -1;
-  width: 100%;
-  text-align: center;
-}
-.rb-calendar-toolbar-small-start,
-.rb-calendar-toolbar-small-end {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-}
-@media (max-width: 700px) {
-  .rb-calendar-scope {
-    --fc-classic-toolbar-title-font-size: var(--chakra-fontSizes-md);
-    --fc-classic-toolbar-borderless-padding: 0 var(--chakra-space-3);
-    --fc-classic-button-padding: 4px 6px;
-    --fc-classic-icon-button-padding: 4px 6px;
-  }
 }
 
 /* List view: time column as wide as its content */
@@ -123,9 +70,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Title */
-.rb-calendar-toolbar-title {
-  font-family: var(--chakra-fonts-heading);
+/* Empty list view, on the background of the page */
+.rb-calendar-no-events {
+  background: transparent;
 }
 
 /* Events */

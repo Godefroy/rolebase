@@ -13,22 +13,14 @@ import { useOrgContext } from '@/org/contexts/OrgContext'
 import { useNavigateOrg } from '@/org/hooks/useNavigateOrg'
 import useFilterScopedEntitiesByMember from '@/participants/hooks/useFilterScopedEntitiesByMember'
 import useUserMetadata from '@/user/hooks/useUserMetadata'
-import {
-  Box,
-  Flex,
-  Menu,
-  MenuButton,
-  MenuItem,
-  MenuList,
-  useColorMode,
-  useDisclosure,
-} from '@chakra-ui/react'
+import { Box, Flex, useColorMode, useDisclosure } from '@chakra-ui/react'
 import {
   DateSelectInfo,
   DatesSetInfo,
   EventChangeInfo,
   EventClickInfo,
   EventInput,
+  useCalendarController,
 } from '@fullcalendar/react'
 import { useMeetingsByDatesSubscription, useUpdateMeetingMutation } from '@gql'
 import { RRuleUTC } from '@rolebase/shared/helpers/RRuleUTC'
@@ -37,23 +29,13 @@ import { truthy } from '@rolebase/shared/helpers/truthy'
 import React, { useCallback, useMemo, useState } from 'react'
 import { format } from 'date-fns'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
-import {
-  AddIcon,
-  AppsIcon,
-  CopyIcon,
-  ExportIcon,
-  HideIcon,
-  MeetingRecurringIcon,
-  SettingsIcon,
-  ShowIcon,
-} from 'src/icons'
+import { AddIcon } from 'src/icons'
+import MeetingsDateNav from '../components/MeetingsDateNav'
+import MeetingsSettingsMenu from '../components/MeetingsSettingsMenu'
+import MeetingsViewSwitch from '../components/MeetingsViewSwitch'
 import MeetingEditModal from '../modals/MeetingEditModal'
-import MeetingExportModal from '../modals/MeetingExportModal'
 import MeetingRecurringEditModal from '../modals/MeetingRecurringEditModal'
-import MeetingRecurringListModal from '../modals/MeetingRecurringListModal'
 import MeetingRecurringModal from '../modals/MeetingRecurringModal'
-import MeetingTemplateListModal from '../modals/MeetingTemplateListModal'
 
 type Params = {
   member: string
@@ -101,6 +83,9 @@ export default function MeetingsPage() {
     params.date && /^\d{4}-\d{2}-\d{2}$/.test(params.date)
       ? params.date
       : undefined
+
+  // Controls the calendar from the page header and the date navigation
+  const calendarController = useCalendarController()
 
   // Colors
   const { colorMode } = useColorMode()
@@ -233,16 +218,13 @@ export default function MeetingsPage() {
   )
 
   // Show/hide weekends
-  const { metadata, setMetadata } = useUserMetadata()
+  const { metadata } = useUserMetadata()
   const weekend = metadata?.calendarShowWeekend ?? false
 
   // Modals
   const createModal = useDisclosure()
-  const templatesModal = useDisclosure()
   const recurringModal = useDisclosure()
   const recurringEditModal = useDisclosure()
-  const recurringListModal = useDisclosure()
-  const exportModal = useDisclosure()
 
   // Dates for meeting creation modal
   const [startDate, setStartDate] = useState<Date | undefined>()
@@ -343,67 +325,7 @@ export default function MeetingsPage() {
             }
             actions={
               <>
-                <Menu placement="bottom-end">
-                  <MenuButton
-                    as={IconTextButton}
-                    aria-label={t('MeetingsPage.settings')}
-                    showText="wide"
-                    size={pageHeaderButtonSize}
-                    variant="outline"
-                    fontWeight="normal"
-                    icon={<SettingsIcon size={20} />}
-                  />
-                  <MenuList
-                    fontFamily="body"
-                    fontSize="1rem"
-                    fontWeight="normal"
-                    zIndex={1000}
-                  >
-                    {isMember && (
-                      <>
-                        <MenuItem
-                          icon={<CopyIcon size={20} />}
-                          onClick={templatesModal.onOpen}
-                        >
-                          {t('MeetingsPage.templates')}
-                        </MenuItem>
-                        <MenuItem
-                          icon={<MeetingRecurringIcon size={20} />}
-                          onClick={recurringListModal.onOpen}
-                        >
-                          {t('MeetingsPage.recurring')}
-                        </MenuItem>
-                      </>
-                    )}
-                    <MenuItem
-                      icon={
-                        weekend ? (
-                          <HideIcon size={20} />
-                        ) : (
-                          <ShowIcon size={20} />
-                        )
-                      }
-                      onClick={() =>
-                        setMetadata('calendarShowWeekend', !weekend)
-                      }
-                    >
-                      {weekend
-                        ? t('MeetingsPage.hideWeekend')
-                        : t('MeetingsPage.showWeekend')}
-                    </MenuItem>
-                    <MenuItem
-                      icon={<ExportIcon size={20} />}
-                      onClick={exportModal.onOpen}
-                    >
-                      {t('MeetingsPage.export')}
-                    </MenuItem>
-                    <Link to="/apps">
-                      <MenuItem icon={<AppsIcon size={20} />}>
-                        {t('MeetingsPage.apps')}
-                      </MenuItem>
-                    </Link>
-                  </MenuList>
-                </Menu>
+                <MeetingsSettingsMenu />
 
                 {isMember && (
                   <IconTextButton
@@ -417,29 +339,36 @@ export default function MeetingsPage() {
                 )}
               </>
             }
-          />
+          >
+            <MeetingsViewSwitch controller={calendarController} />
+          </PageHeader>
         }
       >
-        <Box py={5} h="100%">
+        <Flex direction="column" pb={5} h="100%">
           {loading && <Loading active center />}
           <TextErrors errors={[error]} />
 
-          <Calendar
-            events={events}
-            weekends={weekend}
-            editable={isMember}
-            selectable={isMember}
-            eventAllow={() => isMember}
-            selectAllow={() => isMember}
-            dateClick={isMember ? handleDateClick : undefined}
-            select={handleSelect}
-            eventClick={handleEventClick}
-            eventChange={handleEventChange}
-            datesSet={handleDatesChange}
-            {...(initialView && { initialView })}
-            {...(initialDate && { initialDate })}
-          />
-        </Box>
+          <MeetingsDateNav controller={calendarController} />
+
+          <Box flex={1} minH={0}>
+            <Calendar
+              controller={calendarController}
+              events={events}
+              weekends={weekend}
+              editable={isMember}
+              selectable={isMember}
+              eventAllow={() => isMember}
+              selectAllow={() => isMember}
+              dateClick={isMember ? handleDateClick : undefined}
+              select={handleSelect}
+              eventClick={handleEventClick}
+              eventChange={handleEventChange}
+              datesSet={handleDatesChange}
+              {...(initialView && { initialView })}
+              {...(initialDate && { initialDate })}
+            />
+          </Box>
+        </Flex>
       </ScrollableLayout>
 
       {createModal.isOpen && (
@@ -453,10 +382,6 @@ export default function MeetingsPage() {
           }}
           onClose={createModal.onClose}
         />
-      )}
-
-      {templatesModal.isOpen && (
-        <MeetingTemplateListModal isOpen onClose={templatesModal.onClose} />
       )}
 
       {recurringModal.isOpen && recurringId && (
@@ -473,17 +398,6 @@ export default function MeetingsPage() {
           isOpen
           onClose={recurringEditModal.onClose}
         />
-      )}
-
-      {recurringListModal.isOpen && (
-        <MeetingRecurringListModal
-          isOpen
-          onClose={recurringListModal.onClose}
-        />
-      )}
-
-      {exportModal.isOpen && (
-        <MeetingExportModal isOpen onClose={exportModal.onClose} />
       )}
     </Flex>
   )

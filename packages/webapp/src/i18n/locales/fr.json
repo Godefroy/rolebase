@@ -766,6 +766,13 @@
     "hideWeekend": "Masquer le week-end",
     "create": "Nouvelle réunion"
   },
+  "MeetingsViewSwitch": {
+    "dayGridMonth": "Mois",
+    "timeGridWeek": "Semaine",
+    "timeGridDay": "Jour",
+    "listWeek": "Planning"
+  },
+
   "MemberActionsMenu": {
     "removeFromRole": "Retirer du rôle"
   },

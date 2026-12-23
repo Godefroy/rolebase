@@ -732,6 +732,13 @@
     "hideWeekend": "Hide weekend",
     "create": "New meeting"
   },
+  "MeetingsViewSwitch": {
+    "dayGridMonth": "Month",
+    "timeGridWeek": "Week",
+    "timeGridDay": "Day",
+    "listWeek": "List"
+  },
+
   "MemberActionsMenu": {
     "removeFromRole": "Remove from the role"
   },
