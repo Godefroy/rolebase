@@ -1,9 +1,9 @@
 ---
 title: 'RACI Matrix: Template, Examples and Common Mistakes'
 h1: 'RACI Matrix: A Template, Three Examples and What Breaks One'
-summary: 'What each letter covers, a template to fill in, three worked examples, and the mistakes that turn a RACI into a file nobody opens again.'
+summary: 'A free RACI template in Excel, what each letter covers, three worked examples, and the mistakes that turn a RACI into a file nobody opens again.'
 date: 2026-08-21
-update: 2026-11-20
+update: 2026-12-23
 image: './thumbnail.jpg'
 similarPosts:
   - 'define-roles'
@@ -17,17 +17,51 @@ takeaways:
   - 'RASCI adds Support and DACI puts one driver in charge. CAIRO marks who is deliberately left out.'
 ---
 
-A RACI matrix, also called a RACI chart or RACI responsibility matrix, maps each project deliverable to the people who do the work, answer for the result, give input, or receive updates. When responsibilities change, review the affected rows, confirm one A for each, record the handoff, and share the current version with the team.
+A RACI matrix, also called a RACI chart or RACI responsibility matrix, maps each project deliverable to the people who do the work, answer for the result, give input, or receive updates. RACI stands for Responsible, Accountable, Consulted and Informed, the four letters a cell of the matrix can hold. You can download the RACI template below as a free Excel file. When responsibilities change, review the affected rows, confirm one A for each, record the handoff, and share the current version with the team.
 
-That table exists because knowing what you are on the hook for has become rare. Gallup asked US employees in the second quarter of 2025 whether they strongly agreed that they knew what was expected of them at work, and 47% said yes. The figure peaked at 56% in 2020. Clarity of expectations is one of the strongest predictors of engagement Gallup tracks, and it is the one that has fallen furthest.
+## Free RACI template in Excel
+
+Deliverables go down the left column, people or roles go across the top. One row is already filled in with the pricing page, the deliverable that also illustrates each of the four letters.
+
+| Deliverable | Marketing lead | Web developer | Finance | Sales lead |
+|---|---|---|---|---|
+| Publish the new pricing page | A | R | C | I |
+| Deliverable 2 | | | | |
+| Deliverable 3 | | | | |
+| Deliverable 4 | | | | |
+
+{/* DOWNLOAD regen: python3 ./generate-raci-template.py */}
+<Button label="Download the Excel template" href="/downloads/raci-matrix-template.xlsx" variant="primary" />
+
+The Excel file has a dropdown limited to the four letters, a colour per letter, and a counter that turns red as soon as a row naming a deliverable carries zero or several A's. It has a second tab with a filled example for a product launch and a third one with the four definitions. The file opens in Excel, Numbers, LibreOffice and Google Sheets.
+
+Keep the rows at the level of a deliverable rather than a to-do item, or the table grows past the point anyone reads it. Twelve to twenty rows cover most projects.
+
+The same file works as a RASCI template. In a RASCI, S stands for Support (or Supportive) and marks the people who help the R without owning the result. To use the file that way, add S to the letters of the dropdown (Data, then Data Validation in Excel).
+
+To build the grid in another tool, paste this block into a `.csv` file, which every spreadsheet imports without a conversion step.
+
+```csv
+Deliverable,Marketing lead,Web developer,Finance,Sales lead
+Publish the new pricing page,A,R,C,I
+Deliverable 2,,,,
+Deliverable 3,,,,
+Deliverable 4,,,,
+```
+
+<Callout type="tip" title="Add a column for what A owes">
+Write one sentence per row in a column next to the table. Five minutes of writing is enough to avoid the argument a bare A usually causes.
+</Callout>
 
 ## What a RACI settles
 
+Teams reach for a RACI because fewer and fewer people know what they are on the hook for. When Gallup asked US employees in the second quarter of 2025 whether they strongly agreed that they knew what was expected of them at work, 47% said yes. The figure peaked at 56% in 2020. Clarity of expectations is one of the strongest predictors of engagement Gallup tracks, and the one that has fallen furthest.
+
 Project Management Institute standards list the RACI chart as one form of responsibility assignment matrix, the artifact that connects the work breakdown structure to the people who deliver it. Behind the PMI vocabulary, a RACI answers four questions per row of work: who does it, who carries the result, who gets asked first, who finds out.
 
-The value shows up in the arguments it prevents. A deliverable with two hands on the wheel stalls until someone escalates. A deliverable nobody was asked about ships and gets rebuilt a month later because legal had a view. Bain surveyed executives at 760 companies, most of them above a billion dollars in revenue, and found a 95% correlation between decision effectiveness and top-tier financial results. Clear ownership is the cheapest part of decision effectiveness.
+The value shows up in the arguments it prevents. A deliverable with two hands on the wheel stalls until someone escalates. A deliverable nobody was asked about ships and gets rebuilt a month later because legal had a view. Bain surveyed executives at 760 companies, most of them above a billion dollars in revenue, and found a 95% correlation between decision effectiveness and top-tier financial results. Naming who answers for each deliverable is one of the cheapest ways to make decisions more effective.
 
-A RACI stays a project instrument. It describes a split at one moment, for one piece of work, and the version you build for the next project starts from a blank page.
+A RACI stays a project instrument. It describes a split at one moment, for one piece of work. The version you build for the next project starts from a blank page.
 
 ## The four letters, on one deliverable
 
@@ -41,7 +75,7 @@ The web developer builds the page, the copywriter writes it, and each of them ca
 
 One person answers for the result, and that person carries the A. If the page goes live with the wrong prices, this is who explains it. Only one A per row, always. The A and the R split the work the same way [accountability and responsibility](/en/blog/accountability-vs-responsibility) do: the R carries out the work, the A answers for its result. The rule sounds bureaucratic until you watch a launch stall for six days because two directors each assumed the other had signed off.
 
-Bob Frisch and Cary Greene put the deeper problem plainly in the *Harvard Business Review* of 28 June 2016: the word "accountable" means different things to different people. Naming an A settles who, and leaves open what that person owes. Write it down next to the letter, in a sentence. "Sarah approves the final prices and the go-live date" beats a lone A in a cell.
+Bob Frisch and Cary Greene, partners at the consultancy Strategic Offsites Group, put the deeper problem plainly in the *Harvard Business Review* of 28 June 2016: the word "accountable" means different things to different people. Naming an A settles who, and leaves open what that person owes. Write it down next to the letter, in a sentence. "Sarah approves the final prices and the go-live date" says more than a lone A in a cell.
 
 ### Consulted
 
@@ -49,7 +83,7 @@ A C goes to the people whose input is needed before the work is finished, in a t
 
 ### Informed
 
-An I goes to the people told once the work is done, in one direction only. Sales needs to know the new pricing exists before a prospect mentions it. Their part stops at being told, and confusing this status with a C is the fastest way to bloat a project.
+An I goes to the people told once the work is done, in one direction only. Sales needs to know the new pricing exists before a prospect mentions it. Their part stops at being told. Confusing this status with a C is the fastest way to bloat a project.
 
 The letter falls out of four questions, in order.
 
@@ -66,36 +100,6 @@ graph TD
 ```
 
 An empty cell is a real answer. A matrix where every cell carries a letter describes a project where everybody is involved in everything, which is the situation a RACI is supposed to end.
-
-## A template to fill in
-
-Deliverables go down the left column, people or roles go across the top. Keep the rows at the level of a deliverable rather than a to-do item, or the table grows past the point anyone reads it. Twelve to twenty rows cover most projects.
-
-| Deliverable | Role A | Role B | Role C | Role D |
-|---|---|---|---|---|
-| Deliverable 1 | A | R | C | I |
-| Deliverable 2 | C | A | R | |
-| Deliverable 3 | I | C | A | R |
-| Deliverable 4 | A | R | | I |
-
-The grid also comes as an Excel file, with a dropdown limited to the four letters, a colour per letter, and a counter that turns red as soon as a named row carries zero or several A's. It carries a second tab with the product launch example below and a third one with the four definitions.
-
-{/* DOWNLOAD regen: python3 ./generate-raci-template.py */}
-<Button label="Download the Excel template" href="/downloads/raci-matrix-template.xlsx" variant="primary" />
-
-The file opens in Excel, Numbers, LibreOffice and Google Sheets. To build the grid in another tool, paste this block into a `.csv` file, which every spreadsheet imports without a conversion step.
-
-```csv
-Deliverable,Role A,Role B,Role C,Role D
-Deliverable 1,A,R,C,I
-Deliverable 2,C,A,R,
-Deliverable 3,I,C,A,R
-Deliverable 4,A,R,,I
-```
-
-<Callout type="tip" title="Add a column for what A owes">
-Write one sentence per row in a column next to the table. It costs five minutes and it ends the argument a bare A always causes.
-</Callout>
 
 ## Three worked examples
 
@@ -139,7 +143,7 @@ Team members carry an R on the technical interview and a C on the decision. They
 | Run the accessibility check | A | C | R | I | |
 | Decide the go-live date | A | I | C | C | I |
 
-Legal owns exactly one row and gets informed on one more. Giving legal a C on every row is the reflex, and it is what turns a six-week redesign into a four-month one.
+Legal owns exactly one row and gets informed on one more. The usual reflex is to give legal a C on every row, which turns a six-week redesign into a four-month one.
 
 ## Five mistakes that break a RACI
 
@@ -159,7 +163,7 @@ Update those cells as part of the handoff, then record the date, affected delive
 
 ### A letter without a verb
 
-"A" in a cell tells you a name. It tells you nothing about whether that person approves, arbitrates, signs, or simply gets blamed. One sentence per A closes the gap.
+"A" in a cell gives a name. It leaves open whether that person approves, arbitrates, signs, or simply gets blamed. One sentence per A closes the gap.
 
 ### A file nobody can find
 
@@ -181,13 +185,13 @@ Both DACI and RAPID describe [how a decision gets made](/en/blog/decision-making
 
 ### How a RASCI matrix works
 
-A RASCI matrix is a RACI with a fifth letter, S for Support. A Support person puts work or resources into a deliverable at the request of the R. The A still answers for the result, as on any RACI row. The S differs from the C because it does part of the work, where a C gives an opinion before the work ships. It differs from the R because the R keeps the deliverable and decides how to use the help.
+A RASCI matrix is a RACI with a fifth letter, S for Support (or Supportive). A Support person puts work or resources into a deliverable at the request of the R. The A still answers for the result, as on any RACI row. The S differs from the C because it does part of the work, where a C gives an opinion before the work ships. It differs from the R because the R keeps the deliverable and decides how to use the help.
 
 On the pricing page row, the web developer and the copywriter keep their R. The brand team's designer who spends two days drawing the plan icons takes an S, and so does the analyst who pulls last year's conversion figures. Without the letter, both sit in an empty cell. The brand team's manager then hears about the two days only when the designer's own work slips.
 
 Add the S when people from outside the team do part of the work: specialists lent by another department, a shared IT or data team, an agency. In a team where everyone reports to the same manager, give the helpers an R. There, an S is mostly a softer R for people nobody wanted to call responsible.
 
-RASIC is the same matrix as RASCI with the letters in another order: Responsible, Accountable, Support, Informed, Consulted. Both keep the four RACI letters and add S, so a team working in either one has to put S in the dropdown of the Excel template.
+RASIC is the same matrix as RASCI with the letters in another order: Responsible, Accountable, Support, Informed, Consulted. Both keep the four RACI letters and add S, so the Excel template works for either one once S is in its dropdown.
 
 ## Which tool can replace a RACI spreadsheet?
 
@@ -206,13 +210,13 @@ Pick the tool by how long the split of responsibilities has to stay true: a spre
 
 ## Turning recurring rows into roles
 
-Fill three RACI matrices for three consecutive projects and a pattern appears. The same names come back on the same kinds of row. Someone is always the A on anything touching the pricing grid. Someone is always consulted on data questions. Those recurring rows describe roles rather than project assignments, and rebuilding them from scratch every quarter is wasted work.
+Fill three RACI matrices for three consecutive projects and a pattern appears. The same names come back on the same kinds of row. Someone is always the A on anything touching the pricing grid. Someone is always consulted on data questions. Those recurring rows describe roles rather than project assignments. Rebuilding them from scratch every quarter is wasted work.
 
-A RACI covers one project and takes its knowledge with it when the project closes. A role outlives both the project and the person holding it. Teams also reach for a RACI to patch a [matrix organizational structure](/en/blog/matrix-organizational-structure), where the standing question of who decides between the discipline line and the product line has no written answer. That patch expires with the project too. The article on [how to write a role](/en/blog/define-roles) covers the format, and [roles versus job descriptions](/en/blog/roles-vs-job-descriptions) explains why a chart of positions never answers the same question.
+A RACI covers one project and takes its knowledge with it when the project closes. A role outlives both the project and the person holding it. Teams also reach for a RACI to patch a [matrix organizational structure](/en/blog/matrix-organizational-structure), where the standing question of who decides between the discipline line and the product line has no written answer. That patch expires with the project too. A role is [written in a standard format](/en/blog/define-roles) that says what it decides on alone. [A job description is written for hiring and the employment contract](/en/blog/roles-vs-job-descriptions), so an org chart of job titles never shows who decides.
 
 The conversion is mechanical. A recurring A becomes a [domain](/en/glossary/domaine), an asset or a process one role decides on alone. A recurring R becomes an [accountability](/en/glossary/redevabilite), written as an ongoing activity: "Keeping the published pricing grid up to date". A recurring C becomes a rule about who gets consulted, which belongs in the role that owns the decision. The I column mostly disappears, because a role attached to the org chart is visible without anyone having to circulate a table.
 
-In Rolebase, every role carries a purpose, a set of accountabilities and, when it needs one, a domain. Each role sits in an org chart the whole organization can open. Decisions, meetings and tasks attach to the role rather than to a project file, so the answer to "who calls this" stays current between projects. Amending it happens in a [governance meeting](/en/blog/governance-meeting), triggered by a tension someone actually felt. The wider practice is covered in [collaborative governance](/en/blog/collaborative-governance).
+In Rolebase, every role carries a purpose, a set of accountabilities and, when it needs one, a domain. Each role sits in an org chart the whole organization can open. Decisions, meetings and tasks attach to the role rather than to a project file, so the answer to "who calls this" stays current between projects. Teams amend a role in a [governance meeting](/en/blog/governance-meeting), when someone raises a tension they actually felt. This practice is part of [collaborative governance](/en/blog/collaborative-governance).
 
 <OrgChartView demo="demo" height="440px" showAllNodes={false} />
 
@@ -224,13 +228,19 @@ Keep both. A RACI is still the right tool for a one-off project with an end date
 
 <FaqItem question="What does RACI stand for?">
 
-Responsible, Accountable, Consulted, Informed. Responsible does the work, Accountable answers for the result, Consulted gives input before the work is finished, Informed hears about it once it is done. The four letters are placed in a table where deliverables are rows and people are columns.
+In project management, RACI stands for Responsible, Accountable, Consulted, Informed. Responsible does the work, Accountable answers for the result, Consulted gives input before the work is finished, Informed hears about it once it is done. The four letters are placed in a table where deliverables are rows and people are columns.
+
+</FaqItem>
+
+<FaqItem question="Is there a RACI template in Excel?">
+
+Yes. The [free RACI template](#free-raci-template-in-excel) on this page is an Excel file with a dropdown limited to R, A, C and I, a colour per letter, and a counter that turns red when a row carries zero or several A's. A second tab holds a filled example for a product launch, and a third one the four definitions. With S added to the dropdown, it works as a RASCI template.
 
 </FaqItem>
 
 <FaqItem question="What is the golden rule of RACI?">
 
-One A per row. Every deliverable has exactly one accountable person, even when several people do the work. Two A's on a row leave the decision without an owner, and it stalls at the first disagreement. Zero A's means nobody will notice when the deliverable slips.
+The golden rule is one A per row. Every deliverable has exactly one accountable person, even when several people do the work. Two A's on a row leave the decision without an owner, and it stalls at the first disagreement. Zero A's means nobody will notice when the deliverable slips.
 
 </FaqItem>
 
@@ -274,6 +284,6 @@ Nothing replaced it wholesale. DACI and RAPID took over decision-making, naming 
 
 ## Where to start
 
-Take the project causing the most friction right now. List its deliverables as rows and the people as columns, then fill the letters in one sitting with the team in the room rather than alone at your desk. The arguments that break out during that hour are the point of the exercise.
+Take the project causing the most friction right now. List its deliverables as rows and the people as columns, then fill the letters in one sitting with the team in the room rather than alone at your desk. The arguments that break out during that session are the point of the exercise.
 
-Then look at which rows would read the same way on your next three projects. Those belong in roles. [Create a free account on Rolebase](/signup) and map them into an org chart. The free plan covers five active members. The [features page](/en/features) shows what the platform does.
+Then look at which rows would read the same way on your next three projects. Those belong in roles. [Create a free account on Rolebase](/signup) and map them into an org chart. The free plan covers five active members. You can also [see everything the platform does](/en/features).

@@ -19,16 +19,17 @@ export default authedProcedure
     await guardOrg(orgId, Member_Role_Enum.Owner, opts.ctx)
 
     const res = await retrievePromotionCode(promotionCode)
+    const coupon = res.promotion.coupon
 
     return {
       id: res.code,
       restrictions: res.restrictions,
       duration: {
-        type: res.coupon.duration,
-        durationInMonth: res.coupon.duration_in_months,
+        type: coupon.duration,
+        durationInMonth: coupon.duration_in_months,
       },
-      name: res.coupon.name || '',
-      amountOff: res.coupon.amount_off,
-      percentOff: res.coupon.percent_off,
+      name: coupon.name || '',
+      amountOff: coupon.amount_off,
+      percentOff: coupon.percent_off,
     }
   })

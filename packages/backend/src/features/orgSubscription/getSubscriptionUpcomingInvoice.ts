@@ -40,7 +40,7 @@ export default authedProcedure
   })
 
 const formatStripeUpcomingInvoice = (
-  stripeUpcomingInvoice: Stripe.UpcomingInvoice
+  stripeUpcomingInvoice: Stripe.Invoice
 ): UpcomingInvoice => {
   return {
     nextPayment: dateFromSeconds(
