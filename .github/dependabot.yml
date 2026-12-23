@@ -17,6 +17,10 @@ updates:
       - dependency-name: eslint
         update-types:
           - version-update:semver-major
+      # Stays on the major of the Node runtime (Dockerfile and CI)
+      - dependency-name: "@types/node"
+        update-types:
+          - version-update:semver-major
   - package-ecosystem: docker
     directories:
       - /packages/backend

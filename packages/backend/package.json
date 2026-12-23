@@ -61,7 +61,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/lodash.isequal": "^4.5.8",
     "@types/lodash.uniqby": "^4.7.9",
-    "@types/node": "^22.13.4",
+    "@types/node": "^24.19.5",
     "@types/react": "^18.3.31",
     "@types/ws": "8.18.2",
     "@typescript/native-preview": "^7.0.0-dev.20260707.2",
