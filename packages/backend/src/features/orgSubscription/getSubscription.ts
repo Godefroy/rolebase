@@ -45,7 +45,7 @@ export default authedProcedure
 
     let subscription: Stripe.Subscription | null = null
     let customer: ExtendedStripeCustomer | null = null
-    let upcomingInvoice: Stripe.UpcomingInvoice | null = null
+    let upcomingInvoice: Stripe.Invoice | null = null
 
     try {
       // Get stripe invoices
@@ -82,7 +82,7 @@ export default authedProcedure
 const formatSubscription = (
   extendedCustomer: ExtendedStripeCustomer | null,
   subscription: Stripe.Subscription | null | undefined,
-  upcomingInvoice: Stripe.UpcomingInvoice | null,
+  upcomingInvoice: Stripe.Invoice | null,
   orgId: string,
   status: Subscription_Payment_Status_Enum,
   type: Subscription_Plan_Type_Enum

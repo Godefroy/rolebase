@@ -47,6 +47,7 @@ export default function CancelSubscriptionModal({
         status: 'success',
       })
       onSubscriptionCanceled()
+      modalProps.onClose()
     } catch (e) {
       toast({
         title: t('common.errorRetry'),
