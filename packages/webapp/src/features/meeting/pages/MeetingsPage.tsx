@@ -35,6 +35,7 @@ import { RRuleUTC } from '@rolebase/shared/helpers/RRuleUTC'
 import { circleColor } from '@rolebase/shared/helpers/circleColor'
 import { truthy } from '@rolebase/shared/helpers/truthy'
 import React, { useCallback, useMemo, useState } from 'react'
+import { format } from 'date-fns'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import {
@@ -57,7 +58,17 @@ import MeetingTemplateListModal from '../modals/MeetingTemplateListModal'
 type Params = {
   member: string
   circle: string
+  view: string
+  date: string
 }
+
+// Calendar views that can be restored from the URL
+const calendarViews = [
+  'dayGridMonth',
+  'timeGridWeek',
+  'timeGridDay',
+  'listWeek',
+]
 
 export default function MeetingsPage() {
   const { t } = useTranslation()
@@ -82,6 +93,14 @@ export default function MeetingsPage() {
       : undefined
   const handleCircleChange = (circle: string | undefined) =>
     changeParams({ circle })
+
+  // Calendar view and date, kept in the URL to restore them when going back
+  const initialView =
+    params.view && calendarViews.includes(params.view) ? params.view : undefined
+  const initialDate =
+    params.date && /^\d{4}-\d{2}-\d{2}$/.test(params.date)
+      ? params.date
+      : undefined
 
   // Colors
   const { colorMode } = useColorMode()
@@ -276,10 +295,17 @@ export default function MeetingsPage() {
   }, [])
 
   const handleDatesChange = useCallback(
-    ({ start, end }: DatesSetInfo) => {
+    ({ start, end, view }: DatesSetInfo) => {
       setDatesRange([start, end])
+      changeParams(
+        {
+          view: view.type,
+          date: format(view.currentStart, 'yyyy-MM-dd'),
+        },
+        { replace: true }
+      )
     },
-    [meetings]
+    [changeParams]
   )
 
   const [updateMeeting] = useUpdateMeetingMutation()
@@ -410,6 +436,8 @@ export default function MeetingsPage() {
             eventClick={handleEventClick}
             eventChange={handleEventChange}
             datesSet={handleDatesChange}
+            {...(initialView && { initialView })}
+            {...(initialDate && { initialDate })}
           />
         </Box>
       </ScrollableLayout>
