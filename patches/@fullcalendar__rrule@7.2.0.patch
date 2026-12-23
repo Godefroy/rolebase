@@ -1,8 +1,7 @@
 diff --git a/index.js b/index.js
-index d301b06..662b04b 100644
 --- a/index.js
 +++ b/index.js
-@@ -99,7 +99,7 @@ function analyzeRRuleString(str) {
+@@ -110,7 +110,7 @@
          isTimeSpecified = isTimeSpecified || !result.isTimeUnspecified;
          isTimeZoneSpecified = isTimeZoneSpecified || result.timeZoneOffset !== null;
      }

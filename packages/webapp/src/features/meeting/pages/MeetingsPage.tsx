@@ -24,17 +24,18 @@ import {
   useDisclosure,
 } from '@chakra-ui/react'
 import {
-  DateSelectArg,
-  DatesSetArg,
-  EventChangeArg,
-  EventClickArg,
+  DateSelectInfo,
+  DatesSetInfo,
+  EventChangeInfo,
+  EventClickInfo,
   EventInput,
-} from '@fullcalendar/core'
+} from '@fullcalendar/react'
 import { useMeetingsByDatesSubscription, useUpdateMeetingMutation } from '@gql'
 import { RRuleUTC } from '@rolebase/shared/helpers/RRuleUTC'
 import { circleColor } from '@rolebase/shared/helpers/circleColor'
 import { truthy } from '@rolebase/shared/helpers/truthy'
 import React, { useCallback, useMemo, useState } from 'react'
+import { format } from 'date-fns'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import {
@@ -57,7 +58,17 @@ import MeetingTemplateListModal from '../modals/MeetingTemplateListModal'
 type Params = {
   member: string
   circle: string
+  view: string
+  date: string
 }
+
+// Calendar views that can be restored from the URL
+const calendarViews = [
+  'dayGridMonth',
+  'timeGridWeek',
+  'timeGridDay',
+  'listWeek',
+]
 
 export default function MeetingsPage() {
   const { t } = useTranslation()
@@ -82,6 +93,14 @@ export default function MeetingsPage() {
       : undefined
   const handleCircleChange = (circle: string | undefined) =>
     changeParams({ circle })
+
+  // Calendar view and date, kept in the URL to restore them when going back
+  const initialView =
+    params.view && calendarViews.includes(params.view) ? params.view : undefined
+  const initialDate =
+    params.date && /^\d{4}-\d{2}-\d{2}$/.test(params.date)
+      ? params.date
+      : undefined
 
   // Colors
   const { colorMode } = useColorMode()
@@ -145,7 +164,7 @@ export default function MeetingsPage() {
             return {
               ...baseEvent,
               title: meeting.title,
-              backgroundColor: circleColor(colorLightness),
+              color: circleColor(colorLightness),
             }
           }
 
@@ -161,7 +180,7 @@ export default function MeetingsPage() {
           return {
             ...baseEvent,
             title,
-            backgroundColor: circleColor(
+            color: circleColor(
               colorLightness,
               orgData?.getColor(circle.id) ?? undefined
             ),
@@ -204,7 +223,7 @@ export default function MeetingsPage() {
                 duration: {
                   minutes: mr.duration,
                 },
-                backgroundColor: circleColor(colorLightness, colorHue),
+                color: circleColor(colorLightness, colorHue),
                 editable: false,
               }
             })
@@ -242,7 +261,7 @@ export default function MeetingsPage() {
   }, [])
 
   const handleEventClick = useCallback(
-    ({ event }: EventClickArg) => {
+    ({ event }: EventClickInfo) => {
       // Open meeting
       const meeting = meetings?.find((m) => m.id === event.id)
       if (meeting) {
@@ -269,22 +288,29 @@ export default function MeetingsPage() {
     [meetings]
   )
 
-  const handleSelect = useCallback(({ start, end }: DateSelectArg) => {
+  const handleSelect = useCallback(({ start, end }: DateSelectInfo) => {
     setStartDate(start)
     setDuration(Math.round((end.getTime() - start.getTime()) / (1000 * 60)))
     createModal.onOpen()
   }, [])
 
   const handleDatesChange = useCallback(
-    ({ start, end }: DatesSetArg) => {
+    ({ start, end, view }: DatesSetInfo) => {
       setDatesRange([start, end])
+      changeParams(
+        {
+          view: view.type,
+          date: format(view.currentStart, 'yyyy-MM-dd'),
+        },
+        { replace: true }
+      )
     },
-    [meetings]
+    [changeParams]
   )
 
   const [updateMeeting] = useUpdateMeetingMutation()
 
-  const handleEventChange = useCallback(({ event }: EventChangeArg) => {
+  const handleEventChange = useCallback(({ event }: EventChangeInfo) => {
     if (!event.start || !event.end) return
     updateMeeting({
       variables: {
@@ -410,6 +436,8 @@ export default function MeetingsPage() {
             eventClick={handleEventClick}
             eventChange={handleEventChange}
             datesSet={handleDatesChange}
+            {...(initialView && { initialView })}
+            {...(initialDate && { initialDate })}
           />
         </Box>
       </ScrollableLayout>
