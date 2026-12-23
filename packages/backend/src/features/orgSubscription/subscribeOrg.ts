@@ -126,7 +126,8 @@ export default authedProcedure
     // To avoid a crash, maybe return a status that the front will handle ?
 
     const clientSecret =
-      stripeSubscription.latest_invoice?.payment_intent?.client_secret ?? ''
+      stripeSubscription.latest_invoice?.confirmation_secret?.client_secret ??
+      ''
     const pricePerSeat = stripeSubscription.items.data[0].price.unit_amount ?? 0
 
     return {

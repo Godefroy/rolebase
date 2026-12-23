@@ -3,16 +3,19 @@ import Stripe from 'stripe'
 import settings from '../../../settings'
 
 export const stripe = new Stripe(settings.stripe.privateKey, {
-  apiVersion: '2022-11-15',
+  // Must match the API version of the webhook endpoint in the Stripe dashboard
+  apiVersion: '2026-12-16.endive',
 })
 
-const acceptedPaymentMethods: Stripe.SubscriptionCreateParams.PaymentSettings.PaymentMethodType[] =
-  ['card', 'sepa_debit']
+const acceptedPaymentMethods = ['card', 'sepa_debit'] as const
 
 type StripeSubscriptionCreation = Stripe.Subscription & {
-  latest_invoice: Stripe.Invoice & {
-    payment_intent: Stripe.PaymentIntent
-  }
+  latest_invoice: Stripe.Invoice | null
+}
+
+// Promotion code with its coupon expanded
+export type StripePromotionCode = Stripe.PromotionCode & {
+  promotion: { coupon: Stripe.Coupon }
 }
 
 export type ExtendedStripeCustomer = (
@@ -132,7 +135,7 @@ export const createStripeSubscription = async (
   quantity: number,
   promotionCode?: string | null
 ): Promise<StripeSubscriptionCreation> => {
-  let coupon: Stripe.PromotionCode | undefined
+  let coupon: StripePromotionCode | undefined
 
   if (promotionCode) {
     coupon = await retrievePromotionCode(promotionCode)
@@ -149,12 +152,13 @@ export const createStripeSubscription = async (
     metadata: {
       orgId,
     },
-    promotion_code: coupon?.id,
+    discounts: coupon ? [{ promotion_code: coupon.id }] : undefined,
     automatic_tax: { enabled: true },
     payment_behavior: 'default_incomplete',
-    expand: ['latest_invoice.payment_intent'],
+    // Client secret of the PaymentIntent of the first invoice
+    expand: ['latest_invoice.confirmation_secret'],
     payment_settings: {
-      payment_method_types: acceptedPaymentMethods,
+      payment_method_types: [...acceptedPaymentMethods],
     },
   })
 
@@ -185,33 +189,40 @@ export const getPricePreview = async (
   address: Stripe.Emptyable<Stripe.AddressParam> | undefined,
   promotionCode?: string | null
 ): Promise<{
-  price: Stripe.UpcomingInvoice
-  coupon: Stripe.PromotionCode | undefined
+  price: Stripe.Invoice
+  taxRate: Stripe.TaxRate | null
+  coupon: StripePromotionCode | undefined
 }> => {
-  let coupon: Stripe.PromotionCode | undefined
+  let coupon: StripePromotionCode | undefined
 
   if (promotionCode) {
     coupon = await retrievePromotionCode(promotionCode)
   }
 
-  const price = await stripe.invoices.retrieveUpcoming({
+  const price = await stripe.invoices.createPreview({
     customer_details: {
       address,
     },
-    subscription_items: [{ price: priceId, quantity }],
+    subscription_details: {
+      items: [{ price: priceId, quantity }],
+    },
     automatic_tax: { enabled: true },
-    expand: ['total_tax_amounts.tax_rate'],
   })
 
-  return { price, coupon }
+  // Tax rates are not expandable on total_taxes
+  const taxRateId = price.total_taxes?.[0]?.tax_rate_details?.tax_rate
+  const taxRate = taxRateId ? await stripe.taxRates.retrieve(taxRateId) : null
+
+  return { price, taxRate, coupon }
 }
 
 export const retrievePromotionCode = async (
   promotionCode: string
-): Promise<Stripe.PromotionCode> => {
+): Promise<StripePromotionCode> => {
   const promoCodes = await stripe.promotionCodes.list({
     active: true,
     code: promotionCode,
+    expand: ['data.promotion.coupon'],
   })
 
   if (!promoCodes.data[0]) {
@@ -221,7 +232,7 @@ export const retrievePromotionCode = async (
     })
   }
 
-  return promoCodes.data[0]
+  return promoCodes.data[0] as StripePromotionCode
 }
 
 export const updateStripeCustomer = async (
@@ -241,7 +252,7 @@ export const createStripeSetupIntent = async (
 ): Promise<Stripe.SetupIntent> => {
   const intent = await stripe.setupIntents.create({
     customer: stripeCustomerId,
-    payment_method_types: acceptedPaymentMethods,
+    allowed_payment_method_types: [...acceptedPaymentMethods],
   })
 
   return intent
@@ -249,9 +260,9 @@ export const createStripeSetupIntent = async (
 
 export const getStripeUpcomingInvoice = async (
   stripeSubscriptionId: string
-): Promise<Stripe.UpcomingInvoice | null> => {
+): Promise<Stripe.Invoice | null> => {
   try {
-    const invoice = await stripe.invoices.retrieveUpcoming({
+    const invoice = await stripe.invoices.createPreview({
       subscription: stripeSubscriptionId,
     })
 
@@ -270,7 +281,7 @@ export const getStripeUpcomingInvoice = async (
 export const deleteStripeSubscription = async (
   stripeSubscriptionId: string
 ): Promise<Stripe.Subscription> => {
-  const subscription = await stripe.subscriptions.del(stripeSubscriptionId)
+  const subscription = await stripe.subscriptions.cancel(stripeSubscriptionId)
 
   return subscription
 }

@@ -318,8 +318,8 @@ importers:
         specifier: ^1.6.9
         version: 1.6.9
       stripe:
-        specifier: ^11.7.0
-        version: 11.18.0
+        specifier: ^23.4.0
+        version: 23.4.0(@types/node@22.20.7)
       ws:
         specifier: 8.23.2
         version: 8.23.2
@@ -659,8 +659,8 @@ importers:
         specifier: ^1.6.9
         version: 1.6.9
       stripe:
-        specifier: ^11.7.0
-        version: 11.18.0
+        specifier: ^23.4.0
+        version: 23.4.0(@types/node@22.20.7)
       yup:
         specifier: ^1.3.3
         version: 1.7.1
@@ -7793,9 +7793,14 @@ packages:
     resolution: {integrity: sha512-6fPc+R4ihwqP6N/aIv2f1gMH8lOVtWQHoqC4yK6oSDVVocumAsfCqjkXnqiYMhmMwS/mEHLp7Vehlt3ql6lEig==}
     engines: {node: '>=8'}
 
-  stripe@11.18.0:
-    resolution: {integrity: sha512-OUA32uhNoSoM6wOodyFbV+3IBCoO140uzdXmBArQ0S88D4EbH91xl2v+Ml1sKalcFKUBadHLeHfU/p9AbsOfGw==}
-    engines: {node: '>=12.*'}
+  stripe@23.4.0:
+    resolution: {integrity: sha512-9TCSxe0M1pQheiq1CwF0at7AOLZn3FWQma5KOk3k239jNZRMbknTsMeNPQO2xCxXEzDAoYn9LNznScfroZq91A==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@types/node': '>=20'
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
 
   stubborn-fs@2.0.0:
     resolution: {integrity: sha512-Y0AvSwDw8y+nlSNFXMm2g6L51rBGdAQT20J3YSOqxC53Lo3bjWRtr2BKcfYoAf352WYpsZSTURrA0tqhfgudPA==}
@@ -15746,10 +15751,9 @@ snapshots:
 
   strip-json-comments@3.1.1: {}
 
-  stripe@11.18.0:
-    dependencies:
+  stripe@23.4.0(@types/node@22.20.7):
+    optionalDependencies:
       '@types/node': 22.20.7
-      qs: 6.17.1
 
   stubborn-fs@2.0.0:
     dependencies:

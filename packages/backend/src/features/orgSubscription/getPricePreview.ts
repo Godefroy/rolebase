@@ -29,38 +29,42 @@ export default authedProcedure
     const { activeMembers } = await getOrgSubscriptionAndActiveMembers(orgId)
 
     // TODO: retrieve priceId and quantity
-    const { coupon, price } = await getPricePreview(
+    const { coupon, price, taxRate } = await getPricePreview(
       getPlanTypePriceId(planType),
       activeMembers,
       setNullValuesToUndefined(address),
       promotionCode
     )
 
-    const { lines, total_tax_amounts } = price
+    const line = price.lines.data[0]
+    const tax = price.total_taxes?.[0]
+    const couponDetails = coupon?.promotion.coupon
 
     return {
-      subTotalPerSeatInCents: lines.data[0]?.price?.unit_amount ?? 0,
-      quantity: lines.data[0]?.quantity ?? 0,
-      promotionCode: coupon
-        ? {
-            id: coupon.coupon.id,
-            amountOff: coupon.coupon.amount_off,
-            duration: {
-              type: coupon.coupon.duration,
-              durationInMonth: coupon.coupon.duration_in_months,
-            },
-            name: coupon.coupon.name ?? '',
-            percentOff: coupon.coupon.percent_off,
-            restrictions: {
-              ...coupon.restrictions,
-            },
-          }
-        : null,
-      tax:
-        typeof total_tax_amounts[0]?.tax_rate !== 'string'
+      subTotalPerSeatInCents:
+        line?.pricing?.unit_amount_decimal?.toNumber() ?? 0,
+      quantity: line?.quantity ?? 0,
+      promotionCode:
+        coupon && couponDetails
           ? {
-              percentage: total_tax_amounts[0]?.tax_rate.percentage,
-              amount: total_tax_amounts[0]?.amount,
+              id: couponDetails.id,
+              amountOff: couponDetails.amount_off,
+              duration: {
+                type: couponDetails.duration,
+                durationInMonth: couponDetails.duration_in_months,
+              },
+              name: couponDetails.name ?? '',
+              percentOff: couponDetails.percent_off,
+              restrictions: {
+                ...coupon.restrictions,
+              },
+            }
+          : null,
+      tax:
+        tax && taxRate
+          ? {
+              percentage: taxRate.percentage,
+              amount: tax.amount,
             }
           : null,
     }
