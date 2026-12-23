@@ -1,152 +1,135 @@
-import useOrg from '@/org/hooks/useOrg'
 import { useOrgContext } from '@/org/contexts/OrgContext'
+import { usePathInOrg } from '@/org/hooks/usePathInOrg'
 import { stripePromise } from '@/orgSubscription/api/stripe'
 import { ChevronLeftIcon } from '@chakra-ui/icons'
 import {
-  Box,
   Button,
-  Collapse,
   Flex,
-  Heading,
   Spacer,
-  Step,
-  StepIcon,
-  StepIndicator,
-  StepNumber,
-  StepSeparator,
-  StepStatus,
   Stepper,
-  useStepContext,
   useSteps,
   useToast,
 } from '@chakra-ui/react'
 import { Subscription_Plan_Type_Enum } from '@gql'
 import { CustomerBillingDetails } from '@rolebase/shared/model/subscription'
-import { Elements } from '@stripe/react-stripe-js'
+import { AddressElement, Elements } from '@stripe/react-stripe-js'
 import {
   Stripe,
   StripeAddressElementChangeEvent,
   StripeElementLocale,
   StripeElements,
 } from '@stripe/stripe-js'
-import React, { FormEvent, ReactNode, useMemo, useState } from 'react'
+import React, { FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { track } from 'src/analytics'
 import { trpc } from 'src/trpc'
+import { useSubscriptionContext } from '../contexts/SubscriptionContext'
 import { useStripeAppearance } from '../hooks/useStripeAppearance'
-import StripeBillingDetailsForm from './StripeBillingDetailsForm'
+import PaymentStep from './PaymentStep'
 import StripePaymentForm from './StripePaymentForm'
 import SubscriptionSummary from './SubscriptionSummary'
 
-type SubscriptionPaymentStepperProps = {
+interface Props {
   planType: Subscription_Plan_Type_Enum
+  // The subscription is running, without any payment to confirm
+  onSubscribed(): void
 }
 
 export default function SubscriptionPaymentStepper({
   planType,
-}: SubscriptionPaymentStepperProps) {
+  onSubscribed,
+}: Props) {
   const { t, i18n } = useTranslation()
   const { activeStep, goToNext, goToPrevious } = useSteps({
     index: 0,
     count: 3,
   })
-  const { orgId } = useOrgContext()
-  const org = useOrg(orgId)
-  const [stripe, setStripe] = useState<Stripe>()
+  const { orgId, org } = useOrgContext()
+  const { subscription, refetch } = useSubscriptionContext()
+  const returnPath = usePathInOrg('settings/subscription')
   const toast = useToast()
   const [loading, setLoading] = useState(false)
+  const [billingDetails, setBillingDetails] = useState<CustomerBillingDetails>(
+    // Known details when changing plan
+    subscription?.billingDetails ?? { name: org?.name }
+  )
   const [billingDetailsComplete, setBillingDetailsComplete] = useState(false)
-  const [paymentDetailsComplete, setPaymentDetailsComplete] = useState(false)
-  const [paymentElement, setPaymentElement] = useState<StripeElements>()
-  const [billingDetails, setBillingDetails] = useState<CustomerBillingDetails>({
-    name: org?.name,
-  })
   const [promoCode, setPromoCode] = useState<string>()
+  const [stripe, setStripe] = useState<Stripe>()
   const [clientSecret, setClientSecret] = useState<string>()
-  const stripeAppearance = useStripeAppearance()
+  const [paymentElement, setPaymentElement] = useState<StripeElements>()
+  const [paymentDetailsComplete, setPaymentDetailsComplete] = useState(false)
 
-  const addressDetailsChange = (event: StripeAddressElementChangeEvent) => {
-    setBillingDetailsComplete(!event.complete)
+  const elementsOptions = {
+    loader: 'always' as const,
+    locale: i18n.language as StripeElementLocale,
+    appearance: useStripeAppearance(),
+  }
 
+  const handleAddressChange = (event: StripeAddressElementChangeEvent) => {
+    setBillingDetailsComplete(event.complete)
     if (event.complete) {
       setBillingDetails(event.value)
     }
   }
 
-  const updateBillingDetails = async (
-    newBillingDetails: CustomerBillingDetails
-  ) => {
-    if (!newBillingDetails)
-      throw new Error(t('SubscriptionTabs.accountTab.invalidBillingDetails'))
-
-    await trpc.orgSubscription.updateSubscriptionBillingDetails.mutate({
-      orgId: orgId ?? '',
-      billingDetails: newBillingDetails,
-    })
-  }
-
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
+    if (!stripe || !paymentElement || activeStep !== 2) return
 
-    if (!stripe || !paymentElement) {
-      return
-    }
     setLoading(true)
+    track('subscription_payment_submitted', {
+      plan: planType,
+      promoCode: !!promoCode,
+    })
 
-    try {
-      await updateBillingDetails(billingDetails)
+    // Redirects to the return URL, unless the payment is refused
+    const { error } = await stripe.confirmPayment({
+      elements: paymentElement,
+      confirmParams: { return_url: window.location.origin + returnPath },
+    })
 
-      track('subscription_payment_submitted', {
-        plan: planType,
-        promoCode: !!promoCode,
-      })
-
-      const { error } = await stripe.confirmPayment({
-        elements: paymentElement,
-        confirmParams: {
-          return_url: `${
-            new URL('', import.meta.url).origin
-          }/orgs/${orgId}/settings/subscription`,
-        },
-      })
-
-      if (error) throw error
-    } catch (e: any) {
-      track('subscription_payment_failed', {
-        plan: planType,
-        stage: 'confirm',
-        reason: e?.message,
-      })
-      toast({
-        title: e.message,
-        status: 'error',
-      })
-    } finally {
-      setLoading(false)
-    }
+    track('subscription_payment_failed', {
+      plan: planType,
+      stage: 'confirm',
+      reason: error.message,
+    })
+    toast({ title: error.message, status: 'error', isClosable: true })
+    setLoading(false)
   }
 
+  // Returns true when there is a payment to confirm
   const subscribe = async (): Promise<boolean> => {
-    const address = billingDetails.address
-    if (!address) return false
+    const { address, name } = billingDetails
+    if (!orgId || !address) return false
 
     setLoading(true)
     try {
-      const res = await trpc.orgSubscription.subscribeOrg.mutate({
-        orgId: orgId ?? '',
+      const result = await trpc.orgSubscription.subscribeOrg.mutate({
+        orgId,
         planType,
         promotionCode: promoCode,
         address,
+        name,
       })
 
-      if (res.isFreeOrTrial) {
-        location.reload()
+      if (result.isFreeOrTrial) {
+        toast({
+          title: t('SubscriptionPlans.subscriptionSuccess'),
+          description: t('SubscriptionPlans.subscriptionCreated'),
+          status: 'success',
+        })
+        await refetch()
+        onSubscribed()
+        return false
       }
 
-      setClientSecret(res.clientSecret)
+      setClientSecret(result.clientSecret)
+      setPaymentDetailsComplete(false)
       return true
     } catch (e: any) {
       const hasOpenInvoice = e?.data?.code === 'CONFLICT'
+      const isRefused = e?.data?.code === 'PAYMENT_REQUIRED'
       track('subscription_payment_failed', {
         plan: planType,
         stage: 'intent',
@@ -155,10 +138,14 @@ export default function SubscriptionPaymentStepper({
       toast({
         title: hasOpenInvoice
           ? t('SubscriptionTabs.openInvoice.title')
-          : t('common.errorRetry'),
+          : isRefused
+            ? t('SubscriptionPlans.paymentFailed')
+            : t('common.errorRetry'),
         description: hasOpenInvoice
           ? t('SubscriptionTabs.openInvoice.blocked')
-          : t('common.errorContact'),
+          : isRefused
+            ? t('SubscriptionPlans.paymentFailedInfo')
+            : t('common.errorContact'),
         duration: 10000,
         isClosable: true,
         status: 'error',
@@ -176,68 +163,50 @@ export default function SubscriptionPaymentStepper({
         country: billingDetails.address?.country,
       })
     }
-    // Stay on the summary when the subscription could not be created,
-    // the payment step has no client secret to work with
     if (activeStep === 1 && !(await subscribe())) return
     goToNext()
   }
 
-  const isNextDisabled = useMemo(() => {
-    if (activeStep === 0) return billingDetailsComplete
-    if (activeStep === 1) return paymentDetailsComplete
-
-    return false
-  }, [activeStep, billingDetailsComplete, paymentDetailsComplete])
-
   return (
     <form onSubmit={handleSubmit}>
-      <Stepper index={activeStep} orientation="vertical" gap="0">
-        <StepItem label={t('SubscriptionTabs.paymentModal.details')}>
-          <Elements
-            stripe={stripePromise}
-            options={{
-              loader: 'always',
-              locale: i18n.language as StripeElementLocale,
-              appearance: stripeAppearance,
-            }}
-          >
-            <StripeBillingDetailsForm
-              onDetailsChanged={addressDetailsChange}
-              defaultValues={{
-                name: billingDetails.name,
-                address: {
-                  city: null,
-                  line1: null,
-                  line2: null,
-                  postal_code: null,
-                  state: null,
-                  country: 'FR',
+      <Stepper
+        index={activeStep}
+        orientation="vertical"
+        gap="0"
+        // Step takes no style prop, and fits its content by default
+        sx={{ '& > .chakra-step': { w: '100%' } }}
+      >
+        <PaymentStep label={t('SubscriptionTabs.paymentModal.details')}>
+          <Elements stripe={stripePromise} options={elementsOptions}>
+            <AddressElement
+              onChange={handleAddressChange}
+              options={{
+                mode: 'billing',
+                defaultValues: {
+                  name: billingDetails.name,
+                  address: (billingDetails.address as any) ?? {
+                    country: 'FR',
+                  },
                 },
               }}
             />
           </Elements>
-        </StepItem>
+        </PaymentStep>
 
-        <StepItem label={t('SubscriptionTabs.paymentModal.summary')}>
-          {billingDetails && (
-            <SubscriptionSummary
-              planType={planType}
-              onPromoApplied={setPromoCode}
-              billingDetails={billingDetails}
-            />
-          )}
-        </StepItem>
+        <PaymentStep label={t('SubscriptionTabs.paymentModal.summary')}>
+          <SubscriptionSummary
+            planType={planType}
+            billingDetails={billingDetails}
+            promoCode={promoCode}
+            onPromoCodeChange={setPromoCode}
+          />
+        </PaymentStep>
 
-        <StepItem label={t('SubscriptionTabs.paymentModal.payment')}>
+        <PaymentStep label={t('SubscriptionTabs.paymentModal.payment')}>
           {clientSecret && (
             <Elements
               stripe={stripePromise}
-              options={{
-                loader: 'always',
-                locale: i18n.language as StripeElementLocale,
-                appearance: stripeAppearance,
-                clientSecret,
-              }}
+              options={{ ...elementsOptions, clientSecret }}
             >
               <StripePaymentForm
                 onElementChange={setPaymentElement}
@@ -246,12 +215,12 @@ export default function SubscriptionPaymentStepper({
               />
             </Elements>
           )}
-        </StepItem>
+        </PaymentStep>
       </Stepper>
 
       <Flex py={2}>
         <Button
-          isDisabled={activeStep === 0}
+          isDisabled={activeStep === 0 || loading}
           mr={4}
           leftIcon={<ChevronLeftIcon />}
           onClick={goToPrevious}
@@ -262,18 +231,21 @@ export default function SubscriptionPaymentStepper({
 
         <Spacer />
 
-        {activeStep < 2 && (
+        {activeStep < 2 ? (
           <Button
+            // Without a key, React turns this button into the submit one during
+            // the click, which submits the form
+            key="next"
             isLoading={loading}
-            isDisabled={isNextDisabled}
+            isDisabled={activeStep === 0 && !billingDetailsComplete}
             colorScheme="blue"
             onClick={handleNext}
           >
             {t('SubscriptionTabs.paymentModal.next')}
           </Button>
-        )}
-        {activeStep === 2 && (
+        ) : (
           <Button
+            key="confirm"
             isLoading={loading}
             isDisabled={!paymentDetailsComplete}
             type="submit"
@@ -284,43 +256,5 @@ export default function SubscriptionPaymentStepper({
         )}
       </Flex>
     </form>
-  )
-}
-
-interface StepItemProps {
-  label: string
-  children: ReactNode
-}
-
-function StepItem({ label, children }: StepItemProps) {
-  const { status } = useStepContext()
-
-  return (
-    <Step>
-      <StepIndicator>
-        <StepStatus
-          complete={<StepIcon />}
-          incomplete={<StepNumber />}
-          active={<StepNumber />}
-        />
-      </StepIndicator>
-
-      <Box flex={1} ml={3} mr={2} pb={10}>
-        <Heading
-          as="h3"
-          fontSize="lg"
-          h="var(--stepper-indicator-size)"
-          lineHeight="var(--stepper-indicator-size)"
-          mb={5}
-        >
-          {label}
-        </Heading>
-        <Collapse in={status === 'active'}>
-          {status === 'active' && children}
-        </Collapse>
-      </Box>
-
-      <StepSeparator />
-    </Step>
   )
 }

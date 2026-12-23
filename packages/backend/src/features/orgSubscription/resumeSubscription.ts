@@ -1,13 +1,10 @@
 import { TRPCError } from '@trpc/server'
 import * as yup from 'yup'
-import { gql, Member_Role_Enum } from '../../gql'
+import { Member_Role_Enum } from '../../gql'
 import { guardOrg } from '../../guards/guardOrg'
 import { authedProcedure } from '../../trpc/authedProcedure'
-import { adminRequest } from '../../utils/adminRequest'
-import {
-  getStripeSubscriptionFromSubscriptionId,
-  stripeResumeSubscription,
-} from './utils/stripe'
+import { getOrgStripeIds } from './utils/getOrgSubscription'
+import { getStripeSubscription, resumeStripeSubscription } from './utils/stripe'
 
 export default authedProcedure
   .input(
@@ -20,32 +17,9 @@ export default authedProcedure
 
     await guardOrg(orgId, Member_Role_Enum.Owner, opts.ctx)
 
-    const orgSubscription = await adminRequest(GET_ORG_SUBSCRIPTION, { orgId })
-    const stripeSubscriptionId =
-      orgSubscription?.org_subscription[0]?.stripeSubscriptionId
-    const stripeCustomerId =
-      orgSubscription?.org_subscription[0]?.stripeCustomerId
+    const { subscriptionId } = await getOrgStripeIds(orgId)
+    const subscription = await getStripeSubscription(subscriptionId)
+    if (!subscription) throw new TRPCError({ code: 'NOT_FOUND' })
 
-    if (!stripeSubscriptionId || !stripeCustomerId) {
-      throw new TRPCError({ code: 'NOT_FOUND' })
-    }
-
-    const stripeSubscription =
-      await getStripeSubscriptionFromSubscriptionId(stripeSubscriptionId)
-
-    // If the subscription is not cancelled, we don't need to resume it
-    if (!stripeSubscription.cancel_at) {
-      return
-    }
-
-    await stripeResumeSubscription(stripeSubscription.id)
+    await resumeStripeSubscription(subscription)
   })
-
-const GET_ORG_SUBSCRIPTION = gql(`
-    query getOrgSubscriptionStripeIds($orgId: uuid!) {
-      org_subscription(where: {orgId: {_eq: $orgId}}) {
-        id
-        stripeSubscriptionId
-        stripeCustomerId
-      }
-    }`)

@@ -1,8 +1,5 @@
 import sendMemberActivityEmail from '@rolebase/emails/helpers/sendMemberActivityEmail'
-import {
-  checkSubscriptionSeats,
-  isSubscriptionActive,
-} from '@rolebase/shared/model/subscription'
+import { checkSubscriptionSeats } from '@rolebase/shared/model/subscription'
 import { UserMetadata } from '@rolebase/shared/model/user'
 import { TRPCError } from '@trpc/server'
 import * as yup from 'yup'
@@ -12,7 +9,7 @@ import settings from '../../settings'
 import { authedProcedure } from '../../trpc/authedProcedure'
 import { adminRequest } from '../../utils/adminRequest'
 import { getOrgSubscriptionAndActiveMembers } from '../orgSubscription/utils/getOrgSubscriptionAndActiveMembers'
-import { updateStripeSubscription } from '../orgSubscription/utils/stripe'
+import { syncSubscriptionSeats } from '../orgSubscription/utils/syncSubscriptionSeats'
 import { updateUserMetadata } from '../user/utils/updateUserMetadata'
 
 // Accepts or refuses a request to join the org, for its admins. Accepting adds
@@ -73,23 +70,13 @@ export default authedProcedure
 
     const user = request.user
     if (seats) {
-      const { subscription, activeMembers } = seats
-      if (
-        subscription &&
-        subscription.stripeSubscriptionId &&
-        isSubscriptionActive(subscription.status)
-      ) {
-        await updateStripeSubscription(
-          subscription.stripeSubscriptionId,
-          activeMembers + 1
-        )
-      }
       await adminRequest(INSERT_REQUESTER_MEMBER, {
         orgId,
         userId,
         name: user.displayName,
         email: user.email,
       })
+      await syncSubscriptionSeats(orgId)
 
       // Like an invitation, it is how this person arrives: record it as their
       // onboarding source when it is their first org

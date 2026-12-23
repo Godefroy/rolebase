@@ -79,7 +79,7 @@ export default function SettingsLayout() {
           )}
 
           {/* Main Content */}
-          <Box flex={1} h="100%" p={{ base: 5, sm: 10 }}>
+          <Box flex={1} minW={0} h="100%" p={{ base: 5, sm: 10 }}>
             <Outlet />
           </Box>
         </Flex>

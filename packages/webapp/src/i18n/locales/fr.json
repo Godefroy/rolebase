@@ -1212,7 +1212,7 @@
     },
     "openInvoice": {
       "title": "Une facture est en attente de paiement",
-      "desc": "Réglez votre facture de {{amount}} € pour activer votre abonnement. Tant qu'elle est ouverte, vous ne pouvez pas changer d'abonnement.",
+      "desc": "Réglez votre facture de {{amount}} € pour conserver ou réactiver votre abonnement. Tant qu'elle est ouverte, vous ne pouvez pas changer de plan.",
       "blocked": "Réglez la facture en attente avant de changer d'abonnement.",
       "pay": "Régler la facture"
     },
@@ -1230,6 +1230,7 @@
         "paid": "Payée",
         "draft": "Brouillon",
         "open": "Ouverte",
+        "processing": "Paiement en cours",
         "uncollectible": "Irrécupérable",
         "void": "Annulée"
       }
@@ -1246,18 +1247,18 @@
       "pricePerSeat": "Prix par utilisateur :",
       "nbSeat": "Nombre d'utilisateurs :",
       "subTotal": "Sous-total",
+      "discount": "Réduction ({{name}})",
+      "vat": "TVA ({{percentage}} %)",
       "total": "Total",
-      "totalWithVAT": "Total (TVA {{percentage}}% / {{amount}}€)",
       "pricePerMonth": "{{price}} €/mois",
       "promotionPlaceholder": "Coupon de réduction",
       "invalidPromotionCode": "Ce code promo n'est pas valide",
-      "dueNow": "A payer maintenant",
-      "duration": "Pour les {{durationInMonth}} premiers mois, puis {{price}}€/mois"
+      "duration": "Pour les {{durationInMonth}} premiers mois, puis {{price}} € HT/mois",
+      "durationOnce": "Pour le premier mois, puis {{price}} € HT/mois"
     },
     "accountTab": {
       "billingEmail": "Email de facturation",
       "billingDetails": "Adresse de facturation",
-      "invalidBillingDetails": "Informations de facturation invalides",
       "currentSubscription": "Abonnement actuel",
       "paymentMethod": "Moyen de paiement",
       "updateBillingEmail": "Mise à jour de l'email de facturation",
@@ -1266,7 +1267,7 @@
       "updateBillingDetails": "Mise à jour des informations de facturation",
       "billingDetailsUpdated": "Informations de facturation mis à jour",
       "billingDetailsUpdateError": "Erreur lors de la mise à jour des informations de facturation",
-      "updatepaymentMethod": "Mise à jour du moyen de paiement",
+      "updatePaymentMethod": "Mise à jour du moyen de paiement",
       "paymentMethodUpdated": "Moyen de paiement mis à jour",
       "paymentMethodUpdateError": "Erreur lors de la mise à jour du moyen de paiement"
     }
@@ -1306,7 +1307,13 @@
     "noBillingAccount": "Vous n'avez aucun abonnement pour le moment",
     "subscriptionSuccess": "Merci pour votre confiance !",
     "subscriptionCreated": "Votre abonnement a été créé 😀",
-    "invoiceAvailable": "Votre facture de {{amount}}€ peut être téléchargée depuis l'onglet Factures",
+    "paymentProcessing": "Votre paiement est en cours de traitement par votre banque, ce qui peut prendre quelques jours. Vous n'avez rien d'autre à faire.",
+    "paymentFailed": "Le paiement n'a pas abouti",
+    "paymentFailedInfo": "Vérifiez votre moyen de paiement, puis réessayez.",
+    "pastDue": "Paiement en retard",
+    "sepaDebit": "Prélèvement SEPA",
+    "retry": "Réessayer",
+    "invoiceAvailable": "Votre facture de {{amount}}€ peut être téléchargée depuis la page Facturation",
     "free": {
       "title": "Gratuit",
       "desc": "Parfait pour tester et pour collaborer en petite équipe.",

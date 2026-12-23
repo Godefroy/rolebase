@@ -1,35 +1,29 @@
 import FadeCard from '@/common/atoms/FadeCard'
 import { Box, CardProps, Divider, Flex, Tag, Text } from '@chakra-ui/react'
-import { Subscription_Plan_Type_Enum } from '@gql'
 import React, { ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
+import { SubscriptionPlan } from '../plansTypes'
 import SubscriptionFeatures from './SubscriptionFeatures'
 import SubscriptionPlanIcon from './SubscriptionPlanIcon'
 
-type SubscrptionPlanCard = {
-  title: string
-  isCurrent: boolean
-  desc: string
-  features: string[]
-  color: string
-  type: Subscription_Plan_Type_Enum | null
-  footer: ReactElement | null
-} & CardProps
+interface Props extends CardProps {
+  plan: SubscriptionPlan
+  isCurrent?: boolean
+  footer: ReactElement
+}
 
 export default function SubscriptionPlanCard({
-  title,
-  desc,
+  plan: { title, desc, features, color, type },
   isCurrent,
-  features,
-  color,
-  type,
   footer,
   ...cardProps
-}: SubscrptionPlanCard) {
+}: Props) {
   const { t } = useTranslation()
 
   return (
     <FadeCard
+      w="100%"
+      minH="350px"
       p="4"
       flexDir="column"
       justifyContent="space-between"
@@ -67,7 +61,7 @@ export default function SubscriptionPlanCard({
         </Text>
         <SubscriptionFeatures features={features} />
       </Box>
-      {footer && footer}
+      {footer}
     </FadeCard>
   )
 }

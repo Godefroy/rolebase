@@ -1,10 +1,9 @@
 import { useOrgContext } from '@/org/contexts/OrgContext'
 import ParticipantsGroup from '@/participants/components/ParticipantsGroup'
 import { Flex, FlexProps, Text, useBreakpointValue } from '@chakra-ui/react'
+import { SubscriptionLimits } from '@rolebase/shared/model/subscription'
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-
-const MAX_MEMBERS_FREE = 5
 
 export default function SubscriptionFreePlanCardFooter(props: FlexProps) {
   const { t } = useTranslation()
@@ -35,13 +34,13 @@ export default function SubscriptionFreePlanCardFooter(props: FlexProps) {
       >
         {t('SubscriptionPlans.activeMember', {
           count: filteredMembers?.length ?? 0,
-          total: MAX_MEMBERS_FREE,
+          total: SubscriptionLimits.free,
         })}
       </Text>
       {filteredMembers && (
         <ParticipantsGroup
           size={size}
-          max={MAX_MEMBERS_FREE}
+          max={SubscriptionLimits.free}
           participants={filteredMembers}
         />
       )}

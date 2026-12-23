@@ -16,16 +16,14 @@ import { SubscriptionPlan } from '../plansTypes'
 import SubscriptionFeatures from './SubscriptionFeatures'
 import SubscriptionPlanIcon from './SubscriptionPlanIcon'
 
-type SubscriptionPlanCard = SubscriptionPlan & CardProps
+interface Props extends CardProps {
+  plan: SubscriptionPlan
+}
 
 export default function SubscriptionPlanSubCard({
-  title,
-  desc,
-  features,
-  color,
-  type,
+  plan: { title, desc, features, color, type },
   ...cardProps
-}: SubscriptionPlanCard) {
+}: Props) {
   const { t } = useTranslation()
   const nbParticipantBreakpoint = useBreakpointValue({
     base: 4,

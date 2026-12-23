@@ -216,6 +216,23 @@ Content is stored as markdown (`packages/editor`, Tiptap). Grammar contract, loc
 
 Collab is served by the backend on `/collab/<docId>`. The backend loads and saves the content. A new collaborative docId needs its pattern, access check and load/save (`roomContent.ts`) in `packages/backend/src/features/collab/`.
 
+## Stripe
+
+The code is in `packages/backend/src/features/orgSubscription/`, and only `utils/stripe.ts` calls Stripe.
+
+- Stripe is the source of truth: a webhook, which can be late, lost or out of order, triggers a new read of the subscription (`syncStripeSubscription`), and its content is never stored.
+- An action that the user waits for, such as activating a paid plan, also works without the webhook.
+- The webhook answers after handling the event, with a `500` on failure, so that Stripe sends it again.
+- Every check that can refuse a request runs before the first change in Stripe.
+- A plan change updates the existing subscription, never cancels it to create another one.
+- Displayed amounts, discounts and taxes come from Stripe, in cents, and are never recomputed.
+- A payment is tested for each outcome: accepted card, refused card, SEPA debit (`processing` for days), 100% promotion code (no payment), abandoned checkout.
+- When testing payments locally:
+  - Only use a `sk_test_` key.
+  - Forward the webhooks with `stripe listen` (see `CONTRIBUTING.md`), and check that the secret it prints is the backend's `STRIPE_ENDPOINT_SECRET`, otherwise every event is refused with a `400`.
+  - When a paid plan stays inactive, compare the status in Stripe with `org_subscription.status` before looking at the UI.
+  - Delete the test customers and organizations afterwards.
+
 ## Deployment
 
 - rolebase.io is a Cloudflare Worker (`wrangler.jsonc`) deployed by `.github/workflows/deploy-site.yml`. `scripts/build-site.sh` builds the webapp and the website and merges them in `dist/`: website pages are files, any other navigation serves the webapp (`not_found_handling: single-page-application`), since its routes start with an organization slug.

@@ -5,23 +5,23 @@ import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FiFeather } from 'react-icons/fi'
 import { trpc } from 'src/trpc'
+import { useSubscriptionContext } from '../contexts/SubscriptionContext'
 
 type SubscriptionCanceledCardProps = {
   subscriptionEndDate: string
-  onSubscriptionResumed: () => void
 } & CardProps
 
 export default function SubscriptionCanceledCard({
   subscriptionEndDate,
-  onSubscriptionResumed,
   ...cardProps
 }: SubscriptionCanceledCardProps) {
   const { t } = useTranslation()
   const { orgId } = useOrgContext()
+  const { refetch } = useSubscriptionContext()
   const toast = useToast()
   const [loading, setLoading] = useState<boolean>(false)
 
-  const resumeSub = async () => {
+  const handleResume = async () => {
     setLoading(true)
 
     try {
@@ -32,10 +32,11 @@ export default function SubscriptionCanceledCard({
         title: t('SubscriptionPlans.subscriptionResumed'),
         status: 'success',
       })
-      onSubscriptionResumed()
-    } catch (e: any) {
+      await refetch()
+    } catch {
       toast({
-        title: 'Something went wrong ' + e.message,
+        title: t('common.errorRetry'),
+        description: t('common.errorContact'),
         status: 'error',
       })
     } finally {
@@ -57,7 +58,7 @@ export default function SubscriptionCanceledCard({
       </Flex>
       <Button
         m="auto"
-        onClick={resumeSub}
+        onClick={handleResume}
         leftIcon={<FiFeather />}
         isLoading={loading}
         variant="outline"

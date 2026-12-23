@@ -21,14 +21,9 @@ import { trpc } from 'src/trpc'
 import UpdatePaymentMethodForm from '../components/UpdatePaymentMethodForm'
 import { useStripeAppearance } from '../hooks/useStripeAppearance'
 
-type UpdatePaymentMethodModalProps = {
-  onUpdate: () => void
-} & Omit<ModalProps, 'children'>
-
-export default function UpdatePaymentMethodModal({
-  onUpdate,
-  ...modalProps
-}: UpdatePaymentMethodModalProps) {
+export default function UpdatePaymentMethodModal(
+  modalProps: Omit<ModalProps, 'children'>
+) {
   const { t, i18n } = useTranslation()
   const { orgId } = useOrgContext()
   const toast = useToast()
@@ -54,9 +49,7 @@ export default function UpdatePaymentMethodModal({
         duration: 10000,
         isClosable: true,
       })
-      if (modalProps?.onClose) {
-        modalProps.onClose()
-      }
+      modalProps.onClose()
     } finally {
       setLoading(false)
     }
@@ -72,7 +65,7 @@ export default function UpdatePaymentMethodModal({
       <ModalContent>
         <ModalHeader>
           <HStack justifyContent="space-between">
-            <Text>{t('SubscriptionTabs.accountTab.updateBillingDetails')}</Text>
+            <Text>{t('SubscriptionTabs.accountTab.updatePaymentMethod')}</Text>
             <ModalCloseStaticButton />
           </HStack>
         </ModalHeader>

@@ -12,6 +12,7 @@ import { format } from 'date-fns'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { InfoTooltipIcon } from 'src/icons'
+import { formatCents } from '../utils/formatCents'
 import SubscriptionInvoiceCalculationDetails from './SubscriptionInvoiceCalculationDetails'
 
 type SubscriptionUpcomingInvoiceCardProps = {
@@ -56,7 +57,7 @@ export default function SubscriptionUpcomingInvoiceCard({
                 {t('SubscriptionTabs.invoiceTab.amount')}
               </Text>
               <Text fontSize={26} fontWeight={700} mt="-2">
-                {(upcomingInvoice.totalInCents / 100).toFixed(2)}€
+                {formatCents(upcomingInvoice.totalInCents)}€
               </Text>
             </Flex>
 

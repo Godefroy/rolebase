@@ -1,7 +1,4 @@
-import {
-  checkSubscriptionSeats,
-  isSubscriptionActive,
-} from '@rolebase/shared/model/subscription'
+import { checkSubscriptionSeats } from '@rolebase/shared/model/subscription'
 import { UserMetadata } from '@rolebase/shared/model/user'
 import { TRPCError } from '@trpc/server'
 import * as yup from 'yup'
@@ -9,7 +6,7 @@ import { gql } from '../../gql'
 import { authedProcedure } from '../../trpc/authedProcedure'
 import { adminRequest } from '../../utils/adminRequest'
 import { getOrgSubscriptionAndActiveMembers } from '../orgSubscription/utils/getOrgSubscriptionAndActiveMembers'
-import { updateStripeSubscription } from '../orgSubscription/utils/stripe'
+import { syncSubscriptionSeats } from '../orgSubscription/utils/syncSubscriptionSeats'
 import { updateUserMetadata } from '../user/utils/updateUserMetadata'
 import { generateInviteToken } from './utils/generateInviteToken'
 import { getMemberById } from './utils/getMemberById'
@@ -79,22 +76,12 @@ export default authedProcedure
       })
     }
 
-    if (
-      subscription &&
-      subscription.stripeSubscriptionId &&
-      isSubscriptionActive(subscription.status)
-    ) {
-      await updateStripeSubscription(
-        subscription.stripeSubscriptionId,
-        activeMembers + 1
-      )
-    }
-
     // Update member
     await updateMember(memberId, {
       userId: opts.ctx.userId,
       inviteEmail: userEmail,
     })
+    await syncSubscriptionSeats(member.orgId)
 
     // Joining an org through an invitation is how users with no org of their
     // own arrive: record it as their onboarding source, since they never go

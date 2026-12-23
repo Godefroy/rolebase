@@ -1179,7 +1179,7 @@
     },
     "openInvoice": {
       "title": "An invoice is awaiting payment",
-      "desc": "Pay your {{amount}} € invoice to activate your subscription. While it stays open, you cannot change your subscription.",
+      "desc": "Pay your {{amount}} € invoice to keep or reactivate your subscription. While it stays open, you cannot change your plan.",
       "blocked": "Pay the pending invoice before changing your subscription.",
       "pay": "Pay the invoice"
     },
@@ -1192,11 +1192,12 @@
       "invoice": "Invoice",
       "download": "Download",
       "pay": "Pay",
-      "status": "Statut",
+      "status": "Status",
       "paymentStatus": {
         "paid": "Paid",
         "draft": "Draft",
         "open": "Open",
+        "processing": "Payment in progress",
         "uncollectible": "Uncollectible",
         "void": "Canceled"
       }
@@ -1213,18 +1214,18 @@
       "pricePerSeat": "Price per user:",
       "nbSeat": "Number of users:",
       "subTotal": "Sub-total",
+      "discount": "Discount ({{name}})",
+      "vat": "VAT ({{percentage}}%)",
       "total": "Total",
-      "totalWithVAT": "Total (VAT {{percentage}}% / {{amount}}€)",
       "pricePerMonth": "{{price}} €/month",
       "promotionPlaceholder": "Promotion code",
-      "dueNow": "Due now",
       "invalidPromotionCode": "Invalid promotion code",
-      "duration": "For the first {{durationInMonth}} months, then {{price}}€/month"
+      "duration": "For the first {{durationInMonth}} months, then {{price}} €/month excl. tax",
+      "durationOnce": "For the first month, then {{price}} €/month excl. tax"
     },
     "accountTab": {
       "billingEmail": "Billing email",
       "billingDetails": "Billing address",
-      "invalidBillingDetails": "Invalid billing details",
       "currentSubscription": "Current subscription",
       "paymentMethod": "Payment method",
       "updateBillingEmail": "Update billing email",
@@ -1232,7 +1233,10 @@
       "billingEmailUpdateError": "Error processing billing email update",
       "updateBillingDetails": "Update billing details",
       "billingDetailsUpdated": "Billing details updated",
-      "billingDetailsUpdateError": "Error processing billing details update"
+      "billingDetailsUpdateError": "Error processing billing details update",
+      "updatePaymentMethod": "Update payment method",
+      "paymentMethodUpdated": "Payment method updated",
+      "paymentMethodUpdateError": "Error processing payment method update"
     }
   },
   "SubscriptionInvoiceCalculationDetails": {
@@ -1270,7 +1274,13 @@
     "noBillingAccount": "You do not have any billing account yet",
     "subscriptionSuccess": "Thank you for your trust!",
     "subscriptionCreated": "Your subscription has been successfully created 😀",
-    "invoiceAvailable": "Your €{{amount}} invoice can be downloaded from the Invoices tab",
+    "paymentProcessing": "Your bank is processing your payment, which can take a few days. There is nothing else for you to do.",
+    "paymentFailed": "The payment did not go through",
+    "paymentFailedInfo": "Check your payment method, then try again.",
+    "pastDue": "Payment overdue",
+    "sepaDebit": "SEPA Direct Debit",
+    "retry": "Try again",
+    "invoiceAvailable": "Your €{{amount}} invoice can be downloaded from the Billing page",
     "free": {
       "title": "Free",
       "desc": "Perfect to try or work with a small team",

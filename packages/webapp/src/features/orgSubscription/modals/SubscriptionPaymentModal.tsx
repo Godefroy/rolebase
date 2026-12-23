@@ -5,7 +5,7 @@ import {
   ModalContent,
   ModalHeader,
   ModalOverlay,
-  ModalProps,
+  UseModalProps,
 } from '@chakra-ui/react'
 import { Subscription_Plan_Type_Enum } from '@gql'
 import { capitalizeFirstLetter } from '@utils/capitalizeFirstLetter'
@@ -14,20 +14,19 @@ import { useTranslation } from 'react-i18next'
 import { track } from 'src/analytics'
 import SubscriptionPaymentStepper from '../components/SubscriptionPaymentStepper'
 
-type SubscriptionPaymentModalProps = {
+interface Props extends UseModalProps {
   planType: Subscription_Plan_Type_Enum
-} & Omit<ModalProps, 'children'>
+}
 
 export default function SubscriptionPaymentModal({
   planType,
   ...modalProps
-}: SubscriptionPaymentModalProps) {
+}: Props) {
   const { t } = useTranslation()
 
   useEffect(() => {
-    if (modalProps.isOpen)
-      track('subscription_plan_selected', { plan: planType })
-  }, [modalProps.isOpen, planType])
+    track('subscription_plan_selected', { plan: planType })
+  }, [])
 
   return (
     <Modal size="xl" closeOnOverlayClick={false} {...modalProps}>
@@ -40,7 +39,10 @@ export default function SubscriptionPaymentModal({
         </ModalHeader>
         <ModalCloseButton />
         <ModalBody>
-          <SubscriptionPaymentStepper planType={planType} />
+          <SubscriptionPaymentStepper
+            planType={planType}
+            onSubscribed={modalProps.onClose}
+          />
         </ModalBody>
       </ModalContent>
     </Modal>

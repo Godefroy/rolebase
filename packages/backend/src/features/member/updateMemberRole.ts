@@ -7,9 +7,7 @@ import { guardOrg } from '../../guards/guardOrg'
 import { authedProcedure } from '../../trpc/authedProcedure'
 import { getMemberById } from './utils/getMemberById'
 import { updateMember } from './utils/updateMember'
-import { getOrgSubscriptionAndActiveMembers } from '../orgSubscription/utils/getOrgSubscriptionAndActiveMembers'
-import { isSubscriptionActive } from '@rolebase/shared/model/subscription'
-import { updateStripeSubscription } from '../orgSubscription/utils/stripe'
+import { syncSubscriptionSeats } from '../orgSubscription/utils/syncSubscriptionSeats'
 
 export default authedProcedure
   .input(
@@ -63,20 +61,8 @@ export default authedProcedure
         inviteDate: null,
       })
 
-      // Update subscription
       if (memberToUpdate.userId) {
-        const { subscription, activeMembers } =
-          await getOrgSubscriptionAndActiveMembers(memberToUpdate.orgId)
-
-        if (
-          subscription?.stripeSubscriptionId &&
-          isSubscriptionActive(subscription.status)
-        ) {
-          await updateStripeSubscription(
-            subscription.stripeSubscriptionId,
-            activeMembers
-          )
-        }
+        await syncSubscriptionSeats(memberToUpdate.orgId)
       }
     } else if (role in Member_Role_Enum) {
       // Update role

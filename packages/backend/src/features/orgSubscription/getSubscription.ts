@@ -1,22 +1,26 @@
-import { Subscription } from '@rolebase/shared/model/subscription'
-import Stripe from 'stripe'
+import {
+  isSubscriptionActive,
+  Subscription,
+} from '@rolebase/shared/model/subscription'
 import * as yup from 'yup'
 import {
   Member_Role_Enum,
+  OrgSubscriptionFragment,
   Subscription_Payment_Status_Enum,
-  Subscription_Plan_Type_Enum,
-  gql,
 } from '../../gql'
 import { guardOrg } from '../../guards/guardOrg'
 import { authedProcedure } from '../../trpc/authedProcedure'
-import { adminRequest } from '../../utils/adminRequest'
+import { captureError } from '../../utils/sentry'
 import { dateFromSeconds } from './utils/dateFromSeconds'
-import { isSubscriptionActive } from '@rolebase/shared/model/subscription'
+import { formatUpcomingInvoice } from './utils/formatStripe'
+import { getOrgSubscription } from './utils/getOrgSubscription'
 import {
-  ExtendedStripeCustomer,
-  getStripeExtendedCustomer,
+  ensureStripeDefaultPaymentMethod,
+  getStripeCustomerWithPaymentMethod,
+  getStripeSubscription,
   getStripeUpcomingInvoice,
 } from './utils/stripe'
+import { syncStripeSubscription } from './utils/syncStripeSubscription'
 
 export default authedProcedure
   .input(
@@ -29,108 +33,69 @@ export default authedProcedure
 
     await guardOrg(orgId, Member_Role_Enum.Owner, opts.ctx)
 
-    const orgSubscription = (
-      await adminRequest(GET_ORG_SUBSCRIPTION, {
-        orgId,
-      })
-    )?.org_subscription?.[0]
-    const stripeSubscriptionId = orgSubscription?.stripeSubscriptionId
-    const stripeCustomerId = orgSubscription?.stripeCustomerId
-    const orgSubscriptionStatus = orgSubscription?.status
-    const orgSubscriptionType = orgSubscription?.type
+    const orgSubscription = await getOrgSubscription(orgId)
+    if (!orgSubscription?.stripeSubscriptionId) return null
+    const { stripeCustomerId, stripeSubscriptionId, type } = orgSubscription
 
-    if (!stripeCustomerId || !isSubscriptionActive(orgSubscriptionStatus)) {
-      return null
-    }
+    const status = await getUpToDateStatus(orgSubscription)
+    if (!status || !isSubscriptionActive(status)) return null
 
-    let subscription: Stripe.Subscription | null = null
-    let customer: ExtendedStripeCustomer | null = null
-    let upcomingInvoice: Stripe.Invoice | null = null
+    const [billing, subscription, upcomingInvoice] = await Promise.all([
+      getStripeCustomerWithPaymentMethod(stripeCustomerId),
+      getStripeSubscription(stripeSubscriptionId),
+      // Informative: its failure doesn't hide the subscription
+      getStripeUpcomingInvoice(stripeSubscriptionId).catch((error) => {
+        console.error('[Subscription] Failed to get upcoming invoice', error)
+        captureError(error, { orgId })
+        return null
+      }),
+    ])
+    const card = billing?.paymentMethod?.card
+    const sepaDebit = billing?.paymentMethod?.sepa_debit
 
-    try {
-      // Get stripe invoices
-      customer = await getStripeExtendedCustomer(stripeCustomerId)
-      subscription =
-        customer.subscriptions.data.find(
-          (sub) => sub.id === stripeSubscriptionId
-        ) || null
-
-      upcomingInvoice = stripeSubscriptionId
-        ? await getStripeUpcomingInvoice(stripeSubscriptionId)
-        : null
-
-      return formatSubscription(
-        customer,
-        subscription,
-        upcomingInvoice,
-        orgId,
-        orgSubscriptionStatus,
-        orgSubscriptionType
-      )
-    } catch (e) {
-      return formatSubscription(
-        customer,
-        subscription,
-        upcomingInvoice,
-        orgId,
-        orgSubscriptionStatus,
-        orgSubscriptionType
-      )
+    return {
+      orgId,
+      status,
+      type,
+      card: card
+        ? {
+            expMonth: card.exp_month,
+            expYear: card.exp_year,
+            last4: card.last4,
+            brand: card.brand,
+          }
+        : null,
+      sepaDebit: sepaDebit?.last4 ? { last4: sepaDebit.last4 } : null,
+      upcomingInvoice: upcomingInvoice
+        ? formatUpcomingInvoice(upcomingInvoice)
+        : null,
+      billingDetails: billing && {
+        address: billing.customer.address,
+        email: billing.customer.email,
+        name: billing.customer.name,
+      },
+      expiresAt: subscription?.cancel_at
+        ? dateFromSeconds(subscription.cancel_at)
+        : null,
     }
   })
 
-const formatSubscription = (
-  extendedCustomer: ExtendedStripeCustomer | null,
-  subscription: Stripe.Subscription | null | undefined,
-  upcomingInvoice: Stripe.Invoice | null,
-  orgId: string,
-  status: Subscription_Payment_Status_Enum,
-  type: Subscription_Plan_Type_Enum
-): Subscription => {
-  const customerCard =
-    extendedCustomer?.invoice_settings?.default_payment_method?.card
-
-  return {
-    card: customerCard
-      ? {
-          expMonth: customerCard?.exp_month,
-          expYear: customerCard?.exp_year,
-          last4: customerCard?.last4,
-          brand: customerCard?.brand,
-        }
-      : null,
-    orgId,
-    upcomingInvoice: upcomingInvoice
-      ? {
-          nextPayment: dateFromSeconds(
-            upcomingInvoice.next_payment_attempt ??
-              upcomingInvoice.lines.data[0].period.end
-          ),
-          totalInCents: upcomingInvoice?.total!,
-        }
-      : null,
-    status,
-    type,
-    billingDetails: extendedCustomer && {
-      address: extendedCustomer?.deleted
-        ? null
-        : (extendedCustomer?.address ?? null),
-      email: extendedCustomer?.deleted ? '' : extendedCustomer?.email,
-      name: extendedCustomer?.deleted ? '' : extendedCustomer?.name,
-    },
-    expiresAt: subscription?.cancel_at
-      ? dateFromSeconds(subscription?.cancel_at ?? 0)
-      : null,
+// A user back from their first payment gets their plan right away, even when
+// the Stripe webhook is late or lost
+async function getUpToDateStatus({
+  status,
+  stripeCustomerId,
+  stripeSubscriptionId,
+}: OrgSubscriptionFragment) {
+  if (
+    status !== Subscription_Payment_Status_Enum.Incomplete ||
+    !stripeSubscriptionId
+  ) {
+    return status
   }
+  const newStatus = await syncStripeSubscription(stripeSubscriptionId)
+  if (isSubscriptionActive(newStatus)) {
+    await ensureStripeDefaultPaymentMethod(stripeCustomerId)
+  }
+  return newStatus
 }
-
-const GET_ORG_SUBSCRIPTION = gql(`
-    query getOrgSubscriptionDetails($orgId: uuid!) {
-      org_subscription(where: {orgId: {_eq: $orgId}}) {
-        id
-        stripeSubscriptionId
-        stripeCustomerId
-        status
-        type
-      }
-    }`)

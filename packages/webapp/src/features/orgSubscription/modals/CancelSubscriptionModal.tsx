@@ -9,8 +9,8 @@ import {
   ModalFooter,
   ModalHeader,
   ModalOverlay,
-  ModalProps,
   Text,
+  UseModalProps,
   useToast,
 } from '@chakra-ui/react'
 import { format } from 'date-fns'
@@ -18,19 +18,14 @@ import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { track } from 'src/analytics'
 import { trpc } from 'src/trpc'
+import { useSubscriptionContext } from '../contexts/SubscriptionContext'
 
-type CancelSubscriptionModalProps = {
-  onSubscriptionCanceled: () => void
-} & Omit<ModalProps, 'children'>
-
-export default function CancelSubscriptionModal({
-  onSubscriptionCanceled,
-  ...modalProps
-}: CancelSubscriptionModalProps) {
+export default function CancelSubscriptionModal(modalProps: UseModalProps) {
   const { t } = useTranslation()
   const [loading, setLoading] = useState(false)
   const toast = useToast()
   const { orgId } = useOrgContext()
+  const { refetch } = useSubscriptionContext()
 
   const handleCancel = async () => {
     setLoading(true)
@@ -46,9 +41,9 @@ export default function CancelSubscriptionModal({
         }),
         status: 'success',
       })
-      onSubscriptionCanceled()
+      await refetch()
       modalProps.onClose()
-    } catch (e) {
+    } catch {
       toast({
         title: t('common.errorRetry'),
         description: t('common.errorContact'),

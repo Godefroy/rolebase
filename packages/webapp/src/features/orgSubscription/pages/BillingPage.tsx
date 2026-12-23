@@ -3,6 +3,7 @@ import { Heading, VStack } from '@chakra-ui/react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import BillingContent from '../components/BillingContent'
+import SubscriptionLoader from '../components/SubscriptionLoader'
 import SubscriptionProvider from '../contexts/SubscriptionProvider'
 
 export default function BillingPage() {
@@ -18,7 +19,9 @@ export default function BillingPage() {
         </Heading>
 
         <SubscriptionProvider>
-          <BillingContent />
+          <SubscriptionLoader>
+            <BillingContent />
+          </SubscriptionLoader>
         </SubscriptionProvider>
       </VStack>
     </>

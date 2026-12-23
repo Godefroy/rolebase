@@ -3,11 +3,19 @@ import { useOrgContext } from '@/org/contexts/OrgContext'
 import { useToast } from '@chakra-ui/react'
 import { Subscription_Payment_Status_Enum } from '@gql'
 import {
-  Invoice,
-  Subscription,
   findOpenInvoice,
+  Invoice,
+  isSubscriptionActive,
+  Subscription,
 } from '@rolebase/shared/model/subscription'
-import React, { ReactNode, useEffect, useMemo, useRef, useState } from 'react'
+import React, {
+  ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { useTranslation } from 'react-i18next'
 import { track } from 'src/analytics'
 import { trpc } from 'src/trpc'
@@ -17,100 +25,115 @@ import { SubscriptionContext } from './SubscriptionContext'
 // needs an explicit currency alongside the amount.
 const CURRENCY = 'EUR'
 
-const ACTIVE_STATUSES: Subscription_Payment_Status_Enum[] = [
-  Subscription_Payment_Status_Enum.Active,
-  Subscription_Payment_Status_Enum.Trialing,
-]
-
 interface Props {
   children: ReactNode
 }
 
+interface SubscriptionData {
+  orgId: string
+  subscription: Subscription | null
+  invoices: Invoice[]
+}
+
 export default function SubscriptionProvider({ children }: Props) {
   const { t } = useTranslation()
-  const { orgId, orgData } = useOrgContext()
-  const currentMember = useCurrentMember()
-  const currentMemberId = currentMember?.id
+  const { orgId, orgData, subscription: orgSubscription } = useOrgContext()
+  const currentMemberId = useCurrentMember()?.id
   const toast = useToast()
-  const [loading, setLoading] = useState(true)
-  const [subscription, setSubscription] = useState<Subscription | null>(null)
-  const [invoices, setInvoices] = useState<Invoice[]>([])
+  const [data, setData] = useState<SubscriptionData>()
+  const [error, setError] = useState(false)
+  const lastFetch = useRef(0)
 
-  const displayErrorToast = () => {
-    toast({
-      title: t('common.errorRetry'),
-      description: t('common.errorContact'),
-      duration: 10000,
-      isClosable: true,
-      status: 'error',
-    })
-  }
+  // Data of another org is never displayed
+  const orgFetched = !!data && data.orgId === orgId
+  const orgFetchedRef = useRef(orgFetched)
+  orgFetchedRef.current = orgFetched
 
-  const refetchSubscription = async () => {
+  const refetch = useCallback(async () => {
     if (!orgId) return
+    const fetchId = ++lastFetch.current
+    setError(false)
     try {
-      setSubscription(
-        await trpc.orgSubscription.getSubscription.query({ orgId })
-      )
-    } catch (e) {
-      displayErrorToast()
+      const [subscription, invoices] = await Promise.all([
+        trpc.orgSubscription.getSubscription.query({ orgId }),
+        trpc.orgSubscription.getSubscriptionInvoices.query({ orgId }),
+      ])
+      // Only the last fetch counts
+      if (fetchId !== lastFetch.current) return
+      setData({ orgId, subscription, invoices })
+    } catch {
+      if (fetchId !== lastFetch.current) return
+      if (!orgFetchedRef.current) {
+        setError(true)
+        return
+      }
+      toast({
+        title: t('common.errorRetry'),
+        description: t('common.errorContact'),
+        duration: 10000,
+        isClosable: true,
+        status: 'error',
+      })
     }
-  }
+  }, [orgId, t])
 
-  const refetchInvoices = async () => {
-    if (!orgId) return
-    try {
-      setInvoices(
-        await trpc.orgSubscription.getSubscriptionInvoices.query({ orgId })
-      )
-    } catch (e) {
-      displayErrorToast()
-    }
-  }
-
-  // currentMember is a new object on every org data update, so depend on its id:
-  // refetching here unmounts the tabs and would close an open payment modal
+  // The org data is live: Stripe confirms a payment to the backend a few
+  // seconds after the user comes back, which changes the stored status.
+  // Depends on ids, as objects are new on every org data update.
   useEffect(() => {
-    if (!orgId || !currentMemberId) return
+    if (!currentMemberId) return
+    refetch()
+  }, [
+    refetch,
+    currentMemberId,
+    orgSubscription?.stripeSubscriptionId,
+    orgSubscription?.status,
+    orgSubscription?.type,
+  ])
 
-    setLoading(true)
-    Promise.all([refetchSubscription(), refetchInvoices()]).finally(() =>
-      setLoading(false)
-    )
-  }, [orgId, currentMemberId])
+  const subscription = orgFetched ? data.subscription : null
+  const invoices = orgFetched ? data.invoices : []
+  const loading = !orgFetched && !error
 
   // Conversion to a paying plan, caught on the status transition rather than
-  // on the Stripe return: it covers the free/trial path (which reloads the
-  // page) and a payment confirmed in another tab. The first observation only
-  // records the baseline, so an already-paying org never fires it.
-  const previousStatus = useRef<Subscription_Payment_Status_Enum | null>()
+  // on the Stripe return: it covers the free path and a payment confirmed in
+  // another tab. The first observation only records the baseline, so an
+  // already-paying org never fires it.
+  const wasActive = useRef<boolean>()
   useEffect(() => {
-    if (loading) return
-    const status = subscription?.status ?? null
-    const previous = previousStatus.current
-    previousStatus.current = status
-    if (previous === undefined || previous === status || !status) return
-    if (!ACTIVE_STATUSES.includes(status)) return
+    if (!orgFetched) {
+      wasActive.current = undefined
+      return
+    }
+    const isActive = isSubscriptionActive(subscription?.status)
+    const previous = wasActive.current
+    wasActive.current = isActive
+    if (previous !== false || !isActive) return
 
     track('subscription_activated', {
       plan: subscription?.type,
-      status,
+      status: subscription?.status,
       revenue: (subscription?.upcomingInvoice?.totalInCents ?? 0) / 100,
       currency: CURRENCY,
       seats: orgData?.members.filter((member) => !!member.userId).length,
     })
-  }, [loading, subscription?.status])
+  }, [orgFetched, subscription?.status])
+
+  // The invoice of an unfinished first payment doesn't block anything: it is
+  // replaced when the user subscribes again
+  const isIncomplete =
+    orgSubscription?.status === Subscription_Payment_Status_Enum.Incomplete
 
   const value = useMemo(
     () => ({
       subscription,
       invoices,
-      openInvoice: findOpenInvoice(invoices),
+      openInvoice: isIncomplete ? undefined : findOpenInvoice(invoices),
       loading,
-      refetchSubscription,
-      refetchInvoices,
+      error,
+      refetch,
     }),
-    [subscription, invoices, loading]
+    [data, orgFetched, isIncomplete, loading, error, refetch]
   )
 
   return (

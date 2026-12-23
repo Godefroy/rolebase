@@ -1,9 +1,12 @@
-import { isSubscriptionActive } from '@rolebase/shared/model/subscription'
+import {
+  isSubscriptionActive,
+  isSubscriptionEnded,
+} from '@rolebase/shared/model/subscription'
 import { TRPCError } from '@trpc/server'
 import { gql } from '../../../gql'
 import { adminRequest } from '../../../utils/adminRequest'
 import { nhost } from '../../../utils/nhost'
-import { deleteStripeSubscription } from '../../orgSubscription/utils/stripe'
+import { cancelStripeSubscriptionNow } from '../../orgSubscription/utils/stripe'
 
 export interface OrgDeletionCounts {
   members: number
@@ -151,11 +154,16 @@ export async function deleteOrgs(orgIds: string[]) {
   await adminRequest(DELETE_ORGS, { orgIds })
 }
 
+// Cancels whatever is not over in Stripe, unpaid subscriptions included:
+// otherwise it would go on charging an org that no longer exists
 export async function cancelOrgSubscriptions(orgIds: string[]) {
   const subscriptions = await getOrgSubscriptions(orgIds)
   for (const subscription of subscriptions) {
-    if (subscription.stripeSubscriptionId && subscription.active) {
-      await deleteStripeSubscription(subscription.stripeSubscriptionId)
+    if (
+      subscription.stripeSubscriptionId &&
+      !isSubscriptionEnded(subscription.status)
+    ) {
+      await cancelStripeSubscriptionNow(subscription.stripeSubscriptionId)
     }
   }
 }

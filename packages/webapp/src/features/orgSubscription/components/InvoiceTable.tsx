@@ -31,6 +31,7 @@ import {
   ExportIcon,
   FileIcon,
 } from 'src/icons'
+import { formatCents } from '../utils/formatCents'
 
 type InvoiceTableProps = {
   invoices: Invoice[]
@@ -95,7 +96,7 @@ export default function InvoiceTable({
       columnHelper.accessor('totalInCents', {
         header: () => t('SubscriptionTabs.invoiceTab.amount'),
         enableSorting: true,
-        cell: (info) => <Text>€{(info.getValue() / 100).toFixed(2)}</Text>,
+        cell: (info) => <Text>€{formatCents(info.getValue())}</Text>,
         footer: (props) => props.column.id,
       }),
       columnHelper.accessor('status', {
@@ -103,7 +104,13 @@ export default function InvoiceTable({
         enableSorting: true,
         cell: (info) => (
           <Text>
-            {t(`SubscriptionTabs.invoiceTab.paymentStatus.${info.getValue()}`)}
+            {t(
+              `SubscriptionTabs.invoiceTab.paymentStatus.${
+                info.row.original.paymentProcessing
+                  ? 'processing'
+                  : info.getValue()
+              }`
+            )}
           </Text>
         ),
         footer: (props) => props.column.id,
@@ -114,7 +121,9 @@ export default function InvoiceTable({
         cell: (info) => {
           const invoice = info.getValue()
           const isPayable =
-            invoice.status === InvoiceStatus.OPEN && !!invoice.hostedUrl
+            invoice.status === InvoiceStatus.OPEN &&
+            !invoice.paymentProcessing &&
+            !!invoice.hostedUrl
 
           return (
             <HStack justifyContent="end">

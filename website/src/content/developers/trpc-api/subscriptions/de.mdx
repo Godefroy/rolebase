@@ -19,10 +19,10 @@ Die Tarife sind `Startup` und `Business`, und eine Organisation ohne Abonnement 
 
 | Prozedur | Typ | Beschreibung |
 | --- | --- | --- |
-| `getSubscription` | Query | Aktuelles Abonnement: Tariftyp, Status, Ablauf, Karte, Rechnungsdaten und nächste Rechnung. Gibt `null` zurück, wenn die Organisation keines hat. |
+| `getSubscription` | Query | Aktuelles Abonnement: Tariftyp, Status, Ablauf, Karte oder SEPA-Lastschrift, Rechnungsdaten und nächste Rechnung. Gibt `null` zurück, wenn die Organisation keines hat. |
 | `getSubscriptionUpcomingInvoice` | Query | Datum und Gesamtbetrag der nächsten Zahlung, oder `null`. |
-| `getSubscriptionInvoices` | Query | Vergangene Rechnungen mit Status, Gesamtbetrag, PDF-Link und der von Stripe gehosteten Zahlungsseite. |
-| `getPricePreview` | Query | Preis eines Tarifs vor dem Abonnieren, anhand einer Rechnungsadresse und eines optionalen Aktionscodes. Gibt die Zwischensumme pro Platz, die Anzahl der Plätze, die angewendete Aktion und die Steuer zurück. |
+| `getSubscriptionInvoices` | Query | Vergangene Rechnungen mit Status, Gesamtbetrag, PDF-Link und der von Stripe gehosteten Zahlungsseite. `paymentProcessing` zeigt an, dass eine Zahlung auf die Bank wartet. |
+| `getPricePreview` | Query | Preis eines Tarifs vor dem Abonnieren, anhand einer Rechnungsadresse und eines optionalen Aktionscodes. Gibt die Zwischensumme pro Platz, die Anzahl der Plätze, die angewendete Aktion, die Steuer und die von Stripe berechneten Beträge der ersten Rechnung zurück: `subTotalInCents`, `discountInCents` und `totalInCents`. |
 | `retrieveCouponToSubscription` | Mutation | Prüft einen Aktionscode und gibt seinen Namen, seine Laufzeit und seine Einschränkungen zurück. |
 
 `getPricePreview` nimmt `{ orgId, planType, address, promotionCode? }` entgegen und `retrieveCouponToSubscription` nimmt `{ orgId, promotionCode }` entgegen. Die drei anderen nehmen nur `{ orgId }` entgegen.
@@ -36,13 +36,15 @@ const invoices = await trpc.orgSubscription.getSubscriptionInvoices.query({ orgI
 
 | Prozedur | Typ | Beschreibung |
 | --- | --- | --- |
-| `subscribeOrg` | Mutation | Abonniert einen Tarif für die Organisation. Nimmt `{ orgId, planType, address, promotionCode? }` entgegen und gibt `{ subscriptionId, clientSecret, isFreeOrTrial, price }` zurück, wobei das Client Secret das ist, was Stripe zur Bestätigung der Zahlung braucht. |
+| `subscribeOrg` | Mutation | Abonniert einen Tarif für die Organisation. Nimmt `{ orgId, planType, address, name?, promotionCode? }` entgegen und gibt `{ subscriptionId, clientSecret, isFreeOrTrial, price }` zurück, wobei das Client Secret das ist, was Stripe zur Bestätigung der Zahlung braucht. `name` ist der Name auf den Rechnungen. Wenn bereits ein anderer Tarif aktiv ist, wechselt das Abonnement den Tarif und die anteilige Differenz wird sofort abgebucht, ohne Client Secret. |
 | `unsubscribeOrg` | Mutation | Kündigt zum Ende des bezahlten Zeitraums und gibt `{ cancelAt }` zurück. |
 | `resumeSubscription` | Mutation | Hebt eine ausstehende Kündigung auf, sodass das Abonnement weiterläuft. |
 | `updateSubscriptionPaymentMethodIntent` | Mutation | Öffnet einen Stripe Setup Intent, um die Karte zu ersetzen, und gibt `{ clientSecret }` zurück. |
 | `updateSubscriptionBillingDetails` | Mutation | Aktualisiert Name, E-Mail und Adresse für die Rechnung. Nimmt `{ orgId, billingDetails }` entgegen. |
 | `updateSubscriptionBillingEmail` | Mutation | Aktualisiert nur die Rechnungs-E-Mail. Nimmt `{ orgId, email }` entgegen. |
 
-Die Anzahl der Plätze folgt den Mitgliedern: [Ein Mitglied einzuladen, eine Einladung anzunehmen oder ein Mitglied zu archivieren](/de/developers/trpc-api/members), aktualisiert die Stripe-Menge, daher ändert keine Prozedur hier sie.
+Die Anzahl der Plätze folgt den Mitgliedern: [Eine Einladung anzunehmen, eine Zugriffsanfrage anzunehmen oder ein Mitglied zu archivieren](/de/developers/trpc-api/members), aktualisiert die Stripe-Menge, daher ändert keine Prozedur hier sie.
 
-Stripe ruft das Backend außerdem selbst auf, über die REST-Route `POST /orgSubscription/stripeWebhook`, über die das Ergebnis einer Zahlung den Status des gespeicherten Abonnements aktualisiert.
+Stripe ruft das Backend außerdem selbst auf, über die REST-Route `POST /orgSubscription/stripeWebhook`, über die das Ergebnis einer Zahlung den Status des gespeicherten Abonnements aktualisiert. Ein Verarbeitungsfehler antwortet mit `500`, und Stripe sendet das Ereignis dann erneut.
+
+Eine verspätete Zahlung (`past_due`) lässt den Tarif aktiv, während Stripe es erneut versucht. `subscribeOrg` antwortet mit `CONFLICT`, wenn eine Rechnung auf Zahlung wartet, und mit `PAYMENT_REQUIRED`, wenn die Abbuchung eines Tarifwechsels abgelehnt wird. Eine nicht abgeschlossene erste Zahlung wird beim nächsten Aufruf ersetzt.

@@ -7,12 +7,10 @@ import SettingItem from './SettingItem'
 
 type BillingDetailsSettingItemProps = {
   billingDetails: CustomerBillingDetails | null
-  onUpdate: () => void
 }
 
 export default function BillingDetailsSettingItem({
   billingDetails,
-  onUpdate,
 }: BillingDetailsSettingItemProps) {
   const { t } = useTranslation()
   const { isOpen, onOpen, onClose } = useDisclosure()
@@ -21,8 +19,12 @@ export default function BillingDetailsSettingItem({
 
     if (!address) return null
 
-    return `${billingDetails.name} - ${address.line1} ${address.postal_code} ${address.city}, ${address.country}`
-  }, [billingDetails?.address])
+    const { line1, line2, postal_code, city, country } = address
+    const street = [line1, line2, postal_code, city].filter(Boolean).join(' ')
+    return [billingDetails.name, [street, country].filter(Boolean).join(', ')]
+      .filter(Boolean)
+      .join(' - ')
+  }, [billingDetails])
 
   return (
     <>
@@ -35,7 +37,6 @@ export default function BillingDetailsSettingItem({
       <UpdateBillingDetailsModal
         size="xl"
         billingDetails={billingDetails}
-        onBillingDetailsUpdated={onUpdate}
         isOpen={isOpen}
         onClose={onClose}
       />

@@ -19,10 +19,10 @@ Plans are `Startup` and `Business`, and an organization without a subscription i
 
 | Procedure | Type | Description |
 | --- | --- | --- |
-| `getSubscription` | Query | Current subscription: plan type, status, expiry, card, billing details and upcoming invoice. Returns `null` when the org has none. |
+| `getSubscription` | Query | Current subscription: plan type, status, expiry, card or SEPA debit, billing details and upcoming invoice. Returns `null` when the org has none. |
 | `getSubscriptionUpcomingInvoice` | Query | Next payment date and total, or `null`. |
-| `getSubscriptionInvoices` | Query | Past invoices with their status, total, PDF link and Stripe hosted payment page. |
-| `getPricePreview` | Query | Price for a plan before subscribing, given a billing address and an optional promotion code. Returns the per-seat subtotal, the seat count, the applied promotion and the tax. |
+| `getSubscriptionInvoices` | Query | Past invoices with their status, total, PDF link and Stripe hosted payment page. `paymentProcessing` tells that a payment awaits the bank. |
+| `getPricePreview` | Query | Price for a plan before subscribing, given a billing address and an optional promotion code. Returns the per-seat subtotal, the seat count, the applied promotion, the tax and the amounts of the first invoice computed by Stripe: `subTotalInCents`, `discountInCents` and `totalInCents`. |
 | `retrieveCouponToSubscription` | Mutation | Validates a promotion code and returns its name, duration and restrictions. |
 
 `getPricePreview` takes `{ orgId, planType, address, promotionCode? }`, and `retrieveCouponToSubscription` takes `{ orgId, promotionCode }`. The three others take `{ orgId }` only.
@@ -36,13 +36,15 @@ const invoices = await trpc.orgSubscription.getSubscriptionInvoices.query({ orgI
 
 | Procedure | Type | Description |
 | --- | --- | --- |
-| `subscribeOrg` | Mutation | Subscribes the org to a plan. Takes `{ orgId, planType, address, promotionCode? }` and returns `{ subscriptionId, clientSecret, isFreeOrTrial, price }`, the client secret being what Stripe needs to confirm the payment. |
+| `subscribeOrg` | Mutation | Subscribes the org to a plan. Takes `{ orgId, planType, address, name?, promotionCode? }` and returns `{ subscriptionId, clientSecret, isFreeOrTrial, price }`, the client secret being what Stripe needs to confirm the payment. `name` is the name shown on the invoices. When another plan is already active, the subscription switches plan and the prorated difference is charged right away, without any client secret. |
 | `unsubscribeOrg` | Mutation | Cancels at the end of the paid period and returns `{ cancelAt }`. |
 | `resumeSubscription` | Mutation | Cancels a pending cancellation, so the subscription keeps running. |
 | `updateSubscriptionPaymentMethodIntent` | Mutation | Opens a Stripe setup intent to replace the card, and returns `{ clientSecret }`. |
 | `updateSubscriptionBillingDetails` | Mutation | Updates the billing name, email and address. Takes `{ orgId, billingDetails }`. |
 | `updateSubscriptionBillingEmail` | Mutation | Updates the billing email alone. Takes `{ orgId, email }`. |
 
-Seat counts follow the members: [inviting, accepting an invitation or archiving a member](/en/developers/trpc-api/members) updates the Stripe quantity, so no procedure here changes it.
+Seat counts follow the members: [accepting an invitation, accepting an access request or archiving a member](/en/developers/trpc-api/members) updates the Stripe quantity, so no procedure here changes it.
 
-Stripe also calls the backend on its own, on the `POST /orgSubscription/stripeWebhook` REST route, which is how a payment result updates the stored subscription status.
+Stripe also calls the backend on its own, on the `POST /orgSubscription/stripeWebhook` REST route, which is how a payment result updates the stored subscription status. A processing error answers `500`, and Stripe then sends the event again.
+
+A late payment (`past_due`) keeps the plan active while Stripe tries again. `subscribeOrg` answers `CONFLICT` when an invoice awaits its payment, and `PAYMENT_REQUIRED` when the charge of a plan change is refused. A first payment left unfinished is replaced by the next call.

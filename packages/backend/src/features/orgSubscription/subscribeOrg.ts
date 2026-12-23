@@ -1,22 +1,36 @@
-import { SubscriptionIntentResponse } from '@rolebase/shared/model/subscription'
+import {
+  isSubscriptionActive,
+  isSubscriptionEnded,
+  SubscriptionIntentResponse,
+} from '@rolebase/shared/model/subscription'
 import {
   addressSchema,
   subscriptionPlanTypeSchema,
 } from '@rolebase/shared/schemas'
 import { TRPCError } from '@trpc/server'
 import * as yup from 'yup'
-import { Member_Role_Enum, gql } from '../../gql'
+import {
+  gql,
+  Member_Role_Enum,
+  Org_Subscription_Set_Input,
+  Subscription_Payment_Status_Enum,
+} from '../../gql'
 import { guardOrg } from '../../guards/guardOrg'
 import { authedProcedure } from '../../trpc/authedProcedure'
 import { adminRequest } from '../../utils/adminRequest'
+import { sha1 } from '../../utils/sha1'
+import { getOrgSubscriptionAndActiveMembers } from './utils/getOrgSubscriptionAndActiveMembers'
 import { getPlanTypePriceId } from './utils/getPlanTypePriceId'
-import { isSubscriptionActive } from '@rolebase/shared/model/subscription'
 import { setNullValuesToUndefined } from './utils/setNullValuesToUndefined'
 import {
+  changeStripeSubscriptionPlan,
   createStripeCustomer,
   createStripeSubscription,
-  deleteStripeSubscription,
-  getStripeCustomerOpenInvoice,
+  discardIncompleteStripeSubscription,
+  getStripePromotionCode,
+  getStripeSubscription,
+  hasStripeOpenInvoice,
+  updateStripeCustomer,
 } from './utils/stripe'
 
 export default authedProcedure
@@ -25,170 +39,187 @@ export default authedProcedure
       orgId: yup.string().required(),
       planType: subscriptionPlanTypeSchema,
       address: addressSchema.required(),
+      // Name on the invoices, the one of the org by default
+      name: yup.string().optional().nullable(),
       promotionCode: yup.string().optional().nullable(),
     })
   )
   .mutation(async (opts): Promise<SubscriptionIntentResponse> => {
-    const { orgId, planType, promotionCode, address } = opts.input
-
-    const org = (await adminRequest(GET_ORG_DETAILS, { orgId }))?.org_by_pk
-
-    if (!org || !planType) {
-      throw new TRPCError({ code: 'NOT_FOUND' })
-    }
+    const { orgId, planType, promotionCode, name } = opts.input
+    const address = setNullValuesToUndefined(opts.input.address)
 
     await guardOrg(orgId, Member_Role_Enum.Owner, opts.ctx)
 
-    const user = (await adminRequest(GET_USER_EMAIL, { id: opts.ctx.userId! }))
-      .user
+    // Everything that can be refused comes before any change in Stripe
+    const priceId = getPlanTypePriceId(planType)
+    const promotionCodeId = promotionCode
+      ? (await getStripePromotionCode(promotionCode)).id
+      : undefined
 
-    if (!user || !user.email) {
-      console.error('[SUBSCRIPTION ERROR]: could not retrieve user email')
-      throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR' })
+    const { subscription: orgSubscription, activeMembers: quantity } =
+      await getOrgSubscriptionAndActiveMembers(orgId)
+    if (quantity === 0) {
+      throw new TRPCError({
+        code: 'BAD_REQUEST',
+        message: 'The org has no active member',
+      })
     }
 
-    const orgSubscription = (
-      await adminRequest(GET_ORG_SUBSCRIPTION_STATUS, { orgId })
-    )?.org_subscription[0]
+    // The status is read from Stripe: the stored one may be a few seconds late
+    const current =
+      orgSubscription?.stripeSubscriptionId &&
+      !isSubscriptionEnded(orgSubscription.status)
+        ? await getStripeSubscription(orgSubscription.stripeSubscriptionId)
+        : null
+    const currentStatus = current?.status as
+      Subscription_Payment_Status_Enum | undefined
+    const isActive = isSubscriptionActive(currentStatus)
 
-    const status = orgSubscription?.status
-    let customerId = orgSubscription?.stripeCustomerId
-    let subscriptionId = orgSubscription?.stripeSubscriptionId
-    let currentPlanType = orgSubscription?.type
+    if (isActive && orgSubscription?.type === planType) {
+      throw new TRPCError({
+        code: 'BAD_REQUEST',
+        message: 'Subscription already active',
+      })
+    }
 
-    // An unpaid invoice must be settled before any subscription change,
-    // otherwise each attempt leaves behind an incomplete subscription
-    if (customerId && (await getStripeCustomerOpenInvoice(customerId))) {
+    // Payment left unfinished (modal closed, promotion code added afterwards…)
+    if (
+      current &&
+      currentStatus === Subscription_Payment_Status_Enum.Incomplete
+    ) {
+      await discardIncompleteStripeSubscription(current)
+    }
+
+    // Any other unpaid invoice must be settled first
+    if (
+      orgSubscription &&
+      ((await hasStripeOpenInvoice(orgSubscription.stripeCustomerId)) ||
+        currentStatus === Subscription_Payment_Status_Enum.Unpaid)
+    ) {
       throw new TRPCError({
         code: 'CONFLICT',
         message: 'An invoice is awaiting payment',
       })
     }
 
-    if (isSubscriptionActive(status)) {
-      // A subscription is already active, at the moment throwing an error as there is only one plan available
-      if (currentPlanType === planType) {
-        throw new TRPCError({
-          code: 'BAD_REQUEST',
-          message: 'Subscription already active',
-        })
-      }
-
-      if (subscriptionId) {
-        await deleteStripeSubscription(subscriptionId)
-      }
-    }
-
-    const priceId = getPlanTypePriceId(planType)
-    const quantity = org.members.filter((mem) => !!mem.userId)?.length // Number of active members inside the org
-
-    if (!quantity || quantity === 0) {
-      console.error(
-        `[SUBSCRIPTION ERROR]: could not calculate quantity for org ${orgId}`
-      )
-      throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR' })
-    }
-
-    if (!customerId) {
-      customerId = (
-        await createStripeCustomer(
-          user.email,
-          org.name,
-          setNullValuesToUndefined(address)
-        )
-      ).id
-    }
-
-    const stripeSubscription = await createStripeSubscription(
-      orgId,
-      customerId,
-      priceId,
-      quantity,
-      promotionCode
-    )
-
-    if (!orgSubscription) {
-      await adminRequest(CREATE_ORG_SUBSCRIPTION, {
-        orgId,
-        subscriptionId: stripeSubscription.id,
-        customerId: customerId,
-        type: planType,
+    // Taxes depend on the address, so it is up to date before any invoice
+    let customerId = orgSubscription?.stripeCustomerId
+    if (customerId) {
+      await updateStripeCustomer(customerId, {
+        address,
+        ...(name ? { name } : {}),
       })
     } else {
-      await adminRequest(UPDATE_ORG_SUBSCRIPTION, {
+      const { org_by_pk: org, user } = await adminRequest(GET_BILLING_CONTACT, {
         orgId,
-        stripeSubscriptionId: stripeSubscription.id,
+        userId: opts.ctx.userId!,
+      })
+      if (!org || !user?.email) throw new TRPCError({ code: 'NOT_FOUND' })
+
+      const customer = await createStripeCustomer({
+        email: user.email,
+        name: name || org.name,
+        address,
+        metadata: { orgId },
+      })
+      customerId = customer.id
+      // Stored right away, to be reused if the subscription fails
+      await adminRequest(CREATE_ORG_SUBSCRIPTION, {
+        orgId,
+        customerId,
         type: planType,
       })
     }
 
-    // If free trial is implemented, the clientSecret will not be present
-    // To avoid a crash, maybe return a status that the front will handle ?
+    const { subscription, clientSecret } =
+      current && isActive
+        ? {
+            subscription: await changeStripeSubscriptionPlan(
+              current,
+              priceId,
+              quantity,
+              promotionCodeId
+            ),
+            clientSecret: null,
+          }
+        : await createStripeSubscription(
+            { orgId, customerId, priceId, quantity, promotionCodeId },
+            // Two identical calls (double click) create one subscription,
+            // while starting over after it was stored creates another one
+            sha1(
+              JSON.stringify([
+                'subscribeOrg',
+                orgId,
+                orgSubscription?.stripeSubscriptionId ?? null,
+                customerId,
+                priceId,
+                quantity,
+                promotionCodeId ?? null,
+                address,
+              ])
+            )
+          )
 
-    const clientSecret =
-      stripeSubscription.latest_invoice?.confirmation_secret?.client_secret ??
-      ''
-    const pricePerSeat = stripeSubscription.items.data[0].price.unit_amount ?? 0
+    await adminRequest(UPDATE_ORG_SUBSCRIPTION, {
+      orgId,
+      values: {
+        stripeSubscriptionId: subscription.id,
+        status: subscription.status as Subscription_Payment_Status_Enum,
+        type: planType,
+      } satisfies Org_Subscription_Set_Input,
+    })
 
+    const item = subscription.items.data[0]
     return {
-      subscriptionId: stripeSubscription.id,
-      clientSecret,
-      isFreeOrTrial: !clientSecret || pricePerSeat === 0,
+      subscriptionId: subscription.id,
+      clientSecret: clientSecret ?? '',
+      // Nothing to pay in the app: free first invoice, or change of plan
+      // charged on the known payment method
+      isFreeOrTrial: !clientSecret,
       price: {
-        quantity: stripeSubscription.items.data[0].quantity ?? 0,
-        totalPerSeatInCents: pricePerSeat,
+        quantity: item.quantity ?? 0,
+        totalPerSeatInCents: item.price.unit_amount ?? 0,
       },
     }
   })
 
-const GET_USER_EMAIL = gql(`
-  query getUserEmail($id: uuid!) {
-    user(id: $id) {
-      id
+const GET_BILLING_CONTACT = gql(`
+  query getSubscriptionBillingContact($orgId: uuid!, $userId: uuid!) {
+    org_by_pk(id: $orgId) {
+      name
+    }
+    user(id: $userId) {
       email
     }
-  }`)
-
-const GET_ORG_DETAILS = gql(`
-  query getOrgId($orgId: uuid!) {
-    org_by_pk(id: $orgId) {
-      id
-      name
-      members {
-        id
-        userId
-      }
-    }
-  }`)
+  }
+`)
 
 const CREATE_ORG_SUBSCRIPTION = gql(`
-  mutation createOrgSubscription($orgId: uuid!, $customerId: String!, $subscriptionId: String!, $type: subscription_plan_type_enum!) {
-    insert_org_subscription_one(object: {
-      orgId: $orgId
-      stripeCustomerId: $customerId
-      stripeSubscriptionId: $subscriptionId
-      type: $type
-    }) {
+  mutation createOrgSubscription(
+    $orgId: uuid!
+    $customerId: String!
+    $type: subscription_plan_type_enum!
+  ) {
+    insert_org_subscription_one(
+      object: {
+        orgId: $orgId
+        stripeCustomerId: $customerId
+        type: $type
+        status: incomplete
+      }
+    ) {
       id
     }
-  }`)
+  }
+`)
 
 const UPDATE_ORG_SUBSCRIPTION = gql(`
-  mutation updateOrgSubscriptionStripeSubId($orgId: uuid!, $stripeSubscriptionId: String!, $type: subscription_plan_type_enum!) {
-    update_org_subscription(where: {orgId: {_eq: $orgId}}, _set: {stripeSubscriptionId: $stripeSubscriptionId, type: $type}) {
-      returning {
-        id
-      }
+  mutation updateOrgSubscription(
+    $orgId: uuid!
+    $values: org_subscription_set_input!
+  ) {
+    update_org_subscription(where: { orgId: { _eq: $orgId } }, _set: $values) {
+      affected_rows
     }
-  }`)
-
-const GET_ORG_SUBSCRIPTION_STATUS = gql(`
-  query getOrgSubscriptionStatus($orgId: uuid!) {
-    org_subscription(where: {orgId: {_eq: $orgId}}) {
-      id
-      status
-      stripeCustomerId
-      stripeSubscriptionId
-      type
-    }
-  }`)
+  }
+`)

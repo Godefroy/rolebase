@@ -10,6 +10,7 @@ import { Invoice } from '@rolebase/shared/model/subscription'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { ExportIcon } from 'src/icons'
+import { formatCents } from '../utils/formatCents'
 
 interface Props {
   invoice: Invoice
@@ -25,7 +26,7 @@ export default function OpenInvoiceAlert({ invoice }: Props) {
         <AlertTitle>{t('SubscriptionTabs.openInvoice.title')}</AlertTitle>
         <AlertDescription display="block">
           {t('SubscriptionTabs.openInvoice.desc', {
-            amount: (invoice.totalInCents / 100).toFixed(2),
+            amount: formatCents(invoice.totalInCents),
           })}
         </AlertDescription>
       </Box>

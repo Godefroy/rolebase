@@ -1,6 +1,7 @@
 import { useOrgContext } from '@/org/contexts/OrgContext'
 import {
   getSubscriptionSeats,
+  isMemberUsingSeat,
   isSubscriptionActive,
 } from '@rolebase/shared/model/subscription'
 
@@ -9,10 +10,9 @@ export default function useSubscriptionData() {
   const members = orgData?.members
 
   const isActive = isSubscriptionActive(subscription?.status)
-  const activeMembers =
-    members?.filter((m) => !!m.userId || !!m.inviteEmail).length || 0
+  const usedSeats = members?.filter(isMemberUsingSeat).length ?? 0
   const subscriptionSeats = getSubscriptionSeats(subscription)
-  const availableSeats = Math.max(subscriptionSeats - activeMembers, 0)
+  const availableSeats = Math.max(subscriptionSeats - usedSeats, 0)
 
   return {
     subscription,

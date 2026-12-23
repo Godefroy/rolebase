@@ -7,10 +7,14 @@ import * as yup from 'yup'
 import { Member_Role_Enum } from '../../gql'
 import { guardOrg } from '../../guards/guardOrg'
 import { authedProcedure } from '../../trpc/authedProcedure'
+import { formatPromotionCode } from './utils/formatStripe'
 import { getOrgSubscriptionAndActiveMembers } from './utils/getOrgSubscriptionAndActiveMembers'
 import { getPlanTypePriceId } from './utils/getPlanTypePriceId'
 import { setNullValuesToUndefined } from './utils/setNullValuesToUndefined'
-import { getPricePreview } from './utils/stripe'
+import {
+  getStripePromotionCode,
+  previewStripeSubscription,
+} from './utils/stripe'
 
 export default authedProcedure
   .input(
@@ -26,46 +30,31 @@ export default authedProcedure
 
     await guardOrg(orgId, Member_Role_Enum.Owner, opts.ctx)
 
+    const priceId = getPlanTypePriceId(planType)
+    const promotion = promotionCode
+      ? await getStripePromotionCode(promotionCode)
+      : undefined
     const { activeMembers } = await getOrgSubscriptionAndActiveMembers(orgId)
 
-    // TODO: retrieve priceId and quantity
-    const { coupon, price, taxRate } = await getPricePreview(
-      getPlanTypePriceId(planType),
-      activeMembers,
-      setNullValuesToUndefined(address),
-      promotionCode
-    )
-
-    const line = price.lines.data[0]
-    const tax = price.total_taxes?.[0]
-    const couponDetails = coupon?.promotion.coupon
+    const { invoice, taxRate } = await previewStripeSubscription({
+      priceId,
+      quantity: activeMembers,
+      address: setNullValuesToUndefined(address),
+      promotionCodeId: promotion?.id,
+    })
+    const sum = (amounts: { amount: number }[] | null) =>
+      amounts?.reduce((total, { amount }) => total + amount, 0) ?? 0
 
     return {
       subTotalPerSeatInCents:
-        line?.pricing?.unit_amount_decimal?.toNumber() ?? 0,
-      quantity: line?.quantity ?? 0,
-      promotionCode:
-        coupon && couponDetails
-          ? {
-              id: couponDetails.id,
-              amountOff: couponDetails.amount_off,
-              duration: {
-                type: couponDetails.duration,
-                durationInMonth: couponDetails.duration_in_months,
-              },
-              name: couponDetails.name ?? '',
-              percentOff: couponDetails.percent_off,
-              restrictions: {
-                ...coupon.restrictions,
-              },
-            }
-          : null,
-      tax:
-        tax && taxRate
-          ? {
-              percentage: taxRate.percentage,
-              amount: tax.amount,
-            }
-          : null,
+        invoice.lines.data[0]?.pricing?.unit_amount_decimal?.toNumber() ?? 0,
+      quantity: activeMembers,
+      subTotalInCents: invoice.subtotal,
+      discountInCents: sum(invoice.total_discount_amounts),
+      totalInCents: invoice.total,
+      promotionCode: promotion ? formatPromotionCode(promotion) : null,
+      tax: taxRate
+        ? { percentage: taxRate.percentage, amount: sum(invoice.total_taxes) }
+        : null,
     }
   })

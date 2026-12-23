@@ -98,7 +98,16 @@ Rolebase nutzt **Stripe** für die Zahlungsabwicklung. Unter **Einstellungen**, 
   Solange eine Rechnung auf Zahlung wartet, sind Tarifwechsel ausgesetzt. Ein
   Banner auf den Seiten **Abonnement** und **Abrechnung** zeigt den fälligen
   Betrag und führt direkt zur Zahlung.
+  Dein Abonnement kannst du weiterhin kündigen.
 </Callout>
+
+### Zahlungsverzug
+
+Wenn eine monatliche Zahlung fehlschlägt, behält deine Organisation ihren Tarif und ihre Mitglieder, während Stripe es erneut versucht. Aktualisiere deine Zahlungsmethode oder bezahle die offene Rechnung unter **Einstellungen** und dann **Abrechnung**. Wenn alle Versuche fehlschlagen, endet das Abonnement und die Organisation kehrt zum kostenlosen Tarif zurück.
+
+### SEPA-Lastschrift
+
+Dein Abonnement ist aktiv, sobald du die Lastschrift bestätigst. Die Bank braucht danach einige Tage, um sie zu bestätigen. In dieser Zeit zeigt die Rechnung **Zahlung in Bearbeitung** an.
 
 <Callout type="info" title="Sichere Zahlungen">
   Die gesamte Zahlungsabwicklung übernimmt Stripe. Rolebase speichert niemals

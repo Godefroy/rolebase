@@ -1181,7 +1181,7 @@
     },
     "openInvoice": {
       "title": "Eine Rechnung wartet auf Zahlung",
-      "desc": "Zahle deine Rechnung über {{amount}} €, um dein Abonnement zu aktivieren. Solange sie offen ist, kannst du dein Abonnement nicht ändern.",
+      "desc": "Zahle deine Rechnung über {{amount}} €, um dein Abonnement zu behalten oder zu reaktivieren. Solange sie offen ist, kannst du deinen Tarif nicht wechseln.",
       "blocked": "Zahle die offene Rechnung, bevor du dein Abonnement änderst.",
       "pay": "Rechnung bezahlen"
     },
@@ -1199,6 +1199,7 @@
         "paid": "Bezahlt",
         "draft": "Entwurf",
         "open": "Offen",
+        "processing": "Zahlung in Bearbeitung",
         "uncollectible": "Uneinbringlich",
         "void": "Storniert"
       }
@@ -1215,18 +1216,18 @@
       "pricePerSeat": "Preis pro Nutzer:",
       "nbSeat": "Anzahl der Nutzer:",
       "subTotal": "Zwischensumme",
+      "discount": "Rabatt ({{name}})",
+      "vat": "MwSt. ({{percentage}} %)",
       "total": "Gesamt",
-      "totalWithVAT": "Gesamt (MwSt. {{percentage}}% / {{amount}}€)",
       "pricePerMonth": "{{price}} €/Monat",
       "promotionPlaceholder": "Aktionscode",
-      "dueNow": "Jetzt fällig",
       "invalidPromotionCode": "Ungültiger Aktionscode",
-      "duration": "Für die ersten {{durationInMonth}} Monate, danach {{price}}€/Monat"
+      "duration": "Für die ersten {{durationInMonth}} Monate, danach {{price}} €/Monat zzgl. MwSt.",
+      "durationOnce": "Für den ersten Monat, danach {{price}} €/Monat zzgl. MwSt."
     },
     "accountTab": {
       "billingEmail": "Abrechnungs-E-Mail",
       "billingDetails": "Rechnungsadresse",
-      "invalidBillingDetails": "Ungültige Abrechnungsdaten",
       "currentSubscription": "Aktuelles Abonnement",
       "paymentMethod": "Zahlungsmethode",
       "updateBillingEmail": "Abrechnungs-E-Mail aktualisieren",
@@ -1235,7 +1236,7 @@
       "updateBillingDetails": "Abrechnungsdaten aktualisieren",
       "billingDetailsUpdated": "Abrechnungsdaten aktualisiert",
       "billingDetailsUpdateError": "Fehler beim Aktualisieren der Abrechnungsdaten",
-      "updatepaymentMethod": "Zahlungsmethode aktualisieren",
+      "updatePaymentMethod": "Zahlungsmethode aktualisieren",
       "paymentMethodUpdated": "Zahlungsmethode aktualisiert",
       "paymentMethodUpdateError": "Fehler beim Aktualisieren der Zahlungsmethode"
     }
@@ -1275,7 +1276,13 @@
     "noBillingAccount": "Du hast noch kein Abrechnungskonto",
     "subscriptionSuccess": "Danke für dein Vertrauen!",
     "subscriptionCreated": "Dein Abonnement wurde erfolgreich erstellt 😀",
-    "invoiceAvailable": "Deine Rechnung über {{amount}} € kann im Tab Rechnungen heruntergeladen werden",
+    "paymentProcessing": "Deine Bank bearbeitet deine Zahlung, was einige Tage dauern kann. Du musst nichts weiter tun.",
+    "paymentFailed": "Die Zahlung ist fehlgeschlagen",
+    "paymentFailedInfo": "Prüfe deine Zahlungsmethode und versuche es dann erneut.",
+    "pastDue": "Zahlung überfällig",
+    "sepaDebit": "SEPA-Lastschrift",
+    "retry": "Erneut versuchen",
+    "invoiceAvailable": "Deine Rechnung über {{amount}} € kann auf der Seite Abrechnung heruntergeladen werden",
     "free": {
       "title": "Kostenlos",
       "desc": "Ideal zum Ausprobieren oder für kleine Teams",

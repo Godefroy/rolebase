@@ -1,5 +1,6 @@
 import { gql, Member_Bool_Exp, Member_Role_Enum } from '../../../gql'
 import { adminRequest } from '../../../utils/adminRequest'
+import { syncSubscriptionSeats } from '../../orgSubscription/utils/syncSubscriptionSeats'
 import {
   cancelOrgSubscriptions,
   deleteFiles,
@@ -249,10 +250,14 @@ export async function getUserFileIds(
 // deleted when nothing of the other orgs references it, anonymized otherwise.
 export async function eraseUserAccount(target: UserDeletionTarget) {
   const userId = target.user.id
+  const sharedMembers = getSharedMembers(target)
   await adminRequest(ERASE_ACCOUNT, {
     userId,
-    sharedMemberIds: getSharedMembers(target).map((m) => m.id),
+    sharedMemberIds: sharedMembers.map((m) => m.id),
   })
+  for (const { orgId } of sharedMembers.filter((m) => m.active)) {
+    await syncSubscriptionSeats(orgId)
+  }
   if (!hasSharedContent(await getSharedContentCounts(target))) {
     await adminRequest(DELETE_USER, { userId })
   }

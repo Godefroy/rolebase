@@ -42,12 +42,19 @@ export type Invoice = {
   hostedUrl?: string | null | undefined
   totalInCents: number
   status: InvoiceStatus
+  // Payment sent and awaiting the bank: a SEPA debit takes several days,
+  // during which the invoice stays open
+  paymentProcessing: boolean
 }
 
 export type SubscriptionCard = {
   expMonth: number
   expYear: number
   brand: string
+  last4: string
+}
+
+export type SubscriptionSepaDebit = {
   last4: string
 }
 
@@ -58,7 +65,9 @@ export type CustomerBillingDetails = {
 }
 
 export type Subscription = {
+  // Default payment method, either a card or a SEPA debit
   card: SubscriptionCard | null
+  sepaDebit: SubscriptionSepaDebit | null
   upcomingInvoice: UpcomingInvoice | null
   expiresAt: string | null
   billingDetails: CustomerBillingDetails | null
@@ -79,9 +88,15 @@ export type PromotionCode = {
   percentOff: number | null
 }
 
+// Amounts of the first invoice, computed by Stripe
 export type PricePreview = {
   subTotalPerSeatInCents: number
   quantity: number
+  // Before discount and tax
+  subTotalInCents: number
+  discountInCents: number
+  // Due now, discount and tax included
+  totalInCents: number
   promotionCode: PromotionCode | null
   tax: {
     percentage: number
@@ -89,20 +104,57 @@ export type PricePreview = {
   } | null
 }
 
-// Invoice awaiting payment, blocking any subscription change
+// Invoice the customer has to pay, blocking any plan change
 export function findOpenInvoice(
   invoices: Invoice[] | undefined
 ): Invoice | undefined {
-  return invoices?.find((invoice) => invoice.status === InvoiceStatus.OPEN)
+  return invoices?.find(
+    (invoice) =>
+      invoice.status === InvoiceStatus.OPEN && !invoice.paymentProcessing
+  )
 }
 
+// The subscription gives access to its plan. A late payment keeps the access
+// while Stripe retries it: Stripe then cancels the subscription or marks it as
+// unpaid.
 export function isSubscriptionActive(
   status: Subscription_Payment_Status_Enum | null | undefined
 ): boolean {
   return (
     status === Subscription_Payment_Status_Enum.Active ||
-    status === Subscription_Payment_Status_Enum.Trialing
+    status === Subscription_Payment_Status_Enum.Trialing ||
+    status === Subscription_Payment_Status_Enum.PastDue
   )
+}
+
+// The subscription is over for good in Stripe: it can't be updated nor
+// cancelled anymore
+export function isSubscriptionEnded(
+  status: Subscription_Payment_Status_Enum
+): boolean {
+  return (
+    status === Subscription_Payment_Status_Enum.Canceled ||
+    status === Subscription_Payment_Status_Enum.IncompleteExpired
+  )
+}
+
+// A member takes a seat once linked to an account, or while their invitation is
+// pending. An email without invitation date (imported member, or member unlinked
+// at the end of a subscription) is not an invitation.
+export function isMemberUsingSeat(member: {
+  userId?: string | null
+  inviteEmail?: string | null
+  inviteDate?: string | null
+}): boolean {
+  return !!member.userId || isMemberInvited(member)
+}
+
+export function isMemberInvited(member: {
+  userId?: string | null
+  inviteEmail?: string | null
+  inviteDate?: string | null
+}): boolean {
+  return !member.userId && !!member.inviteEmail && !!member.inviteDate
 }
 
 export function getSeatsBySubscriptionType(

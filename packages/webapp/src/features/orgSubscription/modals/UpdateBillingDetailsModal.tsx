@@ -26,22 +26,22 @@ import {
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { trpc } from 'src/trpc'
+import { useSubscriptionContext } from '../contexts/SubscriptionContext'
 import { useStripeAppearance } from '../hooks/useStripeAppearance'
 
 type UpdateBillingDetailsModalProps = {
   billingDetails: CustomerBillingDetails | null
-  onBillingDetailsUpdated: () => void
 } & Omit<ModalProps, 'children'>
 
 const toastDefault = { duration: 4000, isClosable: true }
 
 export default function UpdateBillingDetailsModal({
   billingDetails,
-  onBillingDetailsUpdated,
   ...modalProps
 }: UpdateBillingDetailsModalProps) {
   const { t, i18n } = useTranslation()
   const { orgId } = useOrgContext()
+  const { refetch } = useSubscriptionContext()
   const toast = useToast()
   const [loading, setLoading] = useState(false)
   const [disabled, setDisabled] = useState(true)
@@ -66,7 +66,8 @@ export default function UpdateBillingDetailsModal({
         status: 'success',
         ...toastDefault,
       })
-      onBillingDetailsUpdated()
+      await refetch()
+      modalProps.onClose()
     } catch (e) {
       toast({
         title: t('SubscriptionTabs.accountTab.billingDetailsUpdateError'),

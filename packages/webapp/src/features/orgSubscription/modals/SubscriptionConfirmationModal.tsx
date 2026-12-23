@@ -1,129 +1,87 @@
 import {
-  Box,
   Button,
   Modal,
   ModalBody,
   ModalCloseButton,
   ModalContent,
   ModalFooter,
+  ModalHeader,
   ModalOverlay,
-  ModalProps,
   Spinner,
   Text,
-  useToast,
+  UseModalProps,
 } from '@chakra-ui/react'
 import { useStripe } from '@stripe/react-stripe-js'
 import { PaymentIntent } from '@stripe/stripe-js'
 import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSubscriptionContext } from '../contexts/SubscriptionContext'
+import { formatCents } from '../utils/formatCents'
 
-type SubscriptionConfirmationModalProps = {
+interface Props extends UseModalProps {
   clientSecret: string
-} & Omit<ModalProps, 'children'>
+}
 
+// Result of the payment, when Stripe sends the user back to the page
 export default function SubscriptionConfirmationModal({
   clientSecret,
   ...modalProps
-}: SubscriptionConfirmationModalProps) {
+}: Props) {
   const { t } = useTranslation()
   const stripe = useStripe()
-  const toast = useToast()
-  const [loading, setLoading] = useState(true)
+  const { refetch } = useSubscriptionContext()
+  const [paymentIntent, setPaymentIntent] = useState<PaymentIntent>()
   const [error, setError] = useState<string>()
-  const [retrievedPaymentIntent, setRetrievedPaymentIntent] =
-    useState<PaymentIntent>()
-
-  const retrievePaymentIntent = async (secret: string) => {
-    if (!stripe) return
-
-    setLoading(true)
-    const { paymentIntent, error } = await stripe.retrievePaymentIntent(secret)
-
-    if (error) {
-      toast({
-        title: t('common.errorOccurred'),
-        status: 'error',
-      })
-      setError(error.message)
-    } else {
-      setRetrievedPaymentIntent(paymentIntent)
-
-      if (paymentIntent.status === 'succeeded') {
-        toast({
-          title: t('SubscriptionPlans.subscriptionSuccess'),
-          description: t('SubscriptionPlans.subscriptionCreated'),
-          status: 'success',
-        })
-      }
-    }
-
-    setLoading(false)
-  }
 
   useEffect(() => {
-    if (clientSecret && stripe) {
-      retrievePaymentIntent(clientSecret)
-    }
+    if (!stripe) return
+    stripe.retrievePaymentIntent(clientSecret).then((result) => {
+      setPaymentIntent(result.paymentIntent)
+      setError(result.error?.message)
+      // The page may have loaded just before Stripe activated the plan
+      refetch()
+    })
   }, [clientSecret, stripe])
+
+  const isLoading = !paymentIntent && !error
+  const isSucceeded = paymentIntent?.status === 'succeeded'
+  // A SEPA debit is confirmed by the bank a few days later
+  const isProcessing = paymentIntent?.status === 'processing'
 
   return (
     <Modal size="2xl" {...modalProps}>
       <ModalOverlay />
       <ModalContent>
+        <ModalHeader textAlign="center" pt="10">
+          {!isLoading &&
+            t(
+              isSucceeded || isProcessing
+                ? 'SubscriptionPlans.subscriptionSuccess'
+                : 'SubscriptionPlans.paymentFailed'
+            )}
+        </ModalHeader>
         <ModalCloseButton />
-        <ModalBody mt="8">
-          {loading && (
-            <Box w="100%" pt="8" pb="14">
-              <Spinner m="auto" display="block" />
-            </Box>
-          )}
-          {!error && retrievedPaymentIntent && (
+        <ModalBody>
+          {isLoading && <Spinner m="auto" display="block" />}
+          {isSucceeded && (
             <>
-              <Text
-                textAlign="center"
-                m="auto"
-                fontWeight={700}
-                fontSize="24"
-                color="gray.600"
-                _dark={{
-                  color: 'gray.300',
-                }}
-                mb="2"
-              >
-                {t('SubscriptionPlans.subscriptionSuccess')}
-              </Text>
-              <Text mt="6" fontWeight={600} fontSize="16">
-                {t('SubscriptionPlans.subscriptionCreated')}
-              </Text>
-              <Text mt="2" fontWeight={600} fontSize="16">
+              <Text>{t('SubscriptionPlans.subscriptionCreated')}</Text>
+              <Text mt="2">
                 {t('SubscriptionPlans.invoiceAvailable', {
-                  amount: (retrievedPaymentIntent?.amount / 100).toFixed(2),
+                  amount: formatCents(paymentIntent.amount),
                 })}
               </Text>
             </>
           )}
-          {error && (
-            <>
-              <Text
-                textAlign="center"
-                m="auto"
-                fontWeight={700}
-                fontSize="24"
-                color="red.400"
-                mb="2"
-              >
-                {t('common.error')}
-              </Text>
-              <Text mt="4" fontWeight={600} fontSize="16">
-                {error}
-              </Text>
-            </>
+          {isProcessing && (
+            <Text>{t('SubscriptionPlans.paymentProcessing')}</Text>
+          )}
+          {!isLoading && !isSucceeded && !isProcessing && (
+            <Text>{error ?? t('SubscriptionPlans.paymentFailedInfo')}</Text>
           )}
         </ModalBody>
         <ModalFooter>
-          <Button onClick={() => modalProps.onClose()}>
-            {t('common.close')}
-          </Button>
+          <Button onClick={modalProps.onClose}>{t('common.close')}</Button>
         </ModalFooter>
       </ModalContent>
     </Modal>

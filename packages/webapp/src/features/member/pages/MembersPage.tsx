@@ -4,6 +4,7 @@ import { Title } from '@/common/atoms/Title'
 import { useOrgContext } from '@/org/contexts/OrgContext'
 import { useMembersSubscription } from '@gql'
 import { usePathInOrg } from '@/org/hooks/usePathInOrg'
+import { isMemberInvited } from '@rolebase/shared/model/subscription'
 import useSubscriptionData from '@/orgSubscription/hooks/useSubscriptionData'
 import { useAlgoliaSearch } from '@/search/hooks/useAlgoliaSearch'
 import { SearchIcon } from '@chakra-ui/icons'
@@ -89,8 +90,8 @@ export default function MembersPage() {
       return { active: 0, invited: 0, inactive: 0 }
     }
     const active = members.filter((m) => !!m.userId).length
-    const invited = members.filter((m) => !m.userId && m.inviteEmail).length
-    const inactive = members.filter((m) => !m.userId && !m.inviteEmail).length
+    const invited = members.filter(isMemberInvited).length
+    const inactive = members.length - active - invited
     return { active, invited, inactive }
   }, [members])
 

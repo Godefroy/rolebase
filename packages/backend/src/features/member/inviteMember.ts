@@ -1,5 +1,8 @@
 import sendMemberActivityEmail from '@rolebase/emails/helpers/sendMemberActivityEmail'
-import { checkSubscriptionSeats } from '@rolebase/shared/model/subscription'
+import {
+  checkSubscriptionSeats,
+  isMemberInvited,
+} from '@rolebase/shared/model/subscription'
 import { emailSchema, roleSchema } from '@rolebase/shared/schemas'
 import { TRPCError } from '@trpc/server'
 import * as yup from 'yup'
@@ -62,8 +65,9 @@ export default authedProcedure
       })
     }
 
-    // Verify that the org has not reached it's member limit
-    const isResend = !!member.inviteEmail
+    // Verify that the org has not reached it's member limit. A pending
+    // invitation already has its seat.
+    const isResend = isMemberInvited(member)
     const { subscription, activeMembers, invitedMembers } =
       await getOrgSubscriptionAndActiveMembers(member.orgId)
 

@@ -22,11 +22,11 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { trpc } from 'src/trpc'
 import * as yup from 'yup'
+import { useSubscriptionContext } from '../contexts/SubscriptionContext'
 import SettingItem from './SettingItem'
 
 type BillingEmailSettingItemProps = {
   email: string | null
-  onUpdate: () => void
 }
 
 const resolver = yupResolver(
@@ -39,10 +39,10 @@ const toastDefault = { duration: 4000, isClosable: true }
 
 export default function BillingEmailSettingItem({
   email,
-  onUpdate,
 }: BillingEmailSettingItemProps) {
   const { t } = useTranslation()
   const { orgId } = useOrgContext()
+  const { refetch } = useSubscriptionContext()
   const { isOpen, onOpen, onClose } = useDisclosure()
   const toast = useToast()
   const [loading, setLoading] = useState(false)
@@ -74,7 +74,7 @@ export default function BillingEmailSettingItem({
         status: 'success',
         ...toastDefault,
       })
-      onUpdate()
+      await refetch()
       onClose()
     } catch (e) {
       toast({

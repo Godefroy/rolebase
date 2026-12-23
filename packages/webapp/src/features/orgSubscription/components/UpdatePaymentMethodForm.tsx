@@ -1,4 +1,4 @@
-import { useOrgContext } from '@/org/contexts/OrgContext'
+import { usePathInOrg } from '@/org/hooks/usePathInOrg'
 import { Button, HStack, useToast } from '@chakra-ui/react'
 import { PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js'
 import {
@@ -12,7 +12,7 @@ const toastDefault = { duration: 4000, isClosable: true }
 
 export default function UpdatePaymentMethodForm() {
   const { t } = useTranslation()
-  const { orgId } = useOrgContext()
+  const returnPath = usePathInOrg('settings/billing')
   const toast = useToast()
   const stripe = useStripe()
   const elements = useElements()
@@ -39,9 +39,7 @@ export default function UpdatePaymentMethodForm() {
     const { error } = await stripe.confirmSetup({
       elements,
       confirmParams: {
-        return_url: `${
-          new URL('', import.meta.url).origin
-        }/orgs/${orgId}/settings/subscription`,
+        return_url: window.location.origin + returnPath,
       },
     })
 

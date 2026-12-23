@@ -3,7 +3,7 @@ import { gql, Member_Role_Enum } from '../../gql'
 import { guardOrg } from '../../guards/guardOrg'
 import { authedProcedure } from '../../trpc/authedProcedure'
 import { adminRequest } from '../../utils/adminRequest'
-import { deleteStripeSubscription } from '../orgSubscription/utils/stripe'
+import { cancelOrgSubscriptions } from '../deletion/utils/orgDeletion'
 
 export default authedProcedure
   .input(
@@ -16,13 +16,7 @@ export default authedProcedure
 
     await guardOrg(orgId, Member_Role_Enum.Owner, opts.ctx)
 
-    const orgSubscription = await adminRequest(GET_ORG_SUBSCRIPTION, { orgId })
-    let stripeSubscriptionId =
-      orgSubscription?.org_subscription[0]?.stripeSubscriptionId
-
-    if (stripeSubscriptionId) {
-      await deleteStripeSubscription(stripeSubscriptionId)
-    }
+    await cancelOrgSubscriptions([orgId])
 
     await adminRequest(ARCHIVE_ORG, {
       orgId,
@@ -31,15 +25,6 @@ export default authedProcedure
 
     return orgId
   })
-
-const GET_ORG_SUBSCRIPTION = gql(`
-    query getOrgSubscriptionStripeStatus($orgId: uuid!) {
-      org_subscription(where: {orgId: {_eq: $orgId}}) {
-        id
-        stripeSubscriptionId
-        status
-      }
-    }`)
 
 const ARCHIVE_ORG = gql(`
   mutation archiveOrg($orgId: uuid!, $archivedAt: timestamptz!) {

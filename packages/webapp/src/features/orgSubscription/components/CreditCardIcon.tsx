@@ -3,6 +3,7 @@ import {
   FaCcAmex,
   FaCcDinersClub,
   FaCcDiscover,
+  FaCcJcb,
   FaCcMastercard,
   FaCcVisa,
   FaCreditCard,
@@ -10,6 +11,7 @@ import {
 import { IconBaseProps } from 'react-icons/lib'
 
 type CreditCardIconProps = {
+  // Brand code of Stripe
   name: string
 } & IconBaseProps
 
@@ -19,14 +21,14 @@ export default function CreditCardIcon({
 }: CreditCardIconProps) {
   const Icon = useMemo(() => {
     switch (name.toLocaleLowerCase()) {
-      case 'american express':
+      case 'amex':
         return FaCcAmex
-      case 'diners club':
+      case 'diners':
         return FaCcDinersClub
       case 'discover':
         return FaCcDiscover
       case 'jcb':
-        return FaCcDiscover
+        return FaCcJcb
       case 'mastercard':
         return FaCcMastercard
       case 'visa':

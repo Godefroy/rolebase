@@ -11,7 +11,7 @@ export const getPlanTypePriceId = (
     case Subscription_Plan_Type_Enum.Startup:
       priceId = settings.stripe.startupPlanPriceId
       break
-    // TODO: define business plan
+    // Business has no public price: it is set up by hand in Stripe
     case Subscription_Plan_Type_Enum.Business:
     default:
       break

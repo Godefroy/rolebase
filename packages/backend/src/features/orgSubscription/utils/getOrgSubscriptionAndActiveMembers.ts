@@ -28,14 +28,9 @@ const GET_ORG_SUB_AND_ACTIVE_MEMBERS = gql(`
       }
       invited_members: members_aggregate(where: {
         archivedAt: { _is_null: true },
-        _and: [
-          {
-            userId: { _is_null: true },
-          },
-          {
-            inviteEmail: { _is_null: false },
-          },
-        ],
+        userId: { _is_null: true },
+        inviteEmail: { _is_null: false },
+        inviteDate: { _is_null: false }
       }) {
         aggregate {
           count

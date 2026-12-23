@@ -1,21 +1,24 @@
 import { HStack, StackProps, Text, useDisclosure } from '@chakra-ui/react'
-import { SubscriptionCard } from '@rolebase/shared/model/subscription'
+import {
+  SubscriptionCard,
+  SubscriptionSepaDebit,
+} from '@rolebase/shared/model/subscription'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import UpdatePaymentMethodModal from '../modals/UpdatePaymentMethodModal'
 import CreditCardIcon from './CreditCardIcon'
 import SettingItem from './SettingItem'
 
-type PaymentMethodSettingItemProps = {
+interface Props extends StackProps {
   card: SubscriptionCard | null
-  onUpdate: () => void
-} & StackProps
+  sepaDebit: SubscriptionSepaDebit | null
+}
 
 export default function PaymentMethodSettingItem({
   card,
-  onUpdate,
+  sepaDebit,
   ...stackProps
-}: PaymentMethodSettingItemProps) {
+}: Props) {
   const { t } = useTranslation()
   const { isOpen, onOpen, onClose } = useDisclosure()
 
@@ -34,18 +37,17 @@ export default function PaymentMethodSettingItem({
                 {card.expMonth.toString().padStart(2, '0')}/{card.expYear}
               </Text>
             </HStack>
+          ) : sepaDebit ? (
+            <Text>
+              {t('SubscriptionPlans.sepaDebit')} ···· {sepaDebit.last4}
+            </Text>
           ) : null
         }
         editable
         {...stackProps}
       />
       {isOpen && (
-        <UpdatePaymentMethodModal
-          size="lg"
-          isOpen={isOpen}
-          onClose={onClose}
-          onUpdate={onUpdate}
-        />
+        <UpdatePaymentMethodModal size="lg" isOpen onClose={onClose} />
       )}
     </>
   )

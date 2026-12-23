@@ -98,7 +98,16 @@ Rolebase utilise **Stripe** pour le traitement des paiements. Depuis **Paramètr
   Tant qu'une facture reste en attente de paiement, le changement de plan est
   suspendu. Un bandeau s'affiche sur les pages **Abonnement** et **Facturation**
   avec le montant dû et un lien direct vers son règlement.
+  L'annulation de l'abonnement reste possible.
 </Callout>
+
+### Retard de paiement
+
+Quand un paiement mensuel échoue, votre organisation garde son plan et ses membres pendant que Stripe effectue de nouvelles tentatives. Mettez à jour votre moyen de paiement ou réglez la facture en attente depuis **Paramètres**, puis **Facturation**. Si toutes les tentatives échouent, l'abonnement prend fin et l'organisation revient au plan Gratuit.
+
+### Prélèvement SEPA
+
+Votre abonnement est actif dès la validation du prélèvement. La banque met ensuite quelques jours à le confirmer, pendant lesquels la facture affiche **Paiement en cours**.
 
 <Callout type="info" title="Paiements sécurisés">
   L'ensemble du traitement des paiements est géré par Stripe. Rolebase ne stocke

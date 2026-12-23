@@ -3,14 +3,14 @@ import * as yup from 'yup'
 import { Member_Role_Enum } from '../../gql'
 import { guardOrg } from '../../guards/guardOrg'
 import { authedProcedure } from '../../trpc/authedProcedure'
-import { retrievePromotionCode } from './utils/stripe'
+import { formatPromotionCode } from './utils/formatStripe'
+import { getStripePromotionCode } from './utils/stripe'
 
 export default authedProcedure
   .input(
     yup.object().shape({
       orgId: yup.string().required(),
       promotionCode: yup.string().required(),
-      // https://stripe.com/docs/billing/taxes/collect-taxes
     })
   )
   .mutation(async (opts): Promise<PromotionCode> => {
@@ -18,18 +18,5 @@ export default authedProcedure
 
     await guardOrg(orgId, Member_Role_Enum.Owner, opts.ctx)
 
-    const res = await retrievePromotionCode(promotionCode)
-    const coupon = res.promotion.coupon
-
-    return {
-      id: res.code,
-      restrictions: res.restrictions,
-      duration: {
-        type: coupon.duration,
-        durationInMonth: coupon.duration_in_months,
-      },
-      name: coupon.name || '',
-      amountOff: coupon.amount_off,
-      percentOff: coupon.percent_off,
-    }
+    return formatPromotionCode(await getStripePromotionCode(promotionCode))
   })

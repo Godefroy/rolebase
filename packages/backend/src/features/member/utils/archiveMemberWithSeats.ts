@@ -1,9 +1,7 @@
-import { isSubscriptionActive } from '@rolebase/shared/model/subscription'
 import { Member_Role_Enum } from '../../../gql'
 import { guardMultipleOwnersOrg } from '../../../guards/guardMultipleOwnersOrg'
 import { Context } from '../../../trpc/context'
-import { getOrgSubscriptionAndActiveMembers } from '../../orgSubscription/utils/getOrgSubscriptionAndActiveMembers'
-import { updateStripeSubscription } from '../../orgSubscription/utils/stripe'
+import { syncSubscriptionSeats } from '../../orgSubscription/utils/syncSubscriptionSeats'
 import { updateMember } from './updateMember'
 
 // Archives a member, keeping at least one owner in the org and updating the
@@ -22,22 +20,6 @@ export async function archiveMemberWithSeats(
     await guardMultipleOwnersOrg(ctx, member.orgId)
   }
 
-  // Update subscription
-  if (member.userId) {
-    const { subscription, activeMembers } =
-      await getOrgSubscriptionAndActiveMembers(member.orgId)
-
-    if (
-      subscription?.stripeSubscriptionId &&
-      isSubscriptionActive(subscription.status)
-    ) {
-      await updateStripeSubscription(
-        subscription.stripeSubscriptionId,
-        activeMembers - 1
-      )
-    }
-  }
-
   await updateMember(member.id, {
     userId: null,
     role: null,
@@ -45,4 +27,6 @@ export async function archiveMemberWithSeats(
     inviteDate: null,
     inviteEmail: null,
   })
+
+  if (member.userId) await syncSubscriptionSeats(member.orgId)
 }
