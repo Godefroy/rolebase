@@ -1,217 +1,180 @@
-/*** Fullcalendar cutomizations ***/
+/*** Fullcalendar customizations ***/
 
-:root {
-  --fc-page-bg-color: transparent;
-  --fc-small-font-size: 0.85em;
-  --fc-event-resizer-thickness: 8px;
-  --fc-event-resizer-dot-total-width: 8px;
-  --fc-event-resizer-dot-border-width: 1px;
-  --fc-daygrid-event-dot-width: 8px;
-  --fc-list-event-dot-width: 10px;
-
-  --fc-button-bg-color: transparent;
-
-  --fc-event-bg-color: #3788d8;
-  --fc-event-selected-overlay-color: rgba(0, 0, 0, 0.25);
-
-  --fc-more-link-bg-color: #d0d0d0;
-  --fc-more-link-text-color: inherit;
-
-  --fc-bg-event-opacity: 0.3;
-  --fc-non-business-color: rgba(215, 215, 215, 0.3);
-  --fc-bg-event-color: rgb(143, 223, 130);
-  --fc-highlight-color: rgba(188, 232, 241, 0.3);
-  --fc-now-indicator-color: red;
+/* Palette of the Classic theme, following the Chakra color mode */
+.chakra-ui-light,
+.chakra-ui-dark {
+  --fc-classic-primary: #3788d8;
+  --fc-classic-primary-foreground: #fff;
+  --fc-classic-event: var(--fc-classic-primary);
+  --fc-classic-background-event: rgb(143, 223, 130);
+  --fc-classic-background-event-opacity: 30%;
+  --fc-classic-background-event-foreground-opacity: 50%;
+  --fc-classic-highlight: rgba(188, 232, 241, 0.3);
+  --fc-classic-today: transparent;
+  --fc-classic-now: red;
+  --fc-classic-background: transparent;
 }
 
 .chakra-ui-light {
-  --fc-neutral-bg-color: var(--chakra-colors-menulight);
-  --fc-neutral-text-color: var(--chakra-colors-gray-500);
-  --fc-border-color: var(--chakra-colors-gray-200);
-  --fc-border-subtle-color: var(--chakra-colors-gray-100);
-  --fc-event-text-color: var(--chakra-colors-gray-800);
-  --fc-event-border-color: var(--chakra-colors-gray-50);
+  --fc-classic-button: transparent;
+  --fc-classic-button-border: var(--chakra-colors-gray-200);
+  --fc-classic-button-strong: var(--chakra-colors-gray-100);
+  --fc-classic-button-strong-border: var(--chakra-colors-gray-200);
+  --fc-classic-button-outline: var(--chakra-colors-gray-300);
+  --fc-classic-button-foreground: var(--chakra-colors-gray-800);
+  --fc-classic-event-contrast: var(--chakra-colors-gray-800);
 
-  --fc-button-text-color: var(--chakra-colors-gray-800);
-  --fc-button-border-color: var(--chakra-colors-gray-200);
-  --fc-button-hover-bg-color: var(--chakra-colors-gray-100);
-  --fc-button-hover-border-color: var(--chakra-colors-gray-200);
-  --fc-button-active-bg-color: var(--chakra-colors-gray-100);
-  --fc-button-active-border-color: var(--chakra-colors-gray-200);
+  --fc-classic-faint: var(--chakra-colors-blackAlpha-50);
+  --fc-classic-muted: var(--chakra-colors-menulight);
+  --fc-classic-strong: var(--chakra-colors-blackAlpha-200);
 
-  --fc-today-bg-color: transparent;
-  --fc-list-event-hover-bg-color: var(--chakra-colors-blackAlpha-50);
+  --fc-classic-foreground: var(--chakra-colors-gray-800);
+  --fc-classic-faint-foreground: var(--chakra-colors-gray-400);
+  --fc-classic-muted-foreground: var(--chakra-colors-gray-500);
+
+  --fc-classic-border: var(--chakra-colors-gray-200);
+  --fc-classic-strong-border: var(--chakra-colors-gray-300);
+  --rb-calendar-border-subtle: var(--chakra-colors-gray-100);
+  --rb-calendar-event-border: var(--chakra-colors-gray-50);
+  --rb-calendar-event-hover-border: var(--chakra-colors-gray-300);
 }
 
 .chakra-ui-dark {
-  --fc-neutral-bg-color: var(--chakra-colors-menudark);
-  --fc-neutral-text-color: var(--chakra-colors-gray-500);
-  --fc-border-color: var(--chakra-colors-gray-700);
-  --fc-border-subtle-color: var(--chakra-colors-gray-800);
-  --fc-event-text-color: var(--chakra-colors-gray-100);
-  --fc-event-border-color: var(--chakra-colors-gray-800);
+  --fc-classic-button: transparent;
+  --fc-classic-button-border: var(--chakra-colors-whiteAlpha-300);
+  --fc-classic-button-strong: var(--chakra-colors-whiteAlpha-200);
+  --fc-classic-button-strong-border: var(--chakra-colors-whiteAlpha-300);
+  --fc-classic-button-outline: var(--chakra-colors-whiteAlpha-400);
+  --fc-classic-button-foreground: var(--chakra-colors-gray-100);
+  --fc-classic-event-contrast: var(--chakra-colors-gray-100);
 
-  --fc-button-text-color: var(--chakra-colors-gray-100);
-  --fc-button-border-color: var(--chakra-colors-whiteAlpha-300);
-  --fc-button-hover-bg-color: var(--chakra-colors-whiteAlpha-200);
-  --fc-button-hover-border-color: var(--chakra-colors-whiteAlpha-300);
-  --fc-button-active-bg-color: var(--chakra-colors-whiteAlpha-200);
-  --fc-button-active-border-color: var(--chakra-colors-whiteAlpha-300);
+  --fc-classic-faint: var(--chakra-colors-whiteAlpha-100);
+  --fc-classic-muted: var(--chakra-colors-menudark);
+  --fc-classic-strong: var(--chakra-colors-whiteAlpha-300);
 
-  --fc-today-bg-color: transparent;
-  --fc-list-event-hover-bg-color: var(--chakra-colors-whiteAlpha-100);
+  --fc-classic-foreground: var(--chakra-colors-gray-100);
+  --fc-classic-faint-foreground: var(--chakra-colors-gray-600);
+  --fc-classic-muted-foreground: var(--chakra-colors-gray-500);
+
+  --fc-classic-border: var(--chakra-colors-gray-700);
+  --fc-classic-strong-border: var(--chakra-colors-gray-600);
+  --rb-calendar-border-subtle: var(--chakra-colors-gray-800);
+  --rb-calendar-event-border: var(--chakra-colors-gray-800);
+  --rb-calendar-event-hover-border: var(--chakra-colors-gray-500);
 }
 
-/* Event */
-.fc-event {
-  cursor: pointer;
-  padding: 2px 4px;
-  overflow: hidden;
+/* Sizes, scoped to the calendar, its popover and its dragged event */
+.rb-calendar-scope {
+  --fc-classic-toolbar-title-font-size: var(--chakra-fontSizes-lg);
+  --fc-classic-toolbar-borderless-padding: 0 var(--chakra-space-5);
+  --fc-classic-button-font-size: var(--chakra-fontSizes-sm);
+  --fc-classic-button-padding: 4px 12px;
+  --fc-classic-icon-button-padding: 4px 8px;
+  --fc-classic-button-radius: var(--chakra-radii-md);
+  --fc-classic-event-font-size: 0.8em;
+  --fc-classic-slot-header-font-size: 0.85em;
+  --fc-classic-small-dot-width: 8px;
+  --fc-classic-large-dot-width: 10px;
 }
-a.fc-event:hover {
-  overflow: initial;
+
+/* Buttons, bordered on all sides */
+.rb-calendar-button {
+  border-block-style: solid;
+  border-block-width: 1px;
 }
-.chakra-ui-light a.fc-event:hover {
-  border-color: var(--chakra-colors-gray-300);
+
+/* No borders between day headers */
+.rb-calendar-day-header {
+  border-inline-color: transparent;
 }
-.chakra-ui-dark a.fc-event:hover {
-  border-color: var(--chakra-colors-gray-500);
-}
-a.fc-v-event:hover .fc-event-title {
-  overflow: initial;
-}
-/* Short events (up to 45 minutes): one line, no vertical padding */
-.fc .fc-timegrid-event-short {
-  padding-top: 0;
-  padding-bottom: 0;
-}
-.fc .fc-timegrid-event-short .fc-event-main-frame {
+
+/* Small screens: title on the first row, navigation and views below */
+.rb-calendar-toolbar-small {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  height: 100%;
-  white-space: nowrap;
+  justify-content: space-between;
+  row-gap: 0.5em;
+  margin-bottom: 0.5em;
 }
-.fc .fc-timegrid-event-short .fc-event-time,
-.fc .fc-timegrid-event-short .fc-event-title {
-  line-height: 1.2;
+.rb-calendar-toolbar-small-center {
+  order: -1;
+  width: 100%;
+  text-align: center;
 }
-.fc .fc-timegrid-event-short .fc-event-title-container {
-  min-width: 0;
+.rb-calendar-toolbar-small-start,
+.rb-calendar-toolbar-small-end {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
 }
-.fc .fc-timegrid-event-short .fc-event-title {
-  overflow: hidden;
-  text-overflow: ellipsis;
+@media (max-width: 700px) {
+  .rb-calendar-scope {
+    --fc-classic-toolbar-title-font-size: var(--chakra-fontSizes-md);
+    --fc-classic-toolbar-borderless-padding: 0 var(--chakra-space-3);
+    --fc-classic-button-padding: 4px 6px;
+    --fc-classic-icon-button-padding: 4px 6px;
+  }
 }
-div.fc-timegrid-event-harness:hover {
-  z-index: 3 !important;
-}
-a.fc-daygrid-event:hover {
-  background: var(--fc-list-event-hover-bg-color);
-}
-.chakra-ui-light .fc-list-event {
-  background: var(--chakra-colors-whiteAlpha-500);
+
+/* List view: time column as wide as its content */
+.rb-calendar-list-event-time {
+  width: auto;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Title */
-.fc .fc-toolbar-title {
-  font-size: var(--chakra-fontSizes-lg);
+.rb-calendar-toolbar-title {
   font-family: var(--chakra-fonts-heading);
-  font-weight: bold;
 }
 
-/* Button */
-.fc .fc-button {
-  padding: 4px 12px;
-  font-size: var(--chakra-fontSizes-sm);
-  border-radius: var(--chakra-radii-md);
+/* Events */
+.rb-calendar-event {
+  cursor: pointer;
 }
-.fc .fc-next-button,
-.fc .fc-prev-button {
-  padding: 4px 8px;
+.rb-calendar-block-event {
+  border-color: var(--rb-calendar-event-border);
 }
-
-/* Outline */
-.fc .fc-button:focus,
-.fc .fc-button-primary:focus,
-.fc .fc-button-primary:not(:disabled):active:focus,
-.fc .fc-button-primary:not(:disabled).fc-button-active:focus {
-  box-shadow: none;
+.rb-calendar-block-event:hover {
+  border-color: var(--rb-calendar-event-hover-border);
+  z-index: 3;
 }
 
-/* Margins */
-.fc .fc-toolbar.fc-header-toolbar {
-  margin-bottom: 8px;
-  padding: 0 var(--chakra-space-5);
+/* Short events (up to 45 minutes): time before title, on one line */
+.rb-calendar-event-time-short {
+  order: 0;
+  flex-shrink: 0;
+  margin-inline-end: 4px;
 }
 
-/* No borders at extreme left and right */
-.fc td:first-child {
-  border-top: none;
+/* Longer events: title on several lines */
+.rb-calendar-event-title-wrap {
+  white-space: normal;
 }
-.fc td:first-child,
-.fc th:first-child {
-  border-left: none;
-}
-.fc td:last-child {
-  border-right: none;
-}
-.fc .fc-scrollgrid {
-  border: none;
-}
-
-/* No borders between head titles */
-.fc th {
-  border-left: none;
-  border-right: none;
+.rb-calendar-block-event:hover .rb-calendar-event-title-wrap {
+  overflow: visible;
 }
 
 /* No border at half hours */
-.fc .fc-timegrid-slot-minor {
-  border-top: none;
+.rb-calendar-slot-minor {
+  border-top-color: transparent;
 }
 
 /* More subtle color for hours lanes */
-.fc .fc-timegrid-slot-lane:not(.fc-timegrid-slot-minor) {
-  border-color: var(--fc-border-subtle-color);
+.rb-calendar-slot-major {
+  border-color: var(--rb-calendar-border-subtle);
 }
 
 /* Hour label */
-.fc .fc-timegrid-slot-label {
+.rb-calendar-slot-header {
+  border-color: transparent;
   color: var(--chakra-colors-gray-500);
   transform: translateY(-0.75em);
 }
 
-/* Small screens: title on the first row, navigation and views below */
-@media (max-width: 700px) {
-  .fc .fc-toolbar.fc-header-toolbar {
-    flex-wrap: wrap;
-    row-gap: 0.5em;
-    margin-bottom: 0.5em;
-    padding: 0 var(--chakra-space-3);
-  }
-  .fc .fc-toolbar.fc-header-toolbar .fc-toolbar-chunk:nth-child(2) {
-    order: -1;
-    width: 100%;
-    text-align: center;
-  }
-  .fc .fc-toolbar-title {
-    font-size: var(--chakra-fontSizes-md);
-  }
-  .fc .fc-button,
-  .fc .fc-next-button,
-  .fc .fc-prev-button {
-    padding: 4px 6px;
-  }
-  .fc .fc-toolbar.fc-header-toolbar .fc-today-button {
-    margin-left: 0.5em;
-  }
-}
-
-/* Increse rows height on big screens */
+/* Increase rows height on big screens */
 @media (min-height: 1024px) {
-  .fc .fc-timegrid-slot {
-    height: 2em;
-  }
-  .fc .fc-timegrid-slot-label {
+  .rb-calendar-slot-header {
     transform: translateY(-1em);
   }
 }

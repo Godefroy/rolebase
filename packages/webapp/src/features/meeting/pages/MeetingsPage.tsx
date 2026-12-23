@@ -24,12 +24,12 @@ import {
   useDisclosure,
 } from '@chakra-ui/react'
 import {
-  DateSelectArg,
-  DatesSetArg,
-  EventChangeArg,
-  EventClickArg,
+  DateSelectInfo,
+  DatesSetInfo,
+  EventChangeInfo,
+  EventClickInfo,
   EventInput,
-} from '@fullcalendar/core'
+} from '@fullcalendar/react'
 import { useMeetingsByDatesSubscription, useUpdateMeetingMutation } from '@gql'
 import { RRuleUTC } from '@rolebase/shared/helpers/RRuleUTC'
 import { circleColor } from '@rolebase/shared/helpers/circleColor'
@@ -145,7 +145,7 @@ export default function MeetingsPage() {
             return {
               ...baseEvent,
               title: meeting.title,
-              backgroundColor: circleColor(colorLightness),
+              color: circleColor(colorLightness),
             }
           }
 
@@ -161,7 +161,7 @@ export default function MeetingsPage() {
           return {
             ...baseEvent,
             title,
-            backgroundColor: circleColor(
+            color: circleColor(
               colorLightness,
               orgData?.getColor(circle.id) ?? undefined
             ),
@@ -204,7 +204,7 @@ export default function MeetingsPage() {
                 duration: {
                   minutes: mr.duration,
                 },
-                backgroundColor: circleColor(colorLightness, colorHue),
+                color: circleColor(colorLightness, colorHue),
                 editable: false,
               }
             })
@@ -242,7 +242,7 @@ export default function MeetingsPage() {
   }, [])
 
   const handleEventClick = useCallback(
-    ({ event }: EventClickArg) => {
+    ({ event }: EventClickInfo) => {
       // Open meeting
       const meeting = meetings?.find((m) => m.id === event.id)
       if (meeting) {
@@ -269,14 +269,14 @@ export default function MeetingsPage() {
     [meetings]
   )
 
-  const handleSelect = useCallback(({ start, end }: DateSelectArg) => {
+  const handleSelect = useCallback(({ start, end }: DateSelectInfo) => {
     setStartDate(start)
     setDuration(Math.round((end.getTime() - start.getTime()) / (1000 * 60)))
     createModal.onOpen()
   }, [])
 
   const handleDatesChange = useCallback(
-    ({ start, end }: DatesSetArg) => {
+    ({ start, end }: DatesSetInfo) => {
       setDatesRange([start, end])
     },
     [meetings]
@@ -284,7 +284,7 @@ export default function MeetingsPage() {
 
   const [updateMeeting] = useUpdateMeetingMutation()
 
-  const handleEventChange = useCallback(({ event }: EventChangeArg) => {
+  const handleEventChange = useCallback(({ event }: EventChangeInfo) => {
     if (!event.start || !event.end) return
     updateMeeting({
       variables: {

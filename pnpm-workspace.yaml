@@ -11,7 +11,7 @@ overrides:
   qs: ^6.17.1
 
 patchedDependencies:
-  '@fullcalendar/rrule@6.1.8': patches/@fullcalendar__rrule@6.1.8.patch
+  '@fullcalendar/rrule@7.2.0': patches/@fullcalendar__rrule@7.2.0.patch
   y-websocket@1.5.0: patches/y-websocket@1.5.0.patch
 
 allowBuilds:
