@@ -1,7 +1,6 @@
 import {
   Alert,
   AlertDescription,
-  AlertIcon,
   AlertTitle,
   Box,
   Button,
@@ -10,23 +9,22 @@ import { Invoice } from '@rolebase/shared/model/subscription'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { ExportIcon } from 'src/icons'
-import { formatCents } from '../utils/formatCents'
+import { formatPrice } from '../utils/formatPrice'
 
 interface Props {
   invoice: Invoice
 }
 
 export default function OpenInvoiceAlert({ invoice }: Props) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   return (
-    <Alert status="warning" borderRadius="md" alignItems="start">
-      <AlertIcon />
-      <Box flex="1">
+    <Alert status="warning" flexWrap="wrap" gap={4}>
+      <Box flex={1} minW="250px">
         <AlertTitle>{t('SubscriptionTabs.openInvoice.title')}</AlertTitle>
         <AlertDescription display="block">
           {t('SubscriptionTabs.openInvoice.desc', {
-            amount: formatCents(invoice.totalInCents),
+            amount: formatPrice(invoice.totalInCents, i18n.language),
           })}
         </AlertDescription>
       </Box>
@@ -38,7 +36,6 @@ export default function OpenInvoiceAlert({ invoice }: Props) {
           rel="noopener noreferrer"
           colorScheme="orange"
           rightIcon={<ExportIcon size="1em" />}
-          ml={3}
         >
           {t('SubscriptionTabs.openInvoice.pay')}
         </Button>

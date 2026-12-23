@@ -13,7 +13,7 @@ export default function BillingPage() {
     <>
       <Title>{t('BillingPage.heading')}</Title>
 
-      <VStack spacing={8} align="stretch">
+      <VStack spacing={8} align="stretch" maxW="6xl">
         <Heading as="h1" size="lg">
           {t('BillingPage.heading')}
         </Heading>

@@ -90,12 +90,11 @@ export default function BillingEmailSettingItem({
   return (
     <>
       <SettingItem
-        pt="0"
-        displayName={t('SubscriptionTabs.accountTab.billingEmail')}
+        label={t('SubscriptionTabs.accountTab.billingEmail')}
         onEdit={onOpen}
-        value={email}
-        editable
-      />
+      >
+        {email}
+      </SettingItem>
       <Modal size="lg" isOpen={isOpen} onClose={onClose}>
         <ModalOverlay />
         <ModalContent>
@@ -119,7 +118,7 @@ export default function BillingEmailSettingItem({
                   isDisabled={!!errors.email}
                   onClick={updateEmail}
                   isLoading={loading}
-                  colorScheme="orange"
+                  colorScheme="blue"
                 >
                   {t('common.save')}
                 </Button>

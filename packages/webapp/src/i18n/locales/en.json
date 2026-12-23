@@ -738,7 +738,6 @@
     "timeGridDay": "Day",
     "listWeek": "List"
   },
-
   "MemberActionsMenu": {
     "removeFromRole": "Remove from the role"
   },
@@ -1167,66 +1166,72 @@
   },
   "BillingPage": {
     "heading": "Billing",
-    "billingInfo": "Billing information"
+    "billingInfo": "Billing information",
+    "proration": "The amount follows your number of active members.",
+    "learnMore": "Learn more",
+    "freeTitle": "You have nothing to pay",
+    "freeDesc": "Your organization is on the Free plan.",
+    "seePlans": "See plans"
   },
   "SubscriptionTabs": {
-    "subscription": "Subscription",
     "cancelSubscriptionModal": {
-      "heading": "Are you sure you want to cancel your subscription?",
-      "desc1": "This action will take effect at the end of the subscription period.",
-      "desc2": "Your organization will only be able to have 5 invited members.",
-      "desc3": "You will lose personalized support and priority support with our team."
+      "heading": "Cancel your {{plan}} plan?",
+      "activeUntil": "Your plan stays active until {{date}}. You will not be charged for the following months.",
+      "activeUntilEnd": "Your plan stays active until the end of the period already paid.",
+      "limit": "Your organization will then move to the Free plan, limited to {{limit}} active members.",
+      "data": "All your data is kept.",
+      "resume": "You can change your mind until then, in one click.",
+      "keep": "Keep my subscription",
+      "confirm": "Cancel subscription"
     },
     "openInvoice": {
       "title": "An invoice is awaiting payment",
-      "desc": "Pay your {{amount}} € invoice to keep or reactivate your subscription. While it stays open, you cannot change your plan.",
-      "blocked": "Pay the pending invoice before changing your subscription.",
+      "desc": "Pay your {{amount}} invoice to keep your subscription. You will then be able to change plans.",
+      "blocked": "Pay the pending invoice first.",
       "pay": "Pay the invoice"
     },
     "invoiceTab": {
       "heading": "Invoice history",
-      "desc": "Find all your past invoices here and download them.",
       "noInvoice": "You have no invoice",
       "amount": "Amount",
-      "invoiceDate": "Invoice date",
-      "invoice": "Invoice",
+      "invoiceDate": "Date",
       "download": "Download",
       "pay": "Pay",
       "status": "Status",
       "paymentStatus": {
         "paid": "Paid",
         "draft": "Draft",
-        "open": "Open",
+        "open": "To pay",
         "processing": "Payment in progress",
         "uncollectible": "Uncollectible",
         "void": "Canceled"
       }
     },
     "paymentModal": {
-      "subscribeToPlan": "{{plan}} plan",
       "details": "Billing details",
       "payment": "Payment",
       "summary": "Summary",
-      "next": "Next",
-      "confirm": "Confirm",
+      "next": "Continue",
+      "confirm": "Pay and activate the plan",
       "prev": "Back",
-      "subscription": "Subscription:",
-      "pricePerSeat": "Price per user:",
-      "nbSeat": "Number of users:",
+      "subscription": "Plan",
+      "pricePerSeat": "Price per active member",
+      "nbSeat": "Active members",
       "subTotal": "Sub-total",
       "discount": "Discount ({{name}})",
       "vat": "VAT ({{percentage}}%)",
       "total": "Total",
-      "pricePerMonth": "{{price}} €/month",
+      "pricePerMonth": "{{price}} / month",
       "promotionPlaceholder": "Promotion code",
       "invalidPromotionCode": "Invalid promotion code",
-      "duration": "For the first {{durationInMonth}} months, then {{price}} €/month excl. tax",
-      "durationOnce": "For the first month, then {{price}} €/month excl. tax"
+      "duration": "For the first {{durationInMonth}} months, then {{price}}/month excl. tax",
+      "durationOnce": "For the first month, then {{price}}/month excl. tax",
+      "toPayment": "Continue to payment",
+      "confirmChange": "Confirm the change"
     },
     "accountTab": {
       "billingEmail": "Billing email",
       "billingDetails": "Billing address",
-      "currentSubscription": "Current subscription",
       "paymentMethod": "Payment method",
       "updateBillingEmail": "Update billing email",
       "billingEmailUpdated": "Billing email updated",
@@ -1239,71 +1244,107 @@
       "paymentMethodUpdateError": "Error processing payment method update"
     }
   },
-  "SubscriptionInvoiceCalculationDetails": {
-    "title": "How is my invoice calculated?",
-    "explaination": "The amount of your invoice is calculated in the following way:",
-    "desc1": "Each active member (member associated to a Rolebase account) cost 5 euros per month",
-    "desc2": "If an active user is added during the month, the amount is prorated between the current date and the end of the billing cycle and will be added to your next invoice",
-    "desc3": "If an active user is deleted during the month, a credit note for the time spent during the month will be applied to your next invoice"
+  "SubscriptionFaq": {
+    "heading": "Frequently asked questions",
+    "activeMember": {
+      "question": "What is an active member?",
+      "answer": "Someone who joined the organization with a Rolebase account. Members shown in the org chart without an account are inactive: they are unlimited and free."
+    },
+    "invoice": {
+      "question": "How is my invoice calculated?",
+      "answer": "You pay each month for your active members. When a member becomes active during the month, only the remaining days are added to the next invoice. When a member leaves the organization, the remaining days are deducted from it."
+    },
+    "change": {
+      "question": "How do I change plans or cancel?",
+      "answer": "Choose a plan above. Switching to the Startup plan takes effect right away. Going back to the Free plan cancels your subscription: your plan stays active until the end of the period already paid, and you can change your mind until then."
+    },
+    "end": {
+      "question": "What happens when I go back to the Free plan?",
+      "answer": "All your data is kept. Beyond 5 active members, the others lose their access but stay in the org chart. Owners, then admins and the oldest members keep theirs first."
+    }
   },
   "SubscriptionLimitsAlert": {
-    "notEnoughSeats": "Your current subscription plan has a limit of {{limit}} active members and doesn't have enough seats available.",
+    "notEnoughSeats": "Your plan is limited to {{limit}} active members and does not have enough seats available.",
     "upgradePlan": "Upgrade to a higher plan"
   },
   "SubscriptionPlans": {
     "currentPlan": "Current plan",
-    "activeMember_one": "{{count}}/{{total}} active member",
-    "activeMember_other": "{{count}}/{{total}} active members",
-    "upgradePlan": "Upgrade to this plan",
-    "downgradePlan": "Go back to this plan",
-    "selectPlan": "Select this plan",
-    "contactUs": "Get in touch with us",
-    "included": "Included",
-    "upcomingInvoiceAmount": "Upcoming invoice",
-    "drawdownOn": "Drawdown on",
-    "paymentMethod": "Payment method",
-    "expiresAt": "Expires",
-    "card": "Card",
-    "subscriptionExpires": "Your subscription will end on",
-    "activateOnSubscriptionEnd": "Will activate when current subscription ends",
-    "reactivateSubscription": "Reactivate my subscription",
-    "upcomingInvoiceHelp": "Know how this amount is calculated each month",
+    "yourPlan": "Your current plan",
+    "recommended": "Recommended",
+    "activeMembers": "Active members",
+    "seatsLeft_one": "You have {{count}} seat left.",
+    "seatsLeft_other": "You have {{count}} seats left.",
+    "noSeatLeft": "All your seats are taken. Switch to the Startup plan to invite more members.",
+    "manageBilling": "Manage billing",
+    "manageMembers": "Manage members",
+    "cancelSubscription": "Cancel subscription",
+    "choosePlan": "Choose a plan",
+    "changePlan": "Change plan",
+    "plansDesc": "Every plan includes all features. Only active members, those with an account, are billed.",
+    "estimate_one": "That is {{price}} per month excl. tax for your active member.",
+    "estimate_other": "That is {{price}} per month excl. tax for your {{count}} active members.",
+    "switchTo": "Switch to the {{plan}} plan",
+    "subscribeInfo": "Active right away, cancel anytime.",
+    "switchInfo": "Immediate change, with a prorated difference.",
+    "backToFree": "Go back to the Free plan",
+    "startsOn": "Takes effect on {{date}}.",
+    "startsAtPeriodEnd": "Takes effect at the end of the period already paid.",
+    "scheduled": "Change scheduled",
+    "contactUs": "Contact us",
+    "contactInfo": "Get a quote tailored to your needs.",
+    "resume": "Keep my subscription",
+    "resumeInfo": "The scheduled cancellation will be called off.",
+    "nonprofit": "Are you a nonprofit? You may be eligible for large discounts, or even free access.",
+    "nonprofitLink": "Contact us",
+    "upcomingInvoice": "Next invoice",
+    "noUpcomingInvoice": "None",
+    "chargedOn": "Charged on {{date}}",
+    "cardExpiry": "Expires {{date}}",
+    "sepaDebit": "SEPA Direct Debit",
     "active": "Active",
+    "ending": "Canceled",
+    "activeUntil": "Active until {{date}}",
+    "pastDue": "Payment overdue",
+    "endingTitle": "Your {{plan}} plan ends on {{date}}",
+    "endingDesc": "Nothing changes until then. Your organization will then move to the Free plan, without losing any data.",
+    "membersLosingAccess_one": "{{count}} member will then lose access.",
+    "membersLosingAccess_other": "{{count}} members will then lose access.",
     "unsubscribeDate": "Your subscription will end on {{date}}",
-    "subscriptionResumed": "Your subscription has been resumed",
-    "noBillingAccount": "You do not have any billing account yet",
+    "subscriptionResumed": "Your subscription continues as usual",
+    "free": {
+      "title": "Free",
+      "desc": "To try Rolebase and collaborate in a small team.",
+      "priceInfo": "forever",
+      "feature1": "All features",
+      "feature2": "5 active members",
+      "feature3": "Unlimited inactive members in the org chart"
+    },
+    "startup": {
+      "title": "Startup",
+      "desc": "To involve your entire team in your shared governance.",
+      "priceInfo": "excl. tax / month / active member",
+      "feature1": "All features",
+      "feature2": "Unlimited active members",
+      "feature3": "1 hour of coaching per month",
+      "feature4": "Priority support"
+    },
+    "business": {
+      "title": "Business",
+      "desc": "For organizations with specific needs.",
+      "price": "Custom",
+      "feature1": "All features",
+      "feature2": "Unlimited active members",
+      "feature3": "Priority support",
+      "feature4": "Custom consulting",
+      "feature5": "Custom integrations"
+    },
+    "invoiceAvailable": "Your {{amount}} invoice can be downloaded from the Billing page",
     "subscriptionSuccess": "Thank you for your trust!",
     "subscriptionCreated": "Your subscription has been successfully created 😀",
     "paymentProcessing": "Your bank is processing your payment, which can take a few days. There is nothing else for you to do.",
     "paymentFailed": "The payment did not go through",
     "paymentFailedInfo": "Check your payment method, then try again.",
-    "pastDue": "Payment overdue",
-    "sepaDebit": "SEPA Direct Debit",
-    "retry": "Try again",
-    "invoiceAvailable": "Your €{{amount}} invoice can be downloaded from the Billing page",
-    "free": {
-      "title": "Free",
-      "desc": "Perfect to try or work with a small team",
-      "feature1": "Price: 0€",
-      "feature2": "All features",
-      "feature3": "Limited to 5 active members"
-    },
-    "startup": {
-      "title": "Startup",
-      "desc": "To involve your entire team in your shared governance.",
-      "feature1": "Price: 5 €/month/member",
-      "feature2": "All features",
-      "feature3": "Unlimited active members",
-      "feature4": "1h/month support"
-    },
-    "business": {
-      "title": "Business",
-      "desc": "A custom need, contact our team!",
-      "feature1": "All features",
-      "feature2": "Unlimited members",
-      "feature3": "Priority tips and support",
-      "feature4": "Custom integrations"
-    }
+    "retry": "Try again"
   },
   "SuperAdmin": {
     "heading": "Administration",

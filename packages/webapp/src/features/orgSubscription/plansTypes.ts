@@ -1,15 +1,12 @@
 import { Subscription_Plan_Type_Enum } from '@gql'
 
-export type SubscriptionPlan = {
+export interface SubscriptionPlan {
+  // Null for the free plan
   type: Subscription_Plan_Type_Enum | null
   title: string
   desc: string
+  price: string
+  priceInfo?: string
   features: string[]
   color: string
-}
-
-export type SubscriptionPlanData = {
-  free: SubscriptionPlan
-  startup: SubscriptionPlan
-  business: SubscriptionPlan
 }

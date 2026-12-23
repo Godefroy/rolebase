@@ -19,11 +19,11 @@ import {
   CustomerBillingDetails,
   PricePreview,
 } from '@rolebase/shared/model/subscription'
-import { capitalizeFirstLetter } from '@utils/capitalizeFirstLetter'
 import React, { KeyboardEvent, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { trpc } from 'src/trpc'
-import { formatCents } from '../utils/formatCents'
+import useSubscriptionPlan from '../hooks/useSubscriptionPlan'
+import { formatPrice } from '../utils/formatPrice'
 import PriceRow from './PriceRow'
 
 interface Props {
@@ -40,7 +40,9 @@ export default function SubscriptionSummary({
   promoCode,
   onPromoCodeChange,
 }: Props) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const plan = useSubscriptionPlan(planType)
+  const format = (cents: number) => formatPrice(cents, i18n.language)
   const { orgId } = useOrgContext()
   const [codeInput, setCodeInput] = useState(promoCode ?? '')
   const [price, setPrice] = useState<PricePreview>()
@@ -124,10 +126,10 @@ export default function SubscriptionSummary({
         {!loading && price && (
           <Box>
             <PriceRow label={t('SubscriptionTabs.paymentModal.subscription')}>
-              {capitalizeFirstLetter(planType.toLocaleLowerCase())}
+              {plan.title}
             </PriceRow>
             <PriceRow label={t('SubscriptionTabs.paymentModal.pricePerSeat')}>
-              {formatCents(price.subTotalPerSeatInCents)} €
+              {format(price.subTotalPerSeatInCents)}
             </PriceRow>
             <PriceRow
               label={t('SubscriptionTabs.paymentModal.nbSeat', {
@@ -141,7 +143,7 @@ export default function SubscriptionSummary({
 
             <PriceRow label={t('SubscriptionTabs.paymentModal.subTotal')}>
               {t('SubscriptionTabs.paymentModal.pricePerMonth', {
-                price: formatCents(price.subTotalInCents),
+                price: format(price.subTotalInCents),
               })}
             </PriceRow>
             {promotion && (
@@ -150,7 +152,7 @@ export default function SubscriptionSummary({
                   name: promotion.name || promotion.id,
                 })}
               >
-                -{formatCents(price.discountInCents)} €
+                -{format(price.discountInCents)}
               </PriceRow>
             )}
             {price.tax && (
@@ -159,22 +161,22 @@ export default function SubscriptionSummary({
                   percentage: price.tax.percentage,
                 })}
               >
-                {formatCents(price.tax.amount)} €
+                {format(price.tax.amount)}
               </PriceRow>
             )}
             <PriceRow label={t('SubscriptionTabs.paymentModal.total')} isTotal>
-              {formatCents(price.totalInCents)} €
+              {format(price.totalInCents)}
             </PriceRow>
 
             {promotion && promotion.duration.type !== 'forever' && (
               <Text fontSize={12} textAlign="right">
                 {promotion.duration.durationInMonth
                   ? t('SubscriptionTabs.paymentModal.duration', {
-                      price: formatCents(price.subTotalInCents),
+                      price: format(price.subTotalInCents),
                       durationInMonth: promotion.duration.durationInMonth,
                     })
                   : t('SubscriptionTabs.paymentModal.durationOnce', {
-                      price: formatCents(price.subTotalInCents),
+                      price: format(price.subTotalInCents),
                     })}
               </Text>
             )}

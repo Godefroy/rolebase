@@ -1,65 +1,39 @@
-import { Button, HStack, StackProps, Text } from '@chakra-ui/react'
-import React, { ReactElement } from 'react'
+import { Box, Button, Flex, Text } from '@chakra-ui/react'
+import React, { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
-type SettingItemProps = {
-  displayName: string
-  value?: string | ReactElement | null
-  editable?: boolean
-  onEdit?: () => void
-  placeholder?: string
-} & StackProps
+interface Props {
+  label: string
+  children: ReactNode
+  onEdit(): void
+}
 
-export default function SettingItem({
-  displayName,
-  editable = false,
-  placeholder,
-  value,
-  onEdit,
-  ...stackProps
-}: SettingItemProps) {
+export default function SettingItem({ label, children, onEdit }: Props) {
   const { t } = useTranslation()
 
   return (
-    <HStack
-      minH="70px"
-      paddingInline="3"
-      w="100%"
-      alignItems="center"
-      justifyContent="space-between"
-      borderBottom="1px solid"
-      borderColor="gray.300"
-      {...stackProps}
-    >
-      <Text flex="1" fontWeight={700}>
-        {displayName}
-      </Text>
-      <HStack spacing="4">
-        {value && typeof value === 'string' && (
-          <Text
-            fontWeight={600}
-            color="gray.700"
-            _dark={{
-              color: 'gray.300',
-            }}
-          >
-            {value}
-          </Text>
-        )}
-
-        {value && typeof value !== 'string' && value}
-
-        {!value && (
-          <Text as="i" fontWeight={500} color="gray.500">
-            {placeholder ?? t('common.none')}
-          </Text>
-        )}
-        {editable && onEdit && (
-          <Button onClick={onEdit} color="blue.500" variant="link">
-            {t('common.edit')}
-          </Button>
-        )}
-      </HStack>
-    </HStack>
+    <Flex align="center" gap={4} py={4}>
+      <Flex
+        flex={1}
+        minW={0}
+        direction={{ base: 'column', md: 'row' }}
+        columnGap={4}
+      >
+        <Text w={{ md: 52 }} flexShrink={0} color="gray.500">
+          {label}
+        </Text>
+        <Box flex={1} minW={0} overflowWrap="anywhere">
+          {children || <Text color="gray.500">{t('common.none')}</Text>}
+        </Box>
+      </Flex>
+      <Button
+        size="sm"
+        variant="outline"
+        aria-label={`${t('common.edit')} - ${label}`}
+        onClick={onEdit}
+      >
+        {t('common.edit')}
+      </Button>
+    </Flex>
   )
 }

@@ -241,7 +241,11 @@ export default function SubscriptionPaymentStepper({
             colorScheme="blue"
             onClick={handleNext}
           >
-            {t('SubscriptionTabs.paymentModal.next')}
+            {activeStep === 0
+              ? t('SubscriptionTabs.paymentModal.next')
+              : subscription
+                ? t('SubscriptionTabs.paymentModal.confirmChange')
+                : t('SubscriptionTabs.paymentModal.toPayment')}
           </Button>
         ) : (
           <Button
@@ -249,7 +253,7 @@ export default function SubscriptionPaymentStepper({
             isLoading={loading}
             isDisabled={!paymentDetailsComplete}
             type="submit"
-            colorScheme="green"
+            colorScheme="blue"
           >
             {t('SubscriptionTabs.paymentModal.confirm')}
           </Button>

@@ -11,7 +11,8 @@ export default function ContactPlanButton(buttonProps: ButtonProps) {
       as="a"
       href={`/${i18n.language}/contact`}
       target="_blank"
-      leftIcon={<EmailIcon />}
+      variant="outline"
+      leftIcon={<EmailIcon size={18} />}
       {...buttonProps}
     >
       {t('SubscriptionPlans.contactUs')}

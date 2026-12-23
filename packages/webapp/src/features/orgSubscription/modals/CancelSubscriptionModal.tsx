@@ -1,7 +1,7 @@
 import { useOrgContext } from '@/org/contexts/OrgContext'
 import {
   Button,
-  Flex,
+  ListItem,
   Modal,
   ModalBody,
   ModalCloseButton,
@@ -10,22 +10,31 @@ import {
   ModalHeader,
   ModalOverlay,
   Text,
+  UnorderedList,
   UseModalProps,
   useToast,
 } from '@chakra-ui/react'
-import { format } from 'date-fns'
+import { SubscriptionLimits } from '@rolebase/shared/model/subscription'
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { track } from 'src/analytics'
 import { trpc } from 'src/trpc'
 import { useSubscriptionContext } from '../contexts/SubscriptionContext'
+import useActiveMembers from '../hooks/useActiveMembers'
+import useFormatDate from '../hooks/useFormatDate'
+import useSubscriptionPlan from '../hooks/useSubscriptionPlan'
 
 export default function CancelSubscriptionModal(modalProps: UseModalProps) {
   const { t } = useTranslation()
   const [loading, setLoading] = useState(false)
   const toast = useToast()
   const { orgId } = useOrgContext()
-  const { refetch } = useSubscriptionContext()
+  const { subscription, refetch } = useSubscriptionContext()
+  const plan = useSubscriptionPlan(subscription?.type ?? null)
+  const formatDate = useFormatDate()
+  const membersOverLimit = useActiveMembers().length - SubscriptionLimits.free
+  // The next invoice would start the period that won't take place
+  const endDate = subscription?.upcomingInvoice?.nextPayment
 
   const handleCancel = async () => {
     setLoading(true)
@@ -37,7 +46,7 @@ export default function CancelSubscriptionModal(modalProps: UseModalProps) {
       track('subscription_cancelled')
       toast({
         title: t('SubscriptionPlans.unsubscribeDate', {
-          date: format(new Date(cancelAt), 'dd/MM/uuuu'),
+          date: formatDate(cancelAt),
         }),
         status: 'success',
       })
@@ -57,32 +66,50 @@ export default function CancelSubscriptionModal(modalProps: UseModalProps) {
   }
 
   return (
-    <Modal size="2xl" {...modalProps}>
+    <Modal size="xl" {...modalProps}>
       <ModalOverlay />
       <ModalContent>
-        <ModalHeader pt={7}>
-          <Text>{t('SubscriptionTabs.cancelSubscriptionModal.heading')}</Text>
+        <ModalHeader>
+          {t('SubscriptionTabs.cancelSubscriptionModal.heading', {
+            plan: plan.title,
+          })}
         </ModalHeader>
         <ModalCloseButton />
         <ModalBody>
-          <Flex flexDir="column" ml="1rem" gap="1">
-            <Text fontWeight={600}>
-              - {t('SubscriptionTabs.cancelSubscriptionModal.desc1')}
-            </Text>
-            <Text fontWeight={600}>
-              - {t('SubscriptionTabs.cancelSubscriptionModal.desc2')}
-            </Text>
-            <Text fontWeight={600}>
-              - {t('SubscriptionTabs.cancelSubscriptionModal.desc3')}
-            </Text>
-          </Flex>
+          <UnorderedList spacing={2}>
+            <ListItem>
+              {endDate
+                ? t('SubscriptionTabs.cancelSubscriptionModal.activeUntil', {
+                    date: formatDate(endDate),
+                  })
+                : t('SubscriptionTabs.cancelSubscriptionModal.activeUntilEnd')}
+            </ListItem>
+            <ListItem>
+              {t('SubscriptionTabs.cancelSubscriptionModal.limit', {
+                limit: SubscriptionLimits.free,
+              })}{' '}
+              {membersOverLimit > 0 && (
+                <Text as="span" fontWeight="semibold">
+                  {t('SubscriptionPlans.membersLosingAccess', {
+                    count: membersOverLimit,
+                  })}
+                </Text>
+              )}
+            </ListItem>
+            <ListItem>
+              {t('SubscriptionTabs.cancelSubscriptionModal.data')}
+            </ListItem>
+            <ListItem>
+              {t('SubscriptionTabs.cancelSubscriptionModal.resume')}
+            </ListItem>
+          </UnorderedList>
         </ModalBody>
-        <ModalFooter mt={4} justifyContent="center" gap={2}>
-          <Button variant="ghost" onClick={() => modalProps.onClose()}>
-            {t('common.cancel')}
+        <ModalFooter gap={2}>
+          <Button variant="ghost" onClick={modalProps.onClose}>
+            {t('SubscriptionTabs.cancelSubscriptionModal.keep')}
           </Button>
           <Button colorScheme="red" isLoading={loading} onClick={handleCancel}>
-            {t('common.confirm')}
+            {t('SubscriptionTabs.cancelSubscriptionModal.confirm')}
           </Button>
         </ModalFooter>
       </ModalContent>

@@ -16,7 +16,7 @@ import { PaymentIntent } from '@stripe/stripe-js'
 import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSubscriptionContext } from '../contexts/SubscriptionContext'
-import { formatCents } from '../utils/formatCents'
+import { formatPrice } from '../utils/formatPrice'
 
 interface Props extends UseModalProps {
   clientSecret: string
@@ -27,7 +27,7 @@ export default function SubscriptionConfirmationModal({
   clientSecret,
   ...modalProps
 }: Props) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const stripe = useStripe()
   const { refetch } = useSubscriptionContext()
   const [paymentIntent, setPaymentIntent] = useState<PaymentIntent>()
@@ -68,7 +68,7 @@ export default function SubscriptionConfirmationModal({
               <Text>{t('SubscriptionPlans.subscriptionCreated')}</Text>
               <Text mt="2">
                 {t('SubscriptionPlans.invoiceAvailable', {
-                  amount: formatCents(paymentIntent.amount),
+                  amount: formatPrice(paymentIntent.amount, i18n.language),
                 })}
               </Text>
             </>

@@ -10,43 +10,21 @@ Rolebase propose des plans d'abonnement par paliers pour s'adapter aux organisat
 
 ## Plans
 
-| Plan         | Tarif          | Fonctionnalités                                                                                                                                               |
-| ------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Gratuit**  | 0 $            | Fonctionnalités de base. Nombre limité de membres. Idéal pour les petites équipes qui démarrent.                                                              |
-| **Startup**  | Par siège/mois | Toutes les fonctionnalités principales. Adapté aux équipes en croissance qui ont besoin d'un accès complet aux réunions, tâches, discussions et intégrations. |
-| **Business** | Par siège/mois | Tout ce qui est dans Startup, plus des fonctionnalités avancées, un support prioritaire et des limites plus élevées.                                          |
+Toutes les fonctionnalités sont incluses dans chaque plan. Ils diffèrent par le nombre de membres actifs et par l'accompagnement.
 
-Vous pouvez consulter [le prix mensuel d'un siège pour chaque plan payant](/fr/pricing).
+| Plan           | Tarif                        | Membres actifs | Accompagnement                                                     |
+| -------------- | ---------------------------- | -------------- | ------------------------------------------------------------------ |
+| **Gratuit**    | 0 €                          | 5              | Documentation et guides                                            |
+| **Startup**    | Par membre actif et par mois | Illimités      | 1 h d'accompagnement par mois, support prioritaire                 |
+| **Entreprise** | Sur mesure                   | Illimités      | Support prioritaire, conseil personnalisé, intégrations sur mesure |
 
-<Callout type="info" title="Facturation par siège">
-  Les plans payants sont facturés par membre actif (siège) par mois. Les membres
-  archivés ne comptent pas dans votre total de sièges.
+Vous pouvez consulter [le prix de chaque plan](/fr/pricing).
+
+<Callout type="info" title="Seuls les membres actifs sont facturés">
+  Un membre actif a rejoint l'organisation avec un compte Rolebase. Les membres
+  présents dans l'organigramme sans compte sont illimités et gratuits, dans tous
+  les plans.
 </Callout>
-
-## Le contenu de chaque plan
-
-### Plan Gratuit
-
-- Création d'organisation
-- Rôles (et cercles)
-- Réunions de base
-- Tâches et discussions
-- Nombre limité de membres
-
-### Plan Startup
-
-- Tout ce qui est dans le plan Gratuit
-- Membres illimités
-- Modèles de réunion et réunions récurrentes
-- Intégrations de calendrier (Office 365, Google Calendar)
-- Export iCal
-
-### Plan Business
-
-- Tout ce qui est dans le plan Startup
-- Fonctionnalités de gouvernance avancées
-- Support prioritaire
-- Limites de stockage et d'API plus élevées
 
 <Callout type="tip" title="Essayez avant de vous abonner">
   Le plan Gratuit est entièrement fonctionnel pour les petites équipes. Vous
@@ -60,27 +38,29 @@ Seul le **Propriétaire** de l'organisation peut gérer l'abonnement.
 
 ### S'abonner
 
-1. Ouvrez **Paramètres**.
-2. Cliquez sur **Abonnement** sous **Organisation**.
-3. Sélectionnez un plan.
-4. Entrez vos informations de paiement via le processus de paiement Stripe.
-5. Votre abonnement est activé immédiatement.
+1. Ouvrez **Paramètres**, puis **Abonnement** sous **Organisation**.
+2. Cliquez sur **Passer au plan Startup**. Le montant mensuel correspondant à vos membres actifs s'affiche au-dessus du bouton.
+3. Renseignez vos informations de facturation, puis vérifiez le récapitulatif. Vous pouvez y ajouter un coupon de réduction.
+4. Choisissez votre moyen de paiement et cliquez sur **Payer et activer le plan**.
+
+Votre plan est actif immédiatement. Pour le plan Entreprise, cliquez sur **Nous contacter**.
 
 ### Changer de plan
 
-Vous pouvez passer à un plan supérieur ou inférieur à tout moment :
+La page **Abonnement** présente tous les plans, avec le vôtre mis en évidence. Sous chaque bouton, une mention indique quand le changement prend effet :
 
-- **Passage à un plan supérieur** prend effet immédiatement. Un montant au prorata est facturé pour le reste du cycle de facturation.
-- **Passage à un plan inférieur** prend effet à la fin du cycle de facturation en cours.
+- **Passer au plan Startup** prend effet immédiatement. Si vous avez déjà un plan payant, la différence est calculée au prorata.
+- **Revenir au plan Gratuit** résilie votre abonnement à la fin de la période déjà payée.
 
-### Annulation
-
-Pour annuler votre abonnement :
+### Résilier
 
 1. Ouvrez **Paramètres**, puis **Abonnement** sous **Organisation**.
-2. Cliquez sur **Annuler l'abonnement**.
-3. Votre plan reste actif jusqu'à la fin de la période de facturation en cours, puis revient au plan Gratuit.
-4. Les membres au-delà de la limite du plan Gratuit perdent leur accès. Les propriétaires les plus anciens gardent le leur en priorité, puis les administrateurs, les membres et les membres en lecture seule, des plus anciens aux plus récents. Les membres concernés restent dans l'organisation et peuvent être invités à nouveau dès qu'elle dispose de places suffisantes.
+2. Cliquez sur **Résilier l'abonnement**. La fenêtre indique la date de fin et le nombre de membres qui perdront leur accès.
+3. Confirmez avec **Résilier**. Votre plan reste actif jusqu'à la fin de la période de facturation en cours, puis revient au plan Gratuit.
+
+Jusqu'à cette date, vous pouvez changer d'avis en cliquant sur **Garder mon abonnement**.
+
+Les membres au-delà de la limite du plan Gratuit perdent leur accès. Les propriétaires les plus anciens gardent le leur en priorité, puis les administrateurs, les membres et les membres en lecture seule, des plus anciens aux plus récents. Les membres concernés restent dans l'organisation et peuvent être invités à nouveau dès qu'elle dispose de places suffisantes.
 
 Aucune donnée n'est perdue lors du passage à un plan inférieur ou de l'annulation. Votre organisation, vos rôles et votre historique restent intacts.
 
@@ -97,8 +77,8 @@ Rolebase utilise **Stripe** pour le traitement des paiements. Depuis **Paramètr
 <Callout type="warning" title="Facture en attente">
   Tant qu'une facture reste en attente de paiement, le changement de plan est
   suspendu. Un bandeau s'affiche sur les pages **Abonnement** et **Facturation**
-  avec le montant dû et un lien direct vers son règlement.
-  L'annulation de l'abonnement reste possible.
+  avec le montant dû et un lien direct vers son règlement. L'annulation de
+  l'abonnement reste possible.
 </Callout>
 
 ### Retard de paiement

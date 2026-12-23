@@ -739,7 +739,6 @@
     "timeGridDay": "Tag",
     "listWeek": "Liste"
   },
-
   "MemberActionsMenu": {
     "removeFromRole": "Aus der Rolle entfernen"
   },
@@ -1169,66 +1168,72 @@
   },
   "BillingPage": {
     "heading": "Abrechnung",
-    "billingInfo": "Abrechnungsinformationen"
+    "billingInfo": "Abrechnungsinformationen",
+    "proration": "Der Betrag richtet sich nach der Anzahl deiner aktiven Mitglieder.",
+    "learnMore": "Mehr erfahren",
+    "freeTitle": "Du hast nichts zu bezahlen",
+    "freeDesc": "Deine Organisation nutzt den kostenlosen Tarif.",
+    "seePlans": "Tarife ansehen"
   },
   "SubscriptionTabs": {
-    "subscription": "Abonnement",
     "cancelSubscriptionModal": {
-      "heading": "Bist du sicher, dass du dein Abonnement kündigen möchtest?",
-      "desc1": "Diese Aktion wird am Ende des Abonnementzeitraums wirksam.",
-      "desc2": "Deine Organisation kann dann nur noch 5 eingeladene Mitglieder haben.",
-      "desc3": "Du verlierst die personalisierte Unterstützung und den Priority-Support unseres Teams."
+      "heading": "{{plan}}-Tarif kündigen?",
+      "activeUntil": "Dein Tarif bleibt bis zum {{date}} aktiv. Für die folgenden Monate wird nichts mehr abgebucht.",
+      "activeUntilEnd": "Dein Tarif bleibt bis zum Ende des bereits bezahlten Zeitraums aktiv.",
+      "limit": "Danach wechselt deine Organisation zum kostenlosen Tarif, der auf {{limit}} aktive Mitglieder begrenzt ist.",
+      "data": "Alle deine Daten bleiben erhalten.",
+      "resume": "Bis dahin kannst du es dir mit einem Klick anders überlegen.",
+      "keep": "Abonnement behalten",
+      "confirm": "Kündigen"
     },
     "openInvoice": {
       "title": "Eine Rechnung wartet auf Zahlung",
-      "desc": "Zahle deine Rechnung über {{amount}} €, um dein Abonnement zu behalten oder zu reaktivieren. Solange sie offen ist, kannst du deinen Tarif nicht wechseln.",
-      "blocked": "Zahle die offene Rechnung, bevor du dein Abonnement änderst.",
+      "desc": "Zahle deine Rechnung über {{amount}}, um dein Abonnement zu behalten. Danach kannst du den Tarif wechseln.",
+      "blocked": "Bezahle zuerst die offene Rechnung.",
       "pay": "Rechnung bezahlen"
     },
     "invoiceTab": {
       "heading": "Rechnungsverlauf",
-      "desc": "Hier findest du alle deine bisherigen Rechnungen und kannst sie herunterladen.",
       "noInvoice": "Du hast keine Rechnung",
       "amount": "Betrag",
-      "invoiceDate": "Rechnungsdatum",
-      "invoice": "Rechnung",
+      "invoiceDate": "Datum",
       "download": "Herunterladen",
       "pay": "Bezahlen",
       "status": "Status",
       "paymentStatus": {
         "paid": "Bezahlt",
         "draft": "Entwurf",
-        "open": "Offen",
+        "open": "Zu bezahlen",
         "processing": "Zahlung in Bearbeitung",
         "uncollectible": "Uneinbringlich",
         "void": "Storniert"
       }
     },
     "paymentModal": {
-      "subscribeToPlan": "{{plan}}-Tarif",
       "details": "Abrechnungsdaten",
       "payment": "Zahlung",
       "summary": "Zusammenfassung",
       "next": "Weiter",
-      "confirm": "Bestätigen",
+      "confirm": "Bezahlen und Tarif aktivieren",
       "prev": "Zurück",
-      "subscription": "Abonnement:",
-      "pricePerSeat": "Preis pro Nutzer:",
-      "nbSeat": "Anzahl der Nutzer:",
+      "subscription": "Tarif",
+      "pricePerSeat": "Preis pro aktivem Mitglied",
+      "nbSeat": "Aktive Mitglieder",
       "subTotal": "Zwischensumme",
       "discount": "Rabatt ({{name}})",
       "vat": "MwSt. ({{percentage}} %)",
       "total": "Gesamt",
-      "pricePerMonth": "{{price}} €/Monat",
+      "pricePerMonth": "{{price}} / Monat",
       "promotionPlaceholder": "Aktionscode",
       "invalidPromotionCode": "Ungültiger Aktionscode",
-      "duration": "Für die ersten {{durationInMonth}} Monate, danach {{price}} €/Monat zzgl. MwSt.",
-      "durationOnce": "Für den ersten Monat, danach {{price}} €/Monat zzgl. MwSt."
+      "duration": "Für die ersten {{durationInMonth}} Monate, danach {{price}}/Monat zzgl. MwSt.",
+      "durationOnce": "Für den ersten Monat, danach {{price}}/Monat zzgl. MwSt.",
+      "toPayment": "Weiter zur Zahlung",
+      "confirmChange": "Wechsel bestätigen"
     },
     "accountTab": {
       "billingEmail": "Abrechnungs-E-Mail",
       "billingDetails": "Rechnungsadresse",
-      "currentSubscription": "Aktuelles Abonnement",
       "paymentMethod": "Zahlungsmethode",
       "updateBillingEmail": "Abrechnungs-E-Mail aktualisieren",
       "billingEmailUpdated": "Abrechnungs-E-Mail aktualisiert",
@@ -1241,71 +1246,107 @@
       "paymentMethodUpdateError": "Fehler beim Aktualisieren der Zahlungsmethode"
     }
   },
-  "SubscriptionInvoiceCalculationDetails": {
-    "title": "Wie wird meine Rechnung berechnet?",
-    "explaination": "Der Betrag deiner Rechnung wird folgendermaßen berechnet:",
-    "desc1": "Jedes aktive Mitglied (Mitglied mit einem Rolebase-Konto) kostet 5 Euro pro Monat",
-    "desc2": "Wenn im Laufe des Monats ein aktives Mitglied hinzugefügt wird, wird der Betrag anteilig vom aktuellen Datum bis zum Ende des Abrechnungszeitraums berechnet und deiner nächsten Rechnung hinzugefügt",
-    "desc3": "Wenn im Laufe des Monats ein aktives Mitglied gelöscht wird, wird eine Gutschrift für die im Monat verbleibende Zeit auf deine nächste Rechnung angerechnet"
+  "SubscriptionFaq": {
+    "heading": "Häufige Fragen",
+    "activeMember": {
+      "question": "Was ist ein aktives Mitglied?",
+      "answer": "Eine Person, die der Organisation mit einem Rolebase-Konto beigetreten ist. Mitglieder, die ohne Konto im Organigramm stehen, sind inaktiv: Sie sind unbegrenzt und kostenlos."
+    },
+    "invoice": {
+      "question": "Wie wird meine Rechnung berechnet?",
+      "answer": "Du zahlst jeden Monat für deine aktiven Mitglieder. Wird ein Mitglied im Laufe des Monats aktiv, werden nur die verbleibenden Tage zur nächsten Rechnung hinzugefügt. Verlässt ein Mitglied die Organisation, werden die verbleibenden Tage davon abgezogen."
+    },
+    "change": {
+      "question": "Wie wechsle ich den Tarif oder kündige?",
+      "answer": "Wähle oben einen Tarif. Der Wechsel zum Startup-Tarif gilt sofort. Mit der Rückkehr zum kostenlosen Tarif kündigst du dein Abonnement: Dein Tarif bleibt bis zum Ende des bereits bezahlten Zeitraums aktiv, und bis dahin kannst du es dir anders überlegen."
+    },
+    "end": {
+      "question": "Was passiert, wenn ich zum kostenlosen Tarif zurückkehre?",
+      "answer": "Alle deine Daten bleiben erhalten. Ab mehr als 5 aktiven Mitgliedern verlieren die übrigen ihren Zugang, bleiben aber im Organigramm. Inhaber, danach Admins und die ältesten Mitglieder behalten ihren Zugang zuerst."
+    }
   },
   "SubscriptionLimitsAlert": {
-    "notEnoughSeats": "Dein aktueller Tarif ist auf {{limit}} aktive Mitglieder begrenzt und hat nicht genügend freie Plätze.",
+    "notEnoughSeats": "Dein Tarif ist auf {{limit}} aktive Mitglieder begrenzt und hat nicht genügend freie Plätze.",
     "upgradePlan": "Auf einen höheren Tarif wechseln"
   },
   "SubscriptionPlans": {
     "currentPlan": "Aktueller Tarif",
-    "activeMember_one": "{{count}}/{{total}} aktives Mitglied",
-    "activeMember_other": "{{count}}/{{total}} aktive Mitglieder",
-    "upgradePlan": "Auf diesen Tarif upgraden",
-    "downgradePlan": "Zu diesem Tarif zurückkehren",
-    "selectPlan": "Diesen Tarif wählen",
+    "yourPlan": "Dein aktueller Tarif",
+    "recommended": "Empfohlen",
+    "activeMembers": "Aktive Mitglieder",
+    "seatsLeft_one": "Du hast noch {{count}} freien Platz.",
+    "seatsLeft_other": "Du hast noch {{count}} freie Plätze.",
+    "noSeatLeft": "Alle Plätze sind belegt. Wechsle zum Startup-Tarif, um weitere Mitglieder einzuladen.",
+    "manageBilling": "Abrechnung verwalten",
+    "manageMembers": "Mitglieder verwalten",
+    "cancelSubscription": "Abonnement kündigen",
+    "choosePlan": "Tarif wählen",
+    "changePlan": "Tarif wechseln",
+    "plansDesc": "Jeder Tarif enthält alle Funktionen. Berechnet werden nur aktive Mitglieder, also Mitglieder mit einem Konto.",
+    "estimate_one": "Das sind {{price}} pro Monat zzgl. MwSt. für dein aktives Mitglied.",
+    "estimate_other": "Das sind {{price}} pro Monat zzgl. MwSt. für deine {{count}} aktiven Mitglieder.",
+    "switchTo": "Zum {{plan}}-Tarif wechseln",
+    "subscribeInfo": "Sofort aktiv, jederzeit kündbar.",
+    "switchInfo": "Sofortiger Wechsel, die Differenz wird anteilig berechnet.",
+    "backToFree": "Zum kostenlosen Tarif zurückkehren",
+    "startsOn": "Gilt ab dem {{date}}.",
+    "startsAtPeriodEnd": "Gilt ab dem Ende des bereits bezahlten Zeitraums.",
+    "scheduled": "Wechsel geplant",
     "contactUs": "Kontaktiere uns",
-    "included": "Enthalten",
-    "upcomingInvoiceAmount": "Nächste Rechnung",
-    "drawdownOn": "Abbuchung am",
-    "paymentMethod": "Zahlungsmethode",
-    "expiresAt": "Läuft ab",
-    "card": "Karte",
-    "subscriptionExpires": "Dein Abonnement endet am",
-    "activateOnSubscriptionEnd": "Wird aktiviert, wenn das aktuelle Abonnement endet",
-    "reactivateSubscription": "Mein Abonnement reaktivieren",
-    "upcomingInvoiceHelp": "Erfahre, wie dieser Betrag jeden Monat berechnet wird",
+    "contactInfo": "Erhalte ein Angebot, das zu deinem Bedarf passt.",
+    "resume": "Abonnement behalten",
+    "resumeInfo": "Die geplante Kündigung wird zurückgenommen.",
+    "nonprofit": "Seid ihr ein Verein? Ihr könnt hohe Rabatte oder sogar kostenlosen Zugang erhalten.",
+    "nonprofitLink": "Kontaktiere uns",
+    "upcomingInvoice": "Nächste Rechnung",
+    "noUpcomingInvoice": "Keine",
+    "chargedOn": "Abbuchung am {{date}}",
+    "cardExpiry": "Läuft ab {{date}}",
+    "sepaDebit": "SEPA-Lastschrift",
     "active": "Aktiv",
+    "ending": "Gekündigt",
+    "activeUntil": "Aktiv bis zum {{date}}",
+    "pastDue": "Zahlung überfällig",
+    "endingTitle": "Dein {{plan}}-Tarif endet am {{date}}",
+    "endingDesc": "Bis dahin ändert sich nichts. Danach wechselt deine Organisation zum kostenlosen Tarif, ohne Daten zu verlieren.",
+    "membersLosingAccess_one": "{{count}} Mitglied verliert dann den Zugang.",
+    "membersLosingAccess_other": "{{count}} Mitglieder verlieren dann den Zugang.",
     "unsubscribeDate": "Dein Abonnement endet am {{date}}",
-    "subscriptionResumed": "Dein Abonnement wurde fortgesetzt",
-    "noBillingAccount": "Du hast noch kein Abrechnungskonto",
+    "subscriptionResumed": "Dein Abonnement läuft wie gewohnt weiter",
+    "free": {
+      "title": "Kostenlos",
+      "desc": "Zum Testen und für die Zusammenarbeit im kleinen Team.",
+      "priceInfo": "für immer",
+      "feature1": "Alle Funktionen",
+      "feature2": "5 aktive Mitglieder",
+      "feature3": "Unbegrenzt viele inaktive Mitglieder im Organigramm"
+    },
+    "startup": {
+      "title": "Startup",
+      "desc": "Um dein ganzes Team in eure geteilte Governance einzubeziehen.",
+      "priceInfo": "zzgl. MwSt. / Monat / aktives Mitglied",
+      "feature1": "Alle Funktionen",
+      "feature2": "Unbegrenzt viele aktive Mitglieder",
+      "feature3": "1 Stunde Coaching pro Monat",
+      "feature4": "Priority Support"
+    },
+    "business": {
+      "title": "Business",
+      "desc": "Für Organisationen mit besonderen Anforderungen.",
+      "price": "Individuell",
+      "feature1": "Alle Funktionen",
+      "feature2": "Unbegrenzt viele aktive Mitglieder",
+      "feature3": "Priority Support",
+      "feature4": "Individuelle Beratung",
+      "feature5": "Individuelle Integrationen"
+    },
+    "invoiceAvailable": "Deine Rechnung über {{amount}} kann auf der Seite Abrechnung heruntergeladen werden",
     "subscriptionSuccess": "Danke für dein Vertrauen!",
     "subscriptionCreated": "Dein Abonnement wurde erfolgreich erstellt 😀",
     "paymentProcessing": "Deine Bank bearbeitet deine Zahlung, was einige Tage dauern kann. Du musst nichts weiter tun.",
     "paymentFailed": "Die Zahlung ist fehlgeschlagen",
     "paymentFailedInfo": "Prüfe deine Zahlungsmethode und versuche es dann erneut.",
-    "pastDue": "Zahlung überfällig",
-    "sepaDebit": "SEPA-Lastschrift",
-    "retry": "Erneut versuchen",
-    "invoiceAvailable": "Deine Rechnung über {{amount}} € kann auf der Seite Abrechnung heruntergeladen werden",
-    "free": {
-      "title": "Kostenlos",
-      "desc": "Ideal zum Ausprobieren oder für kleine Teams",
-      "feature1": "Preis: 0 €",
-      "feature2": "Alle Funktionen",
-      "feature3": "Begrenzt auf 5 aktive Mitglieder"
-    },
-    "startup": {
-      "title": "Startup",
-      "desc": "Um dein ganzes Team in eure geteilte Governance einzubeziehen.",
-      "feature1": "Preis: 5 €/Monat/Mitglied",
-      "feature2": "Alle Funktionen",
-      "feature3": "Unbegrenzt viele aktive Mitglieder",
-      "feature4": "1 Std./Monat Support"
-    },
-    "business": {
-      "title": "Business",
-      "desc": "Ein individueller Bedarf? Kontaktiere unser Team!",
-      "feature1": "Alle Funktionen",
-      "feature2": "Unbegrenzt viele Mitglieder",
-      "feature3": "Bevorzugte Beratung und Support",
-      "feature4": "Individuelle Integrationen"
-    }
+    "retry": "Erneut versuchen"
   },
   "SuperAdmin": {
     "heading": "Administration",

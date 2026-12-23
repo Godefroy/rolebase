@@ -29,11 +29,11 @@ export default function BillingDetailsSettingItem({
   return (
     <>
       <SettingItem
-        displayName={t('SubscriptionTabs.accountTab.billingDetails')}
+        label={t('SubscriptionTabs.accountTab.billingDetails')}
         onEdit={onOpen}
-        value={formattedAddress}
-        editable
-      />
+      >
+        {formattedAddress}
+      </SettingItem>
       <UpdateBillingDetailsModal
         size="xl"
         billingDetails={billingDetails}

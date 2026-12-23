@@ -2,9 +2,11 @@ import { VStack } from '@chakra-ui/react'
 import React, { useEffect } from 'react'
 import { track } from 'src/analytics'
 import { useSubscriptionContext } from '../contexts/SubscriptionContext'
+import CurrentPlanCard from './CurrentPlanCard'
 import OpenInvoiceAlert from './OpenInvoiceAlert'
-import SubscriptionPlansFreeLayout from './SubscriptionPlansFreeLayout'
-import SubscriptionPlansSubLayout from './SubscriptionPlansSubLayout'
+import PlansSection from './PlansSection'
+import SubscriptionEndingAlert from './SubscriptionEndingAlert'
+import SubscriptionFaq from './SubscriptionFaq'
 
 export default function SubscriptionContent() {
   const { subscription, openInvoice } = useSubscriptionContext()
@@ -18,14 +20,16 @@ export default function SubscriptionContent() {
   }, [])
 
   return (
-    <VStack align="stretch" spacing="5">
-      {openInvoice && <OpenInvoiceAlert invoice={openInvoice} />}
-
-      {subscription ? (
-        <SubscriptionPlansSubLayout subscription={subscription} />
-      ) : (
-        <SubscriptionPlansFreeLayout />
+    <VStack align="stretch" spacing={10}>
+      {(openInvoice || subscription?.expiresAt) && (
+        <VStack align="stretch" spacing={3}>
+          {openInvoice && <OpenInvoiceAlert invoice={openInvoice} />}
+          <SubscriptionEndingAlert />
+        </VStack>
       )}
+      <CurrentPlanCard />
+      <PlansSection />
+      <SubscriptionFaq />
     </VStack>
   )
 }

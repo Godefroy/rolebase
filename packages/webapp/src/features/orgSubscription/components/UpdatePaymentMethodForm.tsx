@@ -63,7 +63,7 @@ export default function UpdatePaymentMethodForm() {
           type="submit"
           isDisabled={disabled}
           isLoading={loading}
-          colorScheme="orange"
+          colorScheme="blue"
         >
           {t('common.save')}
         </Button>

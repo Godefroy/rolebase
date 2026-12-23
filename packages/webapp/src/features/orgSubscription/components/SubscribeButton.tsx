@@ -1,7 +1,6 @@
 import { Button, ButtonProps, useDisclosure } from '@chakra-ui/react'
 import { Subscription_Plan_Type_Enum } from '@gql'
 import React from 'react'
-import { ChevronRightIcon } from 'src/icons'
 import { useSubscriptionContext } from '../contexts/SubscriptionContext'
 import SubscriptionPaymentModal from '../modals/SubscriptionPaymentModal'
 
@@ -16,7 +15,7 @@ export default function SubscribeButton({ planType, ...buttonProps }: Props) {
   return (
     <>
       <Button
-        rightIcon={<ChevronRightIcon size="1em" />}
+        colorScheme="blue"
         isDisabled={!!openInvoice}
         onClick={onOpen}
         {...buttonProps}

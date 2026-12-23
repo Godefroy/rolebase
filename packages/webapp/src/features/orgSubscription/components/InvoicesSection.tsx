@@ -1,37 +1,32 @@
-import { Box, BoxProps, Heading, Text } from '@chakra-ui/react'
+import { Box, Card, CardBody, Heading, Text } from '@chakra-ui/react'
 import { Invoice } from '@rolebase/shared/model/subscription'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import InvoiceTable from './InvoiceTable'
 
-type InvoicesSectionProps = {
+interface Props {
   invoices: Invoice[]
-} & BoxProps
+}
 
-export default function InvoicesSection({
-  invoices,
-  ...boxProps
-}: InvoicesSectionProps) {
+export default function InvoicesSection({ invoices }: Props) {
   const { t } = useTranslation()
 
   return (
-    <Box {...boxProps}>
-      <Heading as="h2" size="md">
+    <Box>
+      <Heading as="h2" size="md" mb={4}>
         {t('SubscriptionTabs.invoiceTab.heading')}
       </Heading>
-      <Text mt="1" color="gray.500">
-        {t('SubscriptionTabs.invoiceTab.desc')}
-      </Text>
-
-      {invoices.length > 0 ? (
-        <Box mt="5">
-          <InvoiceTable invoices={invoices} />
-        </Box>
-      ) : (
-        <Text mt="5" as="i" color="gray.500">
-          {t('SubscriptionTabs.invoiceTab.noInvoice')}
-        </Text>
-      )}
+      <Card>
+        {invoices.length > 0 ? (
+          <InvoiceTable invoices={invoices} py={2} />
+        ) : (
+          <CardBody>
+            <Text color="gray.500">
+              {t('SubscriptionTabs.invoiceTab.noInvoice')}
+            </Text>
+          </CardBody>
+        )}
+      </Card>
     </Box>
   )
 }

@@ -772,7 +772,6 @@
     "timeGridDay": "Jour",
     "listWeek": "Planning"
   },
-
   "MemberActionsMenu": {
     "removeFromRole": "Retirer du rôle"
   },
@@ -1200,66 +1199,72 @@
   },
   "BillingPage": {
     "heading": "Facturation",
-    "billingInfo": "Informations de facturation"
+    "billingInfo": "Informations de facturation",
+    "proration": "Le montant évolue avec le nombre de membres actifs.",
+    "learnMore": "En savoir plus",
+    "freeTitle": "Vous n'avez rien à payer",
+    "freeDesc": "Votre organisation utilise le plan Gratuit.",
+    "seePlans": "Voir les plans"
   },
   "SubscriptionTabs": {
-    "subscription": "Abonnement",
     "cancelSubscriptionModal": {
-      "heading": "Êtes-vous sûr de vouloir annuler votre abonnement ?",
-      "desc1": "Cette action prendra effet à la fin de la periode d'abonnement.",
-      "desc2": "Votre organisation ne pourra plus avoir que 5 membres invités.",
-      "desc3": "Vous perdrez l'accompagnement et le support prioritaire avec notre équipe."
+      "heading": "Résilier votre plan {{plan}} ?",
+      "activeUntil": "Votre plan reste actif jusqu'au {{date}}. Aucun autre paiement ne sera prélevé pour les mois suivants.",
+      "activeUntilEnd": "Votre plan reste actif jusqu'à la fin de la période déjà payée.",
+      "limit": "Votre organisation passera ensuite au plan Gratuit, limité à {{limit}} membres actifs.",
+      "data": "Toutes vos données sont conservées.",
+      "resume": "Vous pouvez changer d'avis d'ici là, en un clic.",
+      "keep": "Garder mon abonnement",
+      "confirm": "Résilier"
     },
     "openInvoice": {
       "title": "Une facture est en attente de paiement",
-      "desc": "Réglez votre facture de {{amount}} € pour conserver ou réactiver votre abonnement. Tant qu'elle est ouverte, vous ne pouvez pas changer de plan.",
-      "blocked": "Réglez la facture en attente avant de changer d'abonnement.",
+      "desc": "Réglez votre facture de {{amount}} pour conserver votre abonnement. Vous pourrez ensuite changer de plan.",
+      "blocked": "Réglez d'abord la facture en attente.",
       "pay": "Régler la facture"
     },
     "invoiceTab": {
       "heading": "Historique des factures",
-      "desc": "Retrouvez toutes vos précédentes factures juste ici et téléchargez-les.",
       "noInvoice": "Vous n'avez aucune facture",
       "amount": "Montant",
-      "invoiceDate": "Date de la facture",
-      "invoice": "Facture",
+      "invoiceDate": "Date",
       "download": "Télécharger",
       "pay": "Régler",
       "status": "Statut",
       "paymentStatus": {
         "paid": "Payée",
         "draft": "Brouillon",
-        "open": "Ouverte",
+        "open": "À régler",
         "processing": "Paiement en cours",
         "uncollectible": "Irrécupérable",
         "void": "Annulée"
       }
     },
     "paymentModal": {
-      "subscribeToPlan": "Abonnement {{plan}}",
       "details": "Informations de facturation",
       "payment": "Paiement",
       "summary": "Récapitulatif",
-      "next": "Suivant",
-      "confirm": "Confirmer",
+      "next": "Continuer",
+      "confirm": "Payer et activer le plan",
       "prev": "Retour",
-      "subscription": "Abonnement :",
-      "pricePerSeat": "Prix par utilisateur :",
-      "nbSeat": "Nombre d'utilisateurs :",
+      "subscription": "Plan",
+      "pricePerSeat": "Prix par membre actif",
+      "nbSeat": "Membres actifs",
       "subTotal": "Sous-total",
       "discount": "Réduction ({{name}})",
       "vat": "TVA ({{percentage}} %)",
       "total": "Total",
-      "pricePerMonth": "{{price}} €/mois",
+      "pricePerMonth": "{{price}} / mois",
       "promotionPlaceholder": "Coupon de réduction",
       "invalidPromotionCode": "Ce code promo n'est pas valide",
-      "duration": "Pour les {{durationInMonth}} premiers mois, puis {{price}} € HT/mois",
-      "durationOnce": "Pour le premier mois, puis {{price}} € HT/mois"
+      "duration": "Pour les {{durationInMonth}} premiers mois, puis {{price}} HT/mois",
+      "durationOnce": "Pour le premier mois, puis {{price}} HT/mois",
+      "toPayment": "Continuer vers le paiement",
+      "confirmChange": "Confirmer le changement"
     },
     "accountTab": {
       "billingEmail": "Email de facturation",
       "billingDetails": "Adresse de facturation",
-      "currentSubscription": "Abonnement actuel",
       "paymentMethod": "Moyen de paiement",
       "updateBillingEmail": "Mise à jour de l'email de facturation",
       "billingEmailUpdated": "Adresse email de facturation mise à jour",
@@ -1272,71 +1277,107 @@
       "paymentMethodUpdateError": "Erreur lors de la mise à jour du moyen de paiement"
     }
   },
-  "SubscriptionInvoiceCalculationDetails": {
-    "title": "Comment ma facture est-elle calculée ?",
-    "explaination": "Le montant de votre facture est calculé de la manière suivante :",
-    "desc1": "Chaque membre actif (membre associé à un compte de base de rôle) coûte 5 euros par mois.",
-    "desc2": "Si un utilisateur actif est ajouté pendant le mois, le montant est calculé au prorata entre la date actuelle et la fin du cycle de facturation et sera ajoutée à votre prochaine facture.",
-    "desc3": "Si un utilisateur actif est supprimé pendant le mois, une note de crédit pour le temps restant pendant le mois sera appliquée à votre prochaine facture."
+  "SubscriptionFaq": {
+    "heading": "Questions fréquentes",
+    "activeMember": {
+      "question": "Qu'est-ce qu'un membre actif ?",
+      "answer": "C'est une personne qui a rejoint l'organisation avec un compte Rolebase. Les membres présents dans l'organigramme sans compte sont inactifs : ils sont illimités et gratuits."
+    },
+    "invoice": {
+      "question": "Comment ma facture est-elle calculée ?",
+      "answer": "Vous payez chaque mois pour vos membres actifs. Quand un membre devient actif en cours de mois, seuls les jours restants sont ajoutés à la facture suivante. Quand un membre quitte l'organisation, les jours restants en sont déduits."
+    },
+    "change": {
+      "question": "Comment changer de plan ou résilier ?",
+      "answer": "Choisissez un plan ci-dessus. Passer au plan Startup prend effet immédiatement. Revenir au plan Gratuit revient à résilier : votre plan reste actif jusqu'à la fin de la période déjà payée, et vous pouvez changer d'avis jusque-là."
+    },
+    "end": {
+      "question": "Que se passe-t-il en revenant au plan Gratuit ?",
+      "answer": "Toutes vos données sont conservées. Au-delà de 5 membres actifs, les autres perdent leur accès mais restent dans l'organigramme. Les propriétaires, puis les administrateurs et les membres les plus anciens gardent le leur en priorité."
+    }
   },
   "SubscriptionLimitsAlert": {
-    "notEnoughSeats": "Votre abonnement actuel a une limite de {{limit}} membres actifs et n'a pas assez de places disponibles.",
+    "notEnoughSeats": "Votre plan est limité à {{limit}} membres actifs et n'a pas assez de places disponibles.",
     "upgradePlan": "Passer à un plan supérieur"
   },
   "SubscriptionPlans": {
     "currentPlan": "Plan actuel",
-    "activeMember_one": "{{count}}/{{total}} membre actif",
-    "activeMember_other": "{{count}}/{{total}} membres actifs",
-    "upgradePlan": "Passer au plan supérieur",
-    "downgradePlan": "Repasser sur ce plan",
-    "selectPlan": "Selectionner sur ce plan",
+    "yourPlan": "Votre plan actuel",
+    "recommended": "Recommandé",
+    "activeMembers": "Membres actifs",
+    "seatsLeft_one": "Il vous reste {{count}} place.",
+    "seatsLeft_other": "Il vous reste {{count}} places.",
+    "noSeatLeft": "Toutes vos places sont prises. Passez au plan Startup pour inviter plus de membres.",
+    "manageBilling": "Gérer la facturation",
+    "manageMembers": "Gérer les membres",
+    "cancelSubscription": "Résilier l'abonnement",
+    "choosePlan": "Choisir un plan",
+    "changePlan": "Changer de plan",
+    "plansDesc": "Toutes les fonctionnalités sont incluses dans chaque plan. Seuls les membres actifs, ceux qui ont un compte, sont facturés.",
+    "estimate_one": "Soit {{price}} HT par mois pour votre membre actif.",
+    "estimate_other": "Soit {{price}} HT par mois pour vos {{count}} membres actifs.",
+    "switchTo": "Passer au plan {{plan}}",
+    "subscribeInfo": "Actif immédiatement, résiliable à tout moment.",
+    "switchInfo": "Changement immédiat, différence calculée au prorata.",
+    "backToFree": "Revenir au plan Gratuit",
+    "startsOn": "Prend effet le {{date}}.",
+    "startsAtPeriodEnd": "Prend effet à la fin de la période déjà payée.",
+    "scheduled": "Changement programmé",
     "contactUs": "Nous contacter",
-    "included": "Inclut",
-    "upcomingInvoiceAmount": "Prochaine facture",
-    "drawdownOn": "Prélevement le",
-    "paymentMethod": "Méthode de paiement",
-    "expiresAt": "Expire le",
-    "card": "Carte",
-    "subscriptionExpires": "Votre abonnement expirera le",
-    "reactivateSubscription": "Réactiver mon abonnement",
-    "activateOnSubscriptionEnd": "S'activera quand l'abonnement actuel se termine",
-    "upcomingInvoiceHelp": "Savoir comment est calculé ce montant chaque mois",
+    "contactInfo": "Recevez un devis adapté à vos besoins.",
+    "resume": "Garder mon abonnement",
+    "resumeInfo": "La résiliation programmée sera annulée.",
+    "nonprofit": "Vous êtes une association ? Vous pouvez bénéficier de réductions importantes, voire de la gratuité.",
+    "nonprofitLink": "Contactez-nous",
+    "upcomingInvoice": "Prochaine facture",
+    "noUpcomingInvoice": "Aucune",
+    "chargedOn": "Prélevée le {{date}}",
+    "cardExpiry": "Expire en {{date}}",
+    "sepaDebit": "Prélèvement SEPA",
     "active": "Actif",
+    "ending": "Résilié",
+    "activeUntil": "Actif jusqu'au {{date}}",
+    "pastDue": "Paiement en retard",
+    "endingTitle": "Votre plan {{plan}} prend fin le {{date}}",
+    "endingDesc": "Rien ne change d'ici là. Votre organisation passera ensuite au plan Gratuit, sans perdre de données.",
+    "membersLosingAccess_one": "{{count}} membre perdra alors son accès.",
+    "membersLosingAccess_other": "{{count}} membres perdront alors leur accès.",
     "unsubscribeDate": "Votre abonnement prendra fin le {{date}}",
-    "subscriptionResumed": "Votre abonnement à été réactivé",
-    "noBillingAccount": "Vous n'avez aucun abonnement pour le moment",
+    "subscriptionResumed": "Votre abonnement continue normalement",
+    "free": {
+      "title": "Gratuit",
+      "desc": "Pour tester et collaborer en petite équipe.",
+      "priceInfo": "à vie",
+      "feature1": "Toutes les fonctionnalités",
+      "feature2": "5 membres actifs",
+      "feature3": "Membres inactifs illimités dans l'organigramme"
+    },
+    "startup": {
+      "title": "Startup",
+      "desc": "Pour faire participer toute votre équipe à votre gouvernance partagée.",
+      "priceInfo": "HT / mois / membre actif",
+      "feature1": "Toutes les fonctionnalités",
+      "feature2": "Membres actifs illimités",
+      "feature3": "1 h d'accompagnement par mois",
+      "feature4": "Support prioritaire"
+    },
+    "business": {
+      "title": "Entreprise",
+      "desc": "Pour les organisations qui ont des besoins spécifiques.",
+      "price": "Sur mesure",
+      "feature1": "Toutes les fonctionnalités",
+      "feature2": "Membres actifs illimités",
+      "feature3": "Support prioritaire",
+      "feature4": "Conseil personnalisé",
+      "feature5": "Intégrations sur mesure"
+    },
+    "invoiceAvailable": "Votre facture de {{amount}} peut être téléchargée depuis la page Facturation",
     "subscriptionSuccess": "Merci pour votre confiance !",
     "subscriptionCreated": "Votre abonnement a été créé 😀",
     "paymentProcessing": "Votre paiement est en cours de traitement par votre banque, ce qui peut prendre quelques jours. Vous n'avez rien d'autre à faire.",
     "paymentFailed": "Le paiement n'a pas abouti",
     "paymentFailedInfo": "Vérifiez votre moyen de paiement, puis réessayez.",
-    "pastDue": "Paiement en retard",
-    "sepaDebit": "Prélèvement SEPA",
-    "retry": "Réessayer",
-    "invoiceAvailable": "Votre facture de {{amount}}€ peut être téléchargée depuis la page Facturation",
-    "free": {
-      "title": "Gratuit",
-      "desc": "Parfait pour tester et pour collaborer en petite équipe.",
-      "feature1": "Tarif : 0€",
-      "feature2": "Toutes les fonctionnalités",
-      "feature3": "5 membres actifs maximum"
-    },
-    "startup": {
-      "title": "Startup",
-      "desc": "Pour faire participer toute votre équipe à votre gouvernance partagée.",
-      "feature1": "Tarif : 5€ /mois/membre",
-      "feature2": "Toutes les fonctionnalités",
-      "feature3": "Membres actifs en illimité",
-      "feature4": "1h/mois d'accompagnement"
-    },
-    "business": {
-      "title": "Entreprise",
-      "desc": "Un besoin sur-mesure, contactez notre équipe !",
-      "feature1": "Toutes les fonctionnalités",
-      "feature2": "Membres actifs en illimité",
-      "feature3": "Support et conseils prioritaires",
-      "feature4": "Intégrations sur mesure"
-    }
+    "retry": "Réessayer"
   },
   "SuperAdmin": {
     "heading": "Administration",

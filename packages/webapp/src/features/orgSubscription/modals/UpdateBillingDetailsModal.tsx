@@ -140,7 +140,7 @@ export default function UpdateBillingDetailsModal({
           <Button
             isDisabled={disabled}
             isLoading={loading}
-            colorScheme="orange"
+            colorScheme="blue"
             onClick={saveDetails}
           >
             {t('common.save')}
