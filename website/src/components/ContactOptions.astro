@@ -1,0 +1,38 @@
+---
+import Button from './Button.astro'
+
+interface Props {
+  email: string
+  supportLabel: string
+  /** Anchor to link to these options from elsewhere on the page. */
+  id?: string
+  class?: string
+}
+
+const { email, supportLabel, id, class: className } = Astro.props
+---
+
+<div id={id} class:list={['scroll-mt-60 flex flex-wrap items-center justify-center gap-3', className]}>
+  <Button href={`mailto:${email}`} variant="outline" label={email} track={false} />
+  {/* Without the chat (blocked or not loaded), the link opens an email instead. */}
+  <span data-open-support class="flex">
+    <Button href={`mailto:${email}`} variant="primary" label={supportLabel} track={false} />
+  </span>
+</div>
+
+<script>
+  interface SupportChat {
+    push: (command: unknown[]) => void
+    // Only defined once the chat is loaded
+    is?: (name: string) => boolean
+  }
+
+  document.querySelectorAll('[data-open-support]').forEach((el) => {
+    el.addEventListener('click', (event) => {
+      const chat = (window as unknown as { $crisp?: SupportChat }).$crisp
+      if (!chat?.is) return
+      event.preventDefault()
+      chat.push(['do', 'chat:open'])
+    })
+  })
+</script>

@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string
+  class?: string
+}
+
+const { title, class: className } = Astro.props
+---
+
+<div class:list={['bg-white rounded-xl p-6 md:p-8', className]}>
+  <h2 class="text-xl font-bold mt-0 mb-6">{title}</h2>
+  <ol class="flex flex-col gap-5 list-none p-0 m-0 [counter-reset:step]">
+    <slot />
+  </ol>
+</div>

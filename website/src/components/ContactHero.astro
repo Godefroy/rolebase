@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string
+  subtitle: string
+  class?: string
+}
+
+const { title, subtitle, class: className } = Astro.props
+---
+
+<section
+  class:list={[
+    'max-w-5xl mx-auto py-6 lg:py-12 flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-16',
+    className,
+  ]}
+>
+  <div class="flex-1 [&_p.md]:mt-6 [&_p.md]:mb-0">
+    <h1 class="text-4xl md:text-5xl font-bold leading-tight mt-0 mb-0">{title}</h1>
+    <p class="mt-6 text-lg text-text-secondary">{subtitle}</p>
+    <slot />
+  </div>
+  <div class="w-full lg:w-md">
+    <slot name="aside" />
+  </div>
+</section>
