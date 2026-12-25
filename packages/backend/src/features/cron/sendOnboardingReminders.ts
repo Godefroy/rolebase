@@ -23,6 +23,8 @@ const hour = 60 * 60 * 1000
 // - access request: a request to join colleagues' org still pending after 48
 //   hours, sent again to the org's admins. The 1-hour window of this hourly
 //   cron sends it once
+// - access request pending: still pending after 96 hours, the requester is
+//   offered to create their own organization, unless they have joined one
 // The windows only catch recent signups, so older users never receive them.
 export default webhookProcedure.mutation(async () => {
   const now = Date.now()
@@ -129,12 +131,28 @@ export default webhookProcedure.mutation(async () => {
       }
     }
   }
+
+  const { org_access_request: pendingRequests } = await adminRequest(
+    GET_PENDING_ACCESS_REQUESTS_OF_USERS_WITHOUT_ORG,
+    { from: at(97), to: at(96) }
+  )
+  for (const { user, org } of pendingRequests) {
+    if (!user.email) continue
+    await sendReminder({
+      type: 'accessRequestPending',
+      email: user.email,
+      lang: user.locale,
+      replace: { name: user.displayName, org: org.name },
+      paragraphs: ['paragraph1', 'paragraph2'],
+      ctaUrl: `${settings.url}/`,
+    })
+  }
 })
 
 type ReminderType = 'noOrg' | 'noSetup' | 'noInvite'
 
 interface ReminderParams {
-  type: ReminderType
+  type: ReminderType | 'accessRequestPending'
   // Key of the texts, when they differ from the type
   texts?: string
   email: string
@@ -321,6 +339,31 @@ const GET_PENDING_ACCESS_REQUESTS = gql(`
             locale
           }
         }
+      }
+    }
+  }
+`)
+
+const GET_PENDING_ACCESS_REQUESTS_OF_USERS_WITHOUT_ORG = gql(`
+  query getPendingAccessRequestsOfUsersWithoutOrg(
+    $from: timestamptz!
+    $to: timestamptz!
+  ) {
+    org_access_request(
+      where: {
+        createdAt: { _gte: $from, _lt: $to }
+        status: { _eq: "Pending" }
+        org: { archivedAt: { _is_null: true } }
+        user: { disabled: { _eq: false }, _not: { members: {} } }
+      }
+    ) {
+      user {
+        email
+        displayName
+        locale
+      }
+      org {
+        name
       }
     }
   }

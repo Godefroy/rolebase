@@ -122,6 +122,13 @@
       "paragraph2Members_one": "Wenn du so weit bist, kann das Mitglied, das du hinzugefügt hast, das Organigramm ansehen: Um es einzuladen, brauchst du nur seine E-Mail-Adresse, und die ersten 5 Konten sind kostenlos.",
       "paragraph2Members_other": "Wenn du so weit bist, können die {{count}} Mitglieder, die du hinzugefügt hast, das Organigramm ansehen: Um sie einzuladen, brauchst du nur ihre E-Mail-Adressen, und die ersten 5 Konten sind kostenlos.",
       "cta": "{{org}} öffnen"
+    },
+    "accessRequestPending": {
+      "subject": "Deine Anfrage für {{org}}",
+      "title": "Warten auf {{org}}",
+      "paragraph1": "Hallo {{name}}, die Admins von {{org}} haben noch nicht auf deine Zugriffsanfrage geantwortet. Wir haben sie daran erinnert.",
+      "paragraph2": "In der Zwischenzeit kannst du deine eigene Organisation erstellen und mit deinem Organigramm beginnen. Du trittst {{org}} bei, sobald sie dich freischalten.",
+      "cta": "Meine Organisation erstellen"
     }
   }
 }

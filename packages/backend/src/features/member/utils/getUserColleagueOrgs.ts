@@ -17,9 +17,14 @@ export interface ColleagueOrgInfo {
   accountsCount: number
 }
 
+// An org whose admins haven't come for this long would never answer an access
+// request
+const ADMIN_ACTIVE_DAYS = 60
+
 // Active orgs where accounts with the same company email domain as the user
-// are members, and the user is not. Only an owned (verified) address of a
-// company domain reveals them. `orgId` restricts the search to one org.
+// are members, and the user is not, with an admin seen recently. Only an owned
+// (verified) address of a company domain reveals them. `orgId` restricts the
+// search to one org.
 export async function getUserColleagueOrgs(
   userId: string,
   { orgId, limit }: { orgId?: string; limit?: number } = {}
@@ -46,6 +51,9 @@ export async function getUserColleagueOrgs(
     emailPattern: `%@${domain}`,
     userId,
     orgFilter: orgId ? { id: { _eq: orgId } } : {},
+    adminActiveSince: new Date(
+      Date.now() - ADMIN_ACTIVE_DAYS * 24 * 60 * 60 * 1000
+    ).toISOString(),
     limit: limit ?? null,
   })
   return {
@@ -75,6 +83,7 @@ const GET_COLLEAGUE_ORGS = gql(`
     $emailPattern: citext!
     $userId: uuid!
     $orgFilter: org_bool_exp!
+    $adminActiveSince: timestamptz!
     $limit: Int
   ) {
     org(
@@ -88,6 +97,13 @@ const GET_COLLEAGUE_ORGS = gql(`
               user: { email: { _ilike: $emailPattern } }
             }
             _not: { members: { userId: { _eq: $userId } } }
+          }
+          {
+            members: {
+              archivedAt: { _is_null: true }
+              role: { _in: [Owner, Admin] }
+              user: { lastSeen: { _gte: $adminActiveSince } }
+            }
           }
         ]
       }

@@ -191,6 +191,8 @@ Before creating any commit, review the staged product changes (`packages/`, `nho
 - Always use the `<Button>` component (`src/components/Button.astro`) for buttons and call-to-action links. Use the `label` prop for text (not children). Available variants: `yellow`, `orange`, `primary`, `outline-primary`, `outline`. Sizes: `sm`, `md`.
 - All `.astro` components in `src/components/` (recursively) are automatically available in all MDX content. Do not add import statements for these components in MDX files. To add a new MDX component, place it in `src/components/` and it will be auto-discovered.
 - Documentation and guides are written for non-technical users. Keep developer/technical content (API, GraphQL, self-hosting, code) in the Developers section.
+- User documentation covers what users need to act: what they see and what they can do.
+  - Internal mechanics (automatic emails and reminders, delays, thresholds, filtering rules) stay out of it, unless they change what the user does.
 - Sidebar links for documentation and guides are defined in `src/utils/i18n.ts` (`docsLinks` and `guidesLinks`).
 - Always verify in the webapp code (`packages/webapp`) how a feature actually works before describing it in documentation. Check components, modals, pages, and translations to describe the exact user flow.
 - All user-facing text in Astro components must use translations from `src/content/i18n/` via `await getTranslations(lang)` from `src/utils/i18n.ts`. No hardcoded strings or inline ternaries per language.

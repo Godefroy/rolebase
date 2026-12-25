@@ -122,6 +122,13 @@
       "paragraph2Members_one": "When you’re ready, the member you added can see the org chart: inviting them only takes their email address, and the first 5 accounts are free.",
       "paragraph2Members_other": "When you’re ready, the {{count}} members you added can see the org chart: inviting them only takes their email addresses, and the first 5 accounts are free.",
       "cta": "Open {{org}}"
+    },
+    "accessRequestPending": {
+      "subject": "Your request to join {{org}}",
+      "title": "Still waiting for {{org}}",
+      "paragraph1": "Hi {{name}}, the admins of {{org}} haven’t answered your request to join yet. We’ve reminded them.",
+      "paragraph2": "In the meantime, you can create your own organization and start your org chart. You’ll still join {{org}} as soon as they let you in.",
+      "cta": "Create my organization"
     }
   }
 }

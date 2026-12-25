@@ -122,6 +122,13 @@
       "paragraph2Members_one": "Quand vous serez prêt, le membre que vous avez ajouté pourra consulter l’organigramme : l’inviter ne demande que son adresse email, et les 5 premiers comptes sont gratuits.",
       "paragraph2Members_other": "Quand vous serez prêt, les {{count}} membres que vous avez ajoutés pourront consulter l’organigramme : les inviter ne demande que leur adresse email, et les 5 premiers comptes sont gratuits.",
       "cta": "Ouvrir {{org}}"
+    },
+    "accessRequestPending": {
+      "subject": "Votre demande pour rejoindre {{org}}",
+      "title": "En attente de {{org}}",
+      "paragraph1": "Bonjour {{name}}, les administrateurs de {{org}} n’ont pas encore répondu à votre demande d’accès. Nous les avons relancés.",
+      "paragraph2": "En attendant, vous pouvez créer votre propre organisation et commencer votre organigramme. Vous rejoindrez {{org}} dès qu’ils vous ouvriront l’accès.",
+      "cta": "Créer mon organisation"
     }
   }
 }
