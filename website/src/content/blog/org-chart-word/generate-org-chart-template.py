@@ -5,14 +5,17 @@ Lives beside the page it serves: `en.mdx` and `fr.mdx` in this folder,
 published on /en/blog/org-chart-word and /fr/blog/org-chart-word.
 
 Files produced, under `public/downloads/` and served on `/downloads/<file>`
-    org-chart-template.docx   EN, linked from en.mdx
-    modele-organigramme.docx  FR, linked from fr.mdx
+    org-chart-template.docx         EN, linked from en.mdx
+    modele-organigramme.docx        FR, linked from fr.mdx
+    modele-organigramme-vierge.docx FR, linked from fr.mdx
 
 Each document carries a portrait page to list the roles before drawing
 anything, then two landscape pages holding a three-level chart: a filled
 example and a blank one to type over. The chart is laid out as a Word table,
 with the boxes and the connecting lines drawn as cell borders, so the reader
 edits it by typing rather than by dragging shapes.
+
+The blank template holds only the blank chart, on a single landscape page.
 
 These binaries are build artefacts committed to the repo. Edit the definitions
 below and re-run this script rather than editing the files themselves.
@@ -242,6 +245,26 @@ def build(t):
     return doc
 
 
+def build_blank(t):
+    """A single landscape page holding the blank chart, ready to print."""
+    doc = styled(Document())
+    section = doc.sections[0]
+    width, height = section.page_width, section.page_height
+    section.orientation = WD_ORIENT.LANDSCAPE
+    section.page_width, section.page_height = height, width
+    for margin in ("left_margin", "right_margin", "top_margin", "bottom_margin"):
+        setattr(section, margin, Cm(1.5))
+    doc.add_heading(t["title"], level=1)
+    hint(doc, t["hint"])
+    blank = t["blank"]
+    chart(doc,
+          (blank["top"], blank["holder"]),
+          [(blank["branch"], blank["holder"])] * 3,
+          [(blank["leaf"], blank["holder"])] * 6)
+    footer_note(doc, t["footer"])
+    return doc
+
+
 EN_FOOTER = "Template by Rolebase, rolebase.io"
 FR_FOOTER = "Modèle proposé par Rolebase, rolebase.io"
 
@@ -339,12 +362,28 @@ TEMPLATES = {
 }
 
 
+BLANK_TEMPLATES = {
+    "fr": ("modele-organigramme-vierge.docx", {
+        "title": "Modèle d’organigramme vierge",
+        "hint": "Écrivez un rôle dans chaque case et, en dessous, le prénom de la personne qui "
+                "le tient. Sélectionnez une colonne et copiez-la pour ajouter une branche. "
+                "Supprimez une ligne de cases pour retirer un niveau.",
+        "blank": TEMPLATES["fr"][1]["blank"],
+        "footer": FR_FOOTER,
+    }),
+}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for lang, (filename, t) in TEMPLATES.items():
         path = OUT / filename
         build(t).save(path)
         print(f"{lang}: {path}")
+    for lang, (filename, t) in BLANK_TEMPLATES.items():
+        path = OUT / filename
+        build_blank(t).save(path)
+        print(f"{lang} blank: {path}")
 
 
 if __name__ == "__main__":

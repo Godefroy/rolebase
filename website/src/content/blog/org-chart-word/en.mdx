@@ -3,6 +3,7 @@ title: 'How to Make an Org Chart in Word (Free Template)'
 h1: 'How to make an org chart in Word, with a free template to download'
 summary: 'The steps to draw an org chart in Word with SmartArt, a free template to download, and what to do once the chart stops matching the team.'
 date: 2026-09-21
+update: 2026-12-26
 image: './thumbnail.jpg'
 similarPosts:
   - 'hierarchy-chart'
@@ -15,7 +16,7 @@ takeaways:
   - 'A Word chart is a drawing rather than data, so each change means retyping boxes in a file that lives on one person’s drive. Keep the roles in a shared tool and paste an exported image into Word when a document needs one.'
 ---
 
-You draw an org chart in Word with SmartArt, a feature built into the app: open the **Insert** tab, click **SmartArt**, pick the **Hierarchy** category, then the **Organization Chart** layout. You then type the roles in the text pane and add boxes with **Add Shape**. Allow about ten minutes for a company of twenty people. This page gives those steps in detail, a Word template to download, and the part most tutorials leave out: what happens to the file after the next reorganization.
+You draw an org chart in Word with SmartArt, a feature built into the app: open the **Insert** tab, click **SmartArt**, pick the **Hierarchy** category, then the **Organization Chart** layout. You then type the roles in the text pane and add boxes with **Add Shape**. Allow about ten minutes for a company of twenty people. This page gives those steps in detail, a hierarchy chart template for Word to download, and the part most tutorials leave out: what happens to the file after the next reorganization.
 
 The short version is five steps.
 
@@ -27,32 +28,6 @@ The short version is five steps.
 
 Word for the web has no SmartArt button. Microsoft reserves SmartArt for the desktop app, so a chart made on Windows or Mac is read-only in the browser. Open the document in the Word app to draw one.
 
-## List the roles before you open Word
-
-The ten minutes of drawing are the easy part. What makes a chart useful, or useless, is the list you type into it.
-
-Write that list first, one line per role, with four columns: the role, what it reports to, who holds it today, and what it decides alone. Two habits keep that list usable.
-
-- Write "Customer Support" in the box rather than "Ana", then record that Ana holds it. Someone who holds two roles then appears twice without the chart contradicting itself. The day Ana leaves, the Customer Support box stays and you write "vacant" in place of her name.
-- Hang every box off exactly one box above it. When a team seems to answer to two others, pick the one that sets its priorities and write the second link in the description rather than in the chart. A tree diagram shows one parent per box, while [a matrix org chart](/en/blog/matrix-organizational-structure) shows two.
-
-The same list fits any [type of org chart](/en/blog/org-chart-types), so it still holds the day the tree stops suiting your company.
-
-A list of ten roles gives a structure like this one.
-
-```mermaid
-graph TD
-  MD[Managing Director] --> OPS[Operations]
-  MD --> SALES[Sales]
-  MD --> PROD[Product]
-  OPS --> SUP[Customer Support]
-  OPS --> FIN[Finance and Admin]
-  SALES --> AM[Account Management]
-  SALES --> PART[Partnerships]
-  PROD --> ENG[Engineering]
-  PROD --> DES[Design]
-```
-
 ## Draw the chart with SmartArt, step by step
 
 ### Insert the graphic
@@ -63,7 +38,7 @@ Open the **Insert** tab, find the Illustrations group, and click **SmartArt**. I
 
 The text pane to the left of the graphic shows the `[Text]` placeholders. Click one, type the role, and press the down arrow to move to the next. You build the structure with three keys: Enter creates a box at the same level, Tab demotes the current line, and Shift+Tab promotes it.
 
-You can also paste. Copy your list of roles from a document or a spreadsheet, click into the text pane and paste the whole block, then set the levels with Tab. That is faster than clicking each box. The chart then matches the list you wrote. If your list of roles is already in a spreadsheet, you can [make the org chart in Excel](/en/blog/org-chart-excel) and keep it next to the list.
+You can also paste. Copy a list of roles from a document or a spreadsheet, click into the text pane and paste the whole block, then set the levels with Tab. That is faster than clicking each box. If your list of roles is already in a spreadsheet, you can [make the org chart in Excel](/en/blog/org-chart-excel) and keep it next to the list.
 
 ### Add and move boxes
 
@@ -95,9 +70,35 @@ Use the **Layout** button on the SmartArt Design tab to change where Word puts t
 
 For a chart with photos, pick **Picture Organization Chart** in the Hierarchy gallery instead. Each box then has a picture icon: click it and choose the file. Word crops the photo into the box.
 
-## Start from a template
+## List the roles before you open Word
 
-The template has three pages. The first one is the role list to fill in before drawing, with a column for the role, what it reports to, who holds it and what it decides alone. The next two hold a three-level chart in landscape, one filled as an example and one blank.
+The ten minutes of drawing are the easy part. What makes a chart useful, or useless, is the list you type into it.
+
+Write that list first, one line per role, with four columns: the role, what it reports to, who holds it today, and what it decides alone. Two habits keep that list usable.
+
+- Write "Customer Support" in the box rather than "Ana", then record that Ana holds it. Someone who holds two roles then appears twice without the chart contradicting itself. The day Ana leaves, the Customer Support box stays and you write "vacant" in place of her name.
+- Hang every box off exactly one box above it. When a team seems to answer to two others, pick the one that sets its priorities and write the second link in the description rather than in the chart. A tree diagram shows one parent per box, while [a matrix org chart](/en/blog/matrix-organizational-structure) shows two.
+
+The same list fits any [type of org chart](/en/blog/org-chart-types), so it still holds the day the tree stops suiting your company.
+
+A list of ten roles gives a structure like this one.
+
+```mermaid
+graph TD
+  MD[Managing Director] --> OPS[Operations]
+  MD --> SALES[Sales]
+  MD --> PROD[Product]
+  OPS --> SUP[Customer Support]
+  OPS --> FIN[Finance and Admin]
+  SALES --> AM[Account Management]
+  SALES --> PART[Partnerships]
+  PROD --> ENG[Engineering]
+  PROD --> DES[Design]
+```
+
+## Download a free hierarchy chart template for Word
+
+The template has three pages. The first one is the role list to fill in before drawing, with a column for the role, what it reports to, who holds it and what it decides alone. The next two hold the same three-level chart in landscape, filled in as an example, then blank.
 
 Its chart is laid out as a Word table rather than as SmartArt, so you type over the boxes and the layout stays put. To add a branch, copy a column. The chart prints on one page.
 
@@ -157,7 +158,7 @@ Your Word documents will still need a picture. [Export any role as a PNG image](
 
 <FaqItem question="Is there an org chart template in Word?">
 
-Yes. Open **File**, then **New**, and search for "organization chart" to get ready-made documents. Every one of them is built on the same SmartArt graphic you get from **Insert**, then **SmartArt**, then **Hierarchy**, so you edit them through the text pane and the Add Shape button. The template on this page works differently: it lays the chart out as a Word table and adds the role list to fill in first.
+Yes. Open **File**, then **New**, and search for "organization chart" to get ready-made documents. Every one of them is built on the same SmartArt graphic you get from **Insert**, then **SmartArt**, then **Hierarchy**, so you edit them through the text pane and the Add Shape button. The template on this page works differently: its chart is a Word table, and its first page is the role list to fill in before drawing.
 
 </FaqItem>
 
@@ -175,7 +176,7 @@ Microsoft has three. With SmartArt in Word, PowerPoint and Excel you draw the ch
 
 <FaqItem question="Can ChatGPT make an org chart in Word?">
 
-It can write the list of roles and their reporting lines, which is the longest part to type. You then paste that list into the SmartArt text pane and set the levels with Tab. It cannot insert the graphic into your document or maintain it afterwards. Check the result against how the company actually works, since a model will invent plausible team names. Our guide to [making an org chart with AI](/en/blog/ai-org-chart) gives a sample prompt for that list and shows how to have the team review it.
+It can write the list of roles and their reporting lines, which is the longest part to type. You then paste that list into the SmartArt text pane and set the levels with Tab. It cannot insert the graphic into your document or maintain it afterwards. Check the result against how the company actually works, since a model will invent plausible team names. You can [make an org chart with AI](/en/blog/ai-org-chart) from a sample prompt, then have the team review the list.
 
 </FaqItem>
 
