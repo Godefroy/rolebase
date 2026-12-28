@@ -4,7 +4,7 @@ description: 'tRPC procedures of the orgSubscription router: price previews, sub
 order: 7
 ---
 
-Procedures of the `orgSubscription` router, which wrap the Stripe billing of an organization. Every one of them takes `orgId` and requires the **Owner** role. The stored side of a subscription is readable with GraphQL on [`org_subscription`](/en/developers/graphql-api/org_subscription); everything below reaches Stripe live, so these procedures are the only way to see amounts, invoices and payment methods.
+Procedures of the `orgSubscription` router, which wrap the Stripe billing of an organization. Every one of them takes `orgId` and requires the **Owner** role. The stored side of a subscription is readable with GraphQL on [`org_subscription`](/en/developers/graphql-api/org_subscription); everything below reaches Stripe live, so these procedures are the only way to see amounts, invoices and payment methods. All routers are listed in the [tRPC API](/en/developers/trpc-api) overview.
 
 Plans are `Startup` and `Business`, and an organization without a subscription is limited to 5 active members. Amounts are returned in cents.
 

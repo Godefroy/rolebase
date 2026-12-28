@@ -4,7 +4,7 @@ description: 'Procédures tRPC du routeur orgSubscription : aperçus de prix, so
 order: 7
 ---
 
-Procédures du routeur `orgSubscription`, qui encapsulent la facturation Stripe d’une organisation. Toutes prennent `orgId` et requièrent le rôle **Owner**. La partie stockée d’un abonnement se lit en GraphQL sur [`org_subscription`](/fr/developers/graphql-api/org_subscription) ; tout ce qui suit interroge Stripe en direct, et ces procédures sont donc le seul moyen de voir les montants, les factures et les moyens de paiement.
+Procédures du routeur `orgSubscription`, qui encapsulent la facturation Stripe d’une organisation. Toutes prennent `orgId` et requièrent le rôle **Owner**. La partie stockée d’un abonnement se lit en GraphQL sur [`org_subscription`](/fr/developers/graphql-api/org_subscription) ; tout ce qui suit interroge Stripe en direct, et ces procédures sont donc le seul moyen de voir les montants, les factures et les moyens de paiement. Tous les routeurs sont listés dans la présentation de l’[API tRPC](/fr/developers/trpc-api).
 
 Les plans sont `Startup` et `Business`, et une organisation sans abonnement est limitée à 5 membres actifs. Les montants sont renvoyés en centimes.
 

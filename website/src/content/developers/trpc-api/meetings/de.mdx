@@ -4,7 +4,7 @@ description: 'tRPC-Prozedur des Routers meeting und der iCal-Feed, der den Kalen
 order: 4
 ---
 
-Die Meetings selbst werden per GraphQL über [`meeting`](/de/developers/graphql-api/meeting), [`meeting_step`](/de/developers/graphql-api/meeting_step), [`meeting_attendee`](/de/developers/graphql-api/meeting_attendee) und [`meeting_recurring`](/de/developers/graphql-api/meeting_recurring) gelesen und geschrieben. Der Router `meeting` gibt nur den Token aus, der die Endpoints freischaltet, bei denen sich ein externer Client nicht mit einem API-Schlüssel authentifizieren kann.
+Die Meetings selbst werden per GraphQL über [`meeting`](/de/developers/graphql-api/meeting), [`meeting_step`](/de/developers/graphql-api/meeting_step), [`meeting_attendee`](/de/developers/graphql-api/meeting_attendee) und [`meeting_recurring`](/de/developers/graphql-api/meeting_recurring) gelesen und geschrieben. Der Router `meeting` gibt nur den Token aus, der die Endpoints freischaltet, bei denen sich ein externer Client nicht mit einem API-Schlüssel authentifizieren kann. Eine Übersicht aller Router findest du in der [tRPC-API](/de/developers/trpc-api).
 
 ## Query `meeting.getMeetingsToken`
 

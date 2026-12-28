@@ -4,7 +4,7 @@ description: 'tRPC-Prozeduren des Routers orgSubscription: Preisvorschauen, abon
 order: 7
 ---
 
-Prozeduren des Routers `orgSubscription`, die die Stripe-Abrechnung einer Organisation kapseln. Jede von ihnen nimmt `orgId` entgegen und erfordert die Rolle **Owner**. Der gespeicherte Teil eines Abonnements lässt sich per GraphQL über [`org_subscription`](/de/developers/graphql-api/org_subscription) lesen; alles Folgende fragt Stripe live ab, daher sind diese Prozeduren der einzige Weg, Beträge, Rechnungen und Zahlungsmethoden zu sehen.
+Prozeduren des Routers `orgSubscription`, die die Stripe-Abrechnung einer Organisation kapseln. Jede von ihnen nimmt `orgId` entgegen und erfordert die Rolle **Owner**. Der gespeicherte Teil eines Abonnements lässt sich per GraphQL über [`org_subscription`](/de/developers/graphql-api/org_subscription) lesen; alles Folgende fragt Stripe live ab, daher sind diese Prozeduren der einzige Weg, Beträge, Rechnungen und Zahlungsmethoden zu sehen. Alle Router stehen in der Übersicht der [tRPC-API](/de/developers/trpc-api).
 
 Die Tarife sind `Startup` und `Business`, und eine Organisation ohne Abonnement ist auf 5 aktive Mitglieder begrenzt. Beträge werden in Cent zurückgegeben.
 
