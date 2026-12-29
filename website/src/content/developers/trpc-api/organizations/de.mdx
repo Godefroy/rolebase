@@ -105,7 +105,7 @@ Erstellt eine Organisation aus einer hochgeladenen Datei. Die [Dokumentation zum
 
 | Input | Typ | Beschreibung |
 | --- | --- | --- |
-| `provider` | `String` | Quellformat. `Holaspirit` ist das derzeit unterstützte. Erforderlich. |
+| `provider` | `String` | Quellformat. `Holaspirit` ist das derzeit unterstützte, für den JSON-Export von Talkspirit und den Excel-Export der früheren Holaspirit-App. Erforderlich. |
 | `fileId` | `uuid` | ID der zuvor in den Speicher hochgeladenen Datei. Erforderlich. |
 
 Die Prozedur gibt die ID der erstellten Organisation zurück. Eine nicht erreichbare Datei oder ein unbekannter Provider antwortet mit `BAD_REQUEST`.

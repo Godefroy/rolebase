@@ -31,6 +31,11 @@ enum ImportProviders {
   CSV = 'CSV',
 }
 
+// Holaspirit is now part of Talkspirit
+const providersLabels: Record<string, string> = {
+  [ImportProviders.Holaspirit]: 'Holaspirit / Talkspirit',
+}
+
 const supportedProviders: ImportProviders[] = [ImportProviders.Holaspirit]
 
 enum ImportSteps {
@@ -159,7 +164,7 @@ export default function ImportPage() {
                 px={7}
                 onClick={() => handleSelectProvider(provider)}
               >
-                {provider}
+                {providersLabels[provider] ?? provider}
               </Button>
             ))}
 
@@ -201,7 +206,9 @@ export default function ImportPage() {
       {step === ImportSteps.Upload && (
         <form>
           <Heading as="h1" size="md" mb={7}>
-            {t('ImportPage.upload.heading', { provider })}
+            {t('ImportPage.upload.heading', {
+              provider: providersLabels[provider] ?? provider,
+            })}
           </Heading>
 
           {provider === ImportProviders.Holaspirit && (
@@ -227,7 +234,7 @@ export default function ImportPage() {
             ref={fileRef}
             onChange={handleFileChange}
             type="file"
-            accept="*.xlsx"
+            accept=".xlsx,.json"
             style={{ display: 'none' }}
           />
 

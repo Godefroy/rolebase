@@ -9,6 +9,9 @@
 - In a linked git worktree, the main checkout's dev server neither serves nor regenerates your files:
   - Start `pnpm --filter @rolebase/webapp dev` in the background: it runs the codegen and serves the webapp on the next free port, against the shared Nhost backend.
   - The Nhost backend, its database and the backend functions are the main checkout's: check a backend change with the tests, and apply migrations from the main checkout only.
+- This repository is public: no data from a real user or client organization enters it (names, emails, ids, role texts, import or export files), including in tests, fixtures, comments, commit messages and pull requests.
+  - Tests use invented data.
+  - The only exception is what the website publishes about a client, such as client cases.
 - Test accounts, even local, only use `@skreo.net` addresses, never a real domain we don't own.
 - Ask questions and propose choices with `AskUserQuestion`, not in plain text.
   - Put all the context needed to answer (analysis, findings, command or link to use) in the question text itself, in markdown if useful (headings, tables, lists, code): text written before the question may not be displayed, and the user doesn't see your thinking.

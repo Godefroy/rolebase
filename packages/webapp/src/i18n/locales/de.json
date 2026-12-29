@@ -1899,7 +1899,7 @@
       "button": "Datei zum Importieren auswählen",
       "heading": "Import aus {{provider}}",
       "terms": "Ich bestätige, dass die Daten mir gehören und dass ich berechtigt bin, sie zu importieren.",
-      "text-Holaspirit": "Exportiere deine Organisation aus Holaspirit (<a href=\"https://help.holaspirit.com/en/article/export-your-organizations-data-as-an-admin-uarmx4/\">Wie? \n</a>),<br />und wähle dann die erhaltene Datei auf deiner Festplatte aus."
+      "text-Holaspirit": "Exportiere deine Struktur als JSON aus dem Architektenmodus von Talkspirit (<a href=\"https://support.talkspirit.com/de/administration-security/export-your-organisations-data-as-an-administrator\" target=\"_blank\" rel=\"noreferrer\">Wie?</a>),<br />und wähle dann die erhaltene Datei auf deiner Festplatte aus.<br />Der Excel-Export der früheren Holaspirit-App funktioniert ebenfalls."
     },
     "loading": {
       "text": "Deine Organisation wird erstellt.",

@@ -14,37 +14,41 @@ Holaspirit ist eine Plattform für Holakratie und Governance, die heute unter de
 
 ### Import Schritt für Schritt
 
-1. **Aus Holaspirit exportieren.** Exportiere deine Organisationsdaten in Holaspirit als Datei. Die genaue Vorgehensweise findest du in der Dokumentation von Holaspirit.
+1. **Deine Daten exportieren.** Rolebase akzeptiert zwei Dateien:
+
+   - **Den JSON-Export von Talkspirit.** Ein Administrator aktiviert im Organigramm den **Architektenmodus** und klickt dann auf **Exportieren**. Talkspirit erklärt, [wie du die Struktur exportierst](https://support.talkspirit.com/de/administration-security/export-your-organisations-data-as-an-administrator). Diese Datei enthält die Kreise und Rollen, ohne ihre Mitglieder.
+   - **Den Excel-Export der früheren Holaspirit-App.** Er enthält auch Mitglieder, Rollenzuweisungen, Richtlinien und Aufgaben.
 
 2. **Das Import-Tool öffnen.** Klicke auf der Seite **Meine Organisationen** auf **Erstellen** und dann unter **Organisation importieren** auf **Importieren**.
 
-3. **Anbieter wählen.** Wähle **Holaspirit** als Importquelle.
+3. **Anbieter wählen.** Wähle **Holaspirit / Talkspirit** als Importquelle.
 
 4. **Datei hochladen.** Wähle die exportierte Datei auf deinem Computer aus und lade sie hoch.
 
 5. **Verarbeitung.** Rolebase liest die Datei und ordnet die Holaspirit-Entitäten ihren Entsprechungen in Rolebase zu:
 
    - Kreise und Rollen aus Holaspirit werden beide zu Rollen in Rolebase (mit Zweck, Domäne und Verantwortlichkeiten). Ein Kreis aus Holaspirit wird als Rolle importiert, die Unterrollen enthält.
-   - Mitglieder werden mit ihren Namen und Rollenzuweisungen angelegt.
+   - Mit der Excel-Datei werden Mitglieder mit ihren Namen und Rollenzuweisungen angelegt.
 
-6. **Prüfen.** Kontrolliere in der Importvorschau, ob Rollen und Mitglieder korrekt aussehen.
+6. **Deine Organisation öffnen.** Rolebase legt eine neue Organisation an, deren Inhaber du wirst. Prüfe, ob die Rollen korrekt aussehen.
 
-7. **Bestätigen.** Bestätige den Import. Die Organisationsstruktur wird in Rolebase angelegt.
-
-<Callout type="warning" title="Bestehende Daten">
-  Ein Import in eine Organisation, die bereits Rollen hat, kann Duplikate erzeugen.
-  Wir empfehlen, in eine neue Organisation zu importieren.
+<Callout type="warning" title="Excel-Export von Talkspirit">
+  Die Excel-Datei, die Talkspirit heute exportiert, hat einen anderen Inhalt als
+  die der früheren Holaspirit-App. Verwende stattdessen den JSON-Export.
 </Callout>
 
 ## Was importiert wird
 
-| Holaspirit-Entität      | Entsprechung in Rolebase                                                |
-| ----------------------- | ----------------------------------------------------------------------- |
-| Organisationsstruktur   | Rolle der obersten Ebene und Hierarchie                                 |
-| Kreise                  | Rollen mit Unterrollen (mit Zweck, Domäne, Verantwortlichkeiten)        |
-| Rollen                  | Rollen (mit Zweck, Domäne, Verantwortlichkeiten)                        |
-| Mitglieder              | Mitgliedseinträge (ohne Benutzerkonten)                                 |
-| Rollenzuweisungen       | Mitglieder, die ihren Rollen zugewiesen sind                            |
+| Holaspirit-Entität        | Entsprechung in Rolebase                                         | JSON | Excel |
+| ------------------------- | ---------------------------------------------------------------- | ---- | ----- |
+| Organisationsstruktur     | Rolle der obersten Ebene und Hierarchie                          | Ja   | Ja    |
+| Kreise                    | Rollen mit Unterrollen (mit Zweck, Domäne, Verantwortlichkeiten) | Ja   | Ja    |
+| Rollen                    | Rollen (mit Zweck, Domäne, Verantwortlichkeiten)                 | Ja   | Ja    |
+| Benutzerdefinierte Felder | Notizen der Rolle                                                | Ja   |       |
+| Mitglieder                | Mitgliedseinträge (ohne Benutzerkonten)                          |      | Ja    |
+| Rollenzuweisungen         | Mitglieder, die ihren Rollen zugewiesen sind                     |      | Ja    |
+| Richtlinien               | Entscheidungen                                                   |      | Ja    |
+| Aufgaben                  | Aufgaben                                                         |      | Ja    |
 
 <Callout type="info" title="Benutzerkonten">
   Importierte Mitglieder werden als Einträge ohne verknüpftes Benutzerkonto

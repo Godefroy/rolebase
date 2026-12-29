@@ -14,36 +14,40 @@ Holaspirit est une plateforme d'Holacratie et de gouvernance, désormais publié
 
 ### Import étape par étape
 
-1. **Exporter depuis Holaspirit.** Dans Holaspirit, exportez vos données organisationnelles sous forme de fichier. Consultez la documentation d'Holaspirit pour la procédure d'export exacte.
+1. **Exporter vos données.** Rolebase accepte deux fichiers :
+
+   - **L'export JSON de Talkspirit.** Un administrateur active le **mode Architecte** dans l'organigramme, puis clique sur **Exporter**. Talkspirit explique [comment exporter la structure](https://support.talkspirit.com/fr/administration-security/export-your-organisations-data-as-an-administrator). Ce fichier contient les cercles et les rôles, sans leurs membres.
+   - **L'export Excel de l'ancienne application Holaspirit.** Il contient aussi les membres, les attributions de rôles, les politiques et les tâches.
 
 2. **Ouvrir l'outil d'import.** Sur la page **Mes Organisations**, cliquez sur **Créer**, puis sur **Importer** sous **Importer une organisation**.
 
-3. **Sélectionner le fournisseur.** Choisissez **Holaspirit** comme source d'import.
+3. **Sélectionner le fournisseur.** Choisissez **Holaspirit / Talkspirit** comme source d'import.
 
 4. **Téléverser le fichier.** Sélectionnez le fichier exporté depuis votre ordinateur et téléversez-le.
 
 5. **Traitement.** Rolebase analyse le fichier et fait correspondre les entités Holaspirit aux équivalents Rolebase :
 
    - Les cercles et rôles Holaspirit deviennent des rôles Rolebase avec raison d'être, domaine et redevabilités (dans Rolebase, un cercle est simplement un rôle contenant des sous-rôles).
-   - Les membres sont créés avec leurs noms et attributions de rôles.
+   - Avec le fichier Excel, les membres sont créés avec leurs noms et attributions de rôles.
 
-6. **Vérification.** Consultez l'aperçu de l'import pour confirmer que les rôles et membres sont corrects.
+6. **Ouvrir votre organisation.** Rolebase crée une nouvelle organisation, dont vous devenez propriétaire. Vérifiez que les rôles sont corrects.
 
-7. **Confirmation.** Acceptez l'import. La structure organisationnelle est créée dans Rolebase.
-
-<Callout type="warning" title="Données existantes">
-  Importer dans une organisation qui possède déjà des rôles peut créer des
-  doublons. Il est recommandé d'importer dans une organisation vierge.
+<Callout type="warning" title="Export Excel de Talkspirit">
+  Le fichier Excel que Talkspirit exporte aujourd'hui a un contenu différent de
+  celui de l'ancienne application Holaspirit. Utilisez plutôt l'export JSON.
 </Callout>
 
 ## Les données importées
 
-| Entité Holaspirit           | Équivalent Rolebase                              |
-| --------------------------- | ------------------------------------------------ |
-| Structure de l'organisation | Cercle de premier niveau et hiérarchie           |
-| Cercles et Rôles            | Rôles avec raison d'être, domaine, redevabilités |
-| Membres                     | Entrées de membres (sans comptes utilisateurs)   |
-| Attributions de rôles       | Membres assignés à leurs rôles                   |
+| Entité Holaspirit           | Équivalent Rolebase                              | JSON | Excel |
+| --------------------------- | ------------------------------------------------ | ---- | ----- |
+| Structure de l'organisation | Rôle de premier niveau et hiérarchie             | Oui  | Oui   |
+| Cercles et Rôles            | Rôles avec raison d'être, domaine, redevabilités | Oui  | Oui   |
+| Champs personnalisés        | Notes du rôle                                    | Oui  |       |
+| Membres                     | Entrées de membres (sans comptes utilisateurs)   |      | Oui   |
+| Attributions de rôles       | Membres assignés à leurs rôles                   |      | Oui   |
+| Politiques                  | Décisions                                        |      | Oui   |
+| Tâches                      | Tâches                                           |      | Oui   |
 
 <Callout type="info" title="Comptes utilisateurs">
   Les membres importés sont créés comme des entrées sans comptes utilisateurs

@@ -14,37 +14,41 @@ Holaspirit is a Holacracy and governance platform, now published under the Talks
 
 ### Step-by-Step Import
 
-1. **Export from Holaspirit.** In Holaspirit, export your organizational data as a file. Refer to Holaspirit's documentation for the exact export procedure.
+1. **Export your data.** Rolebase accepts two files:
+
+   - **The JSON export of Talkspirit.** An administrator turns on **Architect mode** in the org chart, then clicks **Export**. Talkspirit explains [how to export the structure](https://support.talkspirit.com/en/administration-security/export-your-organisations-data-as-an-administrator). This file holds the circles and roles, without their members.
+   - **The Excel export of the former Holaspirit app.** It also holds members, role assignments, policies and tasks.
 
 2. **Open the Import Tool.** On the **My Organizations** page, click **Create**, then **Import** under **Import an organization**.
 
-3. **Select Provider.** Choose **Holaspirit** as the import source.
+3. **Select Provider.** Choose **Holaspirit / Talkspirit** as the import source.
 
 4. **Upload File.** Select the exported file from your computer and upload it.
 
 5. **Processing.** Rolebase parses the file and maps Holaspirit entities to Rolebase equivalents:
 
    - Holaspirit circles and roles both become Rolebase roles (with purpose, domain, and accountabilities). A Holaspirit circle is imported as a role that contains sub-roles.
-   - Members are created with their names and role assignments.
+   - With the Excel file, members are created with their names and role assignments.
 
-6. **Review.** Check the import preview to confirm that roles and members look correct.
+6. **Open your organization.** Rolebase creates a new organization, and you become its owner. Check that roles look correct.
 
-7. **Confirm.** Accept the import. The organizational structure is created in Rolebase.
-
-<Callout type="warning" title="Existing Data">
-  Importing into an organization that already has roles may create duplicates.
-  It is recommended to import into a fresh organization.
+<Callout type="warning" title="Excel export of Talkspirit">
+  The Excel file that Talkspirit exports today has a different content from the
+  one of the former Holaspirit app. Use the JSON export instead.
 </Callout>
 
 ## What Gets Imported
 
-| Holaspirit Entity      | Rolebase Equivalent                                                 |
-| ---------------------- | ------------------------------------------------------------------- |
-| Organization structure | Top-level role and hierarchy                                        |
-| Circles                | Roles containing sub-roles (with purpose, domain, accountabilities) |
-| Roles                  | Roles (with purpose, domain, accountabilities)                      |
-| Members                | Member entries (without user accounts)                              |
-| Role assignments       | Members assigned to their roles                                     |
+| Holaspirit Entity      | Rolebase Equivalent                                                 | JSON | Excel |
+| ---------------------- | ------------------------------------------------------------------- | ---- | ----- |
+| Organization structure | Top-level role and hierarchy                                        | Yes  | Yes   |
+| Circles                | Roles containing sub-roles (with purpose, domain, accountabilities) | Yes  | Yes   |
+| Roles                  | Roles (with purpose, domain, accountabilities)                      | Yes  | Yes   |
+| Custom fields          | Notes of the role                                                   | Yes  |       |
+| Members                | Member entries (without user accounts)                              |      | Yes   |
+| Role assignments       | Members assigned to their roles                                     |      | Yes   |
+| Policies               | Decisions                                                           |      | Yes   |
+| Tasks                  | Tasks                                                               |      | Yes   |
 
 <Callout type="info" title="User Accounts">
   Imported members are created as entries without linked user accounts. You will

@@ -105,7 +105,7 @@ Crée une organisation à partir d’un fichier déposé. La [documentation de l
 
 | Input | Type | Description |
 | --- | --- | --- |
-| `provider` | `String` | Format source. `Holaspirit` est celui pris en charge aujourd’hui. Requis. |
+| `provider` | `String` | Format source. `Holaspirit` est celui pris en charge aujourd’hui, pour l’export JSON de Talkspirit et l’export Excel de l’ancienne application Holaspirit. Requis. |
 | `fileId` | `uuid` | Identifiant du fichier déposé au préalable dans le stockage. Requis. |
 
 La procédure renvoie l’identifiant de l’organisation créée. Un fichier inaccessible ou un provider inconnu répond `BAD_REQUEST`.

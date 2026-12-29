@@ -26,6 +26,8 @@ import {
 import { importFileUpload } from '../utils/importFileUpload'
 import { importFilesFromText } from '../utils/importFilesFromText'
 import { isAllowedImportFileUrl } from '../utils/loadFileBuffer'
+import { HolaspiritStructureImporter } from './HolaspiritStructureImporter'
+import { parseHolaspiritStructure } from './structure'
 import {
   HolaspiritCirclesRole,
   HolaspiritSheets,
@@ -44,6 +46,14 @@ export class HolaspiritImporter extends Importer {
   private baseRoles: RoleFragment[] | undefined
 
   async importFile(fileData: Buffer) {
+    // JSON export
+    const structure = parseHolaspiritStructure(fileData)
+    if (structure) {
+      return new HolaspiritStructureImporter(this.userId).importStructure(
+        structure
+      )
+    }
+
     const data: Partial<HolaspiritSheets> = {}
 
     try {

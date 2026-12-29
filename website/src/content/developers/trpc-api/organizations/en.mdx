@@ -105,7 +105,7 @@ Creates an organization from an uploaded file. The [Import documentation](/en/do
 
 | Input | Type | Description |
 | --- | --- | --- |
-| `provider` | `String` | Source format. `Holaspirit` is the one currently supported. Required. |
+| `provider` | `String` | Source format. `Holaspirit` is the one currently supported, for the JSON export of Talkspirit and the Excel export of the former Holaspirit app. Required. |
 | `fileId` | `uuid` | Id of the file uploaded to storage beforehand. Required. |
 
 It returns the id of the created organization. An unreachable file or an unknown provider answers `BAD_REQUEST`.
