@@ -3,11 +3,11 @@ import { TRPCError } from '@trpc/server'
 // "structure-export.json" file, exported from the architect mode of Talkspirit
 // (formerly Holaspirit). It holds the org chart only: no members, no
 // assignments.
-export interface HolaspiritStructure {
-  root: HolaspiritNode
+export interface TalkspiritStructure {
+  root: TalkspiritNode
 }
 
-export interface HolaspiritNode {
+export interface TalkspiritNode {
   type: 'CIRCLE' | 'ROLE'
   id: string
   name: string
@@ -15,20 +15,20 @@ export interface HolaspiritNode {
   purpose?: string
   accountabilities?: string[]
   domains?: string[]
-  customFields?: HolaspiritCustomField[]
-  children?: HolaspiritNode[]
+  customFields?: TalkspiritCustomField[]
+  children?: TalkspiritNode[]
 }
 
-export interface HolaspiritCustomField {
+export interface TalkspiritCustomField {
   key: string
   value: unknown
 }
 
 // The format is detected from the content, as uploaded files have no extension.
 // Returns undefined when the file is not JSON.
-export function parseHolaspiritStructure(
+export function parseTalkspiritStructure(
   fileData: Buffer
-): HolaspiritStructure | undefined {
+): TalkspiritStructure | undefined {
   const text = fileData.toString('utf8').replace(/^\uFEFF/, '')
   if (!/^\s*[{[]/.test(text)) return
 
@@ -45,7 +45,7 @@ export function parseHolaspiritStructure(
   return data
 }
 
-function assertNode(node: any, path: string): asserts node is HolaspiritNode {
+function assertNode(node: any, path: string): asserts node is TalkspiritNode {
   const isValid =
     node &&
     (node.type === 'CIRCLE' || node.type === 'ROLE') &&

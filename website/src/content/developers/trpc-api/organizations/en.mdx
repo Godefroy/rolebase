@@ -101,11 +101,11 @@ It returns `{ data, contentType, filename }` with the image as base64.
 
 ## Mutation `org.importOrg`
 
-Creates an organization from an uploaded file. The [Import documentation](/en/docs/import) describes the same flow in the app and how Holaspirit entities map to Rolebase.
+Creates an organization from an uploaded file. The [Import documentation](/en/docs/import) describes the same flow in the app and how Talkspirit entities map to Rolebase.
 
 | Input | Type | Description |
 | --- | --- | --- |
-| `provider` | `String` | Source format. `Holaspirit` is the one currently supported, for the JSON export of Talkspirit and the Excel export of the former Holaspirit app. Required. |
+| `provider` | `String` | Source format. `Talkspirit` is the one currently supported, for the JSON export of Talkspirit and the Excel export of the former Holaspirit app. Required. |
 | `fileId` | `uuid` | Id of the file uploaded to storage beforehand. Required. |
 
 It returns the id of the created organization. An unreachable file or an unknown provider answers `BAD_REQUEST`.

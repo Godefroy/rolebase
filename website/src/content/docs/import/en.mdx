@@ -1,16 +1,16 @@
 ---
 title: 'Import'
-description: 'Migrate your organizational structure from Holaspirit and other tools.'
+description: 'Migrate your organizational structure from Talkspirit (formerly Holaspirit) and other tools.'
 order: 13
 ---
 
 ## Overview
 
-Rolebase supports importing organizational data from other governance tools, making it straightforward to migrate without rebuilding your structure from scratch. The primary supported source is **Holaspirit**, with the framework designed to support additional providers in the future.
+Rolebase supports importing organizational data from other governance tools, making it straightforward to migrate without rebuilding your structure from scratch. The primary supported source is **Talkspirit**, with the framework designed to support additional providers in the future.
 
-## Importing from Holaspirit
+## Importing from Talkspirit
 
-Holaspirit is a Holacracy and governance platform, now published under the Talkspirit brand. Rolebase can import your Holaspirit data including roles, members, and their relationships.
+Talkspirit is a Holacracy and governance platform, which has replaced Holaspirit. Rolebase can import your Talkspirit data including roles, members, and their relationships.
 
 ### Step-by-Step Import
 
@@ -21,13 +21,13 @@ Holaspirit is a Holacracy and governance platform, now published under the Talks
 
 2. **Open the Import Tool.** On the **My Organizations** page, click **Create**, then **Import** under **Import an organization**.
 
-3. **Select Provider.** Choose **Holaspirit / Talkspirit** as the import source.
+3. **Select Provider.** Choose **Talkspirit** as the import source.
 
 4. **Upload File.** Select the exported file from your computer and upload it.
 
-5. **Processing.** Rolebase parses the file and maps Holaspirit entities to Rolebase equivalents:
+5. **Processing.** Rolebase parses the file and maps Talkspirit entities to Rolebase equivalents:
 
-   - Holaspirit circles and roles both become Rolebase roles (with purpose, domain, and accountabilities). A Holaspirit circle is imported as a role that contains sub-roles.
+   - Talkspirit circles and roles both become Rolebase roles (with purpose, domain, and accountabilities). A Talkspirit circle is imported as a role that contains sub-roles.
    - With the Excel file, members are created with their names and role assignments.
 
 6. **Open your organization.** Rolebase creates a new organization, and you become its owner. Check that roles look correct.
@@ -39,7 +39,7 @@ Holaspirit is a Holacracy and governance platform, now published under the Talks
 
 ## What Gets Imported
 
-| Holaspirit Entity      | Rolebase Equivalent                                                 | JSON | Excel |
+| Talkspirit Entity      | Rolebase Equivalent                                                 | JSON | Excel |
 | ---------------------- | ------------------------------------------------------------------- | ---- | ----- |
 | Organization structure | Top-level role and hierarchy                                        | Yes  | Yes   |
 | Circles                | Roles containing sub-roles (with purpose, domain, accountabilities) | Yes  | Yes   |
@@ -66,7 +66,7 @@ If the import encounters issues:
 
 ## Importing from Other Tools
 
-While Holaspirit is the primary supported import source, the import framework is extensible. If you use a different governance tool, you can:
+While Talkspirit is the primary supported import source, the import framework is extensible. If you use a different governance tool, you can:
 
 - **Manual setup** lets you use the Rolebase interface to recreate your structure. For small organizations this may be faster.
 - **API import** lets developers use the GraphQL API to programmatically create roles and members from any data source. See the [Using the API](/en/developers/use-the-api) guide.

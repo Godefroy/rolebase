@@ -23,7 +23,7 @@ import { nhost } from 'src/nhost'
 import { trpc } from 'src/trpc'
 
 enum ImportProviders {
-  Holaspirit = 'Holaspirit',
+  Talkspirit = 'Talkspirit',
   GlassFrog = 'GlassFrog',
   Maptio = 'Maptio',
   Peerdom = 'Peerdom',
@@ -31,12 +31,7 @@ enum ImportProviders {
   CSV = 'CSV',
 }
 
-// Holaspirit is now part of Talkspirit
-const providersLabels: Record<string, string> = {
-  [ImportProviders.Holaspirit]: 'Holaspirit / Talkspirit',
-}
-
-const supportedProviders: ImportProviders[] = [ImportProviders.Holaspirit]
+const supportedProviders: ImportProviders[] = [ImportProviders.Talkspirit]
 
 enum ImportSteps {
   Provider,
@@ -164,7 +159,13 @@ export default function ImportPage() {
                 px={7}
                 onClick={() => handleSelectProvider(provider)}
               >
-                {providersLabels[provider] ?? provider}
+                {provider}
+                {/* Many users still know Talkspirit by its former name */}
+                {provider === ImportProviders.Talkspirit && (
+                  <Text as="span" ml={2} fontWeight="normal" opacity={0.8}>
+                    {t('ImportPage.provider.formerly', { name: 'Holaspirit' })}
+                  </Text>
+                )}
               </Button>
             ))}
 
@@ -206,15 +207,13 @@ export default function ImportPage() {
       {step === ImportSteps.Upload && (
         <form>
           <Heading as="h1" size="md" mb={7}>
-            {t('ImportPage.upload.heading', {
-              provider: providersLabels[provider] ?? provider,
-            })}
+            {t('ImportPage.upload.heading', { provider })}
           </Heading>
 
-          {provider === ImportProviders.Holaspirit && (
+          {provider === ImportProviders.Talkspirit && (
             <Text
               dangerouslySetInnerHTML={{
-                __html: t('ImportPage.upload.text-Holaspirit'),
+                __html: t('ImportPage.upload.text-Talkspirit'),
               }}
               mb={5}
               sx={{ a: { textDecoration: 'underline' } }}

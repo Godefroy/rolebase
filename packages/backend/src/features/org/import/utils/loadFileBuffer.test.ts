@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { isAllowedImportFileUrl } from './loadFileBuffer'
 
 describe('isAllowedImportFileUrl', () => {
-  it('accepts Holaspirit uploads over https', () => {
+  it('accepts Talkspirit uploads over https', () => {
     expect(
       isAllowedImportFileUrl(
         'https://app.holaspirit.com/public/uploads/a/b/avatar.png'

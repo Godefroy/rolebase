@@ -1,5 +1,9 @@
-import { HolaspiritImporter } from './holaspirit/HolaspiritImporter'
+import { TalkspiritImporter } from './talkspirit/TalkspiritImporter'
+
+const talkspirit = (userId: string) => new TalkspiritImporter(userId)
 
 export const importers = {
-  Holaspirit: (userId: string) => new HolaspiritImporter(userId),
+  Talkspirit: talkspirit,
+  // Former name, still sent by webapps loaded before the renaming
+  Holaspirit: talkspirit,
 }

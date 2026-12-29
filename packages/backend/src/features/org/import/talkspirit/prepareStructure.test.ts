@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { prepareStructure } from './prepareStructure'
-import { HolaspiritNode, parseHolaspiritStructure } from './structure'
+import { TalkspiritNode, parseTalkspiritStructure } from './structure'
 
 const orgUrl = 'https://rolebase.test/orgs/org'
 
@@ -18,11 +18,11 @@ const block = (type: string, content: unknown[], children: unknown[] = []) => ({
 const paragraph = (value: string) =>
   JSON.stringify([block('paragraph', [text(value)])])
 
-function role(id: string, name: string, data: Partial<HolaspiritNode> = {}) {
-  return { type: 'ROLE', id, name, ...data } as HolaspiritNode
+function role(id: string, name: string, data: Partial<TalkspiritNode> = {}) {
+  return { type: 'ROLE', id, name, ...data } as TalkspiritNode
 }
 
-function prepare(root: Partial<HolaspiritNode>) {
+function prepare(root: Partial<TalkspiritNode>) {
   const { roles, circles } = prepareStructure(
     { root: { type: 'CIRCLE', id: 'root', name: 'Acme', ...root } },
     'org',
@@ -173,8 +173,8 @@ describe('prepareStructure', () => {
   })
 })
 
-describe('parseHolaspiritStructure', () => {
-  const parse = (value: string) => parseHolaspiritStructure(Buffer.from(value))
+describe('parseTalkspiritStructure', () => {
+  const parse = (value: string) => parseTalkspiritStructure(Buffer.from(value))
 
   it('ignores files that are not JSON', () => {
     expect(parse('PK\u0003\u0004')).toBeUndefined()

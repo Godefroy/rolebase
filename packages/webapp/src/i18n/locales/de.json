@@ -1893,13 +1893,14 @@
       "text": "Woher stammen deine Daten?",
       "other": "Andere App",
       "otherName": "Name der App oder des Formats",
+      "formerly": "(ehemals {{name}})",
       "otherSubmit": "Weiter"
     },
     "upload": {
       "button": "Datei zum Importieren auswählen",
       "heading": "Import aus {{provider}}",
       "terms": "Ich bestätige, dass die Daten mir gehören und dass ich berechtigt bin, sie zu importieren.",
-      "text-Holaspirit": "Exportiere deine Struktur als JSON aus dem Architektenmodus von Talkspirit (<a href=\"https://support.talkspirit.com/de/administration-security/export-your-organisations-data-as-an-administrator\" target=\"_blank\" rel=\"noreferrer\">Wie?</a>),<br />und wähle dann die erhaltene Datei auf deiner Festplatte aus.<br />Der Excel-Export der früheren Holaspirit-App funktioniert ebenfalls."
+      "text-Talkspirit": "Exportiere deine Struktur als JSON aus dem Architektenmodus von Talkspirit (<a href=\"https://support.talkspirit.com/de/administration-security/export-your-organisations-data-as-an-administrator\" target=\"_blank\" rel=\"noreferrer\">Wie?</a>),<br />und wähle dann die erhaltene Datei auf deiner Festplatte aus.<br />Der Excel-Export der früheren Holaspirit-App funktioniert ebenfalls."
     },
     "loading": {
       "text": "Deine Organisation wird erstellt.",

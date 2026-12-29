@@ -26,16 +26,16 @@ import {
 import { importFileUpload } from '../utils/importFileUpload'
 import { importFilesFromText } from '../utils/importFilesFromText'
 import { isAllowedImportFileUrl } from '../utils/loadFileBuffer'
-import { HolaspiritStructureImporter } from './HolaspiritStructureImporter'
-import { parseHolaspiritStructure } from './structure'
+import { TalkspiritStructureImporter } from './TalkspiritStructureImporter'
+import { parseTalkspiritStructure } from './structure'
 import {
-  HolaspiritCirclesRole,
-  HolaspiritSheets,
-  holaspiritSheetsNames,
+  TalkspiritCirclesRole,
+  TalkspiritSheets,
+  talkspiritSheetsNames,
 } from './types'
 
-export class HolaspiritImporter extends Importer {
-  private data: HolaspiritSheets | undefined
+export class TalkspiritImporter extends Importer {
+  private data: TalkspiritSheets | undefined
   private orgId: string | undefined
   private orgName: string | undefined
   private orgCircleId: string | undefined
@@ -47,14 +47,14 @@ export class HolaspiritImporter extends Importer {
 
   async importFile(fileData: Buffer) {
     // JSON export
-    const structure = parseHolaspiritStructure(fileData)
+    const structure = parseTalkspiritStructure(fileData)
     if (structure) {
-      return new HolaspiritStructureImporter(this.userId).importStructure(
+      return new TalkspiritStructureImporter(this.userId).importStructure(
         structure
       )
     }
 
-    const data: Partial<HolaspiritSheets> = {}
+    const data: Partial<TalkspiritSheets> = {}
 
     try {
       // Read Excel file (loaded on demand, as few requests need it)
@@ -67,14 +67,14 @@ export class HolaspiritImporter extends Importer {
       for (const sheetName of workbook.SheetNames) {
         const sheet = workbook.Sheets[sheetName]
         const sheetData = xlsx.utils.sheet_to_json(sheet, {})
-        data[sheetName as keyof HolaspiritSheets] = sheetData as any
+        data[sheetName as keyof TalkspiritSheets] = sheetData as any
       }
     } catch (error: any) {
       throw new TRPCError({ code: 'BAD_REQUEST', message: error.message })
     }
 
     // Check that all sheets are present
-    const missingSheets = holaspiritSheetsNames.filter(
+    const missingSheets = talkspiritSheetsNames.filter(
       (sheetName) => !data[sheetName]
     )
     if (missingSheets.length !== 0) {
@@ -84,7 +84,7 @@ export class HolaspiritImporter extends Importer {
       })
     }
 
-    this.data = data as HolaspiritSheets
+    this.data = data as TalkspiritSheets
 
     const orgId = await this.importOrg()
     await this.importMembers()
@@ -143,7 +143,7 @@ export class HolaspiritImporter extends Importer {
               ? Member_Role_Enum.Member
               : Member_Role_Enum.Readonly
 
-      // Avatars are only fetched from Holaspirit uploads (see loadFileBuffer)
+      // Avatars are only fetched from Talkspirit uploads (see loadFileBuffer)
       const avatarUrl =
         member.Avatar && isAllowedImportFileUrl(member.Avatar)
           ? member.Avatar
@@ -242,7 +242,7 @@ export class HolaspiritImporter extends Importer {
   }
 
   private async importCircleChildren(
-    // Holaspirit export misses relationships by ID between circles,
+    // The Excel export misses relationships by ID between circles,
     // so we match by name
     name: string,
     circleId: string
@@ -305,7 +305,7 @@ export class HolaspiritImporter extends Importer {
       const circleId = await this.findAssignationCircleId(row.Circle, row.Role)
       if (!circleId) {
         console.error(
-          '[Holaspirit import] Circle not found:',
+          '[Talkspirit import] Circle not found:',
           row.Circle,
           row.Role
         )
@@ -315,7 +315,7 @@ export class HolaspiritImporter extends Importer {
       // Get memberId
       const memberId = this.mapMemberEmailToId.get(row.Email)
       if (!memberId) {
-        console.error('[Holaspirit import] Member not found:', row.Email)
+        console.error('[Talkspirit import] Member not found:', row.Email)
         continue
       }
 
@@ -401,7 +401,7 @@ export class HolaspiritImporter extends Importer {
       const circleId = this.getMapCircleId(row.Circle, row.Role)
       if (!circleId) {
         console.error(
-          '[Holaspirit import] Circle not found:',
+          '[Talkspirit import] Circle not found:',
           row.Circle,
           row.Role
         )
@@ -443,7 +443,7 @@ export class HolaspiritImporter extends Importer {
       const status =
         row.Status === 'done' ? Task_Status_Enum.Done : Task_Status_Enum.Open
       if (row.Status !== 'done' && row.Status !== 'current') {
-        console.error('[Holaspirit import] Task status not found:', row.Status)
+        console.error('[Talkspirit import] Task status not found:', row.Status)
       }
 
       tasks.push({
@@ -471,7 +471,7 @@ export class HolaspiritImporter extends Importer {
     return importFilesFromText(NodeHtmlMarkdown.translate(text), this.orgId)
   }
 
-  private async prepareRole(roleData: HolaspiritCirclesRole) {
+  private async prepareRole(roleData: TalkspiritCirclesRole) {
     if (!this.data) {
       throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR' })
     }
@@ -515,18 +515,18 @@ export class HolaspiritImporter extends Importer {
     }
   }
 
-  // Match Holaspirit role names to Rolebase seed roles names
+  // Match Talkspirit role names to Rolebase seed roles names
   // and return seed role
-  private findBaseRole(holaspiritName: string): RoleFragment | undefined {
+  private findBaseRole(talkspiritName: string): RoleFragment | undefined {
     if (!this.baseRoles) {
       throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR' })
     }
-    const name = this.transformBaseRoleName(holaspiritName)
+    const name = this.transformBaseRoleName(talkspiritName)
     return this.baseRoles.find((r) => r.name === name)
   }
 
-  private transformBaseRoleName(holaspiritName: string): string | undefined {
-    const name = holaspiritName.toLowerCase()
+  private transformBaseRoleName(talkspiritName: string): string | undefined {
+    const name = talkspiritName.toLowerCase()
     if (/^(leader (de|du) cercle|circle lead)$/.test(name)) {
       return 'Leader'
     } else if (/^(représentant (de|du) cercle|circle rep)$/.test(name)) {

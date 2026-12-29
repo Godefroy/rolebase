@@ -481,11 +481,12 @@
       "text": "D'où viennent vos données ?",
       "other": "Autre app",
       "otherName": "Nom de l'app ou du format",
+      "formerly": "(ex-{{name}})",
       "otherSubmit": "Continuer"
     },
     "upload": {
       "heading": "Importer depuis {{provider}}",
-      "text-Holaspirit": "Exportez votre structure en JSON depuis le mode Architecte de Talkspirit (<a href=\"https://support.talkspirit.com/fr/administration-security/export-your-organisations-data-as-an-administrator\" target=\"_blank\" rel=\"noreferrer\">Comment ?</a>),<br />puis sélectionnez le fichier obtenu sur votre disque dur.<br />L'export Excel de l'ancienne application Holaspirit fonctionne aussi.",
+      "text-Talkspirit": "Exportez votre structure en JSON depuis le mode Architecte de Talkspirit (<a href=\"https://support.talkspirit.com/fr/administration-security/export-your-organisations-data-as-an-administrator\" target=\"_blank\" rel=\"noreferrer\">Comment ?</a>),<br />puis sélectionnez le fichier obtenu sur votre disque dur.<br />L'export Excel de l'ancienne application Holaspirit fonctionne aussi.",
       "terms": "Je certifie que les données m'appartiennent et que je suis autorisé(e) à les importer.",
       "button": "Sélectionner le fichier à importer"
     },

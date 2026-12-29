@@ -1,16 +1,18 @@
-export interface HolaspiritSheets {
-  Members: HolaspiritMember[]
-  Assignations: HolaspiritAssignation[]
-  'Circles & Roles': HolaspiritCirclesRole[]
-  Policies: HolaspiritPolicy[]
-  Tasks: HolaspiritTask[]
-  Publications: HolaspiritPublication[]
-  Checklists: HolaspiritChecklist[]
-  Metrics: HolaspiritMetric[]
-  Meeting: HolaspiritMeeting[]
+// Excel export of Holaspirit, the former name of Talkspirit. The current Excel
+// export of Talkspirit has other sheets, and is not supported.
+export interface TalkspiritSheets {
+  Members: TalkspiritMember[]
+  Assignations: TalkspiritAssignation[]
+  'Circles & Roles': TalkspiritCirclesRole[]
+  Policies: TalkspiritPolicy[]
+  Tasks: TalkspiritTask[]
+  Publications: TalkspiritPublication[]
+  Checklists: TalkspiritChecklist[]
+  Metrics: TalkspiritMetric[]
+  Meeting: TalkspiritMeeting[]
 }
 
-export const holaspiritSheetsNames: Array<keyof HolaspiritSheets> = [
+export const talkspiritSheetsNames: Array<keyof TalkspiritSheets> = [
   'Members',
   'Assignations',
   'Circles & Roles',
@@ -22,7 +24,7 @@ export const holaspiritSheetsNames: Array<keyof HolaspiritSheets> = [
   'Meeting',
 ]
 
-export interface HolaspiritMember {
+export interface TalkspiritMember {
   'Last name': string
   'First name': string
   Email: string
@@ -46,7 +48,7 @@ export interface HolaspiritMember {
   'Manager of'?: string
 }
 
-export interface HolaspiritAssignation {
+export interface TalkspiritAssignation {
   'Last name': string
   'First name': string
   Email: string
@@ -65,7 +67,7 @@ export interface HolaspiritAssignation {
   'Circle Admin'?: boolean
 }
 
-export interface HolaspiritCirclesRole {
+export interface TalkspiritCirclesRole {
   'Circle ID'?: string
   Circle?: string
   'Role ID': string
@@ -82,7 +84,7 @@ export interface HolaspiritCirclesRole {
   Stratégie?: string
 }
 
-export interface HolaspiritPolicy {
+export interface TalkspiritPolicy {
   'Circle ID': string
   Circle: string
   'Role ID'?: string
@@ -92,7 +94,7 @@ export interface HolaspiritPolicy {
   Description?: string
 }
 
-export interface HolaspiritTask {
+export interface TalkspiritTask {
   'Board ID'?: string
   Board?: string
   Members?: string
@@ -114,7 +116,7 @@ export interface HolaspiritTask {
   Context?: string
 }
 
-export interface HolaspiritBoard {
+export interface TalkspiritBoard {
   'Circle ID': string
   Circle: string
   'Role ID'?: string
@@ -123,7 +125,7 @@ export interface HolaspiritBoard {
   Created: string // Date
 }
 
-export interface HolaspiritPublication {
+export interface TalkspiritPublication {
   'Circle ID': string
   Circle: string
   'Role ID': string
@@ -134,7 +136,7 @@ export interface HolaspiritPublication {
   Type?: string
 }
 
-export interface HolaspiritChecklist {
+export interface TalkspiritChecklist {
   'Circle ID': string
   Circle: string
   'Role ID'?: string
@@ -146,7 +148,7 @@ export interface HolaspiritChecklist {
   Description?: string
 }
 
-export interface HolaspiritMetric {
+export interface TalkspiritMetric {
   'Circle ID': string
   Circle: string
   'Role ID'?: string
@@ -158,7 +160,7 @@ export interface HolaspiritMetric {
   Description?: string
 }
 
-export interface HolaspiritMeeting {
+export interface TalkspiritMeeting {
   'Circle ID': string
   Circle: string
   Template: string

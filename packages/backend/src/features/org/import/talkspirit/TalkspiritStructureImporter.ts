@@ -11,13 +11,13 @@ import {
   GET_USER,
 } from '../utils/graphql'
 import { prepareStructure } from './prepareStructure'
-import { HolaspiritStructure } from './structure'
+import { TalkspiritStructure } from './structure'
 
 // Import the JSON export of Talkspirit: the org chart, without members
-export class HolaspiritStructureImporter {
+export class TalkspiritStructureImporter {
   constructor(private userId: string) {}
 
-  async importStructure(structure: HolaspiritStructure): Promise<string> {
+  async importStructure(structure: TalkspiritStructure): Promise<string> {
     const { user } = await adminRequest(GET_USER, { id: this.userId })
     if (!user) {
       throw new TRPCError({ code: 'BAD_REQUEST', message: 'User not found' })

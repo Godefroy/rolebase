@@ -1,16 +1,16 @@
 ---
 title: 'Datenimport'
-description: 'Migriere deine Organisationsstruktur aus Holaspirit und anderen Tools.'
+description: 'Migriere deine Organisationsstruktur aus Talkspirit (ehemals Holaspirit) und anderen Tools.'
 order: 13
 ---
 
 ## Überblick
 
-Rolebase unterstützt den Import von Organisationsdaten aus anderen Governance-Tools. So migrierst du einfach, ohne deine Struktur von Grund auf neu aufbauen zu müssen. Die wichtigste unterstützte Quelle ist **Holaspirit**, und das Import-Framework ist darauf ausgelegt, künftig weitere Anbieter zu unterstützen.
+Rolebase unterstützt den Import von Organisationsdaten aus anderen Governance-Tools. So migrierst du einfach, ohne deine Struktur von Grund auf neu aufbauen zu müssen. Die wichtigste unterstützte Quelle ist **Talkspirit**, und das Import-Framework ist darauf ausgelegt, künftig weitere Anbieter zu unterstützen.
 
-## Import aus Holaspirit
+## Import aus Talkspirit
 
-Holaspirit ist eine Plattform für Holakratie und Governance, die heute unter der Marke Talkspirit erscheint. Rolebase kann deine Holaspirit-Daten importieren, darunter Rollen, Mitglieder und ihre Beziehungen.
+Talkspirit ist eine Plattform für Holakratie und Governance, die Holaspirit abgelöst hat. Rolebase kann deine Talkspirit-Daten importieren, darunter Rollen, Mitglieder und ihre Beziehungen.
 
 ### Import Schritt für Schritt
 
@@ -21,13 +21,13 @@ Holaspirit ist eine Plattform für Holakratie und Governance, die heute unter de
 
 2. **Das Import-Tool öffnen.** Klicke auf der Seite **Meine Organisationen** auf **Erstellen** und dann unter **Organisation importieren** auf **Importieren**.
 
-3. **Anbieter wählen.** Wähle **Holaspirit / Talkspirit** als Importquelle.
+3. **Anbieter wählen.** Wähle **Talkspirit** als Importquelle.
 
 4. **Datei hochladen.** Wähle die exportierte Datei auf deinem Computer aus und lade sie hoch.
 
-5. **Verarbeitung.** Rolebase liest die Datei und ordnet die Holaspirit-Entitäten ihren Entsprechungen in Rolebase zu:
+5. **Verarbeitung.** Rolebase liest die Datei und ordnet die Talkspirit-Entitäten ihren Entsprechungen in Rolebase zu:
 
-   - Kreise und Rollen aus Holaspirit werden beide zu Rollen in Rolebase (mit Zweck, Domäne und Verantwortlichkeiten). Ein Kreis aus Holaspirit wird als Rolle importiert, die Unterrollen enthält.
+   - Kreise und Rollen aus Talkspirit werden beide zu Rollen in Rolebase (mit Zweck, Domäne und Verantwortlichkeiten). Ein Kreis aus Talkspirit wird als Rolle importiert, die Unterrollen enthält.
    - Mit der Excel-Datei werden Mitglieder mit ihren Namen und Rollenzuweisungen angelegt.
 
 6. **Deine Organisation öffnen.** Rolebase legt eine neue Organisation an, deren Inhaber du wirst. Prüfe, ob die Rollen korrekt aussehen.
@@ -39,7 +39,7 @@ Holaspirit ist eine Plattform für Holakratie und Governance, die heute unter de
 
 ## Was importiert wird
 
-| Holaspirit-Entität        | Entsprechung in Rolebase                                         | JSON | Excel |
+| Talkspirit-Entität        | Entsprechung in Rolebase                                         | JSON | Excel |
 | ------------------------- | ---------------------------------------------------------------- | ---- | ----- |
 | Organisationsstruktur     | Rolle der obersten Ebene und Hierarchie                          | Ja   | Ja    |
 | Kreise                    | Rollen mit Unterrollen (mit Zweck, Domäne, Verantwortlichkeiten) | Ja   | Ja    |
@@ -66,7 +66,7 @@ Wenn beim Import Probleme auftreten:
 
 ## Import aus anderen Tools
 
-Holaspirit ist zwar die wichtigste unterstützte Importquelle, doch das Import-Framework ist erweiterbar. Wenn du ein anderes Governance-Tool nutzt, hast du folgende Möglichkeiten:
+Talkspirit ist zwar die wichtigste unterstützte Importquelle, doch das Import-Framework ist erweiterbar. Wenn du ein anderes Governance-Tool nutzt, hast du folgende Möglichkeiten:
 
 - **Manuelle Einrichtung**: Baue deine Struktur über die Oberfläche von Rolebase nach. Für kleine Organisationen geht das oft schneller.
 - **Import per API**: Entwickler können mit der GraphQL API Rollen und Mitglieder aus jeder beliebigen Datenquelle programmatisch anlegen. Siehe die Anleitung [Die API nutzen](/de/developers/use-the-api).

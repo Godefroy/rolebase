@@ -1,7 +1,8 @@
 import axios from 'axios'
 
-// Only files hosted in Holaspirit uploads can be imported, so a crafted
-// import file can't make the backend fetch internal or arbitrary URLs.
+// Only files hosted in Talkspirit uploads can be imported, so a crafted import
+// file can't make the backend fetch internal or arbitrary URLs.
+// They are still on the domain of Holaspirit, its former name.
 const ALLOWED_ORIGIN = 'https://app.holaspirit.com'
 const ALLOWED_PATH_PREFIX = '/public/uploads/'
 

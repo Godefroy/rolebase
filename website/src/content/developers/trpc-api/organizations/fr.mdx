@@ -101,11 +101,11 @@ La procédure renvoie `{ data, contentType, filename }` avec l’image en base64
 
 ## Mutation `org.importOrg`
 
-Crée une organisation à partir d’un fichier déposé. La [documentation de l’import](/fr/docs/import) décrit le même parcours dans l’application et la correspondance des entités Holaspirit dans Rolebase.
+Crée une organisation à partir d’un fichier déposé. La [documentation de l’import](/fr/docs/import) décrit le même parcours dans l’application et la correspondance des entités Talkspirit dans Rolebase.
 
 | Input | Type | Description |
 | --- | --- | --- |
-| `provider` | `String` | Format source. `Holaspirit` est celui pris en charge aujourd’hui, pour l’export JSON de Talkspirit et l’export Excel de l’ancienne application Holaspirit. Requis. |
+| `provider` | `String` | Format source. `Talkspirit` est celui pris en charge aujourd’hui, pour l’export JSON de Talkspirit et l’export Excel de l’ancienne application Holaspirit. Requis. |
 | `fileId` | `uuid` | Identifiant du fichier déposé au préalable dans le stockage. Requis. |
 
 La procédure renvoie l’identifiant de l’organisation créée. Un fichier inaccessible ou un provider inconnu répond `BAD_REQUEST`.

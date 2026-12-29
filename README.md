@@ -90,7 +90,7 @@ And also:
 - **Real-time editing** for workshops and meetings, in person or remote
 - **Calendar sync** with Google Calendar, Outlook and any iCal-compatible calendar
 - **Global search** across members, roles, discussions, tasks and decisions
-- **Import and export**, with Holaspirit import and XLSX or JSON export
+- **Import and export**, with Talkspirit (formerly Holaspirit) import and XLSX or JSON export
 - **Notifications and digests**, daily or weekly
 - **Activity log** with the full history of changes
 

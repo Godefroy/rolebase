@@ -6,7 +6,7 @@ import {
   blocksToMarkdown,
   ResolveMention,
 } from './blocksToMarkdown'
-import { HolaspiritNode, HolaspiritStructure } from './structure'
+import { TalkspiritNode, TalkspiritStructure } from './structure'
 
 // Names of the governance roles repeated in each circle, by seed role
 const seedRolesPatterns: Record<string, RegExp> = {
@@ -24,13 +24,13 @@ const customFieldsTitles: Record<string, string> = {
 // Convert the org chart to roles and circles ready to be inserted.
 // Circles are sorted parents first.
 export function prepareStructure(
-  structure: HolaspiritStructure,
+  structure: TalkspiritStructure,
   orgId: string,
   orgUrl: string
 ): { roles: Role_Insert_Input[]; circles: Circle_Insert_Input[] } {
   // Choose new ids first, as mentions can point to any circle
   const nodes = new Map<string, { name: string; circleId: string }>()
-  const nodesIds = new Map<HolaspiritNode, string>()
+  const nodesIds = new Map<TalkspiritNode, string>()
   visitNodes(structure.root, (node) => {
     const circleId = randomUUID()
     nodesIds.set(node, circleId)
@@ -47,14 +47,14 @@ export function prepareStructure(
     )
   }
 
-  const contents = new Map<HolaspiritNode, RoleContent>()
+  const contents = new Map<TalkspiritNode, RoleContent>()
   visitNodes(structure.root, (node) =>
     contents.set(node, prepareRoleContent(node, resolveMention))
   )
 
   // Create one base role by governance role, with its most frequent content
   const roles: Role_Insert_Input[] = []
-  const seedByNode = new Map<HolaspiritNode, Role_Insert_Input>()
+  const seedByNode = new Map<TalkspiritNode, Role_Insert_Input>()
   const baseRoleIds = new Map<string, string>() // <seed name>#<content> => roleId
   for (const seedRole of getSeedRoles(orgId)) {
     const seedNodes = [...contents.keys()].filter(
@@ -105,7 +105,7 @@ type RoleContent = Required<
 >
 
 function prepareRoleContent(
-  node: HolaspiritNode,
+  node: TalkspiritNode,
   resolveMention: ResolveMention
 ): RoleContent {
   const notes = (node.customFields ?? []).flatMap(({ key, value }) => {
@@ -126,9 +126,9 @@ function prepareRoleContent(
 }
 
 function visitNodes(
-  node: HolaspiritNode,
-  visit: (node: HolaspiritNode, parent?: HolaspiritNode) => void,
-  parent?: HolaspiritNode
+  node: TalkspiritNode,
+  visit: (node: TalkspiritNode, parent?: TalkspiritNode) => void,
+  parent?: TalkspiritNode
 ) {
   visit(node, parent)
   node.children?.forEach((child) => visitNodes(child, visit, node))
