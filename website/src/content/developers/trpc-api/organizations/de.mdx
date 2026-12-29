@@ -8,7 +8,7 @@ Prozeduren des Routers `org`, die die Aktionen auf Ebene der Organisation abdeck
 
 ## Mutation `org.createOrg`
 
-Erstellt eine Organisation für die angemeldete Person, die ihr Owner-[`member`](/de/developers/graphql-api/member) wird, zusammen mit einer Wurzel-[`role`](/de/developers/graphql-api/role) und dem [`circle`](/de/developers/graphql-api/circle), der sie an die Spitze des Organigramms setzt. Basisrollen und Meeting-Vorlagen werden später angelegt, während des Onboardings in der App.
+Erstellt eine Organisation für die angemeldete Person, die ihr Owner-[`member`](/de/developers/graphql-api/member) wird, zusammen mit einer Wurzel-[`role`](/de/developers/graphql-api/role) und dem [`circle`](/de/developers/graphql-api/circle), der sie an die Spitze des Organigramms setzt. Basisrollen und Meeting-Vorlagen werden später angelegt, während des Onboardings in der App. Weitere Personen werden über die [Prozeduren des Routers `member`](/de/developers/trpc-api/members) eingeladen.
 
 | Input | Typ | Beschreibung |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Legt fest, wer das Organigramm ändern darf. Dem Owner vorbehalten, weshalb es e
 | `orgId` | `uuid` | Ziel-Organisation. Erforderlich. |
 | `governanceMode` | `governance_mode` | `Free`, `Agile` oder `Strict`. Erforderlich. |
 
-Unter [Berechtigungen](/de/developers/permissions) siehst du, was jeder Modus erlaubt.
+Unter [Berechtigungen](/de/developers/permissions) siehst du, was jeder Modus erlaubt. Im Modus `Strict` werden strukturelle Änderungen erst angewendet, wenn ein [Vorschlag abgeschlossen wird](/de/developers/trpc-api/roles).
 
 ```typescript
 await trpc.org.setGovernanceMode.mutate({ orgId, governanceMode: 'Strict' })

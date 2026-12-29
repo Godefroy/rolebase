@@ -110,7 +110,7 @@ mutation UpdateRole {
 
 ## Berechtigungen
 
-- **Ansehen**: Alle Mitglieder der Organisation können Rollen einsehen
+- **Ansehen**: Alle Mitglieder der Organisation können Rollen einsehen. Die vollständigen Regeln stehen unter [Berechtigungen](/de/developers/permissions)
 - **Erstellen**: Inhaber können jede Rolle erstellen. Admins und Mitglieder können Rollen erstellen, die keine Basisrollen sind
 - **Aktualisieren**: Inhaber können jede Rolle aktualisieren. Bei Rollen, die keine Basisrollen sind, hängt der Zugriff vom [`governanceMode`](/de/docs/governance-modes) der Organisation ab: Im Modus `Free` können Admins und Mitglieder sie aktualisieren, im Modus `Agile` die Leader des Kreises, im Modus `Strict` laufen strukturelle Änderungen über [Vorschläge, die der tRPC-Router `proposal` abschließt](/de/developers/trpc-api/roles)
 - **Löschen**: Nur über die Hasura-Admin-API möglich
