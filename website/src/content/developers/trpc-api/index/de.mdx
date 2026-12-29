@@ -33,7 +33,7 @@ tRPC-Prozeduren authentifizieren sich mit einem **API-Schlüssel**, demselben Sc
 x-api-key: <dein-api-schluessel>
 ```
 
-Die Prozeduren laufen mit den Berechtigungen der Person, der der Schlüssel gehört. Schlüssel eines deaktivierten Kontos werden abgelehnt. Einige Prozeduren sind öffentlich (etwa das Lesen einer Einladung oder einer geteilten Organisation), und die internen Prozeduren nutzen stattdessen ein Webhook-Secret.
+Die Prozeduren laufen mit den Berechtigungen der Person, der der Schlüssel gehört. KI-Assistenten und Coding-Agenten nutzen denselben Schlüssel über den [MCP-Server](/de/developers/mcp). Schlüssel eines deaktivierten Kontos werden abgelehnt. Einige Prozeduren sind öffentlich (etwa das Lesen einer Einladung oder einer geteilten Organisation), und die internen Prozeduren nutzen stattdessen ein Webhook-Secret.
 
 <Callout type="info" title="Access Tokens">
   Die Web-App authentifiziert sich mit dem Nhost-Access-Token der angemeldeten
