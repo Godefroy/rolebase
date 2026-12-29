@@ -12,20 +12,20 @@
     "lint:format": "prettier --loglevel warn --write \"./{packages,functions}/**/*.{js,jsx,ts,tsx,css,md,json}\" "
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261214.1",
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@graphql-codegen/add": "^8.0.0",
     "@graphql-codegen/cli": "^8.0.0",
     "@graphql-codegen/client-preset": "^7.0.1",
     "@graphql-codegen/typescript-operations": "^7.0.5",
     "@graphql-codegen/typescript-react-apollo": "6.0.1",
-    "@typescript-eslint/eslint-plugin": "^8.76.0",
-    "@typescript-eslint/parser": "^8.76.0",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
     "eslint": "^8.57.1",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-storybook": "^11.0.6",
+    "eslint-plugin-storybook": "^11.1.0",
     "prettier": "^3.10.3",
-    "wrangler": "^4.174.0"
+    "wrangler": "^4.177.0"
   }
 }
