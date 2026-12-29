@@ -1,0 +1,193 @@
+---
+title: 'Role Ambiguity and Role Conflict: Spot and Fix'
+h1: 'Role Ambiguity vs Role Conflict: How to Spot and Fix Both in Your Team'
+summary: 'Two people own one task, or nobody does. Learn the signs in your team, find the cause and fix unclear or overlapping roles with a written role definition.'
+date: 2026-12-29
+image: './thumbnail.jpg'
+similarPosts:
+  - 'define-roles'
+  - 'roles-responsibilities-template'
+  - 'raci-matrix'
+takeaways:
+  - 'Role ambiguity means a person does not know what is expected of them. Role conflict means they receive two demands that cannot both be met. The first calls for writing the role down, the second for naming who decides.'
+  - 'Both usually start when a team grows past the point where everyone knows informally who does what, typically around fifteen people.'
+  - 'The quickest test is a question to three colleagues: who owns this? Three different answers point to ambiguity, one answer that nobody can act on points to conflict.'
+  - 'A role that states its purpose, the decisions it makes alone and the ongoing work others expect from it removes most ambiguity.'
+  - 'Overlap between two roles ends when one of them holds the decision in its domain and the other must ask.'
+  - 'Review the roles when someone feels a tension, and list the vacant ones, rather than waiting for an annual reorganization.'
+---
+
+Role ambiguity is what a person lives when nobody has told them clearly what their role covers, what they decide and what others expect from them. Role conflict is what they live when two people ask for incompatible things at once. Both come from roles that were never written down, or that overlap, and both get worse as a team grows. You fix the first by writing each role down. You fix the second by naming who decides when two roles disagree.
+
+This article gives the difference between the two, the signs you can spot in a team of fifteen to a hundred people, the usual causes and a method to clarify roles and responsibilities, with examples.
+
+## What role ambiguity and role conflict mean
+
+Role conflict is a situation where the demands attached to a role are incompatible. Role ambiguity is a lack of clear information about what a role requires. Robert Kahn, a psychologist at the University of Michigan, described both in 1964 in *Organizational Stress*. In 1970, John Rizzo, Robert House and Sidney Lirtzman, researchers in organizational behavior, published in *Administrative Science Quarterly* the questionnaires that most studies have used since to measure them.
+
+The two problems look alike from the outside, because in both cases work stalls or gets done twice. They have different causes and different fixes.
+
+| | Role ambiguity | Role conflict |
+|---|---|---|
+| What the person lives | "I do not know what I am supposed to do or decide" | "Two people ask me for things I cannot do together" |
+| Typical sign | Questions go unanswered, tasks fall between two people | Priorities flip depending on who spoke last |
+| Usual cause | Expectations never written down, a job title covering too much | Overlapping roles, two managers, a matrix with no arbitration rule |
+| Who suffers | The person holding the role, and everyone who depends on it | The person in the middle, who ends up choosing alone |
+| Fix | Write the role: purpose, domain, accountabilities | Name who decides in each overlap, and where to escalate |
+
+{/* IMAGE regen: api.py image, infographic, 1600x900. Scene: "Two-column comparison card on a cream background, landscape. Bold sans-serif title at the top: "Role ambiguity vs role conflict". Left column header (orange accent): "Role ambiguity". Under it three short rows with small labels "Sign:" "Cause:" "Fix:". Sign: "Nobody knows what to do". Cause: "Expectations were never written down". Fix: "Write purpose, domain, accountabilities". Right column header (purple accent): "Role conflict". Sign: "Two demands that cannot both be met". Cause: "Overlapping roles or two bosses". Fix: "Name who decides". Soft rounded cards, simple friendly icons."
+    Infographic only: regenerate if the definitions or fixes change. Last data sync: 2026-12-29. */}
+![Role ambiguity versus role conflict: sign, cause and fix of each](./comparison-en.jpg)
+
+A person can live both at once. Someone who holds the role "customer support" without a written scope (ambiguity) and receives refund instructions from sales and from finance that contradict each other (conflict) cannot do their work well whatever their effort.
+
+## Signs of role ambiguity and role conflict in a team
+
+You can see both without a survey. Look for these in the next week.
+
+Signs of role ambiguity:
+
+- The same question travels from person to person before someone answers it.
+- A task nobody owns sits for weeks, and everyone assumed someone else had it.
+- A new hire asks "who do I ask about this?" for months after arriving.
+- People hesitate before a decision that should be routine, because they are not sure it is theirs to make.
+- Job descriptions and the real work no longer match, so nobody reads the job descriptions.
+
+Signs of role conflict:
+
+- A person receives opposite instructions from two colleagues and picks the one who signs their review.
+- Two people do the same work, or two people each refuse it politely.
+- Meetings repeat the same argument about who has the final word.
+- A manager escalates to the founder for every disagreement between two teams.
+- Someone says "I am stuck between product and sales" and means it literally.
+
+A quick test is to ask three colleagues who owns a given topic, the pricing page for example. Three different answers point to ambiguity. One answer that the others do not recognize points to conflict.
+
+## Why roles blur as a team grows
+
+A team of eight runs on habit. Everyone knows who handles invoices, and the habit holds. Around fifteen or twenty people, the habits stop being shared, and the same causes keep coming back:
+
+- A job title stands in for the role. "Marketing Manager" says nothing about who decides on the ad budget or who publishes on the blog. The title covers a whole job and leaves its edges to guesswork, which is how [roles differ from job descriptions](/en/blog/roles-vs-job-descriptions).
+- Work was handed out when it appeared. Someone took the newsletter because they had time. A year later the newsletter is theirs by habit, yet nobody wrote it anywhere, so a colleague starts one too.
+- A founder holds everything. The founder decides by default and answers every question, so nobody else learns the limits of their own role. This is the [pitfall of founders who get pulled into every decision](/en/blog/scaling-pitfall).
+- Two managers, one person. A [matrix organization](/en/blog/matrix-organizational-structure) gives a contributor a line manager and a project lead. Without a rule for arbitration, the two disagree and the contributor settles it. [Cross-functional management](/en/blog/management-transversal) works the same way, and it needs a written mandate to avoid the same conflict.
+- A reorganization changed the org chart and left the work as it was. The boxes moved, while the accountabilities stayed in people's heads.
+
+## What it costs
+
+Travis Tubre and Judith Collins, both organizational psychologists, pooled the research on role stress in the *Journal of Management* in 2000. They found a corrected correlation of -0.21 between role ambiguity and job performance, and -0.07 for role conflict. Unclear expectations weigh more on performance than competing ones, which is why the first fix below is to write the roles down.
+
+Performance is only one side. The person in the middle of a conflict spends their energy choosing a side, and the people around them [lose focus in meetings](/en/blog/meeting-overload) held only to settle who owns what.
+
+## How to clarify roles and responsibilities
+
+The method has five steps. Start from the topic that hurts most, not from the whole org chart.
+
+```mermaid
+graph TD
+    A[A task stalls or gets done twice] --> B{Does a written role cover it?}
+    B -->|No| C[Role ambiguity: write the role]
+    B -->|Yes, in two roles| D[Role conflict: pick who decides]
+    B -->|Yes, in one role| E[Check the holder: is the role vacant or overloaded?]
+    C --> F[Purpose, domain, accountabilities]
+    D --> G[Move the decision into one domain]
+    E --> H[Fill or split the role]
+```
+
+1. List the recurring work that causes trouble. Take the last three times something stalled or was done twice. Write the work, such as "reply to refund requests", on a line each.
+2. Say who holds it today, according to each person involved. Ask the people involved separately. Where the answers differ, you have found the ambiguity.
+3. Write one role per piece of work. Give it a purpose that settles a trade-off, three to seven accountabilities as ongoing activities and, if a decision stalls, a domain. [How to define a role](/en/blog/define-roles) covers the wording, and the [roles and responsibilities template](/en/blog/roles-responsibilities-template) gives a ready-made page per role.
+4. For each overlap, give the decision to one role. Two roles that both touch refunds keep their accountabilities, and only one of them holds "refund decisions" in its domain. The other asks, or proposes.
+5. Say where an unresolved case goes. A conflict that two roles cannot settle needs a place to land, for example the next governance meeting, so that it does not climb to the founder.
+
+### A worked example
+
+In a team of twenty-two people, the support lead and the customer success manager both reply to refund requests. A customer receives one answer from each, and the two disagree. Each of them remembers the refund policy differently.
+
+Before, both people hold a job description with "handle customer requests". After the rewrite, two roles exist:
+
+- Support, with the purpose "Customers who get a useful answer faster than they expected". Its accountabilities include replying to every request within one working day and passing refund requests to the Refunds role with the customer's history.
+- Refunds, with the domain "the refund policy and each refund decision". Its accountabilities include deciding each request within two working days and recording every decision with its reason.
+
+The conflict ends because the decision sits in one domain. The ambiguity ends because both roles are written down and the next hire can read them.
+
+## A five-question check for any role
+
+Run any role through these questions. A role that fails one of them is ambiguous or exposed to conflict.
+
+{/* IMAGE regen: api.py image, infographic, 1200x1200. Scene: "Vertical checklist card on a cream background. Bold sans-serif title: "Role clarity check". Five numbered rows with a purple number badge each: "1. What is this role for?" "2. What does it decide alone?" "3. What do others expect from it?" "4. Who holds it today?" "5. Who decides when two roles clash?" Row 5 highlighted with an orange accent. Soft rounded cards."
+    Infographic only: regenerate if the questions change. Last data sync: 2026-12-29. */}
+![A five-question role clarity check](./checklist-en.jpg)
+
+The first three questions test for ambiguity. The fourth catches the ghost role that exists on paper and has no holder. The fifth tests for conflict, and it is the one teams most often leave unanswered.
+
+## Keep roles clear after the first fix
+
+A rewrite fixes today's confusion. The confusion returns as the work changes, so the roles need a regular moment to change with it.
+
+- Handle tensions as they come. When someone feels that a role no longer fits, they bring it to the [governance meeting](/en/blog/governance-meeting), where the role is amended, split or archived. An annual review arrives after the team has already worked around the problem.
+- Review vacant roles. A role that nobody holds for a quarter describes work nobody does.
+- Give each team one representative. When roles are grouped into teams, one role represents the team in its parent team. Conflicts between two teams then pass through two named people rather than through the founder. [Role-based management](/en/blog/role-based-management) explains the whole pattern.
+- Use a RACI for projects. A [RACI matrix](/en/blog/raci-matrix) clarifies one project at a time. A role outlives the project, so the matrix suits the inventory and the role suits the lasting split.
+
+## Clarify roles in Rolebase
+
+In Rolebase, everything is a role. Each one carries a purpose, a domain, accountabilities, a checklist and indicators, and the org chart shows who holds which role. Roles that contain other roles become teams.
+
+<OrgChartView demo="demo" height="440px" showAllNodes={false} />
+
+For the problems above, three things help:
+
+- The role page puts purpose, domain and accountabilities in one place, so a colleague asking "is this mine?" reads the answer instead of asking around.
+- The vacant roles list shows in one click which roles nobody holds.
+- Role changes go through the governance meeting, so a tension about an overlap ends in a written change that the whole team sees.
+
+A generator also drafts the purpose, domain and accountabilities from the role name and the parent role, for you to review before accepting. The [documentation on roles](/en/docs/circles-and-roles) describes each option. The free plan covers up to 5 active members with every feature, which is enough to write the first roles of a team.
+
+## Frequently asked questions
+
+<FaqList>
+
+<FaqItem question="What is an example of role ambiguity?">
+
+A new account manager joins a company with no written scope. Nobody tells them whether they set discounts, whether they handle renewals, or whether the customer success team does. They either ask for every decision or make a call that someone else reverses a week later. The missing piece is a written role that says what they decide alone and what others expect from them.
+
+</FaqItem>
+
+<FaqItem question="What is an example of role conflict?">
+
+A designer receives a rush request from the sales director and a planned task from the product lead, both for the same week and neither aware of the other. Whichever they choose, one person is unhappy. A rule that says who sets the designer's priorities, and where disagreements go, removes the conflict.
+
+</FaqItem>
+
+<FaqItem question="What is the difference between role ambiguity and role conflict?">
+
+Role ambiguity is a lack of clear information about what a role covers. Role conflict is the presence of incompatible demands on a role. In the first case the person does not know what to do. In the second they know what each person wants and cannot satisfy them all.
+
+</FaqItem>
+
+<FaqItem question="Can a person have a conflict between two roles they hold?">
+
+Yes. Someone who holds "Recruiting" and "Team Lead" can find that a hiring deadline clashes with a coaching session. This is a conflict between roles held by one person. It is handled by naming priorities between the two roles, for example in the governance meeting, rather than by asking the person to arbitrate alone.
+
+</FaqItem>
+
+<FaqItem question="How can a manager reduce role ambiguity quickly?">
+
+Pick the three topics that stalled most recently and ask each person involved who owns them. Write one role for each, with a purpose and a few ongoing accountabilities, and read the result aloud to the people involved. This takes an hour or two per topic and usually exposes the overlaps at the same time.
+
+</FaqItem>
+
+<FaqItem question="Is role ambiguity a management problem or a personal one?">
+
+It is a design problem. A person cannot clarify a role by working harder, because the missing information sits with the people who assign the work. Fixing it falls to whoever designs the roles, which in a self-managing team is the team itself.
+
+</FaqItem>
+
+</FaqList>
+
+## Where to start
+
+Take the topic that stalled most often this month. Ask three people who owns it, write the role that answers the question, and decide in which domain the final call lives. Then run the five questions on that role and repeat with the next topic.
+
+To go deeper on the format, read how to [define a role](/en/blog/define-roles) and try the [roles and responsibilities template](/en/blog/roles-responsibilities-template). To keep every role, its holder and its decisions in one shared org chart, see the [Rolebase features](/en/features), or [start for free](/en/pricing).
