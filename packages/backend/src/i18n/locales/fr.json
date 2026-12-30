@@ -14,5 +14,23 @@
       "body2": "Vos réunions ne sont plus synchronisées. Reconnectez l'application pour reprendre la synchronisation.",
       "cta": "Reconnecter {{appName}}"
     }
+  },
+  "import": {
+    "talkspirit": {
+      "scopes": "Périmètres",
+      "policyDomain": "Domaine : {{domain}}",
+      "assignees": "Responsables : {{names}}",
+      "recurrence": {
+        "DAILY": "quotidien",
+        "WEEKLY": "hebdomadaire",
+        "EVERY_2_WEEKS": "toutes les deux semaines",
+        "TWICE_A_MONTH": "deux fois par mois",
+        "MONTHLY": "mensuel",
+        "EVERY_2_MONTHS": "tous les deux mois",
+        "QUARTERLY": "trimestriel",
+        "EVERY_6_MONTHS": "semestriel",
+        "YEARLY": "annuel"
+      }
+    }
   }
 }

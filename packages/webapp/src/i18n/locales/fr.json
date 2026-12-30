@@ -486,9 +486,9 @@
     },
     "upload": {
       "heading": "Importer depuis {{provider}}",
-      "text-Talkspirit": "Exportez votre structure en JSON depuis le mode Architecte de Talkspirit (<a href=\"https://support.talkspirit.com/fr/administration-security/export-your-organisations-data-as-an-administrator\" target=\"_blank\" rel=\"noreferrer\">Comment ?</a>),<br />puis sélectionnez le fichier obtenu sur votre disque dur.<br />L'export Excel de l'ancienne application Holaspirit fonctionne aussi.",
+      "text-Talkspirit": "Dans Talkspirit, ouvrez <b>Structure &gt; Paramètres de structure &gt; Export</b>, choisissez <b>Toute l'organisation</b> et le format Excel ou CSV (<a href=\"https://support.talkspirit.com/fr/administration-security/export-circles-and-roles-to-excel-or-csv\" target=\"_blank\" rel=\"noreferrer\">Comment ?</a>), puis sélectionnez ici le fichier obtenu.<br />Pour reprendre aussi vos checklists et vos indicateurs, cliquez sur <b>Exporter les check-lists et les indicateurs</b> sur la même page et sélectionnez les deux fichiers ensemble.<br />L'export JSON du mode Architecte fonctionne aussi, mais il contient seulement l'organigramme, sans les membres, leurs rôles ni les politiques : préférez l'export Excel ou CSV.",
       "terms": "Je certifie que les données m'appartiennent et que je suis autorisé(e) à les importer.",
-      "button": "Sélectionner le fichier à importer"
+      "button": "Sélectionner les fichiers à importer"
     },
     "loading": {
       "heading": "Import en cours",
@@ -501,7 +501,9 @@
     },
     "error": {
       "heading": "Une erreur s'est produite",
-      "text": "Un message a été envoyé au support."
+      "text": "Un message a été envoyé au support.",
+      "file": "Les fichiers sélectionnés ne peuvent pas être importés. Vérifiez qu'il s'agit de l'export décrit à l'étape précédente, puis réessayez.",
+      "retry": "Réessayer"
     },
     "unknown": {
       "heading": "Fichier non supporté, mais on peut vous aider",

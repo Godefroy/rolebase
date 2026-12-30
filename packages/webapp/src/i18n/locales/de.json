@@ -1897,10 +1897,10 @@
       "otherSubmit": "Weiter"
     },
     "upload": {
-      "button": "Datei zum Importieren auswählen",
+      "button": "Dateien zum Importieren auswählen",
       "heading": "Import aus {{provider}}",
       "terms": "Ich bestätige, dass die Daten mir gehören und dass ich berechtigt bin, sie zu importieren.",
-      "text-Talkspirit": "Exportiere deine Struktur als JSON aus dem Architektenmodus von Talkspirit (<a href=\"https://support.talkspirit.com/de/administration-security/export-your-organisations-data-as-an-administrator\" target=\"_blank\" rel=\"noreferrer\">Wie?</a>),<br />und wähle dann die erhaltene Datei auf deiner Festplatte aus.<br />Der Excel-Export der früheren Holaspirit-App funktioniert ebenfalls."
+      "text-Talkspirit": "Öffne in Talkspirit <b>Struktur &gt; Struktureinstellungen &gt; Export</b>, wähle <b>Die gesamte Organisation</b> und das Format Excel oder CSV (<a href=\"https://support.talkspirit.com/de/administration-security/export-circles-and-roles-to-excel-or-csv\" target=\"_blank\" rel=\"noreferrer\">Wie?</a>) und wähle dann die erhaltene Datei hier aus.<br />Um auch deine Checklisten und Indikatoren zu übernehmen, klicke auf derselben Seite auf <b>Checklisten und Kennzahlen exportieren</b> und wähle beide Dateien zusammen aus.<br />Der JSON-Export aus dem Architektenmodus funktioniert ebenfalls, enthält aber nur das Organigramm, ohne Mitglieder, ihre Rollen und Richtlinien: Nutze lieber den Excel- oder CSV-Export."
     },
     "loading": {
       "text": "Deine Organisation wird erstellt.",
@@ -1913,7 +1913,9 @@
     },
     "error": {
       "heading": "Ein Fehler ist aufgetreten",
-      "text": "Eine Nachricht wurde an den Support gesendet."
+      "text": "Eine Nachricht wurde an den Support gesendet.",
+      "file": "Die ausgewählten Dateien können nicht importiert werden. Prüfe, ob es sich um den im vorherigen Schritt beschriebenen Export handelt, und versuche es dann erneut.",
+      "retry": "Erneut versuchen"
     },
     "unknown": {
       "heading": "Datei nicht unterstützt, aber wir können dir helfen",

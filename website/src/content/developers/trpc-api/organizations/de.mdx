@@ -101,14 +101,15 @@ Die Prozedur gibt `{ data, contentType, filename }` mit dem Bild in Base64 zurü
 
 ## Mutation `org.importOrg`
 
-Erstellt eine Organisation aus einer hochgeladenen Datei. Die [Dokumentation zum Datenimport](/de/docs/import) beschreibt denselben Ablauf in der App und wie Talkspirit-Entitäten in Rolebase übernommen werden.
+Erstellt eine Organisation aus hochgeladenen Dateien. Die [Dokumentation zum Datenimport](/de/docs/import) beschreibt denselben Ablauf in der App und wie Talkspirit-Entitäten in Rolebase übernommen werden.
 
 | Input | Typ | Beschreibung |
 | --- | --- | --- |
-| `provider` | `String` | Quellformat. `Talkspirit` ist das derzeit unterstützte, für den JSON-Export von Talkspirit und den Excel-Export der früheren Holaspirit-App. Erforderlich. |
-| `fileId` | `uuid` | ID der zuvor in den Speicher hochgeladenen Datei. Erforderlich. |
+| `provider` | `String` | Quellformat. `Talkspirit` ist das derzeit unterstützte, für die Excel-, CSV- und JSON-Exporte von Talkspirit. Erforderlich. |
+| `files` | `[{ fileId, name }]` | Zuvor in den Speicher hochgeladene Dateien, höchstens 10: die `uuid` jeder Datei und ihr Name auf der Festplatte, der die CSV-Dateien eines Exports unterscheidet (`circles.csv`, `roles.csv`...). Der Excel-Export der Checklisten und Indikatoren begleitet den Excel- oder CSV-Export. Der JSON-Export wird allein importiert. Erforderlich. |
+| `lang` | `String` | Sprache der vom Import hinzugefügten Texte, etwa der Wiederholung eines Checklistenpunkts: `en`, `fr` oder `de`. Standardwert ist `en`. |
 
-Die Prozedur gibt die ID der erstellten Organisation zurück. Eine nicht erreichbare Datei oder ein unbekannter Provider antwortet mit `BAD_REQUEST`.
+Die Prozedur gibt die ID der erstellten Organisation zurück. Die Dateien werden geprüft, bevor irgendetwas angelegt wird: Eine nicht erreichbare Datei, ein unbekannter Provider oder Dateien, die kein erwarteter Export sind, antworten mit `BAD_REQUEST` und einer Meldung, die das Problem benennt.
 
 ## Query `org.getPublicData`
 

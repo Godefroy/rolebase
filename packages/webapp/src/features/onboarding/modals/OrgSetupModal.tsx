@@ -5,6 +5,7 @@ import { useOrgContext } from '@/org/contexts/OrgContext'
 import { useNavigateOrg } from '@/org/hooks/useNavigateOrg'
 import { Button, Flex, Spacer, useToast } from '@chakra-ui/react'
 import { Member_Role_Enum, useUpdateOrgMutation } from '@gql'
+import { isMemberUsingSeat } from '@rolebase/shared/model/subscription'
 import { nanoid } from 'nanoid'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -106,7 +107,7 @@ export default function OrgSetupModal({ onClose }: Props) {
   const otherMembersCount =
     members.filter((m) => m.id !== currentMember?.id).length + typedNames.length
   const canSeed = otherMembersCount >= MIN_OTHER_MEMBERS
-  const membersToInvite = members.filter((m) => !m.userId && !m.inviteEmail)
+  const membersToInvite = members.filter((m) => !isMemberUsingSeat(m))
   const invites = getValidInvites(emails)
 
   // Leaving means closing the tab: report the step it happened on

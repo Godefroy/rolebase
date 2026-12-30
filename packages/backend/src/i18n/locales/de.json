@@ -14,5 +14,23 @@
       "body2": "Deine Meetings werden nicht mehr synchronisiert. Verbinde die App erneut, um die Synchronisierung fortzusetzen.",
       "cta": "{{appName}} erneut verbinden"
     }
+  },
+  "import": {
+    "talkspirit": {
+      "scopes": "Zuständigkeitsbereiche",
+      "policyDomain": "Domäne: {{domain}}",
+      "assignees": "Zuständig: {{names}}",
+      "recurrence": {
+        "DAILY": "täglich",
+        "WEEKLY": "wöchentlich",
+        "EVERY_2_WEEKS": "alle zwei Wochen",
+        "TWICE_A_MONTH": "zweimal im Monat",
+        "MONTHLY": "monatlich",
+        "EVERY_2_MONTHS": "alle zwei Monate",
+        "QUARTERLY": "vierteljährlich",
+        "EVERY_6_MONTHS": "halbjährlich",
+        "YEARLY": "jährlich"
+      }
+    }
   }
 }

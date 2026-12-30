@@ -101,14 +101,15 @@ It returns `{ data, contentType, filename }` with the image as base64.
 
 ## Mutation `org.importOrg`
 
-Creates an organization from an uploaded file. The [Import documentation](/en/docs/import) describes the same flow in the app and how Talkspirit entities map to Rolebase.
+Creates an organization from uploaded files. The [Import documentation](/en/docs/import) describes the same flow in the app and how Talkspirit entities map to Rolebase.
 
 | Input | Type | Description |
 | --- | --- | --- |
-| `provider` | `String` | Source format. `Talkspirit` is the one currently supported, for the JSON export of Talkspirit and the Excel export of the former Holaspirit app. Required. |
-| `fileId` | `uuid` | Id of the file uploaded to storage beforehand. Required. |
+| `provider` | `String` | Source format. `Talkspirit` is the one currently supported, for the Excel, CSV and JSON exports of Talkspirit. Required. |
+| `files` | `[{ fileId, name }]` | Files uploaded to storage beforehand, up to 10: the `uuid` of each file and its name on disk, which tells apart the CSV files of an export (`circles.csv`, `roles.csv`...). The Excel export of checklists and metrics goes along with the Excel or CSV export. The JSON export goes alone. Required. |
+| `lang` | `String` | Language of the texts added by the import, such as the recurrence of a checklist item: `en`, `fr` or `de`. Defaults to `en`. |
 
-It returns the id of the created organization. An unreachable file or an unknown provider answers `BAD_REQUEST`.
+It returns the id of the created organization. Files are checked before anything is created: an unreachable file, an unknown provider or files that are not an expected export answer `BAD_REQUEST`, with a message that tells what is wrong.
 
 ## Query `org.getPublicData`
 

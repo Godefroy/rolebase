@@ -1,6 +1,7 @@
 import { useOrgRole } from '@/member/hooks/useOrgRole'
 import { useOrgContext } from '@/org/contexts/OrgContext'
 import { Member_Role_Enum, useUpdateOrgMutation } from '@gql'
+import { isMemberInvited } from '@rolebase/shared/model/subscription'
 import { useEffect, useRef } from 'react'
 import { track } from 'src/analytics'
 import { isOrgFresh } from '../isOrgFresh'
@@ -44,8 +45,9 @@ export default function useOnboardingTodo() {
       (tourStatus !== 'started' &&
         tourStatus !== 'replay' &&
         !!orgData?.circles.some((c) => orgData.membersOf(c.id).length > 0)),
+    // An imported member has an email, without having been invited
     invite:
-      members.some((m) => !!m.inviteEmail) ||
+      members.some(isMemberInvited) ||
       members.filter((m) => !!m.userId).length >= 2,
     // The setup only creates meeting templates: scheduling is left to the team
     recurringMeeting: activity.hasRecurringMeeting,

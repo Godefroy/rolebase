@@ -11,6 +11,7 @@ import {
   Text,
   VStack,
 } from '@chakra-ui/react'
+import { isMemberUsingSeat } from '@rolebase/shared/model/subscription'
 import { nanoid } from 'nanoid'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
@@ -35,8 +36,7 @@ export default function OrgSetupStepInvite({ emails, onChange }: Props) {
   const { orgData } = useOrgContext()
   const { availableSeats } = useSubscriptionData()
 
-  const members =
-    orgData?.members.filter((m) => !m.userId && !m.inviteEmail) ?? []
+  const members = orgData?.members.filter((m) => !isMemberUsingSeat(m)) ?? []
   const newIds = Object.keys(emails).filter(isNewInvite)
   const hasEmail = (id: string) => !!emails[id]?.trim()
   const filledCount = Object.keys(emails).filter(hasEmail).length

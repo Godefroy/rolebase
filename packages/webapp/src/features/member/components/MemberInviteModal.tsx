@@ -31,7 +31,8 @@ export default function MemberInviteModal({
 }: MemberInviteModalProps) {
   const { t } = useTranslation()
   const toast = useToast()
-  const [email, setEmail] = useState('')
+  // An imported member comes with their email
+  const [email, setEmail] = useState(member.inviteEmail ?? '')
   const [loading, setLoading] = useState(false)
   const { availableSeats, subscriptionSeats } = useSubscriptionData()
   const hasEnoughSeats = availableSeats >= 1

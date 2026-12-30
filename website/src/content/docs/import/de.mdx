@@ -10,59 +10,64 @@ Rolebase unterstützt den Import von Organisationsdaten aus anderen Governance-T
 
 ## Import aus Talkspirit
 
-Talkspirit ist eine Plattform für Holakratie und Governance, die Holaspirit abgelöst hat. Rolebase kann deine Talkspirit-Daten importieren, darunter Rollen, Mitglieder und ihre Beziehungen.
+Talkspirit ist eine Plattform für Holakratie und Governance, die Holaspirit abgelöst hat. Rolebase importiert deine Talkspirit-Organisation mit ihren Rollen, ihren Mitgliedern und deren Rollenzuweisungen.
 
 ### Import Schritt für Schritt
 
-1. **Deine Daten exportieren.** Rolebase akzeptiert zwei Dateien:
+1. **Deine Daten exportieren.** In Talkspirit öffnet ein Administrator **Struktur**, wählt im Menü **Struktureinstellungen** den Punkt **Export** und dann **Die gesamte Organisation**. Talkspirit erklärt, [wie du Kreise, Rollen und ihre Inhaber exportierst](https://support.talkspirit.com/de/administration-security/export-circles-and-roles-to-excel-or-csv). Rolebase akzeptiert drei Exporte:
 
-   - **Den JSON-Export von Talkspirit.** Ein Administrator aktiviert im Organigramm den **Architektenmodus** und klickt dann auf **Exportieren**. Talkspirit erklärt, [wie du die Struktur exportierst](https://support.talkspirit.com/de/administration-security/export-your-organisations-data-as-an-administrator). Diese Datei enthält die Kreise und Rollen, ohne ihre Mitglieder.
-   - **Den Excel-Export der früheren Holaspirit-App.** Er enthält auch Mitglieder, Rollenzuweisungen, Richtlinien und Aufgaben.
+   - **Den Excel-Export**, mit Kreisen, Rollen, Mitgliedern, Rollenzuweisungen und Richtlinien.
+   - **Den CSV-Export**, mit demselben Inhalt. Talkspirit liefert ihn als Zip-Archiv, das du unverändert hochlädst.
+   - **Den JSON-Export** aus dem [Architektenmodus](https://support.talkspirit.com/de/administration-security/export-your-organisations-data-as-an-administrator), nur mit Kreisen und Rollen.
+
+   Um auch deine Checklisten und Indikatoren zu übernehmen, klicke auf derselben Seite in Talkspirit auf **Checklisten und Kennzahlen exportieren**.
 
 2. **Das Import-Tool öffnen.** Klicke auf der Seite **Meine Organisationen** auf **Erstellen** und dann unter **Organisation importieren** auf **Importieren**.
 
 3. **Anbieter wählen.** Wähle **Talkspirit** als Importquelle.
 
-4. **Datei hochladen.** Wähle die exportierte Datei auf deinem Computer aus und lade sie hoch.
+4. **Deine Dateien auswählen.** Wähle die exportierte Datei auf deinem Computer aus. Um Checklisten und Indikatoren zu importieren, wähle ihre Excel-Datei zusammen mit dem Excel- oder CSV-Export aus.
 
-5. **Verarbeitung.** Rolebase liest die Datei und ordnet die Talkspirit-Entitäten ihren Entsprechungen in Rolebase zu:
+5. **Deine Organisation öffnen.** Rolebase legt eine neue Organisation an, deren Inhaber du wirst. Prüfe, ob die Rollen korrekt aussehen.
 
-   - Kreise und Rollen aus Talkspirit werden beide zu Rollen in Rolebase (mit Zweck, Domäne und Verantwortlichkeiten). Ein Kreis aus Talkspirit wird als Rolle importiert, die Unterrollen enthält.
-   - Mit der Excel-Datei werden Mitglieder mit ihren Namen und Rollenzuweisungen angelegt.
-
-6. **Deine Organisation öffnen.** Rolebase legt eine neue Organisation an, deren Inhaber du wirst. Prüfe, ob die Rollen korrekt aussehen.
-
-<Callout type="warning" title="Excel-Export von Talkspirit">
-  Die Excel-Datei, die Talkspirit heute exportiert, hat einen anderen Inhalt als
-  die der früheren Holaspirit-App. Verwende stattdessen den JSON-Export.
+<Callout type="tip" title="Welcher Export der richtige ist">
+  Nutze am besten den Excel- oder CSV-Export, der neben dem Organigramm auch
+  deine Mitglieder, ihre Rollenzuweisungen und deine Richtlinien übernimmt. Der
+  JSON-Export enthält nur das Organigramm.
 </Callout>
 
 ## Was importiert wird
 
-| Talkspirit-Entität        | Entsprechung in Rolebase                                         | JSON | Excel |
-| ------------------------- | ---------------------------------------------------------------- | ---- | ----- |
-| Organisationsstruktur     | Rolle der obersten Ebene und Hierarchie                          | Ja   | Ja    |
-| Kreise                    | Rollen mit Unterrollen (mit Zweck, Domäne, Verantwortlichkeiten) | Ja   | Ja    |
-| Rollen                    | Rollen (mit Zweck, Domäne, Verantwortlichkeiten)                 | Ja   | Ja    |
-| Benutzerdefinierte Felder | Notizen der Rolle                                                | Ja   |       |
-| Mitglieder                | Mitgliedseinträge (ohne Benutzerkonten)                          |      | Ja    |
-| Rollenzuweisungen         | Mitglieder, die ihren Rollen zugewiesen sind                     |      | Ja    |
-| Richtlinien               | Entscheidungen                                                   |      | Ja    |
-| Aufgaben                  | Aufgaben                                                         |      | Ja    |
+| Talkspirit-Entität                    | Entsprechung in Rolebase                                         | Excel, CSV             | JSON |
+| ------------------------------------- | ---------------------------------------------------------------- | ---------------------- | ---- |
+| Organisationsstruktur                 | Rolle der obersten Ebene und Hierarchie                          | Ja                     | Ja   |
+| Kreise                                | Rollen mit Unterrollen (mit Zweck, Domäne, Verantwortlichkeiten) | Ja                     | Ja   |
+| Rollen                                | Rollen (mit Zweck, Domäne, Verantwortlichkeiten)                 | Ja                     | Ja   |
+| Benutzerdefinierte Felder             | Notizen der Rolle                                                | Ja                     | Ja   |
+| Formatierung, Links zu Rollen         | Formatierter Text                                                | Reiner Text            | Ja   |
+| Mitglieder mit einer Rolle            | Mitgliedseinträge (ohne Benutzerkonten)                          | Ja                     |      |
+| Rollenzuweisungen                     | Mitglieder, die ihren Rollen zugewiesen sind                     | Ja                     |      |
+| Zuständigkeitsbereich einer Zuweisung | Notizen der Rolle                                                | Ja                     |      |
+| Richtlinien                           | Entscheidungen                                                   | Ja                     |      |
+| Checklisten                           | Checkliste der Rolle                                             | Mit ihrem Excel-Export |      |
+| Indikatoren                           | Indikatoren der Rolle                                            | Mit ihrem Excel-Export |      |
+
+Die Mitglieder stammen aus den Rollenzuweisungen. Wer in Talkspirit keine Rolle innehat, wird nach dem Import [als Mitglied hinzugefügt](/de/docs/members).
 
 <Callout type="info" title="Benutzerkonten">
   Importierte Mitglieder werden als Einträge ohne verknüpftes Benutzerkonto
   angelegt. Du musst sie [per E-Mail einladen](/de/docs/members), damit sie sich
-  anmelden und auf die Organisation zugreifen können.
+  anmelden und auf die Organisation zugreifen können. Ihre Einladung ist mit
+  ihrer E-Mail-Adresse aus Talkspirit vorausgefüllt.
 </Callout>
 
 ## Fehlerbehandlung
 
-Wenn beim Import Probleme auftreten:
+Rolebase prüft deine Dateien, bevor irgendetwas angelegt wird. Wenn sie sich nicht importieren lassen, nennt dir der Importbildschirm den Grund:
 
-- **Ungültiges Dateiformat** bedeutet, dass die Datei nicht im erwarteten Format vorliegt. Prüfe, ob du korrekt aus dem Quell-Tool exportiert hast.
-- **Fehlende Pflichtfelder** bedeutet, dass manche Entitäten nicht zugeordnet werden konnten. Die Fehlerdetails geben dir Genaueres an.
-- **Teilweiser Import** tritt auf, wenn einige Elemente fehlschlagen. Die erfolgreich importierten Elemente bleiben erhalten. Prüfe und ergänze fehlende Teile manuell.
+- **Unerwartete Datei oder Tabellenblätter** bedeutet, dass die Datei ein anderer Export ist als die oben genannten. Exportiere die gesamte Organisation erneut aus Talkspirit, wie in Schritt 1 beschrieben.
+- **Fehlende Kreise und Rollen** bedeutet, dass Checklisten und Indikatoren allein ausgewählt wurden. Wähle sie zusammen mit dem Excel- oder CSV-Export aus.
+- **Tabelle in mehreren Dateien** bedeutet, dass derselbe Export zweimal ausgewählt wurde, zum Beispiel als Excel und als CSV. Wähle einen der beiden aus.
 
 ## Import aus anderen Tools
 
