@@ -1,6 +1,7 @@
 import MembersInviteModal from '@/member/modals/MembersInviteModal'
 import { useOrgContext } from '@/org/contexts/OrgContext'
 import { useDisclosure } from '@chakra-ui/react'
+import { isMemberUsingSeat } from '@rolebase/shared/model/subscription'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import OnboardingTodoItem from './OnboardingTodoItem'
@@ -18,7 +19,7 @@ export default function OnboardingTodoInviteItem({ done }: Props) {
   const inviteModal = useDisclosure()
 
   const withoutAccess =
-    orgData?.members.filter((m) => !m.userId && !m.inviteEmail).length ?? 0
+    orgData?.members.filter((m) => !isMemberUsingSeat(m)).length ?? 0
 
   return (
     <>

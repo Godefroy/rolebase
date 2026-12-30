@@ -1895,7 +1895,7 @@
       "button": "Select the files to import",
       "heading": "Import from {{provider}}",
       "terms": "I certify that the data belongs to me and that I am authorized to import them.",
-      "text-Talkspirit": "In Talkspirit, export your whole organization as Excel or CSV from <b>Structure &gt; Structure settings &gt; Export</b> (<a href=\"https://support.talkspirit.com/en/administration-security/export-your-organisations-data-as-an-administrator\" target=\"_blank\" rel=\"noreferrer\">How?</a>), then select the resulting file here.<br />To bring your checklists and metrics too, export them as Excel and select both files together.<br />The JSON export of the Architect mode also works, but it only holds the org chart, without members, their roles or policies: prefer the Excel or CSV export."
+      "text-Talkspirit": "In Talkspirit, open <b>Structure &gt; Structure settings &gt; Export</b>, choose <b>The whole organisation</b> and the Excel or CSV format (<a href=\"https://support.talkspirit.com/en/administration-security/export-circles-and-roles-to-excel-or-csv\" target=\"_blank\" rel=\"noreferrer\">How?</a>), then select the resulting file here.<br />To bring your checklists and metrics too, click <b>Export checklists and metrics</b> on the same page and select both files together.<br />The JSON export of the Architect mode also works, but it only holds the org chart, without members, their roles or policies: prefer the Excel or CSV export."
     },
     "loading": {
       "text": "Your organization is being created.",

@@ -1900,7 +1900,7 @@
       "button": "Dateien zum Importieren auswählen",
       "heading": "Import aus {{provider}}",
       "terms": "Ich bestätige, dass die Daten mir gehören und dass ich berechtigt bin, sie zu importieren.",
-      "text-Talkspirit": "Exportiere in Talkspirit deine gesamte Organisation als Excel oder CSV unter <b>Struktur &gt; Struktureinstellungen &gt; Export</b> (<a href=\"https://support.talkspirit.com/de/administration-security/export-your-organisations-data-as-an-administrator\" target=\"_blank\" rel=\"noreferrer\">Wie?</a>) und wähle dann die erhaltene Datei hier aus.<br />Um auch deine Checklisten und Indikatoren zu übernehmen, exportiere sie als Excel und wähle beide Dateien zusammen aus.<br />Der JSON-Export aus dem Architektenmodus funktioniert ebenfalls, enthält aber nur das Organigramm, ohne Mitglieder, ihre Rollen und Richtlinien: Nutze lieber den Excel- oder CSV-Export."
+      "text-Talkspirit": "Öffne in Talkspirit <b>Struktur &gt; Struktureinstellungen &gt; Export</b>, wähle <b>Die gesamte Organisation</b> und das Format Excel oder CSV (<a href=\"https://support.talkspirit.com/de/administration-security/export-circles-and-roles-to-excel-or-csv\" target=\"_blank\" rel=\"noreferrer\">Wie?</a>) und wähle dann die erhaltene Datei hier aus.<br />Um auch deine Checklisten und Indikatoren zu übernehmen, klicke auf derselben Seite auf <b>Checklisten und Kennzahlen exportieren</b> und wähle beide Dateien zusammen aus.<br />Der JSON-Export aus dem Architektenmodus funktioniert ebenfalls, enthält aber nur das Organigramm, ohne Mitglieder, ihre Rollen und Richtlinien: Nutze lieber den Excel- oder CSV-Export."
     },
     "loading": {
       "text": "Deine Organisation wird erstellt.",
