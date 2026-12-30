@@ -687,8 +687,8 @@ importers:
   packages/webapp:
     dependencies:
       '@apollo/client':
-        specifier: ^3.9.11
-        version: 3.9.11(@types/react@18.3.31)(graphql-ws@5.16.2(graphql@16.13.2))(graphql@16.13.2)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+        specifier: ^3.14.1
+        version: 3.14.1(@types/react@18.3.31)(graphql-ws@6.5.0(graphql@16.13.2)(ws@8.23.4))(graphql@16.13.2)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@chakra-ui/icons':
         specifier: ^2.2.4
         version: 2.2.4(@chakra-ui/react@2.8.2(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.2.0)(supports-color@10.2.2))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.2.0)(supports-color@10.2.2))(@types/react@18.3.31)(react@18.2.0)(supports-color@10.2.2))(@types/react@18.3.31)(framer-motion@15.0.3(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react@18.2.0)
@@ -798,8 +798,8 @@ importers:
         specifier: ^16.6.0
         version: 16.13.2
       graphql-ws:
-        specifier: ^5.16.0
-        version: 5.16.2(graphql@16.13.2)
+        specifier: ^6.5.0
+        version: 6.5.0(graphql@16.13.2)(ws@8.23.4)
       i18next:
         specifier: ^27.2.16
         version: 27.2.16(typescript@5.9.3)
@@ -982,13 +982,13 @@ packages:
   '@algolia/transporter@4.27.0':
     resolution: {integrity: sha512-PvSbELU4VjN3xSX79ki+zIdOGhTxyJXWvRDzkUjfTx2iNfPWDdTjzKbP1o+268coJztxrkuBwJz90Urek7o1Kw==}
 
-  '@apollo/client@3.9.11':
-    resolution: {integrity: sha512-H7e9m7cRcFO93tokwzqrsbnfKorkpV24xU30hFH5u2g6B+c1DMo/ouyF/YrBPdrTzqxQCjTUmds/FLmJ7626GA==}
+  '@apollo/client@3.14.1':
+    resolution: {integrity: sha512-SgGX6E23JsZhUdG2anxiyHvEvvN6CUaI4ZfMsndZFeuHPXL3H0IsaiNAhLITSISbeyeYd+CBd9oERXQDdjXWZw==}
     peerDependencies:
       graphql: ^15.0.0 || ^16.0.0
-      graphql-ws: ^5.5.5
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0
-      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0
+      graphql-ws: ^5.5.5 || ^6.0.3
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || >=19.0.0-rc
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || >=19.0.0-rc
       subscriptions-transport-ws: ^0.9.0 || ^0.11.0
     peerDependenciesMeta:
       graphql-ws:
@@ -5894,12 +5894,6 @@ packages:
     peerDependencies:
       graphql: ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
 
-  graphql-ws@5.16.2:
-    resolution: {integrity: sha512-E1uccsZxt/96jH/OwmLPuXMACILs76pKF2i3W861LpKBCYtGIyPQGtWLuBLkND4ox1KHns70e83PS4te50nvPQ==}
-    engines: {node: '>=10'}
-    peerDependencies:
-      graphql: '>=0.11 <=16'
-
   graphql-ws@6.5.0:
     resolution: {integrity: sha512-VfRzD/1Nq2cw36V/N/ZTDh8htDCiz68fNTqCCEFeC98yox2BoCUePL4LjtXHSh/MwHeKyg9enm5N7V4zfZ4FQg==}
     engines: {node: '>=20'}
@@ -7379,8 +7373,8 @@ packages:
     resolution: {integrity: sha512-dYqgNSZbDwkaJ2ceRd9ojCGjBq+mOm9LmtXnAnEGyHhN/5R7iDW2TRw3h+o/jCFxus3P2LfWIIiwowAjANm7IA==}
     engines: {node: '>= 0.4'}
 
-  rehackt@0.0.6:
-    resolution: {integrity: sha512-l3WEzkt4ntlEc/IB3/mF6SRgNHA6zfQR7BlGOgBTOmx7IJJXojDASav+NsgXHFjHn+6RmwqsGPFgZpabWpeOdw==}
+  rehackt@0.1.0:
+    resolution: {integrity: sha512-7kRDOuLHB87D/JESKxQoRwv4DzbIdwkAGQ7p6QKGdVlY1IZheUnVhlk/4UZlNUVxdAXpyxikE3URsG067ybVzw==}
     peerDependencies:
       '@types/react': '*'
       react: '*'
@@ -7423,10 +7417,6 @@ packages:
     resolution: {integrity: sha512-tqt+NBWwyaMgw3zDsnygx4CByWjQEJHOPMdslYhppaQSJUtL/D4JO9CcBBlhPoI8lz9oJIDXkwXfhF4aWqP8xQ==}
     engines: {node: '>= 0.4'}
     hasBin: true
-
-  response-iterator@0.2.6:
-    resolution: {integrity: sha512-pVzEEzrsg23Sh053rmDUvLSkGXluZio0qu8VT6ukrYuvtjVfCbDZH9d6PGXb8HZfzdNZt8feXv/jvUzlhRgLnw==}
-    engines: {node: '>=0.8'}
 
   restore-cursor@5.1.0:
     resolution: {integrity: sha512-oMA2dcrw6u0YfxJQXm342bFKX/E4sG9rbTzO9ptUcR/e8A33cHuvStiYOwH7fszkZlZ1z/ta9AAoPk2F4qIOHA==}
@@ -8475,7 +8465,7 @@ snapshots:
       '@algolia/logger-common': 4.27.0
       '@algolia/requester-common': 4.27.0
 
-  '@apollo/client@3.9.11(@types/react@18.3.31)(graphql-ws@5.16.2(graphql@16.13.2))(graphql@16.13.2)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
+  '@apollo/client@3.14.1(@types/react@18.3.31)(graphql-ws@6.5.0(graphql@16.13.2)(ws@8.23.4))(graphql@16.13.2)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
     dependencies:
       '@graphql-typed-document-node/core': 3.3.0(graphql@16.13.2)
       '@wry/caches': 1.0.1
@@ -8486,14 +8476,13 @@ snapshots:
       hoist-non-react-statics: 3.3.2
       optimism: 0.18.0
       prop-types: 15.8.1
-      rehackt: 0.0.6(@types/react@18.3.31)(react@18.2.0)
-      response-iterator: 0.2.6
+      rehackt: 0.1.0(@types/react@18.3.31)(react@18.2.0)
       symbol-observable: 4.0.0
       ts-invariant: 0.10.3
       tslib: 2.9.1
       zen-observable-ts: 1.2.5
     optionalDependencies:
-      graphql-ws: 5.16.2(graphql@16.13.2)
+      graphql-ws: 6.5.0(graphql@16.13.2)(ws@8.23.4)
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
     transitivePeerDependencies:
@@ -13679,15 +13668,17 @@ snapshots:
       graphql: 16.13.2
       tslib: 2.9.1
 
-  graphql-ws@5.16.2(graphql@16.13.2):
-    dependencies:
-      graphql: 16.13.2
-
   graphql-ws@6.5.0(graphql@16.13.2)(ws@8.23.3):
     dependencies:
       graphql: 16.13.2
     optionalDependencies:
       ws: 8.23.3
+
+  graphql-ws@6.5.0(graphql@16.13.2)(ws@8.23.4):
+    dependencies:
+      graphql: 16.13.2
+    optionalDependencies:
+      ws: 8.23.4
 
   graphql@16.13.2: {}
 
@@ -15208,7 +15199,7 @@ snapshots:
       gopd: 1.2.0
       set-function-name: 2.0.2
 
-  rehackt@0.0.6(@types/react@18.3.31)(react@18.2.0):
+  rehackt@0.1.0(@types/react@18.3.31)(react@18.2.0):
     optionalDependencies:
       '@types/react': 18.3.31
       react: 18.2.0
@@ -15242,8 +15233,6 @@ snapshots:
       object-keys: 1.1.1
       path-parse: 1.0.7
       supports-preserve-symlinks-flag: 1.0.0
-
-  response-iterator@0.2.6: {}
 
   restore-cursor@5.1.0:
     dependencies:

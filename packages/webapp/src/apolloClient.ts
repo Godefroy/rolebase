@@ -100,7 +100,7 @@ export const createApolloClient = (headers?: Record<string, string>) => {
   return new ApolloClient({
     link,
     cache: new InMemoryCache(),
-    connectToDevTools: process.env.NODE_ENV === 'development',
+    devtools: { enabled: process.env.NODE_ENV === 'development' },
     // defaultOptions: {
     //   watchQuery: {
     //     fetchPolicy: 'cache-and-network',
