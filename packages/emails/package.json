@@ -15,7 +15,7 @@
     "dotenv": "^18.0.10",
     "i18next": "^27.2.16",
     "nodemailer": "^10.6.7",
-    "react": "^18.2.0",
+    "react": "^19.3.1",
     "react-dom": "^18.2.0",
     "react-email": "^6.11.21"
   },
@@ -24,7 +24,7 @@
     "@types/dotenv": "^8.2.0",
     "@types/node": "^24.19.5",
     "@types/nodemailer": "^8.0.2",
-    "@types/react": "^18.3.31",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^18.2.0",
     "@typescript/native-preview": "^7.0.0-dev.20260707.2",
     "tsx": "^4.23.16",
