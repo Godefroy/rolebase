@@ -14,5 +14,23 @@
       "body2": "Your meetings are no longer synced. Reconnect the app to resume syncing.",
       "cta": "Reconnect {{appName}}"
     }
+  },
+  "import": {
+    "talkspirit": {
+      "scopes": "Scopes",
+      "policyDomain": "Domain: {{domain}}",
+      "assignees": "Assignees: {{names}}",
+      "recurrence": {
+        "DAILY": "daily",
+        "WEEKLY": "weekly",
+        "EVERY_2_WEEKS": "every two weeks",
+        "TWICE_A_MONTH": "twice a month",
+        "MONTHLY": "monthly",
+        "EVERY_2_MONTHS": "every two months",
+        "QUARTERLY": "quarterly",
+        "EVERY_6_MONTHS": "every six months",
+        "YEARLY": "yearly"
+      }
+    }
   }
 }

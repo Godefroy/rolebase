@@ -101,14 +101,15 @@ La procédure renvoie `{ data, contentType, filename }` avec l’image en base64
 
 ## Mutation `org.importOrg`
 
-Crée une organisation à partir d’un fichier déposé. La [documentation de l’import](/fr/docs/import) décrit le même parcours dans l’application et la correspondance des entités Talkspirit dans Rolebase.
+Crée une organisation à partir de fichiers déposés. La [documentation de l’import](/fr/docs/import) décrit le même parcours dans l’application et la correspondance des entités Talkspirit dans Rolebase.
 
 | Input | Type | Description |
 | --- | --- | --- |
-| `provider` | `String` | Format source. `Talkspirit` est celui pris en charge aujourd’hui, pour l’export JSON de Talkspirit et l’export Excel de l’ancienne application Holaspirit. Requis. |
-| `fileId` | `uuid` | Identifiant du fichier déposé au préalable dans le stockage. Requis. |
+| `provider` | `String` | Format source. `Talkspirit` est celui pris en charge aujourd’hui, pour les exports Excel, CSV et JSON de Talkspirit. Requis. |
+| `files` | `[{ fileId, name }]` | Fichiers déposés au préalable dans le stockage, 10 au plus : l’`uuid` de chaque fichier et son nom sur le disque, qui distingue les fichiers CSV d’un export (`circles.csv`, `roles.csv`...). L’export Excel des checklists et des indicateurs accompagne l’export Excel ou CSV. L’export JSON s’importe seul. Requis. |
+| `lang` | `String` | Langue des textes ajoutés par l’import, comme la récurrence d’un élément de checklist : `en`, `fr` ou `de`. `en` par défaut. |
 
-La procédure renvoie l’identifiant de l’organisation créée. Un fichier inaccessible ou un provider inconnu répond `BAD_REQUEST`.
+La procédure renvoie l’identifiant de l’organisation créée. Les fichiers sont vérifiés avant toute création : un fichier inaccessible, un provider inconnu ou des fichiers qui ne sont pas un export attendu répondent `BAD_REQUEST`, avec un message qui précise le problème.
 
 ## Requête `org.getPublicData`
 

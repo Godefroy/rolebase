@@ -10,58 +10,63 @@ Rolebase supporte l'importation de données organisationnelles depuis d'autres o
 
 ## Importer depuis Talkspirit
 
-Talkspirit est une plateforme d'Holacratie et de gouvernance, qui a remplacé Holaspirit. Rolebase peut importer vos données Talkspirit, y compris les rôles (cercles et sous-rôles), membres et leurs relations.
+Talkspirit est une plateforme d'Holacratie et de gouvernance, qui a remplacé Holaspirit. Rolebase importe votre organisation Talkspirit avec ses rôles, ses membres et leurs attributions de rôles.
 
 ### Import étape par étape
 
-1. **Exporter vos données.** Rolebase accepte deux fichiers :
+1. **Exporter vos données.** Dans Talkspirit, un administrateur exporte toute l'organisation depuis les paramètres de structure. Talkspirit explique [comment exporter la structure](https://support.talkspirit.com/fr/administration-security/export-your-organisations-data-as-an-administrator). Rolebase accepte trois exports :
 
-   - **L'export JSON de Talkspirit.** Un administrateur active le **mode Architecte** dans l'organigramme, puis clique sur **Exporter**. Talkspirit explique [comment exporter la structure](https://support.talkspirit.com/fr/administration-security/export-your-organisations-data-as-an-administrator). Ce fichier contient les cercles et les rôles, sans leurs membres.
-   - **L'export Excel de l'ancienne application Holaspirit.** Il contient aussi les membres, les attributions de rôles, les politiques et les tâches.
+   - **L'export Excel**, avec les cercles, les rôles, les membres, les attributions de rôles et les politiques.
+   - **L'export CSV**, au contenu identique. Talkspirit le fournit dans une archive zip, que vous téléversez telle quelle.
+   - **L'export JSON** du mode Architecte, avec les cercles et les rôles seulement.
+
+   Pour reprendre aussi vos checklists et vos indicateurs, exportez-les en Excel depuis Talkspirit.
 
 2. **Ouvrir l'outil d'import.** Sur la page **Mes Organisations**, cliquez sur **Créer**, puis sur **Importer** sous **Importer une organisation**.
 
 3. **Sélectionner le fournisseur.** Choisissez **Talkspirit** comme source d'import.
 
-4. **Téléverser le fichier.** Sélectionnez le fichier exporté depuis votre ordinateur et téléversez-le.
+4. **Sélectionner vos fichiers.** Choisissez le fichier exporté sur votre ordinateur. Pour importer les checklists et les indicateurs, sélectionnez leur fichier Excel en même temps que l'export Excel ou CSV.
 
-5. **Traitement.** Rolebase analyse le fichier et fait correspondre les entités Talkspirit aux équivalents Rolebase :
+5. **Ouvrir votre organisation.** Rolebase crée une nouvelle organisation, dont vous devenez propriétaire. Vérifiez que les rôles sont corrects.
 
-   - Les cercles et rôles Talkspirit deviennent des rôles Rolebase avec raison d'être, domaine et redevabilités (dans Rolebase, un cercle est simplement un rôle contenant des sous-rôles).
-   - Avec le fichier Excel, les membres sont créés avec leurs noms et attributions de rôles.
-
-6. **Ouvrir votre organisation.** Rolebase crée une nouvelle organisation, dont vous devenez propriétaire. Vérifiez que les rôles sont corrects.
-
-<Callout type="warning" title="Export Excel de Talkspirit">
-  Le fichier Excel que Talkspirit exporte aujourd'hui a un contenu différent de
-  celui de l'ancienne application Holaspirit. Utilisez plutôt l'export JSON.
+<Callout type="tip" title="Quel export choisir">
+  Préférez l'export Excel ou CSV, qui reprend vos membres, leurs attributions de
+  rôles et vos politiques en plus de l'organigramme. L'export JSON contient
+  l'organigramme seul.
 </Callout>
 
 ## Les données importées
 
-| Entité Talkspirit           | Équivalent Rolebase                              | JSON | Excel |
-| --------------------------- | ------------------------------------------------ | ---- | ----- |
-| Structure de l'organisation | Rôle de premier niveau et hiérarchie             | Oui  | Oui   |
-| Cercles et Rôles            | Rôles avec raison d'être, domaine, redevabilités | Oui  | Oui   |
-| Champs personnalisés        | Notes du rôle                                    | Oui  |       |
-| Membres                     | Entrées de membres (sans comptes utilisateurs)   |      | Oui   |
-| Attributions de rôles       | Membres assignés à leurs rôles                   |      | Oui   |
-| Politiques                  | Décisions                                        |      | Oui   |
-| Tâches                      | Tâches                                           |      | Oui   |
+| Entité Talkspirit                   | Équivalent Rolebase                              | Excel, CSV             | JSON |
+| ----------------------------------- | ------------------------------------------------ | ---------------------- | ---- |
+| Structure de l'organisation         | Rôle de premier niveau et hiérarchie             | Oui                    | Oui  |
+| Cercles et Rôles                    | Rôles avec raison d'être, domaine, redevabilités | Oui                    | Oui  |
+| Champs personnalisés                | Notes du rôle                                    | Oui                    | Oui  |
+| Mise en forme, liens vers les rôles | Texte mis en forme                               | Texte brut             | Oui  |
+| Membres qui tiennent un rôle        | Entrées de membres (sans comptes utilisateurs)   | Oui                    |      |
+| Attributions de rôles               | Membres assignés à leurs rôles                   | Oui                    |      |
+| Périmètre d'une attribution         | Notes du rôle                                    | Oui                    |      |
+| Politiques                          | Décisions                                        | Oui                    |      |
+| Checklists                          | Checklist du rôle                                | Avec leur export Excel |      |
+| Indicateurs                         | Indicateurs du rôle                              | Avec leur export Excel |      |
+
+Les membres proviennent des attributions de rôles. Une personne qui ne tient aucun rôle dans Talkspirit est [ajoutée comme membre](/fr/docs/members) après l'import.
 
 <Callout type="info" title="Comptes utilisateurs">
   Les membres importés sont créés comme des entrées sans comptes utilisateurs
   liés. Vous devrez les [inviter par e-mail](/fr/docs/members) pour qu'ils
-  puissent se connecter et accéder à l'organisation.
+  puissent se connecter et accéder à l'organisation. Leur invitation est
+  préremplie avec leur adresse e-mail Talkspirit.
 </Callout>
 
 ## Gestion des erreurs
 
-Si l'import rencontre des problèmes :
+Rolebase vérifie vos fichiers avant de créer quoi que ce soit. Lorsqu'ils ne peuvent pas être importés, l'écran d'import vous en donne la raison :
 
-- **Format de fichier invalide** : le fichier n'est pas dans le format attendu. Vérifiez que vous avez correctement exporté depuis l'outil source.
-- **Champs obligatoires manquants** : certaines entités n'ont pas pu être mises en correspondance. Consultez les détails de l'erreur pour plus de précisions.
-- **Import partiel** : si certains éléments échouent, les éléments importés avec succès sont conservés. Vérifiez et ajoutez manuellement les éléments manquants.
+- **Fichier ou feuilles inattendus** signifie que le fichier est un autre export que ceux listés ci-dessus. Exportez de nouveau toute l'organisation depuis les paramètres de structure de Talkspirit.
+- **Cercles et rôles manquants** signifie que les checklists et les indicateurs ont été sélectionnés seuls. Sélectionnez-les en même temps que l'export Excel ou CSV.
+- **Table présente dans plusieurs fichiers** signifie que le même export a été sélectionné deux fois, par exemple en Excel et en CSV. Sélectionnez l'un des deux.
 
 ## Importer depuis d'autres outils
 

@@ -42,20 +42,26 @@ enum ImportSteps {
   Unknown,
 }
 
+interface UploadedFile {
+  fileId: string
+  // Name of the file on the disk of the user
+  name: string
+}
+
 // Send feature request
-function handleSendSupport(text: string, fileName?: string, fileUrl?: string) {
+function handleSendSupport(text: string, files: UploadedFile[] = []) {
   Crisp.message.sendText(text)
-  if (fileName && fileUrl) {
+  for (const file of files) {
     Crisp.message.sendFile({
-      name: fileName,
-      url: fileUrl,
+      name: file.name,
+      url: `${nhost.storage.baseURL}/files/${file.fileId}`,
       type: 'text/application',
     })
   }
 }
 
 export default function ImportPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const { user } = useAuth()
   const fileRef = useRef<HTMLInputElement>(null)
@@ -88,39 +94,46 @@ export default function ImportPage() {
 
   // Upload
   const [terms, setTerms] = useState(false)
+  // Reason why the selected files can't be imported
+  const [fileError, setFileError] = useState<string | undefined>()
 
   const handleFileChange = async (
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
-    const file = event.target.files?.[0]
-    if (!file) return
+    const selectedFiles = Array.from(event.target.files ?? [])
+    // Let the same files be selected again after an error
+    event.target.value = ''
+    if (selectedFiles.length === 0) return
+    setFileError(undefined)
     setStep(ImportSteps.Loading)
 
-    // Upload file
+    // Upload files
     try {
       const { body } = await nhost.storage.uploadFiles({
-        'file[]': [file],
-        'metadata[]': [{ name: `users/${user?.id}/org-to-import` }],
+        'file[]': selectedFiles,
+        'metadata[]': selectedFiles.map(() => ({
+          name: `users/${user?.id}/org-to-import`,
+        })),
       })
-
-      // Save picture url to member
-      const fileId = body.processedFiles[0].id
-      const fileUrl = `${nhost.storage.baseURL}/files/${fileId}`
+      const files: UploadedFile[] = body.processedFiles.map((file, i) => ({
+        fileId: file.id,
+        name: selectedFiles[i].name,
+      }))
 
       if (!supportedProviders.includes(provider as ImportProviders)) {
         // Provider not supported: send feature request
-        handleSendSupport(
-          `Feature request: ${provider} import`,
-          file.name,
-          fileUrl
-        )
+        handleSendSupport(`Feature request: ${provider} import`, files)
         setStep(ImportSteps.Unknown)
         return
       }
 
-      // Import org with nhost function
+      // Import org
       try {
-        const orgId = await trpc.org.importOrg.mutate({ provider, fileId })
+        const orgId = await trpc.org.importOrg.mutate({
+          provider,
+          files,
+          lang: i18n.language,
+        })
         track('org_imported', { provider })
         setNewOrgId(orgId)
         setStep(ImportSteps.Success)
@@ -128,9 +141,10 @@ export default function ImportPage() {
         track('org_import_failed', { provider, reason: error?.message })
         handleSendSupport(
           `Error importing org (${provider}): ${error.message}`,
-          file.name,
-          fileUrl
+          files
         )
+        // The backend tells what is wrong with the files
+        if (error?.data?.code === 'BAD_REQUEST') setFileError(error.message)
         setStep(ImportSteps.Error)
       }
     } catch (error: any) {
@@ -233,7 +247,8 @@ export default function ImportPage() {
             ref={fileRef}
             onChange={handleFileChange}
             type="file"
-            accept=".xlsx,.json"
+            multiple
+            accept=".xlsx,.zip,.csv,.json"
             style={{ display: 'none' }}
           />
 
@@ -285,7 +300,26 @@ export default function ImportPage() {
             {t('ImportPage.error.heading')}
           </Heading>
 
+          {fileError && (
+            <>
+              <Text mb={3}>{t('ImportPage.error.file')}</Text>
+              <Text mb={3} fontSize="sm" color="gray.500">
+                {fileError}
+              </Text>
+            </>
+          )}
+
           <Text>{t('ImportPage.error.text')}</Text>
+
+          {fileError && (
+            <Button
+              colorScheme="blue"
+              mt={5}
+              onClick={() => setStep(ImportSteps.Upload)}
+            >
+              {t('ImportPage.error.retry')}
+            </Button>
+          )}
         </>
       )}
 
