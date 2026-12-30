@@ -74,7 +74,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   // Verification happens through an email link, so the flag flips on a session
   // refresh rather than on a user action in this tab. A link opened without a
   // stored session is told by the redirect's type.
-  const wasEmailVerified = useRef<boolean>()
+  const wasEmailVerified = useRef<boolean | undefined>(undefined)
   const linkToastShown = useRef(false)
   useEffect(() => {
     if (!user) return

@@ -34,7 +34,9 @@ export default function OrgChartTourStage({
   const isCurrent = !!stepKey && shownKey === stepKey
 
   // What the leaving step showed, kept during its fade out
-  const frozen = useRef<{ children: React.ReactNode; rect?: TourTargetRect }>()
+  const frozen = useRef<
+    { children: React.ReactNode; rect?: TourTargetRect } | undefined
+  >(undefined)
   if (isCurrent) frozen.current = { children, rect }
 
   // Another step: fade the shown one out, then switch

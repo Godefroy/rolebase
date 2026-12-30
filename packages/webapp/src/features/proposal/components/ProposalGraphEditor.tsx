@@ -72,7 +72,7 @@ export default function ProposalGraphEditor({
 
   const boxRef = useRef<HTMLDivElement>(null)
   const boxSize = useElementSize(boxRef)
-  const graphRef = useRef<CirclesGraphInstance>()
+  const graphRef = useRef<CirclesGraphInstance | undefined>(undefined)
 
   // Selected circle (local, no URL navigation in the editor). Open on the
   // thread's circle, the one the proposal concerns.

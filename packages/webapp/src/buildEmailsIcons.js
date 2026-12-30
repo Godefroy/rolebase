@@ -26,6 +26,8 @@ for (const iconName in icons) {
   const iconHTML = renderToStaticMarkup(
     createElement(Icon, {
       variant: 'Linear',
+      // iconsax-react's defaultProps are ignored by React 19
+      color: 'currentColor',
       size: 64,
     })
   )

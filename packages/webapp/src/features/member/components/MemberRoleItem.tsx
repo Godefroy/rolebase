@@ -4,10 +4,10 @@ import { CircleMemberContext } from '@/circle/contexts/CircleMemberContext'
 import { useOrgContext } from '@/org/contexts/OrgContext'
 import { Flex, IconButton, Tooltip } from '@chakra-ui/react'
 import { CircleFragment } from '@gql'
-import { Eye } from 'iconsax-react'
 import React, { useContext, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FiX } from 'react-icons/fi'
+import { ShowIcon } from 'src/icons'
 
 interface Props {
   memberId: string
@@ -56,7 +56,7 @@ export default function MemberRoleItem({
         >
           <IconButton
             aria-label={''}
-            icon={<Eye size={18} />}
+            icon={<ShowIcon size={18} />}
             variant="ghost"
             size="sm"
             onClick={onFocus}

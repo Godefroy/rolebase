@@ -43,7 +43,7 @@ export default forwardRef(function ThreadActivities(
   // created by the current member. Other members' new messages are left to the
   // scrollable layout (it keeps you at the bottom when already there).
   const loadedRef = useRef(false)
-  const lastActivityIdRef = useRef<string | undefined>()
+  const lastActivityIdRef = useRef<string | undefined>(undefined)
 
   useEffect(() => {
     if (!activities || !scrollable) return

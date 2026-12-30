@@ -80,7 +80,9 @@ export function SidebarProvider({ children }: SidebarProviderProps) {
   // Collapse and expand transition in progress: the page margin follows the
   // narrow sidebar, and the content switches to icons once it's collapsed
   const [animating, setAnimating] = useState(false)
-  const animationTimeout = useRef<ReturnType<typeof setTimeout>>()
+  const animationTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined
+  )
   const toggleCollapse = useCallback(() => {
     collapse.onToggle()
     setAnimating(true)

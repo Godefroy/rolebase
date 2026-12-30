@@ -116,7 +116,7 @@ export default function OrgChartTour({ circleId }: Props) {
   const rect = useTourTargetRect(target)
 
   // Report each step passed, once the next one shows
-  const previousStep = useRef<OrgChartTourStep>()
+  const previousStep = useRef<OrgChartTourStep | undefined>(undefined)
   useEffect(() => {
     if (!active) return
     const previous = previousStep.current

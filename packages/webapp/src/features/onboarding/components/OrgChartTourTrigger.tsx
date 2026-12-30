@@ -17,7 +17,7 @@ export default function OrgChartTourTrigger() {
   const role = useOrgRole()
   const navigateOrg = useNavigateOrg()
   const { status, setStatus } = useOrgChartTourStatus()
-  const checkedOrgId = useRef<string>()
+  const checkedOrgId = useRef<string | undefined>(undefined)
 
   useEffect(() => {
     if (!orgId || !org || !orgData || !role) return

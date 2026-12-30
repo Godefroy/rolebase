@@ -15,7 +15,7 @@ export interface CirclesGraphProps extends Omit<
 }
 
 export default function useCirclesGraph(
-  elementRef: RefObject<RootElement>,
+  elementRef: RefObject<RootElement | null>,
   { view, folded, org, ...props }: CirclesGraphProps
 ) {
   const graphProps = useMemo(

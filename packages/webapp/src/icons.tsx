@@ -86,113 +86,137 @@ import {
   UserEdit,
   UserSquare,
   Video,
+  Icon,
 } from 'iconsax-react'
-import React from 'react'
+import React, { forwardRef } from 'react'
 import { BsPinAngle, BsPinAngleFill } from 'react-icons/bs'
 import { FaUsers } from 'react-icons/fa'
 import { FiCheck, FiHelpCircle, FiMove } from 'react-icons/fi'
 import { IoSearchOutline } from 'react-icons/io5'
 
-export const AddIcon = Add
-export const ArchiveIcon = ArchiveBox
-export const ApiIcon = Code
-export const McpIcon = MagicStar
-export const BillingIcon = Receipt
-export const AppsIcon = ArrangeHorizontalSquare
-export const ArrowRightIcon = ArrowRight
-export const ArrowUpIcon = ArrowUp
-export const BackIcon = ArrowSquareLeft
-export const CancelIcon = ArrowRotateLeft
-export const CenterIcon = Maximize1
+// iconsax-react sets its default props with defaultProps, ignored by React 19:
+// without them, icons have no color and stay invisible.
+function withIconDefaults(IconComponent: Icon): Icon {
+  const IconWithDefaults = forwardRef<SVGSVGElement, IconProps>(
+    function IconWithDefaults(
+      { variant = 'Linear', color = 'currentColor', size = '24', ...props },
+      ref
+    ) {
+      return (
+        <IconComponent
+          ref={ref}
+          variant={variant}
+          color={color}
+          size={size}
+          {...props}
+        />
+      )
+    }
+  )
+  IconWithDefaults.displayName = IconComponent.displayName
+  return IconWithDefaults as Icon
+}
+
+export const AddIcon = withIconDefaults(Add)
+export const ArchiveIcon = withIconDefaults(ArchiveBox)
+export const ApiIcon = withIconDefaults(Code)
+export const McpIcon = withIconDefaults(MagicStar)
+export const BillingIcon = withIconDefaults(Receipt)
+export const AppsIcon = withIconDefaults(ArrangeHorizontalSquare)
+export const ArrowRightIcon = withIconDefaults(ArrowRight)
+export const ArrowUpIcon = withIconDefaults(ArrowUp)
+export const BackIcon = withIconDefaults(ArrowSquareLeft)
+export const CancelIcon = withIconDefaults(ArrowRotateLeft)
+export const CenterIcon = withIconDefaults(Maximize1)
 export const CheckIcon = FiCheck
-export const ChecklistIcon = Task
-export const ChevronDownIcon = ArrowDown2
-export const ChevronLeftIcon = ArrowLeft2
-export const ChevronRightIcon = ArrowRight2
-export const ChevronUpIcon = ArrowUp2
-export const CircleIcon = RecordCircle
-export const CircleLinkIcon = Link2
-export const CircleParentLinkIcon = Link
-export const CirclePick = MouseCircle
-export const CopyIcon = Copy
-export const CreateIcon = AddSquare
-export const CurrentMemberIcon = UserSquare
-export const DarkThemeIcon = Moon
-export const DecisionIcon = Judge
-export const DueDateIcon = Calendar
-export const DecisionsIcon = Judge
-export const DeleteIcon = Trash
-export const DownloadIcon = Import
-export const EditIcon = Edit2
-export const EmailIcon = Sms
-export const ExportCircleIcon = GalleryImport
-export const ExportIcon = ExportSquare
-export const FileIcon = DocumentText1
-export const HelpIcon = MessageQuestion
-export const HideIcon = EyeSlash
-export const ImportIcon = ImportSquare
-export const IndicatorsIcon = Diagram
+export const ChecklistIcon = withIconDefaults(Task)
+export const ChevronDownIcon = withIconDefaults(ArrowDown2)
+export const ChevronLeftIcon = withIconDefaults(ArrowLeft2)
+export const ChevronRightIcon = withIconDefaults(ArrowRight2)
+export const ChevronUpIcon = withIconDefaults(ArrowUp2)
+export const CircleIcon = withIconDefaults(RecordCircle)
+export const CircleLinkIcon = withIconDefaults(Link2)
+export const CircleParentLinkIcon = withIconDefaults(Link)
+export const CirclePick = withIconDefaults(MouseCircle)
+export const CopyIcon = withIconDefaults(Copy)
+export const CreateIcon = withIconDefaults(AddSquare)
+export const CurrentMemberIcon = withIconDefaults(UserSquare)
+export const DarkThemeIcon = withIconDefaults(Moon)
+export const DecisionIcon = withIconDefaults(Judge)
+export const DueDateIcon = withIconDefaults(Calendar)
+export const DecisionsIcon = withIconDefaults(Judge)
+export const DeleteIcon = withIconDefaults(Trash)
+export const DownloadIcon = withIconDefaults(Import)
+export const EditIcon = withIconDefaults(Edit2)
+export const EmailIcon = withIconDefaults(Sms)
+export const ExportCircleIcon = withIconDefaults(GalleryImport)
+export const ExportIcon = withIconDefaults(ExportSquare)
+export const FileIcon = withIconDefaults(DocumentText1)
+export const HelpIcon = withIconDefaults(MessageQuestion)
+export const HideIcon = withIconDefaults(EyeSlash)
+export const ImportIcon = withIconDefaults(ImportSquare)
+export const IndicatorsIcon = withIconDefaults(Diagram)
 export const InfoTooltipIcon = FiHelpCircle
-export const KanbanIcon = Kanban
-export const LanguageIcon = LanguageSquare
-export const LightThemeIcon = Sun1
-export const LinkIcon = Link21
-export const LogIcon = ArrowRotateLeft
-export const LogoutIcon = LogoutCurve
-export const LogsIcon = ArrowRotateLeft
-export const MagicIcon = Magicpen
-export const MarkUnreadIcon = EyeSlash
-export const MaximizeIcon = Maximize3
+export const KanbanIcon = withIconDefaults(Kanban)
+export const LanguageIcon = withIconDefaults(LanguageSquare)
+export const LightThemeIcon = withIconDefaults(Sun1)
+export const LinkIcon = withIconDefaults(Link21)
+export const LogIcon = withIconDefaults(ArrowRotateLeft)
+export const LogoutIcon = withIconDefaults(LogoutCurve)
+export const LogsIcon = withIconDefaults(ArrowRotateLeft)
+export const MagicIcon = withIconDefaults(Magicpen)
+export const MarkUnreadIcon = withIconDefaults(EyeSlash)
+export const MaximizeIcon = withIconDefaults(Maximize3)
 export const MeetingAvatarIcon = FaUsers
-export const MeetingIcon = Calendar2
-export const MeetingRecurringIcon = RepeateMusic
-export const MeetingsIcon = Calendar2
-export const MemberIcon = Profile
-export const MembersIcon = Profile2User
-export const MenuIcon = HambergerMenu
-export const MoreIcon = More
-export const MoveIcon = ArrowRight
-export const NewsIcon = Activity
-export const NoteIcon = Note1
-export const NotificationIcon = Notification
-export const OrgChartIcon = MouseCircle
+export const MeetingIcon = withIconDefaults(Calendar2)
+export const MeetingRecurringIcon = withIconDefaults(RepeateMusic)
+export const MeetingsIcon = withIconDefaults(Calendar2)
+export const MemberIcon = withIconDefaults(Profile)
+export const MembersIcon = withIconDefaults(Profile2User)
+export const MenuIcon = withIconDefaults(HambergerMenu)
+export const MoreIcon = withIconDefaults(More)
+export const MoveIcon = withIconDefaults(ArrowRight)
+export const NewsIcon = withIconDefaults(Activity)
+export const NoteIcon = withIconDefaults(Note1)
+export const NotificationIcon = withIconDefaults(Notification)
+export const OrgChartIcon = withIconDefaults(MouseCircle)
 export const PanIcon = FiMove
 export const PinIcon = BsPinAngle
 export const PinnedIcon = BsPinAngleFill
-export const PlayIcon = Play
-export const PollIcon = Chart2
-export const PrivacyIcon = Lock1
-export const RandomIcon = Shuffle
-export const ReactionIcon = EmojiHappy
-export const RemoveMemberIcon = ProfileRemove
-export const RestoreIcon = ArchiveBox
-export const RoleIcon = Record
-export const RotateLeftIcon = ArrowRotateLeft
-export const RotateRightIcon = ArrowRotateRight
-export const SeparateIcon = Scissor
+export const PlayIcon = withIconDefaults(Play)
+export const PollIcon = withIconDefaults(Chart2)
+export const PrivacyIcon = withIconDefaults(Lock1)
+export const RandomIcon = withIconDefaults(Shuffle)
+export const ReactionIcon = withIconDefaults(EmojiHappy)
+export const RemoveMemberIcon = withIconDefaults(ProfileRemove)
+export const RestoreIcon = withIconDefaults(ArchiveBox)
+export const RoleIcon = withIconDefaults(Record)
+export const RotateLeftIcon = withIconDefaults(ArrowRotateLeft)
+export const RotateRightIcon = withIconDefaults(ArrowRotateRight)
+export const SeparateIcon = withIconDefaults(Scissor)
 export const SearchIcon = (props: IconProps) => (
   <IoSearchOutline size={props.size || 24} />
 )
-export const SendIcon = Send
-export const SettingsIcon = Setting2
-export const SidebarLeftIcon = SidebarLeft
-export const SidebarRightIcon = SidebarRight
-export const ShareIcon = Share
-export const ShortcutsIcon = Command
-export const ShowIcon = Eye
-export const SortIcon = Sort
-export const StopIcon = Stop
-export const SubscriptionIcon = Star
-export const SubscriptionPlanBusiness = Briefcase
-export const SubscriptionPlanFree = Gift
-export const SubscriptionPlanStartup = Coffee
-export const TaskIcon = TaskSquare
-export const TasksIcon = TaskSquare
-export const TasksListIcon = Task
-export const ThreadIcon = MessageText1
-export const ThreadsIcon = MessageText1
-export const UploadIcon = ExportCurve
-export const UserInfoIcon = UserEdit
-export const VacantCircle = InfoCircle
-export const VisioIcon = Video
-export const SuperAdminIcon = MedalStar
+export const SendIcon = withIconDefaults(Send)
+export const SettingsIcon = withIconDefaults(Setting2)
+export const SidebarLeftIcon = withIconDefaults(SidebarLeft)
+export const SidebarRightIcon = withIconDefaults(SidebarRight)
+export const ShareIcon = withIconDefaults(Share)
+export const ShortcutsIcon = withIconDefaults(Command)
+export const ShowIcon = withIconDefaults(Eye)
+export const SortIcon = withIconDefaults(Sort)
+export const StopIcon = withIconDefaults(Stop)
+export const SubscriptionIcon = withIconDefaults(Star)
+export const SubscriptionPlanBusiness = withIconDefaults(Briefcase)
+export const SubscriptionPlanFree = withIconDefaults(Gift)
+export const SubscriptionPlanStartup = withIconDefaults(Coffee)
+export const TaskIcon = withIconDefaults(TaskSquare)
+export const TasksIcon = withIconDefaults(TaskSquare)
+export const TasksListIcon = withIconDefaults(Task)
+export const ThreadIcon = withIconDefaults(MessageText1)
+export const ThreadsIcon = withIconDefaults(MessageText1)
+export const UploadIcon = withIconDefaults(ExportCurve)
+export const UserInfoIcon = withIconDefaults(UserEdit)
+export const VacantCircle = withIconDefaults(InfoCircle)
+export const VisioIcon = withIconDefaults(Video)
+export const SuperAdminIcon = withIconDefaults(MedalStar)

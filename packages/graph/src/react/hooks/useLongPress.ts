@@ -16,16 +16,19 @@ type Handler = (event: React.MouseEvent<HTMLDivElement>) => void
 // (and Chrome's device mode) does: whichever comes first, the timer or the
 // native event, opens the menu once.
 export function useLongPress(onContextMenu?: Handler) {
-  const pending = useRef<{
-    timer: ReturnType<typeof setTimeout>
-    pointerId: number
-    x: number
-    y: number
-    removeListener(): void
-  }>()
+  const pending = useRef<
+    | {
+        timer: ReturnType<typeof setTimeout>
+        pointerId: number
+        x: number
+        y: number
+        removeListener(): void
+      }
+    | undefined
+  >(undefined)
   // A click right after a mouse right click is a click of its own: only a
   // touch press has an end to swallow
-  const lastPointerType = useRef<string>()
+  const lastPointerType = useRef<string | undefined>(undefined)
 
   const cancel = () => {
     if (!pending.current) return

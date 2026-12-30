@@ -1,5 +1,5 @@
 import useCurrentMember from '@/member/hooks/useCurrentMember'
-import { HStack } from '@chakra-ui/react'
+import { Box, HStack } from '@chakra-ui/react'
 import { ThreadActivityReactionFragment } from '@gql'
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -72,7 +72,7 @@ export default function ReactionsList({
         return (
           <ReactionButton
             key={shortcode}
-            leftIcon={<>{emoji}</>}
+            leftIcon={<Box as="span">{emoji}</Box>}
             isActive={!!idForUser}
             isDisabled={isReadonly}
             tooltip={(idForUser
