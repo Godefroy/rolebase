@@ -34,7 +34,7 @@
     "@sentry/vite-plugin": "^11.29.0",
     "@stripe/react-stripe-js": "^8.0.1",
     "@stripe/stripe-js": "^10.5.1",
-    "@tanstack/react-table": "^8.7.9",
+    "@tanstack/react-table": "^9.3.6",
     "@trpc/client": "^11.37.2",
     "algoliasearch": "^4.27.0",
     "crisp-sdk-web": "^1.2.1",
