@@ -1,7 +1,7 @@
 import { CircleMemberStateProvider } from '@/circle/contexts/CircleMemberStateProvider'
 import { SidebarProvider } from '@/layout/contexts/SidebarContext'
 import { ApolloProvider } from '@apollo/client'
-import { ChakraProvider, ColorModeScript } from '@chakra-ui/react'
+import { ChakraProvider } from '@chakra-ui/react'
 import { StoreProvider } from 'easy-peasy'
 import React from 'react'
 import { I18nextProvider } from 'react-i18next'
@@ -19,7 +19,6 @@ export default function App() {
   return (
     <I18nextProvider i18n={i18n}>
       <ChakraProvider theme={theme}>
-        <ColorModeScript initialColorMode={theme.config.initialColorMode} />
         <ApolloProvider client={apolloClient}>
           <AuthProvider>
             <SidebarProvider>

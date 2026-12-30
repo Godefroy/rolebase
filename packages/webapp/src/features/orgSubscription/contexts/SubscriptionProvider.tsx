@@ -99,7 +99,7 @@ export default function SubscriptionProvider({ children }: Props) {
   // on the Stripe return: it covers the free path and a payment confirmed in
   // another tab. The first observation only records the baseline, so an
   // already-paying org never fires it.
-  const wasActive = useRef<boolean>()
+  const wasActive = useRef<boolean | undefined>(undefined)
   useEffect(() => {
     if (!orgFetched) {
       wasActive.current = undefined

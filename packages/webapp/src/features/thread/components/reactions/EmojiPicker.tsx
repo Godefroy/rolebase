@@ -15,9 +15,9 @@ import {
   useMediaQuery,
 } from '@chakra-ui/react'
 import emojiData, { Emoji, EmojiMartData } from '@emoji-mart/data'
-import Picker from '@emoji-mart/react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+import EmojiMartPicker from './EmojiMartPicker'
 
 interface Props {
   placement?: PlacementWithLogical
@@ -55,7 +55,7 @@ export default function EmojiPicker({ placement, onSelect, children }: Props) {
   }
 
   const picker = (
-    <Picker
+    <EmojiMartPicker
       data={emojiData}
       autoFocus
       skinTonePosition="none"

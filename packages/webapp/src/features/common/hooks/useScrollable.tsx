@@ -61,7 +61,9 @@ export default function useScrollable() {
   // call time; without this window, later growth (and the intermediate Middle
   // positions the animation reports) would stop the ResizeObserver from re-pinning.
   const forceBottomRef = useRef(false)
-  const forceBottomTimeoutRef = useRef<ReturnType<typeof setTimeout>>()
+  const forceBottomTimeoutRef = useRef<
+    ReturnType<typeof setTimeout> | undefined
+  >(undefined)
 
   // Scroll all the way to the bottom.
   const scrollToBottom = useCallback((smooth = false) => {

@@ -13,7 +13,7 @@ export default function useUpdatableQueryParams<
 
   // We use a timeout to batch changes
   const timeoutRef = useRef<number>(0)
-  const pendingParams = useRef<Params | undefined>()
+  const pendingParams = useRef<Params | undefined>(undefined)
   // Replace only if every batched change asked for it
   const pendingReplace = useRef(true)
 

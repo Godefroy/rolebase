@@ -96,9 +96,9 @@ function overrideWindowScroll(getOffset: () => { x: number; y: number }) {
 // two droppables gets its center past the edge before the pointer reaches it.
 // The hook keeps scrolling in that case.
 export default function useDragScroll() {
-  const frameRef = useRef<number>()
+  const frameRef = useRef<number | undefined>(undefined)
   const isOverDroppableRef = useRef(true)
-  const cleanupRef = useRef<() => void>()
+  const cleanupRef = useRef<() => void | undefined>(undefined)
 
   const stopScroll = useCallback(() => {
     if (frameRef.current !== undefined) {

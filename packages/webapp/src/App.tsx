@@ -1,7 +1,7 @@
 import '@/editor/editorTheme.css'
 import { SidebarProvider } from '@/layout/contexts/SidebarContext'
 import { ApolloProvider } from '@apollo/client'
-import { ChakraProvider, ColorModeScript } from '@chakra-ui/react'
+import { ChakraProvider } from '@chakra-ui/react'
 import '@rolebase/editor/src/react/styles.css'
 import { StoreProvider } from 'easy-peasy'
 import React from 'react'
@@ -25,7 +25,6 @@ export default function App() {
   return (
     <I18nextProvider i18n={i18n}>
       <ChakraProvider theme={theme}>
-        <ColorModeScript initialColorMode={theme.config.initialColorMode} />
         <ApolloProvider client={apolloClient}>
           <AuthProvider>
             <SidebarProvider>
