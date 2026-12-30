@@ -279,8 +279,8 @@ importers:
         specifier: 2.9.0
         version: 2.9.0
       dotenv:
-        specifier: ^16.0.3
-        version: 16.3.1
+        specifier: ^18.0.10
+        version: 18.0.10
       fastify:
         specifier: ^5.12.10
         version: 5.12.10
@@ -500,8 +500,8 @@ importers:
         specifier: ^3.2.0
         version: 3.2.0(date-fns@4.4.0)
       dotenv:
-        specifier: ^16.0.3
-        version: 16.3.1
+        specifier: ^18.0.10
+        version: 18.0.10
       i18next:
         specifier: ^27.2.16
         version: 27.2.16(typescript@5.9.3)
@@ -619,8 +619,8 @@ importers:
   packages/newsletter:
     dependencies:
       dotenv:
-        specifier: ^16.0.3
-        version: 16.3.1
+        specifier: ^18.0.10
+        version: 18.0.10
       marked:
         specifier: ^18.4.4
         version: 18.4.4
@@ -5367,6 +5367,11 @@ packages:
   dotenv@16.3.1:
     resolution: {integrity: sha512-IPzF4w4/Rd94bA9imS68tZBaYyBWSCE47V1RGuMrB94iyTOIEwRmVL2x/4An+6mETpLrKJ5hQkB8W4kFAadeIQ==}
     engines: {node: '>=12'}
+
+  dotenv@18.0.10:
+    resolution: {integrity: sha512-89FAA1xchzK2mxVWdr5F/0rldwiueXs6zJM86rO66EzekR1iBdiXRthyG+m5GvkJaFH3C2LESzamTkgndmLT2A==}
+    engines: {node: '>=12'}
+    hasBin: true
 
   downshift@9.6.0:
     resolution: {integrity: sha512-GkH6C0/hk0xs7mdcht1cOHZ+FXNEom6VyjD6cUS5/tmfBd0wQXTYb7cR+PKb3YmgiZwGz1KUJXo0xlusqrJULA==}
@@ -11791,7 +11796,7 @@ snapshots:
 
   '@types/dotenv@8.2.0':
     dependencies:
-      dotenv: 16.3.1
+      dotenv: 18.0.10
 
   '@types/estree@1.0.10': {}
 
@@ -12934,6 +12939,8 @@ snapshots:
       type-fest: 5.10.0
 
   dotenv@16.3.1: {}
+
+  dotenv@18.0.10: {}
 
   downshift@9.6.0(react@18.2.0):
     dependencies:

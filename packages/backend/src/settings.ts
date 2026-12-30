@@ -4,6 +4,7 @@ import path from 'path'
 dotenv.config({
   // Load Nhost secrets in local development
   path: path.join(__dirname + '/../../../.secrets'),
+  quiet: true,
 })
 
 export default {

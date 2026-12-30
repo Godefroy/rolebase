@@ -12,7 +12,7 @@
     "@rolebase/shared": "workspace:*",
     "date-fns": "^4.4.0",
     "date-fns-tz": "^3.2.0",
-    "dotenv": "^16.0.3",
+    "dotenv": "^18.0.10",
     "i18next": "^27.2.16",
     "nodemailer": "^10.6.7",
     "react": "^18.2.0",
