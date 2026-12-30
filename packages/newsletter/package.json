@@ -8,7 +8,7 @@
     "tsc": "tsc --noEmit"
   },
   "dependencies": {
-    "dotenv": "^16.0.3",
+    "dotenv": "^18.0.10",
     "marked": "^18.4.4",
     "yaml": "^2.9.1"
   },
