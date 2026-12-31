@@ -3,7 +3,7 @@ overrides:
   '@types/react': 18.3.31
   '@types/react-dom': 18.2.7
   katex: ^0.18.2
-  glob: ^14.0.4
+  glob: ^15.0.14
   minimatch: ^11.0.10
 
 patchedDependencies:
