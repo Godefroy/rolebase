@@ -12,7 +12,7 @@ category: 'meetings'
 | `orgId` | `uuid` | Référence à l'organisation |
 | `circleId` | `uuid` | Rôle par défaut facultatif, sélectionné quand le modèle est appliqué ; null si aucun |
 | `title` | `String` | Titre du modèle |
-| `stepsConfig` | `[meeting_step_config]` | Tableau de configurations d'étapes définissant la structure de la réunion |
+| `stepsConfig` | `[meeting_step_config]` | Tableau de configurations d'étapes définissant la structure de la réunion, les étapes elles-mêmes sont dans [meeting_step](/fr/developers/graphql-api/meeting_step) |
 | `createdAt` | `Timestamp` | Date de création du modèle |
 | `archivedAt` | `Timestamp` | Date d'archivage du modèle ; null si actif |
 
