@@ -7781,18 +7781,6 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.23.3:
-    resolution: {integrity: sha512-ezVYJPCegmCKBHT601xMRCmEkPIfkpOPwDjbAtrqG2JTYl5BlJgC5EUDoHRCq81oSMoqA0Tr0S4pns1xtL+PSg==}
-    engines: {node: '>=10.0.0'}
-    peerDependencies:
-      bufferutil: ^4.0.1
-      utf-8-validate: '>=5.0.2'
-    peerDependenciesMeta:
-      bufferutil:
-        optional: true
-      utf-8-validate:
-        optional: true
-
   ws@8.23.4:
     resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
@@ -8832,10 +8820,10 @@ snapshots:
       '@graphql-tools/utils': 12.1.0(graphql@16.13.2)
       '@whatwg-node/disposablestack': 0.0.6
       graphql: 16.13.2
-      graphql-ws: 6.5.0(graphql@16.13.2)(ws@8.23.3)
-      isows: 1.0.8(ws@8.23.3)
+      graphql-ws: 6.5.0(graphql@16.13.2)(ws@8.23.4)
+      isows: 1.0.8(ws@8.23.4)
       tslib: 2.9.1
-      ws: 8.23.3
+      ws: 8.23.4
     transitivePeerDependencies:
       - '@fastify/websocket'
       - bufferutil
@@ -8862,9 +8850,9 @@ snapshots:
       '@graphql-tools/utils': 13.2.3(graphql@16.13.2)
       '@types/ws': 8.18.2
       graphql: 16.13.2
-      isomorphic-ws: 5.0.0(ws@8.23.3)
+      isomorphic-ws: 5.0.0(ws@8.23.4)
       tslib: 2.9.1
-      ws: 8.23.3
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -8999,10 +8987,10 @@ snapshots:
       '@whatwg-node/fetch': 0.12.1
       '@whatwg-node/promise-helpers': 2.0.2
       graphql: 16.13.2
-      isomorphic-ws: 5.0.0(ws@8.23.3)
+      isomorphic-ws: 5.0.0(ws@8.23.4)
       sync-fetch: 0.7.1
       tslib: 2.9.1
-      ws: 8.23.3
+      ws: 8.23.4
     transitivePeerDependencies:
       - '@fastify/websocket'
       - '@types/node'
@@ -12511,12 +12499,6 @@ snapshots:
       graphql: 16.13.2
       tslib: 2.9.1
 
-  graphql-ws@6.5.0(graphql@16.13.2)(ws@8.23.3):
-    dependencies:
-      graphql: 16.13.2
-    optionalDependencies:
-      ws: 8.23.3
-
   graphql-ws@6.5.0(graphql@16.13.2)(ws@8.23.4):
     dependencies:
       graphql: 16.13.2
@@ -12857,15 +12839,15 @@ snapshots:
 
   isexe@2.0.0: {}
 
-  isomorphic-ws@5.0.0(ws@8.23.3):
+  isomorphic-ws@5.0.0(ws@8.23.4):
     dependencies:
-      ws: 8.23.3
+      ws: 8.23.4
 
   isomorphic.js@0.2.5: {}
 
-  isows@1.0.8(ws@8.23.3):
+  isows@1.0.8(ws@8.23.4):
     dependencies:
-      ws: 8.23.3
+      ws: 8.23.4
 
   iterator.prototype@1.1.5:
     dependencies:
@@ -15049,8 +15031,6 @@ snapshots:
   ws@8.21.3: {}
 
   ws@8.23.1: {}
-
-  ws@8.23.3: {}
 
   ws@8.23.4: {}
 
