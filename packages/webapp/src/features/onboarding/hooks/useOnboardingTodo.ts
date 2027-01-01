@@ -1,5 +1,6 @@
 import { useOrgRole } from '@/member/hooks/useOrgRole'
 import { useOrgContext } from '@/org/contexts/OrgContext'
+import { useAuth } from '@/user/hooks/useAuth'
 import { Member_Role_Enum, useUpdateOrgMutation } from '@gql'
 import { isMemberInvited } from '@rolebase/shared/model/subscription'
 import { useEffect, useRef } from 'react'
@@ -13,7 +14,13 @@ import useOrgChartTourStatus from './useOrgChartTourStatus'
 const PHOTOS_TO_CHECK = 2
 
 export type OnboardingTodoItemKey =
-  'orgChart' | 'invite' | 'recurringMeeting' | 'meeting' | 'thread' | 'photos'
+  | 'orgChart'
+  | 'invite'
+  | 'recurringMeeting'
+  | 'meeting'
+  | 'thread'
+  | 'photos'
+  | 'aiAssistant'
 
 // Onboarding todo of the current org: each line is derived from the org's real
 // state, so it checks itself when the action is done elsewhere. Only the
@@ -22,6 +29,7 @@ export type OnboardingTodoItemKey =
 export default function useOnboardingTodo() {
   const { orgId, org, orgData } = useOrgContext()
   const role = useOrgRole()
+  const { user } = useAuth()
   const [updateOrg] = useUpdateOrgMutation()
 
   const isAdmin =
@@ -59,6 +67,9 @@ export default function useOnboardingTodo() {
       members.length > 0 &&
       members.filter((m) => !!m.picture).length >=
         Math.min(PHOTOS_TO_CHECK, members.length),
+    // An AI assistant connected to Rolebase builds and fills the org chart
+    // from a plain description
+    aiAssistant: !!user?.metadata?.mcpConnectedAt,
   }
   const total = Object.keys(items).length
   const doneCount = Object.values(items).filter(Boolean).length

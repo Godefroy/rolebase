@@ -4,6 +4,7 @@ import { registerRestRoutes } from '../../rest/registerRestRoutes'
 import { Context, createContext } from '../../trpc/context'
 import { authenticateApiKey } from '../../utils/authenticateApiKey'
 import { createMcpServer } from './createMcpServer'
+import { markMcpConnected } from './utils/markMcpConnected'
 import {
   getProtectedResourceMetadata,
   getResourceMetadataUrl,
@@ -44,6 +45,8 @@ registerRestRoutes(async (app) => {
       ? { userId: ctx.userId }
       : await authenticateBearer(req)
     if (auth.userId) {
+      // An app session is the webapp itself, not an AI assistant
+      if (!ctx.userId) trackConnection(auth.userId)
       await handleMcpRequest(ctx, auth.userId)
       return
     }
@@ -71,6 +74,7 @@ registerRestRoutes(async (app) => {
       res.status(400).send(jsonRpcError('Missing or invalid API key'))
       return
     }
+    trackConnection(userId)
     await handleMcpRequest(ctx, userId)
   })
 
@@ -83,6 +87,11 @@ registerRestRoutes(async (app) => {
     },
   })
 })
+
+// Never delays nor fails the MCP request
+function trackConnection(userId: string) {
+  markMcpConnected(userId).catch(console.error)
+}
 
 async function handleMcpRequest(ctx: Context, userId: string | undefined) {
   const { req, res } = ctx

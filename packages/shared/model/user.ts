@@ -17,6 +17,8 @@ export interface UserMetadata {
   // optionally continued with leaders and participants ("more"), then
   // completed or skipped
   orgChartTours?: Record<string, OrgChartTourStatus>
+  // First connection of an AI assistant to the MCP server (ISO date)
+  mcpConnectedAt?: string
   // Onboarding reminder emails already sent (ISO dates)
   onboardingReminders?: {
     noOrg?: string

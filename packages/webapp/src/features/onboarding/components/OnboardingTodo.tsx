@@ -145,6 +145,12 @@ export default function OnboardingTodo() {
             label={t('OnboardingTodo.items.photos')}
             to={`${rootPath}settings/members`}
           />
+          <OnboardingTodoItem
+            item="aiAssistant"
+            done={items.aiAssistant}
+            label={t('OnboardingTodo.items.aiAssistant')}
+            to={`${rootPath}settings/mcp`}
+          />
         </VStack>
 
         {/* Outside the counter: nobody should have to book a demo to finish */}

@@ -2027,6 +2027,7 @@
       "inviteMembers_other": "Inviter {{count}} membres sans accès",
       "recurringMeeting": "Planifier une réunion récurrente",
       "photos": "Ajouter des photos de membres",
+      "aiAssistant": "Connecter votre assistant IA",
       "meeting": "Tenir votre première réunion",
       "thread": "Ouvrir un premier sujet"
     }
